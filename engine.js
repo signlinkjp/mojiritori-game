@@ -118,7 +118,7 @@ const MR_ENGINE = (() => {
     return out;
   }
 
-  const wordScore = (len) => (len <= 3 ? 100 : len === 4 ? 300 : len === 5 ? 700 : 1500);
+  const wordScore = (len) => (len <= 3 ? 100 : len === 4 ? 300 : len === 5 ? 700 : len === 6 ? 1500 : len === 7 ? 2500 : 4000);
 
   /* ---------- geometry ---------- */
 
@@ -194,15 +194,50 @@ const MR_ENGINE = (() => {
     return b;
   }
 
+  /* One free move that makes a word anywhere on the board.
+   *
+   * A move swaps two cells, however far apart, so a word is one move away when
+   * a reading window is a dictionary word except for one position, and the
+   * character that position needs already sits somewhere else on the board.
+   * The pattern index (a word with one letter blanked) answers that in a few
+   * lookups per window instead of trying every pair of cells. */
   function oneSwap(b, lang, reverse, size) {
     const N = size || DEFAULT_SIZE;
-    for (let a = 0; a < b.length; a++) {
-      for (const c of neighbours(a, N)) {
-        if (c <= a || b[a] === b[c] || b[a] === BOMB || b[c] === BOMB) continue;
-        const t = b[a]; b[a] = b[c]; b[c] = t;
-        const ok = findWordsIn(b, lang, reverse, N).length > 0;
-        b[c] = b[a]; b[a] = t;
-        if (ok) return [a, c];
+    const pat = patternsFor(lang);
+    const dict = DICTS[lang].set;
+    const at = new Map();
+    for (let i = 0; i < b.length; i++) {
+      const ch = b[i];
+      if (ch == null || ch === BOMB) continue;
+      let a = at.get(ch);
+      if (!a) { a = []; at.set(ch, a); }
+      a.push(i);
+    }
+    for (const w of windowsFor(N)) {
+      const cells = w.cells, L = cells.length;
+      let ok = true;
+      const arr = [];
+      for (const c of cells) {
+        const ch = b[c];
+        if (ch == null || ch === BOMB) { ok = false; break; }
+        arr.push(ch);
+      }
+      if (!ok) continue;
+      for (let i = 0; i < L; i++) {
+        const key = arr.map((ch, k) => (k === i ? '?' : ch)).join('');
+        const cand = pat.get(key);
+        if (!cand) continue;
+        for (const ch of cand) {
+          if (ch === arr[i]) continue;
+          arr[i] = ch;
+          const s = arr.join('');
+          const hit = dict.has(s) || (reverse && dict.has(chars(s).reverse().join('')));
+          arr[i] = b[cells[i]];
+          if (!hit) continue;
+          const src = (at.get(ch) || []).find((x) => cells.indexOf(x) < 0);
+          if (src == null) continue;
+          return [src, cells[i]];
+        }
       }
     }
     return null;
@@ -364,7 +399,7 @@ const MR_ENGINE = (() => {
       steps.push({
         chain, base, wm, cm, sm, pts, bonus, shiWord, rescued, bombWanted,
         words: words.map((m) => ({ word: m.word, cells: m.cells.slice(), dir: m.dir, len: m.len, rev: !!m.rev })),
-        afterClear, afterFall, cols, touched,
+        beforeClear: board.slice(), afterClear, afterFall, cols, touched,
         lastAfter: st.last, shiAfter: st.shiStreak,
       });
 
@@ -375,6 +410,15 @@ const MR_ENGINE = (() => {
   }
 
   /* ---------- a playable game ---------- */
+
+  /* How each mode ends. `turns` is the 持ちターン of the relaxed mode, `lives`
+   * the hearts of しりとり, and `moveLimit` how many free swaps one turn allows
+   * (60秒 lets the hand move without a limit). */
+  const MODE_RULES = {
+    endless: { turns: 15, maxTurns: 20, lives: 0, moveLimit: 6 },
+    time: { turns: 0, maxTurns: 0, lives: 0, moveLimit: Infinity },
+    shiritori: { turns: 0, maxTurns: 0, lives: 3, moveLimit: 6 },
+  };
 
   function create(opts) {
     const o = opts || {};
@@ -400,6 +444,14 @@ const MR_ENGINE = (() => {
       bombsMade: 0,
       bombsBlown: 0,
     };
+    const rules = MODE_RULES[g.mode];
+    g.turns = rules.turns;
+    g.maxTurns = rules.maxTurns;
+    g.lives = rules.lives;
+    g.moveLimit = rules.moveLimit;
+    g.movesLeft = rules.moveLimit;
+    g.turnStart = [];
+    g.turnHistory = [];
 
     g.dictSize = () => DICTS[g.lang].list.length;
     g.allWords = () => DICTS[g.lang].list.slice();
@@ -503,6 +555,7 @@ const MR_ENGINE = (() => {
       g.board = res.board.slice();
       g.supply = res.supply.map((a) => a.slice());
       const fix = g.ensureSolvable();
+      g.beginTurn();
       return {
         kind: 'bomb', index, cells, cleared, pts,
         fall: { afterClear, afterFall, touched },
@@ -519,11 +572,111 @@ const MR_ENGINE = (() => {
       g.found = []; g.foundSet = new Set(); g.foundTotal = 0;
       g.last = null; g.shiStreak = 0; g.ended = false;
       g.bombsMade = 0; g.bombsBlown = 0;
+      g.turns = rules.turns; g.lives = rules.lives;
       g.ensureSolvable();
+      g.beginTurn();
       return g;
     };
 
+    /* ---------- one turn of free swaps ---------- */
+
+    g.beginTurn = () => {
+      g.turnStart = g.board.slice();
+      g.turnHistory = [];
+      g.movesLeft = g.moveLimit;
+    };
+
+    /* Swaps any two cells (however far apart) and spends one move. */
+    g.move = (a, b) => {
+      if (a === b || a == null || b == null) return false;
+      if (a < 0 || b < 0 || a >= g.board.length || b >= g.board.length) return false;
+      if (g.board[a] === BOMB || g.board[b] === BOMB) return false;
+      if (g.movesLeft <= 0) return false;
+      const t = g.board[a];
+      g.board[a] = g.board[b];
+      g.board[b] = t;
+      g.movesLeft -= 1;
+      g.turnHistory.push([a, b]);
+      return true;
+    };
+
+    g.undoMove = () => {
+      const last = g.turnHistory.pop();
+      if (!last) return false;
+      const t = g.board[last[0]];
+      g.board[last[0]] = g.board[last[1]];
+      g.board[last[1]] = t;
+      g.movesLeft += 1;
+      return true;
+    };
+
+    g.resetTurn = () => {
+      g.board = g.turnStart.slice();
+      g.turnHistory = [];
+      g.movesLeft = g.moveLimit;
+      return true;
+    };
+
+    /* Puts a board on the table and starts a turn from it (tests, and the
+     * review hooks that place a word on purpose). */
+    g.setBoard = (arr) => {
+      g.board = arr.slice();
+      g.supply = makeSupply(g.size);
+      g.beginTurn();
+      return g;
+    };
+
+    /* 確定: judge the arranged board, score it, and start the next turn.
+     *
+     * endless     the turn is spent; a 4+ letter word gives +1 turn and 2+ chains
+     *             +1 (+2 from the third chain), so only good turns keep you alive
+     * time        no turn is spent; 4+ letters gives +2s and 3+ chains +3s
+     * shiritori   a word that does not continue from the last one, or no word at
+     *             all, costs a heart; every word gives seconds back
+     * A turn with no word puts the board back as it was, so a miss never leaves
+     * a broken board behind. */
+    g.confirm = () => {
+      const beforeLast = g.last;
+      const res = g.resolve(null);
+      const steps = res.steps;
+      const flat = steps.reduce((a, s) => a.concat(s.words), []);
+      const maxLen = flat.reduce((m, w) => Math.max(m, w.len), 0);
+      const chains = steps.length;
+      let recoverTurns = 0, recoverSeconds = 0, lifeLost = false, why = null;
+      if (g.mode === 'endless') {
+        g.turns -= 1;
+        if (steps.length) {
+          if (maxLen >= 4) recoverTurns += 1;
+          if (chains >= 2) recoverTurns += (chains >= 3 ? 2 : 1);
+        }
+        g.turns = Math.min(g.maxTurns, g.turns + recoverTurns);
+        if (g.turns <= 0) { g.turns = 0; why = 'turns'; }
+      } else if (g.mode === 'time') {
+        if (steps.length) {
+          if (maxLen >= 4) recoverSeconds = 2;
+          if (chains >= 3) recoverSeconds = 3;
+        }
+      } else if (g.mode === 'shiritori') {
+        const need = beforeLast ? nextHead(beforeLast, g.lang) : null;
+        const connected = !need || steps.some((s) => s.shiWord);
+        if (!steps.length) { g.lives -= 1; lifeLost = true; why = 'noword'; }
+        else if (!connected) { g.lives -= 1; lifeLost = true; why = 'disconnect'; }
+        recoverSeconds = steps.length ? Math.min(9, 3 * flat.length) : 0;
+        if (g.lives <= 0) { g.lives = 0; why = 'lives'; }
+      }
+      if (!steps.length) g.board = g.turnStart.slice();
+      g.beginTurn();
+      const over = g.mode === 'endless' ? (g.turns <= 0 ? 'turns' : null)
+        : g.mode === 'shiritori' ? (g.lives <= 0 ? 'lives' : null) : null;
+      if (over) g.ended = true;
+      return Object.assign({}, res, {
+        beforeBoard: res.beforeBoard, maxLen, chains, recoverTurns, recoverSeconds,
+        lifeLost, why, over, turns: g.turns, lives: g.lives, movesLeft: g.movesLeft,
+      });
+    };
+
     g.resolve = (pair) => {
+      const beforeBoard = g.board.slice();
       if (pair) {
         const t = g.board[pair[0]];
         g.board[pair[0]] = g.board[pair[1]];
@@ -534,7 +687,7 @@ const MR_ENGINE = (() => {
       const res = chainCore(g.board, g.supply, st, 20, g.size);
       if (!res.steps.length) {
         g.score = before.score;
-        return { steps: [], gained: 0, note: 'none', bombs: [] };
+        return { steps: [], gained: 0, note: 'none', bombs: [], beforeBoard };
       }
       for (const step of res.steps) {
         g.bestChain = Math.max(g.bestChain, step.chain);
@@ -567,7 +720,7 @@ const MR_ENGINE = (() => {
         if (fix.kind === 'reshuffle') note = 'reshuffle';
         else { note = 'plant'; noteCells = noteCells.concat(fix.cells); }
       }
-      return { steps: res.steps, gained: st.score - before.score, note, noteCells, bombs, last: g.last, shiStreak: g.shiStreak };
+      return { steps: res.steps, gained: st.score - before.score, note, noteCells, bombs, last: g.last, shiStreak: g.shiStreak, beforeBoard };
     };
 
     g.snapshot = () => ({
@@ -576,10 +729,12 @@ const MR_ENGINE = (() => {
       found: g.found.slice(), foundTotal: g.foundTotal,
       last: g.last, shiStreak: g.shiStreak, ended: g.ended,
       bombsMade: g.bombsMade, bombsBlown: g.bombsBlown,
+      turns: g.turns, maxTurns: g.maxTurns, lives: g.lives,
+      movesLeft: g.movesLeft, moveLimit: g.moveLimit,
     });
 
     if (!o.keepBoard) g.reset();
-    else { g.board = o.board.slice(); g.supply = o.supply ? o.supply.map((a) => a.slice()) : makeSupply(size); }
+    else { g.board = o.board.slice(); g.supply = o.supply ? o.supply.map((a) => a.slice()) : makeSupply(size); g.beginTurn(); }
     return g;
   }
 

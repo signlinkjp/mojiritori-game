@@ -107,6 +107,11 @@
     toastTimer: 0,
     bestThisRound: false,
     nativeScale: 0,
+    sel: null,
+    hover: null,
+    dragFrom: null,
+    pendingConfirm: 0,
+    endedShown: false,
   };
 
   if (!S.settings.uiLang) S.settings.uiLang = MR_I18N.normalize((navigator.language || 'ja'));
@@ -570,7 +575,6 @@
     $('board').dataset.size = String(g.size);
     const hl = new Set();
     for (const m of liveWords) for (const c of m.cells) hl.add(c);
-    const held = S.drag ? S.drag.at : -1;
     for (let i = 0; i < g.board.length; i++) {
       const tile = S.tiles[i];
       const ch = g.board[i];
@@ -586,11 +590,13 @@
       let cls = 'tile';
       cls += ch == null ? ' empty' : ' ' + colorClass(ch);
       if (hl.has(i)) cls += ' word';
-      if (i === held) cls += ' held';
+      if (i === S.dragFrom) cls += ' lifted';
+      if (i === S.sel) cls += ' sel';
+      if (i === S.hover) cls += ' hover';
       if (hintPair && hintPair.indexOf(i) >= 0) cls += ' hint';
       if (vanish.has(i)) cls += ' vanish';
       if (fallSet.has(i)) cls += ' fall';
-      if (popCells.has(i)) cls += ' pop';
+      if (popCells.has(i)) cls += ' popin';
       tile.className = cls;
     }
     drawLines(liveWords);
@@ -640,16 +646,32 @@
       $('gThird').textContent = Math.max(0, Math.ceil(S.remaining)) + 's';
       $('thirdChip').classList.toggle('urgent', S.remaining <= 10);
     } else {
-      $('gThirdLabel').textContent = t('game.words');
-      $('gThird').textContent = String(g.foundTotal);
+      $('gThirdLabel').textContent = t('game.turns');
+      $('gThird').textContent = String(g.turns);
+      $('thirdChip').classList.toggle('urgent', g.turns <= 3);
+    }
+    const hearts = $('heartChip');
+    if (hearts) {
+      hearts.hidden = g.mode !== 'shiritori';
+      if (g.mode === 'shiritori') {
+        $('gHeartLabel').textContent = effectiveSize() === 'xlarge' ? '❤' : t('game.life');
+        $('gHearts').textContent = '❤️'.repeat(Math.max(0, g.lives)) + '🖤'.repeat(Math.max(0, 3 - g.lives));
+      }
+    }
+    const info = $('moveInfo');
+    if (info) {
+      info.textContent = g.moveLimit === Infinity ? t('game.movesFree') : t('game.movesLeft') + ' ' + g.movesLeft + ' / ' + g.moveLimit;
+      info.classList.toggle('empty', g.moveLimit !== Infinity && g.movesLeft === 0);
     }
     $('gHintLabel').textContent = t('game.hint');
+    if ($('gUndoLabel')) $('gUndoLabel').textContent = t('game.undo');
+    if ($('gResetLabel')) $('gResetLabel').textContent = t('game.reset');
+    if ($('gConfirmLabel')) $('gConfirmLabel').textContent = t('game.confirm');
+    $('gConfirm').disabled = !liveWords.length || S.busy;
+    $('gConfirm').classList.toggle('ready', liveWords.length > 0 && !S.busy);
+    $('gUndo').disabled = !(g.turnHistory && g.turnHistory.length) || S.busy;
+    $('gReset').disabled = S.busy;
     $('collHeadLabel').textContent = t('game.found');
-    $('gNewLabel').textContent = t('nav.home');
-    $('gNew').addEventListener('click', () => {
-      if (S.busy) return;
-      if (S.game && S.game.score > 0) endGame(); else { stopTimer(); show('home'); renderHome(); }
-    });
     $('gMenuBtn').setAttribute('aria-label', t('game.menu'));
   }
 
@@ -709,8 +731,7 @@
   }
 
   function startGame(mode) {
-    let m = mode || S.settings.mode || 'endless';
-    if (!['endless', 'time', 'shiritori'].includes(m)) m = 'endless';
+    let m = mode || S.settings.mode || 'endless';    if (!['endless', 'time', 'shiritori'].includes(m)) m = 'endless';
     /* はじめる always plays. Only a locked choice keeps its PRO sheet up, so a
      * locked mode or language left in the save file falls back to a free one
      * and the home screen shows what is now selected. */
@@ -723,8 +744,11 @@
     S.running = m === 'time' || m === 'shiritori';
     S.paused = false;
     S.deadline = m === 'time' ? performance.now() + 60000 : m === 'shiritori' ? performance.now() + 90000 : 0;
+    closeResult();
     S.bestThisRound = false;
     vanish = new Set(); fallSet = new Set(); popCells = new Set(); hintPair = null; liveWords = []; burst = false;
+    S.sel = null; S.hover = null; S.dragFrom = null; S.endedShown = false;
+    clearTimeout(S.pendingConfirm);
     S.game = MR_ENGINE.create({
       lang: S.settings.playLang,
       mode: m,
@@ -753,20 +777,23 @@
       S.remaining = Math.max(0, (S.deadline - performance.now()) / 1000);
       $('gThird').textContent = Math.ceil(S.remaining) + 's';
       $('thirdChip').classList.toggle('urgent', S.remaining <= 10);
-      if (S.remaining <= 0 && !S.busy && !S.drag) endGame();
+      if (S.remaining <= 0 && !S.busy) endGame('time');
     }, 100);
   }
   function stopTimer() { if (S.timer) { clearInterval(S.timer); S.timer = 0; } }
 
-  function endGame() {
+  function endGame(reason) {
     const g = S.game;
-    if (!g) return;
+    if (!g || S.endedShown) return;
+    S.endedShown = true;
     S.running = false;
     g.ended = true;
     stopTimer();
+    clearTimeout(S.pendingConfirm);
     const best = recordBest(g.mode, g.score);
     S.bestThisRound = best;
-    $('resTitle').textContent = g.mode === 'time' ? t('result.timeup') : t('result.title');
+    $('resTitle').textContent = reason === 'turns' ? t('result.turns')
+      : reason === 'lives' ? t('result.lives') : t('result.timeup');
     $('resScoreLabel').textContent = t('result.score');
     $('resScore').textContent = g.score.toLocaleString();
     $('resDetail').innerHTML =
@@ -782,30 +809,60 @@
 
   function closeResult() { $('resultBox').classList.remove('show'); }
 
-  /* ---------- one player move ---------- */
-  async function resolve() {
+  /* ---------- one turn ---------- */
+
+  /* Time comes back in 2–3 second bites in 60秒, and in 3-second bites per word
+   * in しりとり (never past the mode's ceiling). */
+  function applyTime(seconds) {
     const g = S.game;
-    if (!g || !S.drag || S.busy) return;
-    const d = S.drag;
-    S.drag = null;
+    if (!g || !seconds) return;
+    const cap = g.mode === 'shiritori' ? 90 : 99;
+    S.remaining = Math.min(cap, Math.max(0, (S.deadline - performance.now()) / 1000) + seconds);
+    S.deadline = performance.now() + S.remaining * 1000;
+    renderHud();
+  }
+
+  function turnMessage(res) {
+    let msg = '<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' +
+      (res.chains > 1 ? res.chains + ' ' + t('game.chainN') : t('game.gained')) + '</span>';
+    if (res.recoverTurns) msg += '<span class="dim"> ／ ' + t('game.turnBack') + ' +' + res.recoverTurns + '</span>';
+    if (res.recoverSeconds) msg += '<span class="dim"> ／ ' + t('game.secBack') + ' +' + res.recoverSeconds + '</span>';
+    return msg;
+  }
+
+  /* 確定 — the engine judges the arranged board, scores it, spends/recoveres the
+   * turn or heart, and hands back each chain step for the animation. */
+  async function confirmTurn() {
+    const g = S.game;
+    if (!g || S.busy || S.endedShown) return;
+    clearTimeout(S.pendingConfirm);
     S.busy = true;
-    hintPair = null;
-    liveWords = g.words();
-    if (!liveWords.length) {
-      g.board = d.before.slice();
+    S.sel = null; S.hover = null; S.dragFrom = null; hintPair = null;
+    const res = g.confirm();
+    const finalBoard = g.board.slice();
+    renderHud();
+
+    if (!res.steps.length) {
+      g.board = res.beforeBoard.slice();
       liveWords = [];
       paint();
-      setStatus('<span class="dim">' + t('game.noWord') + '</span>', 'warn');
+      const lost = res.lifeLost;
+      setStatus('<span class="dim">' + (lost ? t('game.lifeLost') : t('game.noWord')) + '</span>', 'warn');
       Audio2.play('miss');
       Native.haptic('warning');
+      if (lost) toast(t('game.lifeLost'), 'warn');
       S.busy = false;
+      if (res.over) endGame(res.over);
       return;
     }
-    paint();
-    setStatus(liveWords.map((w) => '<span class="w">' + dispWord(w.word) + '</span>').join('') +
-      '<span class="dim">' + (liveWords.length > 1 ? liveWords.length + ' ' + t('popup.multi') : liveWords[0].len + ' ' + (S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji'))) + '</span>', 'ok');
 
-    const res = g.resolve();
+    /* replay the chain from the board as it was when 確定 was pressed */
+    g.board = res.beforeBoard.slice();
+    liveWords = res.steps[0].words;
+    burst = false;
+    paint();
+    await sleep(220);
+
     for (const step of res.steps) {
       liveWords = step.words;
       burst = true;
@@ -815,12 +872,6 @@
       await sleep(300);
       burst = false;
       bookAdd(g.lang, step.words.map((w) => w.word));
-      if (g.mode === 'shiritori' && step.words.length) {
-        S.remaining = Math.min(90, Math.max(0, (S.deadline - performance.now()) / 1000) + 3 * step.words.length);
-        S.deadline = performance.now() + S.remaining * 1000;
-        renderHud();
-      }
-      S.game.foundTotal = S.game.foundTotal;
       renderHud();
       renderFoundStrip();
       showPopup(step);
@@ -843,6 +894,7 @@
       fallSet = new Set();
     }
 
+    g.board = finalBoard;
     liveWords = [];
     renderFoundStrip();
     if (res.bombs && res.bombs.length) toast(t('game.bombMade'), 'boom');
@@ -851,21 +903,23 @@
       setTimeout(() => { popCells = new Set(); paint(); }, 420);
     }
     paint();
-    const msg = '<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' +
-      (res.steps.length > 1 ? res.steps.length + ' ' + t('game.chainN') : t('game.gained')) + '</span>';
-    setStatus(res.note === 'reshuffle' ? t('game.reshuffle') : msg, res.note === 'reshuffle' ? 'warn' : 'ok');
+    if (res.recoverSeconds) applyTime(res.recoverSeconds);
+    if (res.lifeLost) toast(t('game.notConnected') + ' ❤️', 'warn');
+    setStatus(res.note === 'reshuffle' ? t('game.reshuffle') : turnMessage(res), res.note === 'reshuffle' ? 'warn' : 'ok');
+    renderHud();
     S.busy = false;
     if (S.settings.playLang === 'en') $('board').dataset.en = '1';
+    if (res.over) endGame(res.over);
   }
 
   /* ---------- 💣 bomb ---------- */
   async function blast(index) {
     const g = S.game;
-    if (!g || S.busy) return;
+    if (!g || S.busy || S.endedShown) return;
     if (g.board[index] !== MR_ENGINE.BOMB) return;
     S.busy = true;
-    S.drag = null;
-    hintPair = null;
+    S.sel = null; S.hover = null; S.dragFrom = null; hintPair = null;
+    liveWords = [];
     Audio2.play('bomb');
     Native.haptic('heavy');
     toast(t('game.bomb'), 'boom');
@@ -912,10 +966,7 @@
       popCells = new Set(res.noteCells);
       setTimeout(() => { popCells = new Set(); paint(); }, 420);
     }
-    if (g.mode === 'shiritori' && res.cleared) {
-      S.remaining = Math.min(90, Math.max(0, (S.deadline - performance.now()) / 1000) + 3);
-      S.deadline = performance.now() + S.remaining * 1000;
-    }
+    if (g.mode === 'shiritori' && res.cleared) applyTime(3);
     renderFoundStrip();
     paint();
     setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + t('game.bomb') + '</span>', 'ok');
@@ -923,7 +974,7 @@
     S.busy = false;
   }
 
-  /* ---------- pointer input ---------- */
+  /* ---------- pointer input: free drag, or tap two tiles ---------- */
   function tileCellAt(cx, cy) {
     const board = $('board');
     const r = board.getBoundingClientRect();
@@ -940,87 +991,136 @@
     return { x, y, i: y * N + x };
   }
 
-  function moveCell(x, y) {
-    const d = S.drag, g = S.game;
-    if (!d) return;
-    const N = g.size;
-    let a = d.at, ax = a % N, ay = (a / N) | 0;
-    let guard = 0;
-    while ((ax !== x || ay !== y) && guard++ < 12) {
-      if (Math.abs(x - ax) >= Math.abs(y - ay) && ax !== x) ax += Math.sign(x - ax);
-      else if (ay !== y) ay += Math.sign(y - ay);
-      else break;
-      const b = ay * N + ax;
-      if (g.board[b] === MR_ENGINE.BOMB) {
-        S.game.board = d.before.slice();
-        S.drag = null;
-        liveWords = [];
-        paint();
-        blast(b);
-        return;
-      }
-      const tmp = g.board[a]; g.board[a] = g.board[b]; g.board[b] = tmp;
-      a = b;
-      d.moved = true;
+  /* the tile that follows the finger while it is being carried */
+  let ghostEl = null;
+  function ghostAt(ch, x, y) {
+    if (!ghostEl) {
+      ghostEl = document.createElement('div');
+      ghostEl.className = 'tile ghost';
+      document.body.appendChild(ghostEl);
     }
-    d.at = a;
+    ghostEl.textContent = ch == null ? '' : dispChar(ch);
+    ghostEl.className = 'tile ghost ' + (ch == null ? 'empty' : colorClass(ch));
+    ghostEl.style.left = x + 'px';
+    ghostEl.style.top = y + 'px';
+    ghostEl.hidden = false;
+  }
+  function hideGhost() { if (ghostEl) ghostEl.hidden = true; }
+
+  /* Reads the board after a move: highlights every word that would go, lights
+   * up 確定, and folds the turn up by itself when the moves run out. */
+  function syncWords() {
+    const g = S.game;
+    if (!g) return;
+    liveWords = g.words();
+    paint();
+    if (liveWords.length) {
+      setStatus(liveWords.map((w) => '<span class="w">' + dispWord(w.word) + '</span>').join('') +
+        '<span class="dim">' + (liveWords.length > 1 ? liveWords.length + ' ' + t('popup.multi')
+          : liveWords[0].len + ' ' + (S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji'))) + '</span>' +
+        '<span class="dim"> ／ ' + t('game.tapConfirm') + '</span>', 'ok');
+      Audio2.play('tap');
+    } else {
+      setStatus('<span class="dim">' + (g.movesLeft === 0 ? t('game.noMoves') : t('game.dragMore')) + '</span>',
+        g.movesLeft === 0 ? 'warn' : '');
+    }
+    if (liveWords.length && g.movesLeft === 0) {
+      clearTimeout(S.pendingConfirm);
+      S.pendingConfirm = setTimeout(() => confirmTurn(), 750);
+    }
+  }
+
+  function doMove(a, b) {
+    const g = S.game;
+    if (!g || a === b) return false;
+    if (b != null && g.board[b] === MR_ENGINE.BOMB) { blast(b); return false; }
+    if (!g.move(a, b)) {
+      Audio2.play('miss');
+      setStatus('<span class="dim">' + t('game.noMoves') + '</span>', 'warn');
+      return false;
+    }
+    hintPair = null;
+    Audio2.play('move');
+    Native.haptic('light');
+    syncWords();
+    return true;
   }
 
   function bindBoard() {
     const board = $('board');
+    let drag = null;
 
     board.addEventListener('pointerdown', (e) => {
       const g = S.game;
-      if (!g || S.busy || g.ended || S.drag) return;
+      if (!g || S.busy || g.ended || S.endedShown) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.preventDefault();
       Audio2.unlock();
       hintPair = null;
       const { i } = tileCellAt(e.clientX, e.clientY);
       if (g.board[i] === MR_ENGINE.BOMB) { blast(i); return; }
-      S.drag = { at: i, before: g.board.slice(), id: e.pointerId, moved: false, x: e.clientX, y: e.clientY };
+      /* tapping a second tile completes the swap */
+      if (S.sel != null && S.sel !== i) {
+        const from = S.sel;
+        S.sel = null;
+        doMove(from, i);
+        return;
+      }
+      if (S.sel === i) {
+        S.sel = null;
+        paint();
+        setStatus(g_html_drag());
+        return;
+      }
+      drag = { from: i, id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false };
       try { board.setPointerCapture(e.pointerId); } catch (_) { /* noop */ }
-      liveWords = [];
-      paint();
-      setStatus('<span class="dim">' + t('game.searching') + '</span>');
-      Audio2.play('move');
     });
 
     board.addEventListener('pointermove', (e) => {
-      const d = S.drag;
-      if (!d || e.pointerId !== d.id || S.busy) return;
+      if (!drag || e.pointerId !== drag.id || S.busy) return;
       e.preventDefault();
-      const evts = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-      const list = evts.length ? evts : [e];
-      for (const p of list) {
-        const dx = p.clientX - d.x, dy = p.clientY - d.y;
-        const stepPx = Math.max(8, S.tiles[0].offsetWidth / 3);
-        const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / stepPx));
-        for (let k = 1; k <= steps; k++) {
-          const { x, y } = tileCellAt(d.x + (dx * k) / steps, d.y + (dy * k) / steps);
-          moveCell(x, y);
-        }
-        d.x = p.clientX; d.y = p.clientY;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.moved) {
+        if (Math.hypot(dx, dy) < 8) return;
+        drag.moved = true;
+        S.sel = null;
+        S.dragFrom = drag.from;
+        Native.haptic('light');
       }
-      liveWords = S.game.words();
+      S.hover = tileCellAt(e.clientX, e.clientY).i;
+      ghostAt(S.game.board[drag.from], e.clientX, e.clientY);
       paint();
-      if (!liveWords.length) setStatus('<span class="dim">' + t('game.dragMore') + '</span>');
-      else setStatus(liveWords.map((w) => '<span class="w">' + dispWord(w.word) + '</span>').join('') +
-        '<span class="dim">' + (liveWords.length > 1 ? liveWords.length + ' ' + t('popup.multi')
-          : liveWords[0].len + ' ' + (S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji'))) + '</span>', 'ok');
+      if (S.hover === drag.from) setStatus('<span class="dim">' + t('game.dropHere') + '</span>');
     });
 
     board.addEventListener('pointerup', (e) => {
-      if (S.drag && S.drag.id === e.pointerId) resolve();
-    });
-    board.addEventListener('pointercancel', (e) => {
-      if (S.drag && S.drag.id === e.pointerId) {
-        S.game.board = S.drag.before.slice();
-        S.drag = null;
-        liveWords = [];
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      drag = null;
+      hideGhost();
+      const hover = S.hover;
+      S.hover = null;
+      S.dragFrom = null;
+      if (d.moved) {
+        if (hover != null && hover !== d.from) doMove(d.from, hover);
+        else { paint(); setStatus('<span class="dim">' + t('game.cancel') + '</span>'); }
+      } else {
+        S.sel = d.from;
         paint();
-        setStatus('<span class="dim">' + t('game.cancel') + '</span>');
+        setStatus('<span class="dim">' + t('game.pickSecond') + '</span>', 'ok');
+        Audio2.play('tap');
       }
+    });
+
+    board.addEventListener('pointercancel', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      hideGhost();
+      S.hover = null;
+      S.dragFrom = null;
+      S.sel = null;
+      paint();
+      setStatus('<span class="dim">' + t('game.cancel') + '</span>');
     });
     board.addEventListener('contextmenu', (e) => e.preventDefault());
   }
@@ -1030,6 +1130,8 @@
      ============================================================ */
   let bookLang = 'ja';
   let bookFilter = 'all';
+  let bookShown = 400;
+  const BOOK_STEP = 400;
 
   function renderBook() {
     $('bookTitle').textContent = t('book.title');
@@ -1050,7 +1152,8 @@
     }
     const showAll = isPro();
     const lang = bookLang;
-    grid.innerHTML = list.map((w) => {
+    const page = list.slice(0, bookShown);
+    grid.innerHTML = page.map((w) => {
       const has = found.has(w);
       if (!has && !showAll) {
         return '<div class="word locked"><span class="w">' + t('book.locked') + '</span><i>' + w.length + '</i></div>';
@@ -1059,7 +1162,9 @@
       const cls = 'word' + (has ? ' found' : ' pro-only') + (w.length >= 5 ? ' long' : '');
       return '<div class="' + cls + '"><span class="w">' + (lang === 'en' ? w.toUpperCase() : w) + '</span>' +
         (gloss ? '<b>' + gloss + '</b>' : '') + '<i>' + w.length + '</i></div>';
-    }).join('');
+    }).join('') + (list.length > page.length
+      ? '<button class="more-btn" data-more="1">' + t('book.more') + ' (' + (list.length - page.length) + ')</button>'
+      : '');
     if (S.settings.mean === 'off') $('bookProgress').textContent += ' · ' + t('book.meaningOff');
   }
 
@@ -1122,7 +1227,7 @@
      ============================================================ */
   function renderRules() {
     $('rulesTitle').textContent = t('rules.title');
-    const keys = ['rules.p1', 'rules.p2', 'rules.p3', 'rules.p4', 'rules.p5', 'rules.p6', 'rules.shiritoriTime', 'rules.bomb'];
+    const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.shiritoriTime', 'rules.bomb'];
     $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>').join('');
     $('tipsTitle').textContent = t('rules.tipTitle');
     const tipHtml = (key) => t(key).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -1260,7 +1365,30 @@
     });
     $('gMenuBtn').addEventListener('click', () => {
       if (S.busy) return;
-      if (S.game && S.game.score > 0) endGame(); else { show('home'); renderHome(); }
+      if (S.game && S.game.score > 0) endGame(); else { stopTimer(); show('home'); renderHome(); }
+    });
+    $('gConfirm').addEventListener('click', () => confirmTurn());
+    $('gUndo').addEventListener('click', () => {
+      const g = S.game;
+      if (!g || S.busy) return;
+      clearTimeout(S.pendingConfirm);
+      if (!g.undoMove()) return;
+      S.sel = null;
+      Audio2.play('tap');
+      syncWords();
+      renderHud();
+    });
+    $('gReset').addEventListener('click', () => {
+      const g = S.game;
+      if (!g || S.busy) return;
+      clearTimeout(S.pendingConfirm);
+      g.resetTurn();
+      S.sel = null;
+      hintPair = null;
+      Audio2.play('tap');
+      syncWords();
+      renderHud();
+      setStatus(g_html_drag());
     });
     $('gHint').addEventListener('click', () => {
       const g = S.game;
@@ -1278,12 +1406,6 @@
         setStatus('<span class="dim">' + t('game.noHint') + '</span>', 'warn');
       }
     });
-    $('gNewLabel').textContent = t('nav.home');
-    $('gNew').addEventListener('click', () => {
-      if (S.busy) return;
-      if (S.game && S.game.score > 0) endGame(); else { stopTimer(); show('home'); renderHome(); }
-    });
-
     $('resAgain').addEventListener('click', () => { closeResult(); startGame(S.game ? S.game.mode : 'endless'); });
     $('resHome').addEventListener('click', () => { closeResult(); show('home'); renderHome(); });
 
@@ -1292,9 +1414,16 @@
       const b = e.target.closest('button[data-book]');
       if (!b) return;
       bookLang = b.dataset.book;
+      bookShown = BOOK_STEP;
       renderBook();
     });
     $('bookProNote').addEventListener('click', () => openPro());
+    $('bookGrid').addEventListener('click', (e) => {
+      const more = e.target.closest('[data-more]');
+      if (!more) return;
+      bookShown += BOOK_STEP;
+      renderBook();
+    });
 
     $('settingsBack').addEventListener('click', () => { show('home'); renderHome(); });
 
@@ -1424,9 +1553,15 @@
     setScreen: (s) => { show(s); if (s === 'book') renderBook(); if (s === 'settings') renderSettings(); },
     start: (mode) => startGame(mode),
     board: () => (S.game ? S.game.board.slice() : []),
-    setBoard: (a) => { S.game.board = a.slice(); paint(); },
+    setBoard: (a) => { S.game.setBoard(a); liveWords = []; syncWords(); },
     words: () => (S.game ? S.game.words().map((w) => w.word) : []),
     hint: () => (S.game ? S.game.hint() : null),
+    move: (a, b) => doMove(a, b),
+    undo: () => (S.game ? S.game.undoMove() : false),
+    resetTurn: () => (S.game ? (S.game.resetTurn(), true) : false),
+    confirm: async () => { await confirmTurn(); return S.game ? S.game.snapshot() : null; },
+    rules: () => (S.game ? { turns: S.game.turns, lives: S.game.lives, movesLeft: S.game.movesLeft, mode: S.game.mode } : null),
+    setLast: (w) => { if (S.game) { S.game.last = w; return true; } return false; },
     swap: (a, b) => {
       const g = S.game;
       const tmp = g.board[a]; g.board[a] = g.board[b]; g.board[b] = tmp;
@@ -1474,7 +1609,7 @@
     },
     setText: (text) => { S.settings.text = TEXT_STEPS.includes(text) ? text : 'normal'; saveSettings(); applySize(); return effectiveSize(); },
     text: () => effectiveSize(),
-    end: () => endGame(),
+    end: (reason) => endGame(reason),
     timeLeft: () => Math.round(S.remaining),
     busy: () => S.busy,
     setLang: (code) => { S.settings.playLang = code; saveSettings(); renderHome(); renderSettings(); return code; },

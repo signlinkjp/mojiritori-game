@@ -105,7 +105,8 @@
     <div class="stats">
       <div class="stat"><small id="gScoreLabel">スコア</small><strong id="gScore" class="gold">0</strong></div>
       <div class="stat"><small id="gChainLabel">最大連鎖</small><strong id="gChain">—</strong></div>
-      <div class="stat" id="thirdChip"><small id="gThirdLabel">ことば</small><strong id="gThird">0</strong></div>
+      <div class="stat" id="thirdChip"><small id="gThirdLabel">ターン</small><strong id="gThird">15</strong></div>
+      <div class="stat" id="heartChip" hidden><small id="gHeartLabel">ライフ</small><strong id="gHearts">❤️❤️❤️</strong></div>
     </div>
     <button class="icon-btn" id="gMenuBtn" aria-label="メニュー">≡</button>
   </header>
@@ -113,6 +114,7 @@
   <div class="status" id="status" aria-live="polite"></div>
 
   <div class="boardwrap">
+    <div class="movebar"><span id="moveInfo">のこり 6手</span></div>
     <div class="board" id="board" aria-label="ことばの盤面"></div>
     <svg id="lines" aria-hidden="true">
       <defs>
@@ -131,7 +133,9 @@
 
   <div class="actions">
     <button id="gHint"><span aria-hidden="true">💡</span> <span id="gHintLabel">ヒント</span></button>
-    <button id="gNew" class="ghost"><span aria-hidden="true">⌂</span> <span id="gNewLabel">ホーム</span></button>
+    <button id="gUndo"><span aria-hidden="true">↶</span> <span id="gUndoLabel">もどす</span></button>
+    <button id="gReset"><span aria-hidden="true">⟲</span> <span id="gResetLabel">リセット</span></button>
+    <button id="gConfirm" class="primary" disabled><span aria-hidden="true">✓</span> <span id="gConfirmLabel">確定</span></button>
   </div>
 
   <div class="result" id="resultBox" role="dialog" aria-modal="true">
@@ -244,6 +248,7 @@
     <p id="tip1"></p>
     <p id="tip2"></p>
   </div>
+  <p class="credit">辞書データの一部: JMdict © Electronic Dictionary Research and Development Group（CC BY-SA 4.0）</p>
   <button class="big-btn" id="rulesClose">とじる</button>
 </section>
 

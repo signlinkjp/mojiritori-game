@@ -1,6 +1,9 @@
 /* Builds data.js from the word sources in src/.
  *
- *   src/dict-ja.txt + src/gloss-ja.txt   hiragana words (3–6) and [kanji, English]
+ *   src/dict-ja-large.txt                hiragana readings 3–7 from JMdict (EDRDG,
+ *                                        CC BY-SA 4.0): reading|kanji|English|pos
+ *   src/dict-ja.txt + src/gloss-ja.txt   the curated hiragana words; their kanji and
+ *                                        English meaning win over the large list
  *   src/dict-en.txt + src/gloss-en.txt   English words (3–6) and [Japanese, plain English]
  *   src/names-ja.txt, src/names-en.txt   historical / mythical names (3–6)
  *   src/dicts/{ko,es,fr,de,it,pt}.txt    word|Japanese|English|category
@@ -18,6 +21,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 const LANGS = ['ja', 'en', 'ko', 'es', 'fr', 'de', 'it', 'pt'];
 const MIN = 3, MAX = 6;
+const MAX_BY_LANG = { ja: 7 };  /* 7×7 boards can hold a 7-letter word */
 const CATS = ['animal', 'food', 'plant', 'nature', 'person', 'action', 'feeling', 'place', 'thing', 'body', 'time', 'other'];
 
 /* Age 4+ safety: nothing about blood, death, weapons, war or sex. */
@@ -51,8 +55,9 @@ const stats = {};
 
 function add(lang, word, row, source) {
   if (!word) return;
+  const max = MAX_BY_LANG[lang] || MAX;
   const n = [...word].length;
-  if (n < MIN || n > MAX) { (dropped[lang] ||= { length: 0 }); dropped[lang].length++; return; }
+  if (n < MIN || n > max) { (dropped[lang] ||= { length: 0 }); dropped[lang].length++; return; }
   if (unsafe(lang, word)) { (dropped[lang] ||= { safety: 0 }); dropped[lang].safety++; return; }
   if (gloss[lang][word]) { (dropped[lang] ||= { dupe: 0 }); dropped[lang].dupe++; return; }
   words[lang].push(word);
@@ -70,10 +75,28 @@ for (const line of splitLines(read('src/gloss-ja.txt'))) {
   const [w, a, b] = line.split('|');
   jaGloss[w] = [a || '', b || ''];
 }
+/* The large Japanese list: everyday nouns, katakana loanwords written in kana,
+ * and general dictionary words, each with its kanji and an English meaning. */
+const POS_CAT = { n: 'thing', vs: 'action', v: 'action', adv: 'other', adj: 'feeling', int: 'other', exp: 'other', num: 'other', pn: 'other' };
+const largeJa = {};
+for (const line of splitLines(read('src/dict-ja-large.txt'))) {
+  const [w, kanji, en, pos] = line.split('|');
+  if (w) largeJa[w] = { kanji: kanji || '', en: en || '', pos: pos || '' };
+}
+
+/* The curated words come first so their kanji and English meaning win over the
+ * large list (which is ordered by how common the word is); a curated word
+ * without a kanji note takes it from the large list. */
 for (const w of jaWords) {
   if (!/^[ぁ-んー]+$/.test(w)) { (dropped.ja ||= { length: 0 }); dropped.ja.length++; continue; }
   const g = jaGloss[w] || ['', ''];
-  add('ja', w, [g[0], g[1], g[0], 'other'], 'base');
+  const big = largeJa[w] || { kanji: '', en: '' };
+  add('ja', w, [g[0] || big.kanji, g[1] || big.en, g[0] || big.kanji, 'other'], 'base');
+}
+
+for (const [w, row] of Object.entries(largeJa)) {
+  const cat = POS_CAT[(row.pos || '').slice(0, 2)] || POS_CAT[row.pos] || 'other';
+  add('ja', w, [row.kanji, row.en, row.kanji, cat], 'large');
 }
 
 const enWords = splitLines(read('src/dict-en.txt')).join(' ').split(/\s+/).filter(Boolean);

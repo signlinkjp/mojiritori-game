@@ -535,3 +535,5 @@
 こんばん|今晩|this evening
 しあさって|明々後日|three days ahead
 ゆうべ|昨夜|last night
+おたまじゃくし|お玉杓子|tadpole
+ふくろこうもり|袋蝙蝠|fruit bat
