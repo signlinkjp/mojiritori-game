@@ -1,0 +1,9 @@
+{
+  "appId": "jp.signlink.MojiRitori",
+  "appName": "MojiRitori",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#100922"
+  }
+}

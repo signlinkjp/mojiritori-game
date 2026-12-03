@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Built web bundle (tools/make-www.mjs regenerates it)
+www/
+
+# Capacitor copies into the Xcode project at sync time
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/App.xcodeproj/xcuserdata/
+ios/App/App.xcodeproj/project.xcworkspace/xcuserdata/
+ios/DerivedData/
+ios/App/Pods/
+
+# Local runs
+shots/
+.browser/
+*.log
+.DS_Store
+
+# The workflow file is added through the GitHub web UI ("workflows" permission).

@@ -1,0 +1,84 @@
+# MojiRitori — App Store Connect 登録メモ
+
+App Store Connect の API では「アプリの新規作成」と「アプリ内課金の作成」ができないため、
+この2つだけは App Store Connect の画面で作る。以下はそのまま入力できる値。
+
+## 1. 新規 App 登録（6項目）
+
+| 項目 | 値 |
+| --- | --- |
+| プラットフォーム | iOS |
+| 名前 | もじりとり - MojiRitori |
+| プライマリ言語 | 日本語 |
+| バンドル ID | `jp.signlink.MojiRitori` |
+| SKU | `MOJIRITORI001` |
+| ユーザアクセス | フルアクセス |
+
+- 価格: 無料（アプリ内課金で PRO ¥300）
+- カテゴリ: ゲーム › パズル ／ 副カテゴリ: 教育
+- 年齢制限: 4+
+- 著作権: © 2026 Sign Link
+
+英名（英語ストア用）: **MojiRitori — Word Chain**
+
+## 2. アプリ内課金（PRO）
+
+| 項目 | 値 |
+| --- | --- |
+| タイプ | 非消耗型（Consumable ではない） |
+| 参照名 | MojiRitori PRO |
+| 製品 ID | `jp.signlink.MojiRitori.pro` |
+| 表示名（日本語） | MojiRitori PRO |
+| 表示名（英語） | MojiRitori PRO |
+| 価格 | ¥300（日本）／ 米国 $2.99 目安 |
+| ファミリー共有 | 可 |
+
+説明（日本語）:
+> しりとりモード、図鑑の全ことばと意味、ヒント無制限が使える買い切りのアップグレードです。
+
+説明（英語）:
+> Unlock the word-chain mode, every word and meaning in the book, and unlimited hints. One-time purchase.
+
+**注意**: アプリ内課金は「アプリ」を作った後でないと作成できません。作成後、状態が
+「提出準備完了」になると、アプリ内の PRO 画面に実際の価格（例 ¥300）が表示されます
+（それまでは ¥300 の固定表示で、購入ボタンはストアからの応答を待ちます）。
+
+## 3. すでに済んでいること（API で実施済み）
+
+| もの | 値 |
+| --- | --- |
+| Bundle ID | `jp.signlink.MojiRitori`（ASC ID `5K5RA9T29Q`、In-App Purchase 有効） |
+| 配布用証明書 | `Apple Distribution: Tomoaki Shimabukuro`（`9NQH4S4YRU`、2027-12-02 まで） |
+| App Store プロファイル | `MojiRitori App Store`（UUID `b6f3cb12-6f52-4864-aeaa-d1bca22d81f3`、有効） |
+
+プロファイルはワークフローが `.p8` から自動取得する（`tools/fetch-profile.mjs`）ので、
+`IOS_PROVISION_PROFILE_BASE64` シークレットは無くても動く。
+
+## 4. GitHub Actions の Secrets（6件）
+
+| Secret | 内容 |
+| --- | --- |
+| `APPLE_TEAM_ID` | `TGBNH8WJV6` |
+| `APP_STORE_CONNECT_API_KEY_ID` | `A3HP7J8LCK` |
+| `APP_STORE_CONNECT_API_ISSUER_ID` | `a88c4a38-fcf8-44b6-afe8-0719ff0a8b2b` |
+| `APP_STORE_CONNECT_API_KEY_P8_BASE64` | `base64 -w0 AuthKey_A3HP7J8LCK.p8` |
+| `IOS_DIST_CERT_P12_BASE64` | `base64 -w0 distribution.p12`（Apple Distribution） |
+| `IOS_DIST_CERT_PASSWORD` | その .p12 のパスワード |
+
+Mac がある場合の base64 化:
+
+```sh
+base64 -i AuthKey_A3HP7J8LCK.p8 | tr -d '\n'
+base64 -i distribution.p12 | tr -d '\n'
+```
+
+## 5. 検証ビルド（TestFlight に送らない）
+
+Actions →「MojiRitori iOS TestFlight」→ Run workflow
+
+- `signing`: manual
+- `build_number`: 空（run number + 100）
+- `upload`: **no**
+
+成功すると IPA が Artifact `mojiritori-ipa` に残る（14日）。`upload: yes` にすれば
+そのまま TestFlight に載る。
