@@ -43,6 +43,10 @@
   };
   const sizeFree = (size) => SIZES.some((s2) => s2.size === size && s2.free);
 
+  /* `size` is the board (5/6/7). `text` is the player's own text size. They
+   * used to share the one `size` key, so picking 特大 in the settings turned
+   * the board size into 'xlarge' and the start button then held PRO up. */
+  const TEXT_STEPS = ['normal', 'large', 'xlarge'];
   const defaultSettings = () => ({
     uiLang: '',
     playLang: 'ja',
@@ -50,10 +54,10 @@
     reverse: false,
     mode: 'endless',
     size: 6,
+    text: 'normal',
     sound: true,
     bgm: true,
     vibe: true,
-    size: 'normal',
   });
 
   function readJson(key, fallback) {
@@ -68,8 +72,24 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
+  /* Reads the save file of any version: a stored text size ('normal'/'large'/
+   * 'xlarge') moves to `text` and the board goes back to 6×6. */
+  function loadSettings() {
+    const raw = readJson(KEY_SETTINGS, {}) || {};
+    const s = Object.assign(defaultSettings(), raw);
+    const legacy = raw.size;
+    const legacyText = TEXT_STEPS.includes(legacy) ? legacy : null;
+    const board = Number(raw.size);
+    s.size = [5, 6, 7].includes(board) ? board : 6;
+    s.text = TEXT_STEPS.includes(raw.text) ? raw.text : (legacyText || 'normal');
+    if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = 'ja';
+    if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = s.playLang === 'en' ? 'ja' : 'en';
+    if (!['endless', 'time', 'shiritori'].includes(s.mode)) s.mode = 'endless';
+    return s;
+  }
+
   const S = {
-    settings: Object.assign(defaultSettings(), readJson(KEY_SETTINGS, {})),
+    settings: loadSettings(),
     records: Object.assign({ best: {}, book: {} }, readJson(KEY_RECORDS, {})),
     pro: Object.assign({ owned: false, checked: 0 }, readJson(KEY_PRO, {})),
     screen: 'open',
@@ -91,13 +111,6 @@
 
   if (!S.settings.uiLang) S.settings.uiLang = MR_I18N.normalize((navigator.language || 'ja'));
   S.settings.uiLang = MR_I18N.normalize(S.settings.uiLang);
-  if (!['normal', 'large', 'xlarge'].includes(S.settings.size)) S.settings.size = 'normal';
-  if (!['ja', 'en'].includes(S.settings.playLang)) S.settings.playLang = 'ja';
-  if (!['ja', 'en', 'self', 'off'].includes(S.settings.mean)) S.settings.mean = S.settings.playLang === 'en' ? 'ja' : 'en';
-  if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) S.settings.playLang = 'ja';
-  if (![5, 6, 7].includes(Number(S.settings.size))) S.settings.size = 6;
-  S.settings.size = Number(S.settings.size);
-  if (!['endless', 'time', 'shiritori'].includes(S.settings.mode)) S.settings.mode = 'endless';
 
   const saveSettings = () => writeJson(KEY_SETTINGS, S.settings);
   const saveRecords = () => writeJson(KEY_RECORDS, S.records);
@@ -106,6 +119,29 @@
   const t = (key) => MR_I18N.t(S.settings.uiLang, key);
 
   const isPro = () => Boolean(S.pro.owned);
+
+  /* しりとり is the only mode behind PRO; エンドレス and 60秒 are free. */
+  const modeFree = (mode) => mode === 'endless' || mode === 'time';
+
+  /* A free play choice has to survive everything the save file can hold: a
+   * mode that was free in an older build, a PRO choice whose purchase is no
+   * longer confirmed, a text size saved into the board field. Whatever is
+   * left, the start button plays. */
+  function fitSettings() {
+    let changed = false;
+    if (![5, 6, 7].includes(Number(S.settings.size))) { S.settings.size = 6; changed = true; }
+    S.settings.size = Number(S.settings.size);
+    if (!TEXT_STEPS.includes(S.settings.text)) { S.settings.text = 'normal'; changed = true; }
+    if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
+    if (!['endless', 'time', 'shiritori'].includes(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
+    if (!isPro()) {
+      if (!modeFree(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
+      if (!langFree(S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
+      if (!sizeFree(S.settings.size)) { S.settings.size = 6; changed = true; }
+    }
+    if (changed) saveSettings();
+    return changed;
+  }
 
   /* ---------- records ---------- */
   function bestKey(mode) { return mode + '.' + S.settings.playLang; }
@@ -135,15 +171,14 @@
   /* ============================================================
      text size: our three steps, raised by the iPhone setting
      ============================================================ */
-  const SCALE_STEPS = ['normal', 'large', 'xlarge'];
   function effectiveSize() {
-    const user = SCALE_STEPS.indexOf(S.settings.size);
-    return SCALE_STEPS[Math.max(user, S.nativeScale)] || 'normal';
+    const user = TEXT_STEPS.indexOf(S.settings.text);
+    return TEXT_STEPS[Math.max(user, S.nativeScale, 0)] || 'normal';
   }
   function applySize() {
     const size = effectiveSize();
     document.documentElement.setAttribute('data-size', size);
-    qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.size));
+    qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.text));
     if (S.game) renderHud();
     const native = $('szNative');
     if (native) native.hidden = S.nativeScale === 0;
@@ -674,10 +709,13 @@
   }
 
   function startGame(mode) {
-    const m = mode || S.settings.mode || 'endless';
-    if (m === 'shiritori' && !isPro()) { openPro('shiritori'); return; }
-    if (!langFree(S.settings.playLang) && !isPro()) { openPro('lang'); return; }
-    if (!sizeFree(S.settings.size) && !isPro()) { openPro('size'); return; }
+    let m = mode || S.settings.mode || 'endless';
+    if (!['endless', 'time', 'shiritori'].includes(m)) m = 'endless';
+    /* はじめる always plays. Only a locked choice keeps its PRO sheet up, so a
+     * locked mode or language left in the save file falls back to a free one
+     * and the home screen shows what is now selected. */
+    fitSettings();
+    if (m === 'shiritori' && !isPro()) m = 'endless';
     S.settings.mode = m;
     saveSettings();
     S.hintsLeft = isPro() ? Infinity : 3;
@@ -1056,7 +1094,7 @@
     $('szNormal').textContent = t('size.normal');
     $('szLarge').textContent = t('size.large');
     $('szXlarge').textContent = t('size.xlarge');
-    qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.size));
+    qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.text));
     buildLangGrid($('playLangGrid2'), 'settings');
     buildSizeRow($('sizeRow2'));
     $('lblSize2').textContent = t('opt.size');
@@ -1168,6 +1206,12 @@
       saveSettings();
       return true;
     };
+    const chooseText = (text) => {
+      if (!TEXT_STEPS.includes(text)) return false;
+      S.settings.text = text;
+      saveSettings();
+      return true;
+    };
 
     ['#playLangGrid', '#playLangGrid2'].forEach((sel) => {
       $(sel.slice(1)).addEventListener('click', (e) => {
@@ -1269,8 +1313,7 @@
     $('szSeg').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-size]');
       if (!b) return;
-      S.settings.size = b.dataset.size;
-      saveSettings();
+      if (!chooseText(b.dataset.size)) return;
       renderSettings();
     });
 
@@ -1340,6 +1383,7 @@
      boot
      ============================================================ */
   async function boot() {
+    fitSettings();
     bindBoard();
     bindEvents();
     applyLanguage();
@@ -1428,12 +1472,13 @@
       saveSettings(); applyLanguage();
       return S.settings.uiLang;
     },
-    setSize: (size) => { S.settings.size = size; saveSettings(); applySize(); return effectiveSize(); },
+    setText: (text) => { S.settings.text = TEXT_STEPS.includes(text) ? text : 'normal'; saveSettings(); applySize(); return effectiveSize(); },
+    text: () => effectiveSize(),
     end: () => endGame(),
     timeLeft: () => Math.round(S.remaining),
     busy: () => S.busy,
     setLang: (code) => { S.settings.playLang = code; saveSettings(); renderHome(); renderSettings(); return code; },
-    setSize: (n) => { S.settings.size = Number(n); saveSettings(); renderHome(); renderSettings(); return S.settings.size; },
+    setSize: (n) => { S.settings.size = Number(n); saveSettings(); applySize(); renderHome(); renderSettings(); return S.settings.size; },
     bombs: () => (S.game ? S.game.bombCells() : []),
     bombsMade: () => (S.game ? S.game.bombsMade : 0),
     explode: async (i) => { await blast(i); return true; },

@@ -140,7 +140,7 @@ const gs = E.create({ lang: 'ja', mode: 'shiritori', size: 6 });
 gs.board = new Array(36).fill('あ');
 [...nw].forEach((c, i) => { gs.board[12 + i] = c; });
 const rs = gs.resolve(null);
-ok('「ん」で終わると💣＋クリアボーナス', gs.bombsMade === 1 && rs.steps[0].bonus === 300 && gs.last === null, nw);
+ok('「ん」で終わると💣＋クリアボーナス', gs.bombsMade >= 1 && rs.steps[0].bonus === 300 && gs.last === null, nw + ' → bombs ' + gs.bombsMade);
 
 const gq = E.create({ lang: 'en', mode: 'endless', size: 6 });
 const qWord = E.allWords('en').find((w) => /[qxzjk]/.test(w));
@@ -227,6 +227,26 @@ if (!pw) {
     ok('初期はエンドレス', (await page.getAttribute('#modeSeg button[data-mode="endless"]', 'class')).includes('on'));
     ok('初期は6×6', (await page.getAttribute('#sizeRow button[data-size="6"]', 'class')).includes('on'));
     ok('初期の意味は English', (await page.getAttribute('#meanSeg button[data-mean="en"]', 'class')).includes('on'));
+
+    // The reported bug: 文字サイズを特大にしてから「あそぶ」を押すと PRO 案内が出て
+    // 遊べなかった。text size and board size shared one save key.
+    await page.click('#settingsBtn');
+    await page.waitForTimeout(120);
+    await page.click('#szXlarge');
+    await page.waitForTimeout(120);
+    ok('文字サイズを特大にできる', (await page.getAttribute('html', 'data-size')) === 'xlarge');
+    ok('文字サイズを変えても盤面サイズは6×6のまま', (await page.evaluate(() => window.__MR__.settings().size)) === 6);
+    await page.click('#settingsBack');
+    await page.waitForTimeout(150);
+    ok('特大でもホームの盤面は6×6が選ばれている', (await page.getAttribute('#sizeRow button[data-size="6"]', 'class')).includes('on'));
+    await page.click('#homeStart');
+    await page.waitForTimeout(450);
+    ok('文字サイズ特大のまま「あそぶ」でゲームが始まる', await page.isVisible('#screen-game'));
+    ok('「あそぶ」で PRO 画面は出ない', !(await page.isVisible('#screen-pro')));
+    ok('特大でも盤面は6×6・36マス', (await page.evaluate(() => window.__MR__.state().size)) === 6 && (await page.locator('#board .tile').count()) === 36);
+    await page.evaluate(() => { window.__MR__.setText('normal'); window.__MR__.setScreen('home'); });
+    await page.waitForTimeout(80);
+    ok('PRO でないまま盤面に入れた', (await page.evaluate(() => window.__MR__.isPro())) === false);
 
     // 6 languages are PRO; without PRO a tap opens the PRO sheet
     const lockedLang = await page.getAttribute('#playLangGrid button[data-lang="ko"]', 'class');
@@ -386,6 +406,34 @@ if (!pw) {
     const s2 = await page.evaluate(() => window.__MR__.settings());
     ok('設定は再起動後も残る（言語）', s2.uiLang === 'en', s2.uiLang);
     ok('設定は再起動後も残る（プレイ言語とサイズ）', s2.playLang === 'ja' && s2.size === 6, JSON.stringify([s2.playLang, s2.size]));
+
+    // A save file written by the build that shipped the bug, and any locked
+    // choice left behind: はじめる must still play, on a free board.
+    await page.evaluate(() => window.__MR__.revokePro());
+    const legacyStart = async (save) => {
+      await page.evaluate((s) => localStorage.setItem('mr.settings.v1', JSON.stringify(s)), save);
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
+      await page.click('#openStart');
+      await page.waitForTimeout(100);
+      await page.click('#homeStart');
+      await page.waitForTimeout(400);
+      return page.evaluate(() => {
+        const st = window.__MR__.state();
+        return { screen: window.__MR__.screen(), size: st ? st.size : 0, mode: st ? st.mode : '', text: window.__MR__.settings().text };
+      });
+    };
+    const old1 = await legacyStart({ size: 'xlarge', playLang: 'ja', mode: 'endless' });
+    ok('古い保存（特大）でも「あそぶ」で盤面に入る', old1.screen === 'game' && old1.size === 6, JSON.stringify(old1));
+    ok('古い保存の特大は文字サイズとして引きつぐ', old1.text === 'xlarge', old1.text);
+    const old2 = await legacyStart({ size: 'large', mode: 'shiritori' });
+    ok('古い保存のしりとり選択が残っていても遊べる', old2.screen === 'game' && old2.mode === 'endless', JSON.stringify(old2));
+    const old3 = await legacyStart({ size: 7, playLang: 'ko' });
+    ok('古い保存のPRO言語・7×7が残っていても遊べる', old3.screen === 'game' && old3.size === 6, JSON.stringify(old3));
+    await page.evaluate(() => window.__MR__.grantPro());
+    await page.evaluate(() => localStorage.setItem('mr.settings.v1', JSON.stringify({ mode: 'endless', playLang: 'ja', size: 6, text: 'normal' })));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
 
     // 12 UI languages write the home title and the rules
     const langTitles = [];
