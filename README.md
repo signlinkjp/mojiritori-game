@@ -31,6 +31,7 @@
 - **プレイ言語**（ひらがな / English）と **意味の訳語**（日本語 / English / なし）は独立。初期値は ひらがな→English、English→日本語
 - **みつけたことば図鑑**: 見つけた語がたまる（無料）。PRO で全語＋意味を解放
 - **ルール・遊び方 / プライバシーポリシー**（`privacy.html`、日英併記）
+- **高得点のコツ**（ルール画面・12言語）: 指を離すまで消えないので交差マスや長いことばの最後の1文字で同時消しを狙う／しりとりは次の頭文字を残して最後にはめ込む
 - **MojiRitori PRO**: しりとりモード・図鑑全解放・ヒント無制限（買い切り）
 
 ## ファイル構成
@@ -60,7 +61,7 @@ docs/ios-testflight.yml  TestFlight ワークフロー（.github/workflows と�
 ```sh
 npm install
 npm run www      # www/ を作る
-npm test         # 98項目（Node + Chromium 390×844）
+npm test         # 104項目（Node + Chromium 390×844）
 npm run ios:sync # www/ を作って ios/ へ同期
 npm run serve    # http://127.0.0.1:8080 で遊ぶ
 ```

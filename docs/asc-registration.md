@@ -54,6 +54,14 @@ App Store Connect の API では「アプリの新規作成」と「アプリ内
 プロファイルはワークフローが `.p8` から自動取得する（`tools/fetch-profile.mjs`）ので、
 `IOS_PROVISION_PROFILE_BASE64` シークレットは無くても動く。
 
+## 3-2. 2026-12-04 時点で完了していること
+
+- Secrets 6件は登録済み（`IOS_PROVISION_PROFILE_BASE64` も入っている）。ワークフローは
+  `.github/workflows/ios-testflight.yml` に配置済み。
+- `upload=no` / `signing=manual` の検証ビルドが **success**（run 47158552014、IPA 4.2MB、
+  署名は Apple Distribution + `MojiRitori App Store`、アップロードなし）。
+- `npm test` は CI 上でも合格（エンジン + 12言語 + Playwright）。
+
 ## 4. GitHub Actions の Secrets（6件）
 
 | Secret | 内容 |

@@ -842,8 +842,9 @@
     const keys = ['rules.p1', 'rules.p2', 'rules.p3', 'rules.p4', 'rules.p5', 'rules.p6'];
     $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>').join('');
     $('tipsTitle').textContent = t('rules.tipTitle');
-    $('tip1').textContent = t('rules.tip1');
-    $('tip2').textContent = t('rules.tip2');
+    const tipHtml = (key) => t(key).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    $('tip1').innerHTML = tipHtml('rules.tip1');
+    $('tip2').innerHTML = tipHtml('rules.tip2');
     $('rulesClose').textContent = t('nav.close');
   }
 
