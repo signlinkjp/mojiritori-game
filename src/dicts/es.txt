@@ -1,0 +1,449 @@
+# Español — MojiRitori (3–6 letras, cada palabra con 日本語/English/categoría)
+# formato: palabra|日本語|English|categoría
+casa|家|a place to live|place
+perro|犬|dog|animal
+gato|猫|cat|animal
+mesa|机|table|thing
+silla|椅子|chair|thing
+libro|本|book|thing
+agua|水|water|food
+pan|パン|bread|food
+sol|太陽|sun|nature
+luna|月|moon|nature
+mar|海|sea|nature
+flor|花|flower|plant
+árbol|木|tree|plant
+cielo|空|sky|nature
+nube|雲|cloud|nature
+lluvia|雨|rain|nature
+nieve|雪|snow|nature
+viento|風|wind|nature
+fuego|火|fire|nature
+tierra|土地|land|nature
+piedra|石|stone|nature
+río|川|river|nature
+lago|湖|lake|nature
+isla|島|island|nature
+playa|浜辺|beach|nature
+campo|野原|field|nature
+bosque|森|forest|nature
+jardín|庭|garden|plant
+calle|通り|street|place
+plaza|広場|square|place
+coche|車|car|thing
+tren|列車|train|thing
+barco|船|ship|thing
+avión|飛行機|plane|thing
+puerto|港|harbour|place
+ciudad|都市|city|place
+pueblo|村|village|place
+tienda|店|shop|place
+cine|映画館|cinema|place
+teatro|劇場|theatre|place
+hotel|ホテル|a place to stay|place
+banco|銀行|bank|place
+correo|郵便局|post office|place
+museo|博物館|museum|place
+parque|公園|park|place
+puente|橋|bridge|place
+torre|塔|tower|place
+arroz|米|cooked rice|food
+leche|牛乳|milk|food
+queso|チーズ|cheese|food
+huevo|卵|egg|food
+carne|肉|meat|food
+pollo|鶏肉|chicken|food
+fruta|果物|fruit|food
+pera|梨|pear|food
+uva|ぶどう|grape|food
+limón|レモン|lemon|food
+sopa|スープ|soup|food
+postre|デザート|dessert|food
+azúcar|砂糖|sugar|food
+sal|塩|salt|food
+aceite|油|oil|food
+tomate|トマト|tomato|food
+patata|ジャガイモ|potato|food
+café|コーヒー|coffee|food
+vino|ワイン|wine|food
+pastel|ケーキ|cake|food
+dulce|甘い|sweet|food
+helado|アイスクリーム|ice cream|food
+ratón|ネズミ|mouse|animal
+vaca|牛|cow|animal
+cerdo|豚|pig|animal
+oveja|羊|sheep|animal
+pato|アヒル|duck|animal
+pájaro|鳥|bird|animal
+pez|魚|fish|animal
+delfín|イルカ|dolphin|animal
+león|ライオン|lion|animal
+tigre|虎|tiger|animal
+oso|熊|bear|animal
+lobo|狼|wolf|animal
+zorro|狐|fox|animal
+conejo|ウサギ|rabbit|animal
+águila|鷲|eagle|animal
+búho|フクロウ|owl|animal
+araña|クモ|spider|animal
+abeja|蜂|bee|animal
+hoja|葉|leaf|plant
+raíz|根|root|plant
+fruto|実|fruit|plant
+arena|砂|sand|nature
+hielo|氷|ice|nature
+trueno|雷|thunder|nature
+rayo|稲妻|lightning|nature
+mundo|世界|world|other
+montaña|山|mountain|nature
+volcán|火山|volcano|nature
+selva|密林|jungle|nature
+ola|波|wave|nature
+marea|潮汐|tide|nature
+costa|海岸|coast|nature
+norte|北|north|other
+sur|南|south|other
+este|東|east|other
+oeste|西|west|other
+madre|母|mother|person
+padre|父|father|person
+hijo|息子|son|person
+hija|娘|daughter|person
+abuelo|祖父|grandfather|person
+abuela|祖母|grandmother|person
+amigo|友達|friend|person
+niño|子ども|child|person
+niña|女の子|girl|person
+bebé|赤ちゃん|baby|person
+gente|人々|people|person
+mujer|女性|woman|person
+hombre|男性|man|person
+rey|王|king|person
+reina|女王|queen|person
+doctor|医者|a person who heals|person
+pintor|画家|painter|person
+actor|俳優|a person on stage|person
+poeta|詩人|poet|person
+héroe|英雄|hero|person
+sabio|賢人|wise man|person
+juez|裁判官|judge|person
+amar|愛する|to love|action
+comer|食べる|to eat|action
+vivir|住む|to live|action
+beber|飲む|to drink|action
+hablar|話す|to speak|action
+mirar|見る|to look|action
+oír|聞く|to hear|action
+leer|読む|to read|action
+andar|歩く|to walk|action
+correr|走る|to run|action
+saltar|跳ぶ|to jump|action
+jugar|遊ぶ|to play|action
+dormir|眠る|to sleep|action
+abrir|開ける|to open|action
+cerrar|閉める|to close|action
+vender|売る|to sell|action
+dar|与える|to give|action
+ver|見る|to see|action
+traer|持ってくる|to bring|action
+poner|置く|to put|action
+saber|知る|to know|action
+querer|欲する|to want|action
+poder|できる|to be able|action
+venir|来る|to come|action
+tener|持つ|to have|action
+hacer|する|to do|action
+decir|言う|to say|action
+buscar|探す|to search|action
+llegar|着く|to arrive|action
+volver|戻る|to return|action
+salir|出る|to go out|action
+entrar|入る|to enter|action
+subir|上がる|to go up|action
+bajar|下がる|to go down|action
+nadar|泳ぐ|to swim|action
+lavar|洗う|to wash|action
+cortar|切る|to cut|action
+pintar|描く|to paint|action
+cantar|歌う|to sing|action
+bailar|踊る|to dance|action
+reír|笑う|to laugh|action
+llorar|泣く|to cry|action
+pensar|考える|to think|action
+creer|信じる|to believe|action
+soñar|夢見る|to dream|action
+viajar|旅する|to travel|action
+ayudar|助ける|to help|action
+cuidar|世話する|to look after|action
+feliz|幸せな|happy|feeling
+triste|悲しい|sad|feeling
+grande|大きい|big|other
+rojo|赤い|red|other
+azul|青い|blue|other
+verde|緑の|green|other
+negro|黒い|black|other
+blanco|白い|white|other
+gris|灰色の|grey|other
+frío|寒い|cold|feeling
+nuevo|新しい|new|other
+viejo|古い|old|other
+bueno|良い|good|other
+malo|悪い|bad|other
+alto|高い|tall|other
+bajo|低い|low|other
+rápido|速い|fast|other
+lento|遅い|slow|other
+fuerte|強い|strong|other
+suave|柔らかい|soft|other
+limpio|清潔な|clean|other
+sucio|汚い|dirty|other
+lleno|満ちた|full|other
+vacío|空の|empty|other
+uno|一|one|other
+dos|二|two|other
+tres|三|three|other
+seis|六|six|other
+siete|七|seven|other
+ocho|八|eight|other
+nueve|九|nine|other
+diez|十|ten|other
+veinte|二十|twenty|other
+cien|百|hundred|other
+mil|千|thousand|other
+mano|手|hand|body
+pie|足|foot|body
+ojo|目|eye|body
+boca|口|mouth|body
+nariz|鼻|nose|body
+oreja|耳|ear|body
+brazo|腕|arm|body
+pierna|脚|leg|body
+dedo|指|finger|body
+pelo|髪|hair|body
+cara|顔|face|body
+piel|皮膚|skin|body
+sangre|血|blood|body
+hueso|骨|bone|body
+diente|歯|tooth|body
+lengua|舌|tongue|body
+día|日|day|time
+noche|夜|night|time
+tarde|午後|afternoon|time
+año|年|year|time
+mes|月|month|time
+hora|時間|hour|time
+semana|週|week|time
+lunes|月曜日|Monday|time
+martes|火曜日|Tuesday|time
+jueves|木曜日|Thursday|time
+sábado|土曜日|Saturday|time
+hoy|今日|today|time
+ayer|昨日|yesterday|time
+mañana|明日|tomorrow|time
+verano|夏|summer|time
+otoño|秋|autumn|time
+cama|ベッド|bed|thing
+puerta|ドア|door|thing
+llave|鍵|key|thing
+reloj|時計|clock|thing
+papel|紙|paper|thing
+lápiz|鉛筆|pencil|thing
+carta|手紙|letter|thing
+mapa|地図|map|thing
+foto|写真|photo|thing
+radio|ラジオ|a set for broadcast sound|thing
+música|音楽|music|other
+juego|遊び|game|other
+pelota|ボール|ball|thing
+bolsa|かばん|bag|thing
+caja|箱|box|thing
+vaso|コップ|glass|thing
+plato|皿|plate|thing
+taza|カップ|cup|thing
+espejo|鏡|mirror|thing
+jabón|石鹸|soap|thing
+toalla|タオル|towel|thing
+abrigo|コート|coat|thing
+camisa|シャツ|shirt|thing
+falda|スカート|skirt|thing
+zapato|靴|shoe|thing
+guante|手袋|glove|thing
+anillo|指輪|ring|thing
+collar|首飾り|necklace|thing
+dinero|お金|money|other
+moneda|硬貨|coin|thing
+precio|値段|price|other
+taxi|タクシー|a cab you pay for|thing
+metro|地下鉄|underground|thing
+moto|バイク|motorbike|thing
+barrio|地区|district|place
+fiesta|祭り|festival|other
+salud|健康|health|other
+fuerza|力|strength|other
+sueño|夢|dream|other
+idea|考え|a thought|other
+paz|平和|peace|other
+amor|愛|love|feeling
+risa|笑い|laughter|feeling
+voz|声|voice|body
+luz|光|light|nature
+color|色|colour|other
+forma|形|shape|other
+grupo|集団|group|other
+tiempo|時間|time|time
+vida|人生|life|other
+cuento|物語|tale|other
+frase|文|sentence|other
+número|数|number|other
+letra|文字|letter|other
+nombre|名前|name|other
+premio|賞|prize|other
+nivel|段階|level|other
+punto|点|point|other
+línea|線|line|other
+cuadro|絵画|painting|thing
+dibujo|絵|drawing|thing
+baile|踊り|dance|other
+regalo|贈り物|gift|thing
+newton|ニュートン|Newton|person
+mozart|モーツァルト|Mozart|person
+cesar|カエサル|Caesar|person
+darwin|ダーウィン|Darwin|person
+homero|ホメロス|Homer|person
+apolo|アポロン|Apollo|person
+atenea|アテナ|Athena|person
+platon|プラトン|Plato|person
+venus|ヴィーナス|Venus|person
+marte|マルス|Mars|person
+juno|ユノ|Juno|person
+neron|ネロ|Nero|person
+dante|ダンテ|Dante|person
+goethe|ゲーテ|Goethe|person
+kant|カント|Kant|person
+bach|バッハ|Bach|person
+liszt|リスト|Liszt|person
+verdi|ヴェルディ|Verdi|person
+chopin|ショパン|Chopin|person
+esopo|イソップ|Aesop|person
+orfeo|オルフェウス|Orpheus|person
+ulises|オデュッセウス|Ulysses|person
+circe|キルケ|Circe|person
+medea|メデイア|Medea|person
+cupido|クピド|Cupid|person
+orion|オリオン|Orion|person
+atlas|アトラス|Atlas|person
+jason|イアソン|Jason|person
+helena|ヘレネ|Helen|person
+hector|ヘクトル|Hector|person
+troya|トロイア|Troy|place
+colón|コロンブス|Columbus|person
+lorca|ロルカ|Lorca|person
+goya|ゴヤ|Goya|person
+neruda|ネルーダ|Neruda|person
+borges|ボルヘス|Borges|person
+sancho|サンチョ|Sancho|person
+cervantes|セルバンテス|Cervantes|person
+cabra|山羊|goat|animal
+burro|ロバ|donkey|animal
+cisne|白鳥|swan|animal
+garza|サギ|heron|animal
+halcón|隼|falcon|animal
+pavo|七面鳥|turkey|animal
+rana|カエル|frog|animal
+sapo|ヒキガエル|toad|animal
+gusano|虫|worm|animal
+pulpo|タコ|octopus|animal
+atún|マグロ|tuna|animal
+salmón|サケ|salmon|animal
+trucha|マス|trout|animal
+avispa|スズメバチ|wasp|animal
+grillo|コオロギ|cricket|animal
+cactus|サボテン|a spiny desert plant|plant
+pino|松|pine|plant
+roble|オーク|oak|plant
+olivo|オリーブ|olive tree|plant
+sauce|柳|willow|plant
+rama|枝|branch|plant
+tallo|茎|stem|plant
+hierba|草|grass|plant
+rosa|バラ|rose|plant
+clavel|カーネーション|carnation|plant
+lirio|ユリ|lily|plant
+tarta|タルト|tart|food
+miel|はちみつ|honey|food
+yogur|ヨーグルト|yoghurt|food
+harina|小麦粉|flour|food
+caldo|だし汁|broth|food
+paella|パエリア|a rice dish|food
+jamón|ハム|ham|food
+filete|ステーキ|steak|food
+guiso|煮込み|stew|food
+trigo|小麦|wheat|food
+maíz|とうもろこし|maize|food
+avena|オートミール|oats|food
+melón|メロン|melon|food
+sandía|スイカ|watermelon|food
+cereza|さくらんぼ|cherry|food
+higo|いちじく|fig|food
+dátil|ナツメヤシの実|date|food
+coco|ココナッツ|coconut|food
+piña|パイナップル|pineapple|food
+mango|マンゴー|a sweet tropical fruit|food
+papaya|パパイヤ|a tropical fruit|food
+enero|1月|January|time
+marzo|3月|March|time
+abril|4月|April|time
+mayo|5月|May|time
+junio|6月|June|time
+julio|7月|July|time
+agosto|8月|August|time
+polvo|ほこり|dust|nature
+barro|泥|mud|nature
+humo|煙|smoke|nature
+vapor|蒸気|steam|nature
+aire|空気|air|nature
+cueva|洞窟|cave|place
+arroyo|小川|stream|nature
+codo|ひじ|elbow|body
+hombro|肩|shoulder|body
+pecho|胸|chest|body
+cuello|首|neck|body
+labio|唇|lip|body
+ceja|まゆ|eyebrow|body
+muela|奥歯|molar|body
+fuente|泉|fountain|place
+olla|鍋|pot|thing
+sartén|フライパン|frying pan|thing
+horno|オーブン|oven|thing
+nevera|冷蔵庫|fridge|thing
+móvil|携帯電話|mobile phone|thing
+sobre|封筒|envelope|thing
+sello|切手|stamp|thing
+firma|署名|signature|other
+cuenta|勘定|bill|other
+cruzar|渡る|to cross|action
+girar|回す|to turn|action
+parar|止まる|to stop|action
+seguir|続ける|to continue|action
+mover|動かす|to move|action
+tocar|触る|to touch|action
+oler|匂う|to smell|action
+probar|試す|to try|action
+gustar|好む|to please|feeling
+odiar|憎む|to hate|feeling
+temer|恐れる|to fear|feeling
+sentir|感じる|to feel|feeling
+sufrir|苦しむ|to suffer|feeling
+curar|治す|to heal|action
+crecer|育つ|to grow|action
+nacer|生まれる|to be born|action
+morir|死ぬ|to die|action
+caer|落ちる|to fall|action
+tirar|投げる|to throw|action
+lanzar|放つ|to launch|action
+dejar|去る|to leave|action
+perder|失う|to lose|action
+ganar|勝つ|to win|action
+contar|数える|to count|action
+medir|測る|to measure|action
+romper|壊す|to break|action

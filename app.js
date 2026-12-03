@@ -22,12 +22,34 @@
   /* ============================================================
      settings + records
      ============================================================ */
+  const PLAY_LANGS = [
+    { code: 'ja', label: 'ひらがな', free: true },
+    { code: 'en', label: 'English', free: true },
+    { code: 'ko', label: '한국어', free: false },
+    { code: 'es', label: 'Español', free: false },
+    { code: 'fr', label: 'Français', free: false },
+    { code: 'de', label: 'Deutsch', free: false },
+    { code: 'it', label: 'Italiano', free: false },
+    { code: 'pt', label: 'Português', free: false },
+  ];
+  const SIZES = [
+    { size: 5, key: 'size.short', free: false },
+    { size: 6, key: 'size.normal', free: true },
+    { size: 7, key: 'size.long', free: false },
+  ];
+  const langFree = (code) => {
+    const row = PLAY_LANGS.find((l) => l.code === code);
+    return Boolean(row && row.free);
+  };
+  const sizeFree = (size) => SIZES.some((s2) => s2.size === size && s2.free);
+
   const defaultSettings = () => ({
     uiLang: '',
     playLang: 'ja',
     mean: 'en',
     reverse: false,
     mode: 'endless',
+    size: 6,
     sound: true,
     bgm: true,
     vibe: true,
@@ -71,7 +93,10 @@
   S.settings.uiLang = MR_I18N.normalize(S.settings.uiLang);
   if (!['normal', 'large', 'xlarge'].includes(S.settings.size)) S.settings.size = 'normal';
   if (!['ja', 'en'].includes(S.settings.playLang)) S.settings.playLang = 'ja';
-  if (!['ja', 'en', 'off'].includes(S.settings.mean)) S.settings.mean = S.settings.playLang === 'en' ? 'ja' : 'en';
+  if (!['ja', 'en', 'self', 'off'].includes(S.settings.mean)) S.settings.mean = S.settings.playLang === 'en' ? 'ja' : 'en';
+  if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) S.settings.playLang = 'ja';
+  if (![5, 6, 7].includes(Number(S.settings.size))) S.settings.size = 6;
+  S.settings.size = Number(S.settings.size);
   if (!['endless', 'time', 'shiritori'].includes(S.settings.mode)) S.settings.mode = 'endless';
 
   const saveSettings = () => writeJson(KEY_SETTINGS, S.settings);
@@ -163,8 +188,6 @@
      ============================================================ */
   const Audio2 = (() => {
     let ctx = null;
-    let bgmTimer = 0;
-    let bgmStep = 0;
 
     function ac() {
       if (!ctx) {
@@ -210,41 +233,146 @@
           blip(196, 0, 0.12, 0.035, 'sawtooth');
         } else if (name === 'win') {
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => blip(f, i * 0.09, 0.28, 0.05));
+        } else if (name === 'bomb') {
+          const o = ac().createOscillator(), g = ac().createGain();
+          const t0 = ac().currentTime;
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(180, t0);
+          o.frequency.exponentialRampToValueAtTime(40, t0 + 0.32);
+          g.gain.setValueAtTime(0.11, t0);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
+          o.connect(g).connect(ac().destination);
+          o.start(t0); o.stop(t0 + 0.38);
+          blip(90, 0, 0.3, 0.09, 'square');
         } else if (name === 'buy') {
           [659.25, 880, 1174.66].forEach((f, i) => blip(f, i * 0.08, 0.3, 0.06));
         }
       } catch (e) { /* silent */ }
     }
 
-    /* A slow four-bar arpeggio; deliberately quiet so it never fights the game. */
-    const BGM_CHORDS = [
-      [261.63, 329.63, 392.0, 523.25],
-      [293.66, 349.23, 440.0, 587.33],
-      [246.94, 293.66, 392.0, 493.88],
-      [261.63, 329.63, 415.3, 523.25],
+    /* ---------- BGM: bright pop-puzzle loop, 128 BPM, I–V–vi–IV ---------- */
+    const BPM = 128;
+    const STEP = 60 / BPM / 4;            // one 16th note
+    const CHORDS = [
+      { root: 130.81, notes: [261.63, 329.63, 392.0, 523.25] },   // C
+      { root: 98.0, notes: [246.94, 293.66, 392.0, 493.88] },     // G
+      { root: 110.0, notes: [220.0, 261.63, 329.63, 440.0] },     // Am
+      { root: 87.31, notes: [174.61, 220.0, 261.63, 349.23] },    // F
     ];
-    function bgmTick() {
-      if (!S.settings.bgm) return;
-      const chord = BGM_CHORDS[bgmStep % BGM_CHORDS.length];
-      const note = chord[bgmStep % chord.length];
-      blip(note, 0, 0.9, 0.014, 'sine');
-      if (bgmStep % 4 === 0) blip(chord[0] / 2, 0, 1.4, 0.012, 'sine');
-      bgmStep++;
+    /* A short singable motif per bar (16th-note steps, 0 = rest). */
+    const MELODY = [
+      [523.25, 0, 659.25, 0, 783.99, 0, 659.25, 523.25, 587.33, 0, 523.25, 0, 392.0, 0, 0, 0],
+      [493.88, 0, 587.33, 0, 783.99, 0, 659.25, 587.33, 493.88, 0, 392.0, 0, 293.66, 0, 0, 0],
+      [440.0, 0, 523.25, 0, 659.25, 0, 587.33, 523.25, 440.0, 0, 523.25, 0, 659.25, 0, 0, 0],
+      [349.23, 0, 440.0, 0, 523.25, 0, 587.33, 523.25, 440.0, 0, 349.23, 0, 261.63, 0, 0, 0],
+    ];
+    let bgmTimer = 0, bgmStep = 0, bgmNext = 0, bgmMaster = null, noiseBuf = null;
+
+    function noise(c) {
+      if (!noiseBuf) {
+        noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.06), c.sampleRate);
+        const d = noiseBuf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      const src = c.createBufferSource();
+      src.buffer = noiseBuf;
+      return src;
     }
+
+    function bgmVoice(freq, when, dur, gain, type) {
+      const c = ac();
+      if (!c || !bgmMaster) return;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'triangle';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(gain, when + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      o.connect(g).connect(bgmMaster);
+      o.start(when); o.stop(when + dur + 0.02);
+    }
+
+    function bgmHat(when, gain) {
+      const c = ac();
+      if (!c || !bgmMaster) return;
+      const src = noise(c);
+      const hp = c.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 7000;
+      const g = c.createGain();
+      g.gain.setValueAtTime(gain, when);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+      src.connect(hp).connect(g).connect(bgmMaster);
+      src.start(when); src.stop(when + 0.07);
+    }
+
+    function bgmKick(when) {
+      const c = ac();
+      if (!c || !bgmMaster) return;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(140, when);
+      o.frequency.exponentialRampToValueAtTime(55, when + 0.11);
+      g.gain.setValueAtTime(0.32, when);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
+      o.connect(g).connect(bgmMaster);
+      o.start(when); o.stop(when + 0.18);
+    }
+
+    function scheduleBgm() {
+      const c = ac();
+      if (!c || !bgmMaster) return;
+      while (bgmNext < c.currentTime + 0.28) {
+        const i = bgmStep % 16;
+        const bar = Math.floor(bgmStep / 16) % 4;
+        const chord = CHORDS[bar];
+        const when = bgmNext;
+        const melody = MELODY[bar][i];
+        if (melody) bgmVoice(melody, when, 0.19, 0.075, 'triangle');
+        if (i === 0 || i === 8) { bgmVoice(chord.root, when, 0.32, 0.11, 'sine'); bgmKick(when); }
+        if (i === 6 || i === 14) bgmVoice(chord.notes[2], when, 0.2, 0.055, 'sine');
+        if (i % 4 === 2) bgmHat(when, 0.045);
+        if (i === 12) bgmHat(when, 0.03);
+        bgmNext += STEP;
+        bgmStep++;
+      }
+    }
+
     function startBgm() {
       if (bgmTimer || !S.settings.bgm) return;
-      ac();
-      bgmTimer = setInterval(bgmTick, 620);
+      const c = ac();
+      if (!c) return;
+      if (!bgmMaster) {
+        bgmMaster = c.createGain();
+        bgmMaster.gain.value = 0.55;          // the voices already carry their own level
+        bgmMaster.connect(c.destination);
+      }
+      bgmNext = c.currentTime + 0.06;
+      bgmTimer = setInterval(scheduleBgm, 90);
+      scheduleBgm();
     }
+
     function stopBgm() {
       if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = 0; }
+      const c = ctx;
+      if (c && bgmMaster) {
+        try {
+          bgmMaster.gain.cancelScheduledValues(c.currentTime);
+          bgmMaster.gain.setTargetAtTime(0.0001, c.currentTime, 0.05);
+        } catch (e) { /* noop */ }
+        const old = bgmMaster;
+        bgmMaster = null;
+        setTimeout(() => { try { old.disconnect(); } catch (e) { /* noop */ } }, 300);
+      }
     }
+
     function sync() {
       if (S.settings.bgm && S.screen === 'game') startBgm(); else stopBgm();
     }
     function unlock() { ac(); }
 
-    return { play, startBgm, stopBgm, sync, unlock };
+    const isRunning = () => Boolean(bgmTimer);
+    return { play, startBgm, stopBgm, sync, unlock, isRunning };
   })();
 
   /* ============================================================
@@ -295,6 +423,24 @@
     if (ver) ver.textContent = 'v' + VERSION;
   }
 
+  function buildLangGrid(container, lang) {
+    container.innerHTML = PLAY_LANGS.map((l) => {
+      const on = l.code === S.settings.playLang ? ' on' : '';
+      const locked = !l.free && !isPro();
+      const lock = locked ? '<span class="lock-tag">PRO</span>' : '';
+      return '<button data-lang="' + l.code + '" class="lang-btn' + on + (locked ? ' locked' : '') + '">' + l.label + lock + '</button>';
+    }).join('');
+  }
+
+  function buildSizeRow(container) {
+    container.innerHTML = SIZES.map((s2) => {
+      const on = s2.size === S.settings.size ? ' on' : '';
+      const locked = !s2.free && !isPro();
+      const lock = locked ? '<span class="lock-tag">PRO</span>' : '';
+      return '<button data-size="' + s2.size + '" class="size-btn' + on + (locked ? ' locked' : '') + '">' + t(s2.key) + lock + '</button>';
+    }).join('');
+  }
+
   function renderHome() {
     $('homeTitle').textContent = t('home.title');
     $('homeStart').textContent = t('home.start');
@@ -310,21 +456,23 @@
     $('optPlayLangLabel').textContent = t('opt.playLang');
     $('optMeanLabel').textContent = t('opt.mean');
     $('optReverseLabel').textContent = t('opt.reverse');
-    $('langJa').textContent = t('lang.ja');
-    $('langEn').textContent = t('lang.en');
+    $('optSizeLabel').textContent = t('opt.size');
     $('meanJa').textContent = t('lang.ja');
     $('meanEn').textContent = t('lang.en');
+    $('meanSelf').textContent = t('opt.meanSelf');
     $('meanOff').textContent = t('opt.off');
     $('reverseOn').textContent = t('settings.on');
     $('homeProBtn').textContent = isPro() ? t('pro.ownedBadge') : t('common.pro');
     const lock = $('modeShiritoriLock');
     if (lock) lock.hidden = isPro();
+    buildLangGrid($('playLangGrid'), 'home');
+    buildSizeRow($('sizeRow'));
     syncHomeOptions();
   }
 
   function syncHomeOptions() {
     qsa('#modeSeg button[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === S.settings.mode));
-    qsa('#playLangSeg button').forEach((b) => b.classList.toggle('on', b.dataset.lang === S.settings.playLang));
+    qsa('#playLangGrid button').forEach((b) => b.classList.toggle('on', b.dataset.lang === S.settings.playLang));
     qsa('#meanSeg button').forEach((b) => b.classList.toggle('on', b.dataset.mean === S.settings.mean));
     qsa('#reverseSeg button').forEach((b) => b.classList.toggle('on', (b.dataset.rev === '1') === S.settings.reverse));
     const m = S.settings.mode || 'endless';
@@ -336,10 +484,12 @@
      ============================================================ */
   function ensureTiles() {
     const el = $('board');
-    el.dataset.en = S.settings.playLang === 'en' ? '1' : '0';
-    if (S.tiles.length !== CELLS) {
+    const count = S.game ? S.game.board.length : 36;
+    el.dataset.en = ['ja', 'ko'].includes(S.settings.playLang) ? '0' : '1';
+    el.style.setProperty('--n', String(S.game ? S.game.size : 6));
+    if (S.tiles.length !== count) {
       el.replaceChildren();
-      S.tiles = Array.from({ length: CELLS }, (_, i) => {
+      S.tiles = Array.from({ length: count }, (_, i) => {
         const tile = document.createElement('div');
         tile.className = 'tile';
         tile.dataset.i = String(i);
@@ -381,12 +531,22 @@
   function paint() {
     ensureTiles();
     const g = S.game;
+    if (!g) return;
+    $('board').dataset.size = String(g.size);
     const hl = new Set();
     for (const m of liveWords) for (const c of m.cells) hl.add(c);
     const held = S.drag ? S.drag.at : -1;
-    for (let i = 0; i < CELLS; i++) {
+    for (let i = 0; i < g.board.length; i++) {
       const tile = S.tiles[i];
       const ch = g.board[i];
+      if (ch === MR_ENGINE.BOMB) {
+        tile.textContent = '💣';
+        let bcls = 'tile bomb';
+        if (vanish.has(i)) bcls += ' vanish';
+        if (fallSet.has(i)) bcls += ' fall';
+        tile.className = bcls;
+        continue;
+      }
       tile.textContent = ch == null ? '' : dispChar(ch);
       let cls = 'tile';
       cls += ch == null ? ' empty' : ' ' + colorClass(ch);
@@ -440,12 +600,10 @@
     $('gChain').textContent = g.bestChain ? String(g.bestChain) : '—';
     $('gScoreLabel').textContent = t('game.score');
     $('gChainLabel').textContent = effectiveSize() === 'xlarge' ? t('game.chainShort') : t('game.chain');
-    if (g.mode === 'time') {
+    if (g.mode === 'time' || g.mode === 'shiritori') {
       $('gThirdLabel').textContent = t('game.time');
       $('gThird').textContent = Math.max(0, Math.ceil(S.remaining)) + 's';
-    } else if (g.mode === 'shiritori') {
-      $('gThirdLabel').textContent = t('game.shiritori');
-      $('gThird').textContent = g.shiStreak ? '×' + (1.5 + 0.5 * (g.shiStreak - 1)).toFixed(1) : '—';
+      $('thirdChip').classList.toggle('urgent', S.remaining <= 10);
     } else {
       $('gThirdLabel').textContent = t('game.words');
       $('gThird').textContent = String(g.foundTotal);
@@ -518,13 +676,15 @@
   function startGame(mode) {
     const m = mode || S.settings.mode || 'endless';
     if (m === 'shiritori' && !isPro()) { openPro('shiritori'); return; }
+    if (!langFree(S.settings.playLang) && !isPro()) { openPro('lang'); return; }
+    if (!sizeFree(S.settings.size) && !isPro()) { openPro('size'); return; }
     S.settings.mode = m;
     saveSettings();
     S.hintsLeft = isPro() ? Infinity : 3;
-    S.remaining = 60;
-    S.running = m === 'time';
+    S.remaining = m === 'shiritori' ? 90 : 60;
+    S.running = m === 'time' || m === 'shiritori';
     S.paused = false;
-    S.deadline = m === 'time' ? performance.now() + 60000 : 0;
+    S.deadline = m === 'time' ? performance.now() + 60000 : m === 'shiritori' ? performance.now() + 90000 : 0;
     S.bestThisRound = false;
     vanish = new Set(); fallSet = new Set(); popCells = new Set(); hintPair = null; liveWords = []; burst = false;
     S.game = MR_ENGINE.create({
@@ -532,7 +692,9 @@
       mode: m,
       reverse: S.settings.reverse,
       mean: S.settings.mean,
+      size: S.settings.size,
       pro: isPro(),
+      catLabel: (cat) => t('cat.' + cat),
     });
     show('game');
     paint();
@@ -549,7 +711,7 @@
     stopTimer();
     S.timer = setInterval(() => {
       const g = S.game;
-      if (!g || g.mode !== 'time' || !S.running || S.paused || S.busy) return;
+      if (!g || (g.mode !== 'time' && g.mode !== 'shiritori') || !S.running || S.paused || S.busy) return;
       S.remaining = Math.max(0, (S.deadline - performance.now()) / 1000);
       $('gThird').textContent = Math.ceil(S.remaining) + 's';
       $('thirdChip').classList.toggle('urgent', S.remaining <= 10);
@@ -615,6 +777,11 @@
       await sleep(300);
       burst = false;
       bookAdd(g.lang, step.words.map((w) => w.word));
+      if (g.mode === 'shiritori' && step.words.length) {
+        S.remaining = Math.min(90, Math.max(0, (S.deadline - performance.now()) / 1000) + 3 * step.words.length);
+        S.deadline = performance.now() + S.remaining * 1000;
+        renderHud();
+      }
       S.game.foundTotal = S.game.foundTotal;
       renderHud();
       renderFoundStrip();
@@ -640,6 +807,7 @@
 
     liveWords = [];
     renderFoundStrip();
+    if (res.bombs && res.bombs.length) toast(t('game.bombMade'), 'boom');
     if (res.noteCells && res.noteCells.length) {
       popCells = new Set(res.noteCells);
       setTimeout(() => { popCells = new Set(); paint(); }, 420);
@@ -652,11 +820,77 @@
     if (S.settings.playLang === 'en') $('board').dataset.en = '1';
   }
 
+  /* ---------- 💣 bomb ---------- */
+  async function blast(index) {
+    const g = S.game;
+    if (!g || S.busy) return;
+    if (g.board[index] !== MR_ENGINE.BOMB) return;
+    S.busy = true;
+    S.drag = null;
+    hintPair = null;
+    Audio2.play('bomb');
+    Native.haptic('heavy');
+    toast(t('game.bomb'), 'boom');
+    const res = g.explode(index);
+    if (!res) { S.busy = false; return; }
+    vanish = new Set(res.cells);
+    popCells = new Set(res.cells);
+    paint();
+    await sleep(260);
+    vanish = new Set();
+    popCells = new Set();
+    g.board = res.fall.afterFall.slice();
+    fallSet = new Set(res.fall.touched);
+    paint();
+    await sleep(260);
+    fallSet = new Set();
+    for (const step of res.steps) {
+      liveWords = step.words;
+      burst = true;
+      paint();
+      Audio2.play('chain', step.chain + 1);
+      await sleep(280);
+      burst = false;
+      bookAdd(g.lang, step.words.map((w) => w.word));
+      showPopup(step);
+      renderFoundStrip();
+      await sleep(340);
+      liveWords = [];
+      vanish = new Set(step.words.flatMap((m) => m.cells));
+      paint();
+      await sleep(140);
+      vanish = new Set();
+      g.board = step.afterClear.slice();
+      paint();
+      await sleep(60);
+      g.board = step.afterFall.slice();
+      fallSet = new Set(step.touched);
+      paint();
+      await sleep(220);
+      fallSet = new Set();
+    }
+    liveWords = [];
+    if (res.noteCells && res.noteCells.length) {
+      popCells = new Set(res.noteCells);
+      setTimeout(() => { popCells = new Set(); paint(); }, 420);
+    }
+    if (g.mode === 'shiritori' && res.cleared) {
+      S.remaining = Math.min(90, Math.max(0, (S.deadline - performance.now()) / 1000) + 3);
+      S.deadline = performance.now() + S.remaining * 1000;
+    }
+    renderFoundStrip();
+    paint();
+    setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + t('game.bomb') + '</span>', 'ok');
+    Audio2.play('clear', 4);
+    S.busy = false;
+  }
+
   /* ---------- pointer input ---------- */
   function tileCellAt(cx, cy) {
     const board = $('board');
     const r = board.getBoundingClientRect();
-    const t0 = S.tiles[0], t1 = S.tiles[1], t6 = S.tiles[6];
+    const N = S.game ? S.game.size : 6;
+    const t0 = S.tiles[0], t1 = S.tiles[1], t6 = S.tiles[N];
     const stepX = t1.offsetLeft - t0.offsetLeft;
     const stepY = t6.offsetTop - t0.offsetTop;
     const x0 = r.left + t0.offsetLeft + t0.offsetWidth / 2;
@@ -671,6 +905,7 @@
   function moveCell(x, y) {
     const d = S.drag, g = S.game;
     if (!d) return;
+    const N = g.size;
     let a = d.at, ax = a % N, ay = (a / N) | 0;
     let guard = 0;
     while ((ax !== x || ay !== y) && guard++ < 12) {
@@ -678,6 +913,14 @@
       else if (ay !== y) ay += Math.sign(y - ay);
       else break;
       const b = ay * N + ax;
+      if (g.board[b] === MR_ENGINE.BOMB) {
+        S.game.board = d.before.slice();
+        S.drag = null;
+        liveWords = [];
+        paint();
+        blast(b);
+        return;
+      }
       const tmp = g.board[a]; g.board[a] = g.board[b]; g.board[b] = tmp;
       a = b;
       d.moved = true;
@@ -696,6 +939,7 @@
       Audio2.unlock();
       hintPair = null;
       const { i } = tileCellAt(e.clientX, e.clientY);
+      if (g.board[i] === MR_ENGINE.BOMB) { blast(i); return; }
       S.drag = { at: i, before: g.board.slice(), id: e.pointerId, moved: false, x: e.clientX, y: e.clientY };
       try { board.setPointerCapture(e.pointerId); } catch (_) { /* noop */ }
       liveWords = [];
@@ -773,7 +1017,7 @@
       if (!has && !showAll) {
         return '<div class="word locked"><span class="w">' + t('book.locked') + '</span><i>' + w.length + '</i></div>';
       }
-      const gloss = S.settings.mean === 'off' ? '' : MR_ENGINE.glossIn(lang, w, S.settings.mean);
+      const gloss = MR_ENGINE.glossIn(lang, w, S.settings.mean, (cat) => t('cat.' + cat));
       const cls = 'word' + (has ? ' found' : ' pro-only') + (w.length >= 5 ? ' long' : '');
       return '<div class="' + cls + '"><span class="w">' + (lang === 'en' ? w.toUpperCase() : w) + '</span>' +
         (gloss ? '<b>' + gloss + '</b>' : '') + '<i>' + w.length + '</i></div>';
@@ -813,13 +1057,14 @@
     $('szLarge').textContent = t('size.large');
     $('szXlarge').textContent = t('size.xlarge');
     qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.size));
-    qsa('#playLangSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.lang === S.settings.playLang));
+    buildLangGrid($('playLangGrid2'), 'settings');
+    buildSizeRow($('sizeRow2'));
+    $('lblSize2').textContent = t('opt.size');
     qsa('#meanSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.mean === S.settings.mean));
     qsa('#reverseSeg2 button').forEach((b) => b.classList.toggle('on', (b.dataset.rev === '1') === S.settings.reverse));
-    $('langJa2').textContent = t('lang.ja');
-    $('langEn2').textContent = t('lang.en');
     $('meanJa2').textContent = t('lang.ja');
     $('meanEn2').textContent = t('lang.en');
+    $('meanSelf2').textContent = t('opt.meanSelf');
     $('meanOff2').textContent = t('opt.off');
     $('reverseOn2').textContent = t('settings.on');
     $('szNative').textContent = 'iPhone: ' + ['標準', '大', '特大'][S.nativeScale];
@@ -839,7 +1084,7 @@
      ============================================================ */
   function renderRules() {
     $('rulesTitle').textContent = t('rules.title');
-    const keys = ['rules.p1', 'rules.p2', 'rules.p3', 'rules.p4', 'rules.p5', 'rules.p6'];
+    const keys = ['rules.p1', 'rules.p2', 'rules.p3', 'rules.p4', 'rules.p5', 'rules.p6', 'rules.shiritoriTime', 'rules.bomb'];
     $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>').join('');
     $('tipsTitle').textContent = t('rules.tipTitle');
     const tipHtml = (key) => t(key).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -854,7 +1099,7 @@
   function renderPro() {
     $('proTitle').textContent = t('pro.title');
     $('proLead').textContent = t('pro.lead');
-    $('proList').innerHTML = ['pro.f1', 'pro.f2', 'pro.f3', 'pro.f4'].map((k) => '<li>' + t(k) + '</li>').join('');
+    $('proList').innerHTML = ['pro.f1', 'pro.f2', 'pro.f3', 'pro.f4', 'pro.f5'].map((k) => '<li>' + t(k) + '</li>').join('');
     $('proBuy').textContent = isPro() ? t('pro.thanks') : t('pro.buy');
     $('proBuy').disabled = isPro();
     $('proRestore').textContent = t('pro.restore');
@@ -906,13 +1151,41 @@
       syncHomeOptions();
     });
 
-    $('playLangSeg').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-lang]');
-      if (!b || b.dataset.lang === S.settings.playLang) return;
-      S.settings.playLang = b.dataset.lang;
-      S.settings.mean = b.dataset.lang === 'en' ? 'ja' : 'en';   // hiragana→English, English→Japanese
+    const chooseLang = (code) => {
+      if (!code || code === S.settings.playLang) return false;
+      if (!langFree(code) && !isPro()) { openPro('lang'); return false; }
+      S.settings.playLang = code;
+      // hiragana → English, everything else → Japanese
+      S.settings.mean = code === 'ja' ? 'en' : 'ja';
       saveSettings();
-      renderHome(); renderSettings();
+      return true;
+    };
+    const chooseSize = (size) => {
+      const n = Number(size);
+      if (![5, 6, 7].includes(n) || n === S.settings.size) return false;
+      if (!sizeFree(n) && !isPro()) { openPro('size'); return false; }
+      S.settings.size = n;
+      saveSettings();
+      return true;
+    };
+
+    ['#playLangGrid', '#playLangGrid2'].forEach((sel) => {
+      $(sel.slice(1)).addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-lang]');
+        if (!b) return;
+        Audio2.play('tap');
+        if (!chooseLang(b.dataset.lang)) return;
+        renderHome(); renderSettings();
+      });
+    });
+    ['#sizeRow', '#sizeRow2'].forEach((sel) => {
+      $(sel.slice(1)).addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-size]');
+        if (!b) return;
+        Audio2.play('tap');
+        if (!chooseSize(b.dataset.size)) return;
+        renderHome(); renderSettings();
+      });
     });
 
     $('meanSeg').addEventListener('click', (e) => {
@@ -1007,14 +1280,6 @@
       applyLanguage();
     });
 
-    $('playLangSeg2').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-lang]');
-      if (!b || b.dataset.lang === S.settings.playLang) return;
-      S.settings.playLang = b.dataset.lang;
-      S.settings.mean = b.dataset.lang === 'en' ? 'ja' : 'en';
-      saveSettings();
-      renderSettings(); renderHome();
-    });
     $('meanSeg2').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-mean]');
       if (!b) return;
@@ -1167,6 +1432,12 @@
     end: () => endGame(),
     timeLeft: () => Math.round(S.remaining),
     busy: () => S.busy,
+    setLang: (code) => { S.settings.playLang = code; saveSettings(); renderHome(); renderSettings(); return code; },
+    setSize: (n) => { S.settings.size = Number(n); saveSettings(); renderHome(); renderSettings(); return S.settings.size; },
+    bombs: () => (S.game ? S.game.bombCells() : []),
+    bombsMade: () => (S.game ? S.game.bombsMade : 0),
+    explode: async (i) => { await blast(i); return true; },
+    bgm: () => ({ setting: S.settings.bgm, running: Audio2.isRunning() }),
     best: (mode) => bestOf(mode || (S.game ? S.game.mode : 'endless')),
     lastWords: () => liveWords.map((w) => w.word),
     lineCount: () => document.querySelectorAll('#lines g.wordline').length,

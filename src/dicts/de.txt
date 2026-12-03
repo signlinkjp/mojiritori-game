@@ -1,0 +1,443 @@
+# Deutsch — MojiRitori (3–6 Buchstaben, jedes Wort mit 日本語/English/Kategorie)
+# Format: wort|日本語|English|Kategorie
+haus|家|house|place
+hund|犬|dog|animal
+katze|猫|cat|animal
+tisch|テーブル|table|thing
+stuhl|椅子|chair|thing
+buch|本|book|thing
+wasser|水|water|food
+brot|パン|bread|food
+sonne|太陽|sun|nature
+mond|月|moon|nature
+meer|海|sea|nature
+blume|花|flower|plant
+baum|木|tree|plant
+himmel|空|sky|nature
+wolke|雲|cloud|nature
+regen|雨|rain|nature
+schnee|雪|snow|nature
+wind|風|moving air|nature
+feuer|火|fire|nature
+erde|大地|earth|nature
+stein|石|stone|nature
+fluss|川|river|nature
+see|湖|lake|nature
+insel|島|island|nature
+strand|浜辺|beach|nature
+feld|野原|field|nature
+wald|森|forest|nature
+garten|庭|garden|plant
+platz|広場|square|place
+zug|列車|train|thing
+schiff|船|ship|thing
+hafen|港|harbour|place
+stadt|都市|city|place
+dorf|村|village|place
+kino|映画館|cinema|place
+hotel|ホテル|a place to stay|place
+bank|銀行|a place for money|place
+post|郵便局|post office|place
+museum|博物館|a place of old things|place
+park|公園|a green place to rest|place
+turm|塔|tower|place
+reis|米|rice|food
+milch|牛乳|milk|food
+käse|チーズ|cheese|food
+fleisch|肉|meat|food
+huhn|鶏|chicken|animal
+obst|果物|fruit|food
+birne|梨|pear|food
+traube|ぶどう|grape|food
+suppe|スープ|soup|food
+zucker|砂糖|sugar|food
+salz|塩|salt|food
+tomate|トマト|tomato|food
+kaffee|コーヒー|coffee|food
+wein|ワイン|wine|food
+kuchen|ケーキ|cake|food
+eis|アイスクリーム|ice cream|food
+maus|ネズミ|mouse|animal
+kuh|牛|cow|animal
+schaf|羊|sheep|animal
+ente|アヒル|duck|animal
+vogel|鳥|bird|animal
+fisch|魚|fish|animal
+delfin|イルカ|dolphin|animal
+löwe|ライオン|lion|animal
+tiger|虎|a striped big cat|animal
+bär|熊|bear|animal
+wolf|狼|a wild dog|animal
+fuchs|狐|fox|animal
+hase|ウサギ|hare|animal
+adler|鷲|eagle|animal
+eule|フクロウ|owl|animal
+spinne|クモ|spider|animal
+biene|蜂|bee|animal
+wespe|スズメバチ|wasp|animal
+ameise|アリ|ant|animal
+stern|星|star|nature
+welt|世界|world|other
+berg|山|mountain|nature
+vulkan|火山|volcano|nature
+welle|波|wave|nature
+flut|潮|tide|nature
+küste|海岸|coast|nature
+nord|北|north|other
+süd|南|south|other
+ost|東|east|other
+west|西|the way the sun sets|other
+mutter|母|mother|person
+vater|父|father|person
+sohn|息子|son|person
+freund|友達|friend|person
+kind|子ども|child|person
+baby|赤ちゃん|a very young child|person
+leute|人々|people|person
+frau|女性|woman|person
+mann|男性|man|person
+könig|王|king|person
+arzt|医者|doctor|person
+maler|画家|painter|person
+dichter|詩人|poet|person
+held|英雄|hero|person
+weise|賢人|wise one|person
+lieben|愛する|to love|action
+essen|食べる|to eat|action
+leben|生きる|to live|action
+sehen|見る|to see|action
+lesen|読む|to read|action
+laufen|走る|to run|action
+spielen|遊ぶ|to play|action
+öffnen|開ける|to open|action
+geben|与える|to give|action
+kommen|来る|to come|action
+halten|持つ|to hold|action
+machen|する|to do|action
+sagen|言う|to say|action
+gehen|行く|to go|action
+fahren|乗って行く|to drive|action
+malen|描く|to paint|action
+singen|歌う|to sing|action
+tanzen|踊る|to dance|action
+lachen|笑う|to laugh|action
+weinen|泣く|to cry|action
+träumen|夢見る|to dream|action
+reisen|旅する|to travel|action
+helfen|助ける|to help|action
+warten|待つ|to wait|action
+suchen|探す|to search|action
+finden|見つける|to find|action
+traurig|悲しい|sad|feeling
+rot|赤い|red|other
+blau|青い|blue|other
+grün|緑の|green|other
+schwarz|黒い|black|other
+grau|灰色の|grey|other
+kalt|寒い|cold|feeling
+neu|新しい|new|other
+alt|古い|old|other
+gut|良い|good|other
+hoch|高い|high|other
+stark|強い|strong|other
+weich|柔らかい|soft|other
+sauber|清潔な|clean|other
+voll|満ちた|full|other
+leer|空の|empty|other
+zwei|二|two|other
+drei|三|three|other
+vier|四|four|other
+fünf|五|five|other
+sechs|六|six|other
+
+
+sieben|七|seven|other
+acht|八|eight|other
+neun|九|nine|other
+zehn|十|ten|other
+hand|手|the end of the arm|body
+auge|目|eye|body
+mund|口|mouth|body
+nase|鼻|nose|body
+ohr|耳|ear|body
+arm|腕|the limb with the hand|body
+bein|脚|leg|body
+finger|指|a digit of the hand|body
+haar|髪|hair|body
+haut|皮膚|skin|body
+blut|血|blood|body
+zahn|歯|tooth|body
+zunge|舌|tongue|body
+tag|日|day|time
+nacht|夜|night|time
+abend|夕方|evening|time
+jahr|年|year|time
+monat|月|month|time
+stunde|時間|hour|time
+woche|週|week|time
+montag|月曜日|Monday|time
+heute|今日|today|time
+morgen|明日|tomorrow|time
+sommer|夏|summer|time
+herbst|秋|autumn|time
+winter|冬|the cold season|time
+märz|3月|March|time
+april|4月|April|time
+mai|5月|May|time
+juni|6月|June|time
+juli|7月|July|time
+august|8月|August|time
+bett|ベッド|bed|thing
+tür|ドア|door|thing
+uhr|時計|clock|thing
+papier|紙|paper|thing
+brief|手紙|letter|thing
+karte|地図|map|thing
+foto|写真|photo|thing
+radio|ラジオ|a set for broadcast sound|thing
+musik|音楽|music|other
+spiel|遊び|game|other
+ball|ボール|a round toy|thing
+tasche|かばん|bag|thing
+kiste|箱|box|thing
+glas|コップ|glass|thing
+teller|皿|plate|thing
+tasse|カップ|cup|thing
+seife|石鹸|soap|thing
+mantel|コート|coat|thing
+hemd|シャツ|shirt|thing
+rock|スカート|skirt|thing
+kleid|ドレス|dress|thing
+schuh|靴|shoe|thing
+ring|指輪|a band for a finger|thing
+geld|お金|money|other
+münze|硬貨|coin|thing
+preis|値段|price|other
+taxi|タクシー|a cab you pay for|thing
+bahn|鉄道|railway|thing
+viertel|地区|district|place
+fest|祭り|festival|other
+gesund|健康な|healthy|feeling
+kraft|力|strength|other
+traum|夢|dream|other
+idee|考え|idea|other
+friede|平和|peace|other
+liebe|愛|love|feeling
+stimme|声|voice|body
+licht|光|light|nature
+farbe|色|colour|other
+form|形|shape|other
+gruppe|集団|group|other
+zeit|時間|time|time
+leben|人生|life|other
+märchen|童話|fairy tale|other
+satz|文|sentence|other
+zahl|数|number|other
+name|名前|what a thing is called|other
+preis|賞|prize|other
+stufe|段階|level|other
+punkt|点|point|other
+linie|線|line|other
+bild|絵|picture|thing
+tanz|踊り|dance|other
+geschenk|贈り物|gift|thing
+newton|ニュートン|Newton|person
+mozart|モーツァルト|Mozart|person
+cäsar|カエサル|Caesar|person
+darwin|ダーウィン|Darwin|person
+homer|ホメロス|Homer|person
+apoll|アポロン|Apollo|person
+athene|アテナ|Athena|person
+platon|プラトン|Plato|person
+venus|ヴィーナス|Venus|person
+mars|マルス|Mars|person
+juno|ユノ|Juno|person
+nero|ネロ|Nero|person
+dante|ダンテ|Dante|person
+goethe|ゲーテ|Goethe|person
+kant|カント|Kant|person
+bach|バッハ|Bach|person
+liszt|リスト|Liszt|person
+verdi|ヴェルディ|Verdi|person
+chopin|ショパン|Chopin|person
+äsop|イソップ|Aesop|person
+kirke|キルケ|Circe|person
+medea|メデイア|Medea|person
+amor|クピド|Cupid|person
+orion|オリオン|Orion|person
+atlas|アトラス|Atlas|person
+jason|イアソン|Jason|person
+helena|ヘレネ|Helen|person
+hektor|ヘクトル|Hector|person
+troja|トロイア|Troy|place
+luther|ルター|Luther|person
+kepler|ケプラー|Kepler|person
+heine|ハイネ|Heine|person
+grimm|グリム|Grimm|person
+wagner|ワーグナー|Wagner|person
+brahms|ブラームス|Brahms|person
+händel|ヘンデル|Handel|person
+haydn|ハイドン|Haydn|person
+freud|フロイト|Freud|person
+römisch|ローマの|Roman|other
+esel|ロバ|donkey|animal
+ziege|山羊|goat|animal
+gans|ガチョウ|goose|animal
+schwan|白鳥|swan|animal
+reiher|サギ|heron|animal
+falke|隼|falcon|animal
+krähe|カラス|crow|animal
+meise|シジュウカラ|titmouse|animal
+taube|鳩|pigeon|animal
+wal|クジラ|whale|animal
+hai|サメ|shark|animal
+krake|タコ|octopus|animal
+käfer|甲虫|beetle|animal
+mücke|蚊|mosquito|animal
+dachs|アナグマ|badger|animal
+otter|カワウソ|a river animal|animal
+elch|ヘラジカ|moose|animal
+kamel|ラクダ|camel|animal
+lama|ラマ|llama|animal
+affe|サル|monkey|animal
+zebra|シマウマ|a striped horse|animal
+frosch|カエル|frog|animal
+kröte|ヒキガエル|toad|animal
+molch|イモリ|newt|animal
+lachs|サケ|salmon|animal
+hering|ニシン|herring|animal
+rose|バラ|a flower with thorns|plant
+tulpe|チューリップ|tulip|plant
+nelke|カーネーション|carnation|plant
+lilie|ユリ|lily|plant
+kaktus|サボテン|cactus|plant
+kiefer|松|pine|plant
+eiche|オーク|oak|plant
+weide|柳|willow|plant
+buche|ブナ|beech|plant
+tanne|モミ|fir|plant
+fichte|トウヒ|spruce|plant
+palme|ヤシ|palm|plant
+weizen|小麦|wheat|plant
+gerste|大麦|barley|plant
+hafer|カラスムギ|oats|plant
+mais|とうもろこし|maize|plant
+klee|クローバー|clover|plant
+efeu|ツタ|ivy|plant
+moos|コケ|moss|plant
+farn|シダ|fern|plant
+stamm|幹|trunk|plant
+zweig|小枝|twig|plant
+wurzel|根|root|plant
+knospe|芽|bud|plant
+blatt|葉|leaf|plant
+torte|トルテ|tart|food
+keks|ビスケット|biscuit|food
+butter|バター|fat from milk|food
+sahne|クリーム|cream|food
+mehl|小麦粉|flour|food
+brühe|だし汁|broth|food
+wurst|ソーセージ|sausage|food
+salat|サラダ|salad|food
+nudeln|麺|noodles|food
+pizza|ピザ|flat bread with cheese|food
+burger|ハンバーガー|a sandwich with a patty|food
+oliven|オリーブ|olives|food
+pilz|キノコ|mushroom|food
+gurke|キュウリ|cucumber|food
+kürbis|カボチャ|pumpkin|food
+bohne|豆|bean|food
+erbse|エンドウ|pea|food
+linsen|レンズ豆|lentils|food
+orange|オレンジ|a round citrus fruit|food
+apfel|りんご|apple|food
+beere|ベリー|berry|food
+banane|バナナ|banana|food
+melone|メロン|melon|food
+nuss|木の実|nut|food
+mandel|アーモンド|almond|food
+honig|はちみつ|honey|food
+saft|ジュース|juice|food
+tee|お茶|tea|food
+bier|ビール|beer|food
+sand|砂|tiny grains of rock|nature
+rauch|煙|smoke|nature
+dampf|蒸気|steam|nature
+luft|空気|air|nature
+höhle|洞窟|cave|place
+quelle|泉|spring|nature
+sumpf|沼|swamp|nature
+wüste|砂漠|desert|nature
+oase|オアシス|oasis|nature
+düne|砂丘|dune|nature
+tal|谷|valley|nature
+gipfel|山頂|summit|nature
+sturm|嵐|storm|nature
+blitz|稲妻|lightning|nature
+donner|雷|thunder|nature
+nebel|霧|fog|nature
+knie|ひざ|knee|body
+rücken|背中|back|body
+hals|首|neck|body
+lippe|唇|lip|body
+nagel|爪|nail|body
+herz|心臓|heart|body
+leber|肝臓|liver|body
+muskel|筋肉|muscle|body
+nerv|神経|nerve|body
+ader|血管|vein|body
+pfanne|フライパン|pan|thing
+ofen|オーブン|oven|thing
+handy|携帯電話|mobile phone|thing
+tüte|袋|bag|thing
+koffer|スーツケース|suitcase|thing
+schirm|傘|umbrella|thing
+jacke|ジャケット|jacket|thing
+schal|スカーフ|scarf|thing
+socke|靴下|sock|thing
+kette|首飾り|necklace|thing
+boot|ボート|boat|thing
+motor|エンジン|engine|thing
+kochen|料理する|to cook|action
+backen|焼く|to bake|action
+bauen|建てる|to build|action
+graben|掘る|to dig|action
+ziehen|引く|to pull|action
+werfen|投げる|to throw|action
+fangen|捕まえる|to catch|action
+zählen|数える|to count|action
+messen|測る|to measure|action
+retten|救う|to rescue|action
+tragen|運ぶ|to carry|action
+holen|取ってくる|to fetch|action
+legen|置く|to lay|action
+sitzen|座る|to sit|action
+stehen|立つ|to stand|action
+liegen|横たわる|to lie|action
+fallen|落ちる|to fall|action
+klein|小さい|small|other
+kurz|短い|short|other
+lang|長い|long|other
+dick|太い|thick|other
+dünn|細い|thin|other
+hell|明るい|bright|other
+dunkel|暗い|dark|other
+warm|暖かい|a little hot|other
+nass|濡れた|wet|other
+reich|豊かな|rich|other
+schön|美しい|beautiful|other
+müde|疲れた|tired|feeling
+froh|嬉しい|glad|feeling
+böse|怒った|angry|feeling
+klug|賢い|clever|other
+dumm|愚かな|foolish|other
+still|静かな|not moving|other
+laut|うるさい|loud|other
+eins|一|one|other
+null|零|zero|other
+elf|十一|eleven|other
+zwölf|十二|twelve|other
+januar|1月|January|time
+oktober|10月|October|time
+hasen|ウサギたち|rabbits|animal
+birke|白樺|birch|plant

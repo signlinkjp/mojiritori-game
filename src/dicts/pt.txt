@@ -1,0 +1,432 @@
+# Português — MojiRitori (3–6 letras, cada palavra com 日本語/English/categoria)
+# formato: palavra|日本語|English|categoria
+casa|家|house|place
+cão|犬|dog|animal
+gato|猫|cat|animal
+mesa|テーブル|table|thing
+livro|本|book|thing
+água|水|water|food
+pão|パン|bread|food
+sol|太陽|sun|nature
+lua|月|moon|nature
+mar|海|sea|nature
+flor|花|flower|plant
+árvore|木|tree|plant
+céu|空|sky|nature
+nuvem|雲|cloud|nature
+chuva|雨|rain|nature
+neve|雪|snow|nature
+vento|風|wind|nature
+fogo|火|fire|nature
+terra|大地|earth|nature
+pedra|石|stone|nature
+rio|川|river|nature
+lago|湖|lake|nature
+ilha|島|island|nature
+praia|浜辺|beach|nature
+campo|野原|field|nature
+bosque|森|wood|nature
+jardim|庭|garden|plant
+rua|通り|street|place
+praça|広場|square|place
+navio|船|ship|thing
+avião|飛行機|plane|thing
+porto|港|port|place
+cidade|都市|city|place
+aldeia|村|village|place
+cinema|映画館|a place for films|place
+teatro|劇場|theatre|place
+hotel|ホテル|a place to stay|place
+banco|銀行|bank|place
+museu|博物館|museum|place
+parque|公園|park|place
+ponte|橋|bridge|place
+torre|塔|tower|place
+arroz|米|rice|food
+leite|牛乳|milk|food
+queijo|チーズ|cheese|food
+ovo|卵|egg|food
+carne|肉|meat|food
+frango|鶏肉|chicken|food
+fruta|果物|fruit|food
+pera|梨|pear|food
+uva|ぶどう|grape|food
+limão|レモン|lemon|food
+sopa|スープ|soup|food
+açúcar|砂糖|sugar|food
+sal|塩|salt|food
+azeite|オリーブ油|olive oil|food
+tomate|トマト|tomato|food
+batata|ジャガイモ|potato|food
+café|コーヒー|coffee|food
+vinho|ワイン|wine|food
+bolo|ケーキ|cake|food
+doce|甘い|sweet|food
+gelado|アイスクリーム|ice cream|food
+rato|ネズミ|mouse|animal
+vaca|牛|cow|animal
+porco|豚|pig|animal
+ovelha|羊|sheep|animal
+pato|アヒル|duck|animal
+peixe|魚|fish|animal
+leão|ライオン|lion|animal
+tigre|虎|tiger|animal
+urso|熊|bear|animal
+lobo|狼|wolf|animal
+raposa|狐|fox|animal
+coelho|ウサギ|rabbit|animal
+águia|鷲|eagle|animal
+coruja|フクロウ|owl|animal
+aranha|クモ|spider|animal
+abelha|蜂|bee|animal
+vespa|スズメバチ|wasp|animal
+mundo|世界|world|other
+monte|山|mount|nature
+vulcão|火山|volcano|nature
+selva|密林|jungle|nature
+onda|波|wave|nature
+maré|潮|tide|nature
+costa|海岸|coast|nature
+norte|北|north|other
+sul|南|south|other
+este|東|east|other
+oeste|西|west|other
+mãe|母|mother|person
+pai|父|father|person
+filho|息子|son|person
+filha|娘|daughter|person
+avô|祖父|grandfather|person
+avó|祖母|grandmother|person
+amigo|友達|friend|person
+gente|人々|people|person
+mulher|女性|woman|person
+homem|男性|man|person
+rainha|女王|queen|person
+doutor|医者|doctor|person
+poeta|詩人|poet|person
+herói|英雄|hero|person
+sábio|賢人|wise one|person
+juiz|裁判官|judge|person
+amar|愛する|to love|action
+viver|生きる|to live|action
+beber|飲む|to drink|action
+falar|話す|to speak|action
+correr|走る|to run|action
+saltar|跳ぶ|to jump|action
+jogar|遊ぶ|to play|action
+dormir|眠る|to sleep|action
+abrir|開ける|to open|action
+fechar|閉める|to close|action
+vender|売る|to sell|action
+fazer|する|to do|action
+dizer|言う|to say|action
+sair|出る|to go out|action
+entrar|入る|to enter|action
+subir|上がる|to go up|action
+descer|下がる|to go down|action
+nadar|泳ぐ|to swim|action
+lavar|洗う|to wash|action
+cortar|切る|to cut|action
+cantar|歌う|to sing|action
+dançar|踊る|to dance|action
+chorar|泣く|to cry|action
+pensar|考える|to think|action
+sonhar|夢見る|to dream|action
+viajar|旅する|to travel|action
+ajudar|助ける|to help|action
+buscar|探す|to fetch|action
+feliz|幸せな|happy|feeling
+triste|悲しい|sad|feeling
+grande|大きい|big|other
+azul|青い|blue|other
+verde|緑の|green|other
+preto|黒い|black|other
+branco|白い|white|other
+cinza|灰色の|grey|other
+frio|寒い|cold|feeling
+novo|新しい|new|other
+velho|古い|old|other
+bom|良い|good|other
+alto|高い|tall|other
+baixo|低い|low|other
+rápido|速い|fast|other
+lento|遅い|slow|other
+forte|強い|strong|other
+limpo|清潔な|clean|other
+sujo|汚い|dirty|other
+cheio|満ちた|full|other
+vazio|空の|empty|other
+dois|二|two|other
+três|三|three|other
+seis|六|six|other
+sete|七|seven|other
+oito|八|eight|other
+nove|九|nine|other
+dez|十|ten|other
+vinte|二十|twenty|other
+cem|百|hundred|other
+mil|千|thousand|other
+mão|手|hand|body
+olho|目|eye|body
+boca|口|mouth|body
+nariz|鼻|nose|body
+braço|腕|arm|body
+perna|脚|leg|body
+dedo|指|finger|body
+cabelo|髪|hair|body
+rosto|顔|face|body
+pele|皮膚|skin|body
+sangue|血|blood|body
+osso|骨|bone|body
+dente|歯|tooth|body
+língua|舌|tongue|body
+dia|日|day|time
+noite|夜|night|time
+tarde|午後|afternoon|time
+ano|年|year|time
+hora|時間|hour|time
+semana|週|week|time
+sábado|土曜日|Saturday|time
+ontem|昨日|yesterday|time
+amanhã|明日|tomorrow|time
+verão|夏|summer|time
+outono|秋|autumn|time
+cama|ベッド|bed|thing
+porta|ドア|door|thing
+chave|鍵|key|thing
+papel|紙|paper|thing
+lápis|鉛筆|pencil|thing
+carta|手紙|letter|thing
+mapa|地図|map|thing
+foto|写真|photo|thing
+rádio|ラジオ|radio|thing
+música|音楽|music|other
+jogo|遊び|game|other
+bola|ボール|ball|thing
+saco|かばん|bag|thing
+caixa|箱|box|thing
+copo|コップ|glass|thing
+prato|皿|plate|thing
+sabão|石鹸|soap|thing
+casaco|コート|coat|thing
+camisa|シャツ|shirt|thing
+saia|スカート|skirt|thing
+sapato|靴|shoe|thing
+luva|手袋|glove|thing
+anel|指輪|ring|thing
+colar|首飾り|necklace|thing
+moeda|硬貨|coin|thing
+preço|値段|price|other
+táxi|タクシー|taxi|thing
+metrô|地下鉄|underground|thing
+moto|バイク|motorbike|thing
+bairro|地区|district|place
+festa|祭り|festival|other
+saúde|健康|health|other
+força|力|strength|other
+sonho|夢|dream|other
+ideia|考え|idea|other
+paz|平和|peace|other
+amor|愛|love|feeling
+voz|声|voice|body
+luz|光|light|nature
+cor|色|colour|other
+forma|形|shape|other
+grupo|集団|group|other
+tempo|時間|time|time
+vida|人生|life|other
+conto|物語|tale|other
+frase|文|sentence|other
+número|数|number|other
+letra|文字|letter|other
+nome|名前|name|other
+prémio|賞|prize|other
+nível|段階|level|other
+ponto|点|point|other
+linha|線|line|other
+quadro|絵画|painting|thing
+desenho|絵|drawing|thing
+dança|踊り|dance|other
+presente|贈り物|gift|thing
+newton|ニュートン|Newton|person
+mozart|モーツァルト|Mozart|person
+césar|カエサル|Caesar|person
+darwin|ダーウィン|Darwin|person
+homero|ホメロス|Homer|person
+apolo|アポロン|Apollo|person
+atena|アテナ|Athena|person
+platão|プラトン|Plato|person
+vénus|ヴィーナス|Venus|person
+marte|マルス|Mars|person
+juno|ユノ|Juno|person
+nero|ネロ|Nero|person
+dante|ダンテ|Dante|person
+goethe|ゲーテ|Goethe|person
+kant|カント|Kant|person
+bach|バッハ|Bach|person
+liszt|リスト|Liszt|person
+verdi|ヴェルディ|Verdi|person
+chopin|ショパン|Chopin|person
+esopo|イソップ|Aesop|person
+orfeu|オルフェウス|Orpheus|person
+circe|キルケ|Circe|person
+medeia|メデイア|Medea|person
+cupido|クピド|Cupid|person
+órion|オリオン|Orion|person
+atlas|アトラス|Atlas|person
+jasão|イアソン|Jason|person
+helena|ヘレネ|Helen|person
+heitor|ヘクトル|Hector|person
+troia|トロイア|Troy|place
+camões|カモンイス|Camões|person
+vieira|ヴィエイラ|Vieira|person
+vasco|ヴァスコ|Vasco|person
+gama|ガマ|Gama|person
+pombal|ポンバル|Pombal|person
+cabra|山羊|goat|animal
+burro|ロバ|donkey|animal
+cisne|白鳥|swan|animal
+garça|サギ|heron|animal
+falcão|隼|falcon|animal
+corvo|カラス|crow|animal
+pombo|鳩|pigeon|animal
+baleia|クジラ|whale|animal
+polvo|タコ|octopus|animal
+barata|ゴキブリ|cockroach|animal
+camelo|ラクダ|camel|animal
+lhama|ラマ|llama|animal
+panda|パンダ|a black-and-white bear|animal
+coala|コアラ|koala|animal
+macaco|サル|monkey|animal
+zebra|シマウマ|a striped horse|animal
+girafa|キリン|giraffe|animal
+cobra|ヘビ|snake|animal
+sapo|ヒキガエル|toad|animal
+truta|マス|trout|animal
+atum|マグロ|tuna|animal
+salmão|サケ|salmon|animal
+rosa|バラ|rose|plant
+tulipa|チューリップ|tulip|plant
+cravo|カーネーション|carnation|plant
+lírio|ユリ|lily|plant
+cato|サボテン|cactus|plant
+faia|ブナ|beech|plant
+abeto|モミ|fir|plant
+trigo|小麦|wheat|plant
+cevada|大麦|barley|plant
+aveia|カラスムギ|oats|plant
+milho|とうもろこし|maize|plant
+trevo|クローバー|clover|plant
+hera|ツタ|ivy|plant
+musgo|コケ|moss|plant
+tronco|幹|trunk|plant
+ramo|枝|branch|plant
+raiz|根|root|plant
+gema|芽|bud|plant
+folha|葉|leaf|plant
+tarte|タルト|tart|food
+nata|クリーム|cream|food
+caldo|だし汁|broth|food
+salada|サラダ|salad|food
+massa|パスタ|pasta|food
+pizza|ピザ|flat bread with cheese|food
+cebola|タマネギ|onion|food
+alho|ニンニク|garlic|food
+feijão|豆|bean|food
+maçã|りんご|apple|food
+cereja|さくらんぼ|cherry|food
+banana|バナナ|a long yellow fruit|food
+melão|メロン|melon|food
+noz|くるみ|walnut|food
+mel|はちみつ|honey|food
+sumo|ジュース|juice|food
+chá|お茶|tea|food
+areia|砂|sand|nature
+lama|泥|mud|nature
+fumo|煙|smoke|nature
+vapor|蒸気|steam|nature
+gruta|洞窟|cave|place
+fonte|泉|spring|nature
+oásis|オアシス|oasis|nature
+duna|砂丘|dune|nature
+vale|谷|valley|nature
+cume|山頂|summit|nature
+trovão|雷|thunder|nature
+geada|霜|frost|nature
+joelho|ひざ|knee|body
+ombro|肩|shoulder|body
+costas|背中|back|body
+lábio|唇|lip|body
+unha|爪|nail|body
+fígado|肝臓|liver|body
+nervo|神経|nerve|body
+veia|血管|vein|body
+panela|鍋|pan|thing
+forno|オーブン|oven|thing
+ecrã|画面|screen|thing
+mala|スーツケース|suitcase|thing
+meia|靴下|sock|thing
+bota|長靴|boot|thing
+nota|紙幣|banknote|thing
+barco|ボート|boat|thing
+motor|エンジン|engine|thing
+manhã|朝|morning|time
+março|3月|March|time
+abril|4月|April|time
+maio|5月|May|time
+junho|6月|June|time
+julho|7月|July|time
+agosto|8月|August|time
+lista|リスト|list|other
+prova|試験|test|other
+exame|検査|exam|other
+aula|授業|class|other
+escola|学校|school|place
+curso|課程|course|other
+aluno|生徒|pupil|person
+mestre|師匠|master|person
+padre|神父|priest|person
+freira|修道女|nun|person
+quintal|裏庭|backyard|place
+muro|壁|wall|thing
+escada|階段|stairs|thing
+sala|部屋|room|place
+quarto|寝室|bedroom|place
+janela|窓|window|thing
+portão|門|gate|thing
+curto|短い|short|other
+longo|長い|long|other
+largo|広い|wide|other
+claro|明るい|bright|other
+escuro|暗い|dark|other
+quente|暖かい|warm|other
+seco|乾いた|dry|other
+rico|豊かな|rich|other
+belo|美しい|beautiful|other
+alegre|陽気な|cheerful|feeling
+tolo|愚かな|foolish|other
+zero|零|nothing|other
+onze|十一|eleven|other
+doze|十二|twelve|other
+trinta|三十|thirty|other
+usar|使う|to use|action
+puxar|引く|to pull|action
+pegar|取る|to take|action
+cair|落ちる|to fall|action
+morrer|死ぬ|to die|action
+curar|治す|to heal|action
+contar|数える|to count|action
+medir|測る|to measure|action
+voltar|戻る|to return|action
+ficar|とどまる|to stay|action
+passar|通る|to pass|action
+levar|運ぶ|to carry|action
+trazer|持ってくる|to bring|action
+seguir|従う|to follow|action
+ouvir|聞く|to hear|action
+tocar|触る|to touch|action
+provar|試す|to try|action
+gostar|好む|to like|feeling
+odiar|憎む|to hate|feeling
+temer|恐れる|to fear|feeling
+sofrer|苦しむ|to suffer|feeling

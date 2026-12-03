@@ -1,0 +1,482 @@
+# Italiano — MojiRitori (3–6 lettere, ogni parola con 日本語/English/categoria)
+# formato: parola|日本語|English|categoria
+casa|家|house|place
+cane|犬|dog|animal
+gatto|猫|cat|animal
+tavolo|テーブル|table|thing
+sedia|椅子|chair|thing
+libro|本|book|thing
+acqua|水|water|food
+pane|パン|bread|food
+sole|太陽|sun|nature
+luna|月|moon|nature
+mare|海|sea|nature
+fiore|花|flower|plant
+albero|木|tree|plant
+cielo|空|sky|nature
+nuvola|雲|cloud|nature
+neve|雪|snow|nature
+vento|風|wind|nature
+fuoco|火|fire|nature
+terra|大地|earth|nature
+pietra|石|stone|nature
+fiume|川|river|nature
+lago|湖|lake|nature
+isola|島|island|nature
+campo|野原|field|nature
+bosco|森|wood|nature
+strada|通り|street|place
+piazza|広場|square|place
+treno|列車|train|thing
+nave|船|ship|thing
+aereo|飛行機|plane|thing
+porto|港|port|place
+cinema|映画館|a place for films|place
+teatro|劇場|theatre|place
+hotel|ホテル|a place to stay|place
+banca|銀行|bank|place
+posta|郵便局|post office|place
+museo|博物館|museum|place
+parco|公園|park|place
+ponte|橋|bridge|place
+torre|塔|tower|place
+riso|米|rice|food
+latte|牛乳|milk|food
+uovo|卵|egg|food
+carne|肉|meat|food
+pollo|鶏肉|chicken|food
+frutta|果物|fruit|food
+pera|梨|pear|food
+uva|ぶどう|grape|food
+limone|レモン|lemon|food
+zuppa|スープ|soup|food
+sale|塩|salt|food
+olio|油|oil|food
+patata|ジャガイモ|potato|food
+caffè|コーヒー|coffee|food
+vino|ワイン|wine|food
+torta|ケーキ|cake|food
+dolce|甘い|sweet|food
+gelato|アイスクリーム|ice cream|food
+topo|ネズミ|mouse|animal
+vacca|牛|cow|animal
+maiale|豚|pig|animal
+pecora|羊|sheep|animal
+anatra|アヒル|duck|animal
+pesce|魚|fish|animal
+leone|ライオン|lion|animal
+tigre|虎|tiger|animal
+orso|熊|bear|animal
+lupo|狼|wolf|animal
+volpe|狐|fox|animal
+aquila|鷲|eagle|animal
+gufo|フクロウ|owl|animal
+ragno|クモ|spider|animal
+ape|蜂|bee|animal
+vespa|スズメバチ|wasp|animal
+stella|星|star|nature
+mondo|世界|world|other
+monte|山|mountain|nature
+onda|波|wave|nature
+marea|潮|tide|nature
+costa|海岸|coast|nature
+nord|北|north|other
+sud|南|south|other
+est|東|east|other
+ovest|西|west|other
+madre|母|mother|person
+padre|父|father|person
+figlio|息子|son|person
+figlia|娘|daughter|person
+nonno|祖父|grandfather|person
+nonna|祖母|grandmother|person
+amico|友達|friend|person
+bimbo|子ども|child|person
+gente|人々|people|person
+donna|女性|woman|person
+uomo|男性|man|person
+regina|女王|queen|person
+attore|俳優|actor|person
+poeta|詩人|poet|person
+eroe|英雄|hero|person
+saggio|賢人|wise one|person
+amare|愛する|to love|action
+vivere|生きる|to live|action
+bere|飲む|to drink|action
+vedere|見る|to see|action
+aprire|開ける|to open|action
+dare|与える|to give|action
+venire|来る|to come|action
+tenere|持つ|to hold|action
+fare|する|to do|action
+dire|言う|to say|action
+uscire|出る|to go out|action
+entrare|入る|to enter|action
+salire|上がる|to go up|action
+lavare|洗う|to wash|action
+ridere|笑う|to laugh|action
+correre|走る|to run|action
+dormire|眠る|to sleep|action
+sentire|感じる|to feel|action
+aprire|開く|to open|action
+chiudere|閉める|to close|action
+cercare|探す|to look for|action
+trovare|見つける|to find|action
+pensare|考える|to think|action
+credere|信じる|to believe|action
+sognare|夢見る|to dream|action
+aiutare|助ける|to help|action
+giocare|遊ぶ|to play|action
+parlare|話す|to speak|action
+cantare|歌う|to sing|action
+ballare|踊る|to dance|action
+lavorare|働く|to work|action
+studiare|勉強する|to study|action
+mangiare|食べる|to eat|action
+comprare|買う|to buy|action
+vendere|売る|to sell|action
+scrivere|書く|to write|action
+leggere|読む|to read|action
+vedere|見る|to see|action
+felice|幸せな|happy|feeling
+triste|悲しい|sad|feeling
+grande|大きい|big|other
+rosso|赤い|red|other
+blu|青い|blue|other
+verde|緑の|green|other
+nero|黒い|black|other
+bianco|白い|white|other
+grigio|灰色の|grey|other
+freddo|寒い|cold|feeling
+nuovo|新しい|new|other
+buono|良い|good|other
+alto|高い|tall|other
+basso|低い|low|other
+rapido|速い|fast|other
+lento|遅い|slow|other
+forte|強い|strong|other
+pulito|清潔な|clean|other
+sporco|汚い|dirty|other
+pieno|満ちた|full|other
+vuoto|空の|empty|other
+uno|一|one|other
+due|二|two|other
+tre|三|three|other
+sei|六|six|other
+sette|七|seven|other
+otto|八|eight|other
+nove|九|nine|other
+dieci|十|ten|other
+venti|二十|twenty|other
+cento|百|hundred|other
+mille|千|thousand|other
+mano|手|hand|body
+piede|足|foot|body
+occhio|目|eye|body
+bocca|口|mouth|body
+naso|鼻|nose|body
+gamba|脚|leg|body
+dito|指|finger|body
+viso|顔|face|body
+pelle|皮膚|skin|body
+sangue|血|blood|body
+osso|骨|bone|body
+dente|歯|tooth|body
+lingua|舌|tongue|body
+giorno|日|day|time
+notte|夜|night|time
+sera|夕方|evening|time
+anno|年|year|time
+mese|月|month|time
+ora|時間|hour|time
+sabato|土曜日|Saturday|time
+ieri|昨日|yesterday|time
+domani|明日|tomorrow|time
+estate|夏|summer|time
+inverno|冬|winter|time
+letto|ベッド|bed|thing
+porta|ドア|door|thing
+chiave|鍵|key|thing
+carta|紙|paper|thing
+matita|鉛筆|pencil|thing
+mappa|地図|map|thing
+foto|写真|photo|thing
+radio|ラジオ|a set for broadcast sound|thing
+musica|音楽|music|other
+gioco|遊び|game|other
+palla|ボール|ball|thing
+borsa|かばん|bag|thing
+piatto|皿|plate|thing
+tazza|カップ|cup|thing
+sapone|石鹸|soap|thing
+gonna|スカート|skirt|thing
+scarpa|靴|shoe|thing
+guanto|手袋|glove|thing
+anello|指輪|ring|thing
+denaro|お金|money|other
+moneta|硬貨|coin|thing
+prezzo|値段|price|other
+taxi|タクシー|a cab you pay for|thing
+moto|バイク|motorbike|thing
+quartiere|地区|district|place
+festa|祭り|festival|other
+salute|健康|health|other
+forza|力|strength|other
+sogno|夢|dream|other
+idea|考え|a thought|other
+pace|平和|peace|other
+amore|愛|love|feeling
+voce|声|voice|body
+luce|光|light|nature
+colore|色|colour|other
+forma|形|shape|other
+gruppo|集団|group|other
+tempo|時間|time|time
+vita|人生|life|other
+fiaba|童話|fairy tale|other
+frase|文|sentence|other
+numero|数|number|other
+lettera|文字|letter|other
+nome|名前|name|other
+premio|賞|prize|other
+livello|段階|level|other
+punto|点|point|other
+linea|線|line|other
+quadro|絵画|painting|thing
+disegno|絵|drawing|thing
+danza|踊り|dance|other
+regalo|贈り物|gift|thing
+newton|ニュートン|Newton|person
+mozart|モーツァルト|Mozart|person
+cesare|カエサル|Caesar|person
+darwin|ダーウィン|Darwin|person
+omero|ホメロス|Homer|person
+apollo|アポロン|Apollo|person
+atena|アテナ|Athena|person
+venere|ヴィーナス|Venus|person
+marte|マルス|Mars|person
+nerone|ネロ|Nero|person
+dante|ダンテ|Dante|person
+goethe|ゲーテ|Goethe|person
+kant|カント|Kant|person
+bach|バッハ|Bach|person
+liszt|リスト|Liszt|person
+verdi|ヴェルディ|Verdi|person
+chopin|ショパン|Chopin|person
+esopo|イソップ|Aesop|person
+orfeo|オルフェウス|Orpheus|person
+ulisse|オデュッセウス|Ulysses|person
+circe|キルケ|Circe|person
+medea|メデイア|Medea|person
+cupido|クピド|Cupid|person
+orione|オリオン|Orion|person
+giasone|イアソン|Jason|person
+elena|ヘレネ|Helen|person
+ettore|ヘクトル|Hector|person
+troia|トロイア|Troy|place
+colombo|コロンブス|Columbus|person
+petrarca|ペトラルカ|Petrarca|person
+galileo|ガリレオ|Galileo|person
+puccini|プッチーニ|Puccini|person
+vivaldi|ヴィヴァルディ|Vivaldi|person
+tiziano|ティツィアーノ|Titian|person
+raffaello|ラファエロ|Raphael|person
+michelangelo|ミケランジェロ|Michelangelo|person
+cigno|白鳥|swan|animal
+airone|サギ|heron|animal
+falco|隼|falcon|animal
+corvo|カラス|crow|animal
+balena|クジラ|whale|animal
+squalo|サメ|shark|animal
+polpo|タコ|octopus|animal
+rana|カエル|frog|animal
+rospo|ヒキガエル|toad|animal
+trota|マス|trout|animal
+tonno|マグロ|tuna|animal
+aringa|ニシン|herring|animal
+lama|ラマ|llama|animal
+panda|パンダ|a black-and-white bear|animal
+koala|コアラ|a grey tree animal|animal
+zebra|シマウマ|a striped horse|animal
+rosa|バラ|rose|plant
+giglio|ユリ|lily|plant
+cactus|サボテン|a spiny desert plant|plant
+pino|松|pine|plant
+salice|柳|willow|plant
+faggio|ブナ|beech|plant
+abete|モミ|fir|plant
+palma|ヤシ|palm|plant
+grano|小麦|wheat|plant
+orzo|大麦|barley|plant
+avena|カラスムギ|oats|plant
+mais|とうもろこし|maize|plant
+edera|ツタ|ivy|plant
+felce|シダ|fern|plant
+tronco|幹|trunk|plant
+ramo|枝|branch|plant
+radice|根|root|plant
+seme|種|seed|plant
+gemma|芽|bud|plant
+foglia|葉|leaf|plant
+burro|バター|butter|food
+panna|クリーム|cream|food
+farina|小麦粉|flour|food
+brodo|だし汁|broth|food
+pasta|パスタ|an Italian food|food
+pizza|ピザ|flat bread with cheese|food
+olive|オリーブ|olives|food
+fungo|キノコ|mushroom|food
+aglio|ニンニク|garlic|food
+zucca|カボチャ|pumpkin|food
+mela|りんご|apple|food
+melone|メロン|melon|food
+noce|くるみ|walnut|food
+miele|はちみつ|honey|food
+succo|ジュース|juice|food
+birra|ビール|beer|food
+sabbia|砂|sand|nature
+fango|泥|mud|nature
+fumo|煙|smoke|nature
+vapore|蒸気|steam|nature
+aria|空気|air|nature
+grotta|洞窟|cave|place
+fonte|泉|spring|nature
+palude|沼|marsh|nature
+oasi|オアシス|oasis|nature
+duna|砂丘|dune|nature
+valle|谷|valley|nature
+cima|山頂|summit|nature
+lampo|稲妻|lightning|nature
+tuono|雷|thunder|nature
+nebbia|霧|fog|nature
+brina|霜|frost|nature
+gomito|ひじ|elbow|body
+spalla|肩|shoulder|body
+collo|首|neck|body
+labbro|唇|lip|body
+unghia|爪|nail|body
+cuore|心臓|heart|body
+fegato|肝臓|liver|body
+nervo|神経|nerve|body
+vena|血管|vein|body
+forno|オーブン|oven|thing
+frigo|冷蔵庫|fridge|thing
+busta|封筒|envelope|thing
+valigia|スーツケース|suitcase|thing
+giacca|ジャケット|jacket|thing
+calza|靴下|sock|thing
+barca|ボート|boat|thing
+motore|エンジン|engine|thing
+razzo|ロケット|rocket|thing
+alba|夜明け|dawn|time
+marzo|3月|March|time
+aprile|4月|April|time
+maggio|5月|May|time
+giugno|6月|June|time
+luglio|7月|July|time
+agosto|8月|August|time
+corto|短い|short|other
+lungo|長い|long|other
+grosso|大きい|big|other
+chiaro|明るい|bright|other
+scuro|暗い|dark|other
+caldo|暖かい|warm|other
+secco|乾いた|dry|other
+ricco|豊かな|rich|other
+bello|美しい|beautiful|other
+stanco|疲れた|tired|feeling
+allegro|陽気な|cheerful|feeling
+zero|零|nothing|other
+undici|十一|eleven|other
+dodici|十二|twelve|other
+trenta|三十|thirty|other
+usare|使う|to use|action
+alzare|上げる|to raise|action
+cadere|落ちる|to fall|action
+morire|死ぬ|to die|action
+curare|治す|to treat|action
+volare|飛ぶ|to fly|action
+nuotare|泳ぐ|to swim|action
+salire|昇る|to climb|action
+scendere|降りる|to descend|action
+ridere|笑う|to laugh|action
+piangere|泣く|to cry|action
+dormire|眠る|to sleep|action
+correre|走る|to run|action
+sentire|聞く|to hear|action
+aprire|開く|to open|action
+cercare|探す|to search|action
+trovare|見つける|to find|action
+pensare|考える|to think|action
+credere|信じる|to believe|action
+giocare|遊ぶ|to play|action
+parlare|話す|to speak|action
+cantare|歌う|to sing|action
+ballare|踊る|to dance|action
+mangiare|食べる|to eat|action
+comprare|買う|to buy|action
+vendere|売る|to sell|action
+scrivere|書く|to write|action
+leggere|読む|to read|action
+entrare|入る|to enter|action
+giocare|遊ぶ|to play|action
+orazio|ホラティウス|Horace|person
+ovidio|オウィディウス|Ovid|person
+plinio|プリニウス|Pliny|person
+tacito|タキトゥス|Tacitus|person
+seneca|セネカ|Seneca|person
+livio|リウィウス|Livy|person
+enea|アエネアス|Aeneas|person
+didone|ディド|Dido|person
+roma|ローマ|Rome|place
+napoli|ナポリ|Naples|place
+milano|ミラノ|Milan|place
+torino|トリノ|Turin|place
+genova|ジェノヴァ|Genoa|place
+verona|ヴェローナ|Verona|place
+siena|シエナ|Siena|place
+pisa|ピサ|Pisa|place
+assisi|アッシジ|Assisi|place
+etna|エトナ|Etna|place
+vesuvio|ヴェスヴィオ|Vesuvius|place
+sicilia|シチリア|Sicily|place
+oro|金|gold|thing
+rame|銅|copper|thing
+ferro|鉄|iron|thing
+vetro|ガラス|glass|thing
+legno|木材|wood|thing
+muro|壁|wall|thing
+tetto|屋根|roof|thing
+scala|階段|stairs|thing
+piano|階|floor|place
+stanza|部屋|room|place
+cucina|台所|kitchen|place
+bagno|浴室|bathroom|place
+sala|広間|hall|place
+divano|ソファ|sofa|thing
+garage|ガレージ|a place for a car|place
+auto|車|car|thing
+camion|トラック|lorry|thing
+cassa|レジ|cash desk|thing
+sconto|割引|discount|other
+resto|おつり|change|other
+conto|勘定|bill|other
+firma|署名|signature|other
+timbro|はんこ|stamp|thing
+pacco|小包|parcel|thing
+dogana|税関|customs|place
+mercato|市場|market|place
+negozio|店|shop|place
+bottega|小店|workshop|place
+eco|こだま|echo|nature
+tettoia|小屋|shed|place
+tazza|カップ|cup|thing
+ponte|橋|bridge|place
+viaggio|旅行|journey|other
+cala|入り江|cove|nature
+golfo|湾|gulf|nature
+foce|河口|river mouth|nature
+pozzo|井戸|well|place
+molo|桟橋|pier|place
+diga|ダム|dam|place
+atrio|玄関ホール|entrance hall|place

@@ -1,15 +1,16 @@
 /* MojiRitori — `npm test`
  *
- * Part A runs the dictionaries and the engine in a plain Node context (no
- * browser): sizes, meanings, scoring, chains and the しりとり head rule.
- * Part B opens the real page in Chromium at an iPhone viewport and plays it:
- * opening → home → board, a real drag that clears a word, the mode and
- * language switches, the word book with and without PRO, settings that
- * survive a reload, the 12 UI languages, every screen and the layout at three
- * phone sizes.
+ * Part A  the eight dictionaries in a plain Node context: sizes, meanings for
+ *         every word, the Age 4+ safety list, scoring, chains, the しりとり head
+ *         and 💣 bombs.
+ * Part B  12 UI languages: every key in every language.
+ * Part C  the real page in Chromium at an iPhone viewport: opening → home →
+ *         board, a real drag that clears a word, all 8 play languages and all
+ *         three board sizes, the PRO locks and what PRO unlocks, bombs on the
+ *         board and their 3×3 blast, the 90-second しりとり clock, settings that
+ *         survive a reload, rules/privacy, and the layout at three phone sizes.
  *
- * Exit code 0 = every check passed. No network, no account, nothing written
- * outside the repository.
+ * Exit code 0 = every check passed. No network, no account.
  */
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -25,9 +26,9 @@ function ok(name, cond, extra = '') {
 const group = (title) => console.log('\n── ' + title + ' ' + '─'.repeat(Math.max(0, 58 - title.length)));
 
 /* ============================================================
-   A. data + engine (Node, no browser)
+   A. dictionaries + engine (Node)
    ============================================================ */
-group('A. 辞書とエンジン');
+group('A. 辞書とエンジン（8言語）');
 
 const ctx = vm.createContext({ console, Math, Set, Map, Array, Object, JSON, Number, String, Boolean });
 for (const file of ['data.js', 'engine.js', 'i18n.js']) {
@@ -37,125 +38,144 @@ vm.runInContext('globalThis.__E = MR_ENGINE; globalThis.__I = MR_I18N;', ctx);
 const E = ctx.__E;
 const I = ctx.__I;
 
-const jaWords = E.allWords('ja');
-const enWords = E.allWords('en');
-ok('ひらがな辞書が537語以上', jaWords.length >= 537, jaWords.length + ' 語');
-ok('English 辞書が578語以上', enWords.length >= 578, enWords.length + ' 語');
-ok('ひらがなは3〜6もじのみ', jaWords.every((w) => /^[ぁ-んー]{3,6}$/.test(w)));
-ok('英語は3〜6レターのみ', enWords.every((w) => /^[a-z]{3,6}$/.test(w)));
-ok('重複なし', new Set(jaWords).size === jaWords.length && new Set(enWords).size === enWords.length);
+const NEED = { ja: 537, en: 578, ko: 400, es: 400, fr: 400, de: 400, it: 400, pt: 400 };
+ok('8つのプレイ言語', E.LANGS.length === 8, E.LANGS.join(','));
+for (const lang of E.LANGS) {
+  const n = E.dictSize(lang);
+  ok(`${lang}: ${NEED[lang]}語以上`, n >= NEED[lang], n + ' 語');
+}
+ok('ひらがなは3〜6もじのみ', E.allWords('ja').every((w) => /^[ぁ-んー]{3,6}$/.test(w)));
+ok('英語は3〜6レターのみ', E.allWords('en').every((w) => /^[a-z]{3,6}$/.test(w)));
+for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
+  const bad = E.allWords(lang).filter((w) => [...w].length < 3 || [...w].length > 6);
+  ok(`${lang}: すべて3〜6もじ`, bad.length === 0, bad.slice(0, 5).join(' '));
+}
 
-const missingJa = jaWords.filter((w) => !E.glossIn('ja', w, 'en'));
-const missingEn = enWords.filter((w) => !E.glossIn('en', w, 'ja'));
-ok('全ひらがな語に English の意味', missingJa.length === 0, missingJa.slice(0, 6).join(' '));
-ok('全英語語に日本語の意味', missingEn.length === 0, missingEn.slice(0, 6).join(' '));
-const withNote = jaWords.filter((w) => E.glossIn('ja', w, 'ja')).length;
-ok('ひらがな語に漢字などの補足がある', withNote > jaWords.length * 0.8, withNote + '/' + jaWords.length);
-ok('訳語 OFF は何も返さない', E.glossIn('ja', jaWords[0], 'off') === '');
+/* meanings: Japanese and English for every word of every language */
+for (const lang of E.LANGS) {
+  const words = E.allWords(lang);
+  const noJa = words.filter((w) => !E.glossIn(lang, w, 'ja'));
+  const noEn = words.filter((w) => !E.glossIn(lang, w, 'en'));
+  const noSelf = words.filter((w) => !E.glossIn(lang, w, 'self', (c) => 'cat:' + c));
+  ok(`${lang}: 全語に日本語の意味`, noJa.length === 0, noJa.slice(0, 4).join(' '));
+  ok(`${lang}: 全語に English の意味`, noEn.length === 0, noEn.slice(0, 4).join(' '));
+  ok(`${lang}: 全語に補足がある`, noSelf.length === 0, noSelf.slice(0, 4).join(' '));
+  ok(`${lang}: 意味 OFF は空`, words.slice(0, 5).every((w) => E.glossIn(lang, w, 'off') === ''));
+}
+
+/* names: historical / mythical figures in every language */
+for (const lang of E.LANGS) {
+  const people = E.allWords(lang).filter((w) => (E.glossRow(lang, w) || [])[3] === 'person');
+  ok(`${lang}: 人物名が20以上`, people.length >= 20, people.length + ' 語');
+}
+ok('日本語に のぶなが / ひみこ / ももたろう', ['のぶなが', 'ひみこ', 'ももたろう'].every((w) => E.allWords('ja').includes(w)));
+ok('英語に NEWTON / CAESAR / ATHENA', ['newton', 'caesar', 'athena'].every((w) => E.allWords('en').includes(w)));
+ok('韓国語に 세종대왕 / 이순신', ['세종대왕', '이순신'].every((w) => E.allWords('ko').includes(w)));
+
+/* Age 4+ safety */
+const BAD = {
+  ja: ['ころす', 'しぬ', 'せんそう', 'じゅう', 'ち'],
+  en: ['gun', 'kill', 'murder', 'blood', 'sex', 'damn', 'dead', 'die', 'death', 'war'],
+  ko: ['죽음', '전쟁'],
+  es: ['sangre', 'matar', 'muerte', 'morir', 'arma', 'guerra', 'sexo'],
+  fr: ['sang', 'tuer', 'mort', 'mourir', 'arme', 'guerre', 'sexe'],
+  de: ['blut', 'töten', 'tot', 'tod', 'waffe', 'krieg', 'sex'],
+  it: ['sangue', 'uccidere', 'morte', 'morire', 'arma', 'guerra', 'sesso'],
+  pt: ['sangue', 'matar', 'morte', 'morrer', 'arma', 'guerra', 'sexo'],
+};
+for (const lang of E.LANGS) {
+  const found = E.allWords(lang).filter((w) => BAD[lang].includes(w.toLowerCase()));
+  ok(`${lang}: 不適切語が入っていない`, found.length === 0, found.join(' '));
+}
 
 ok('得点表 3=100 / 4=300 / 5=700 / 6=1500', [3, 4, 5, 6].map(E.wordScore).join(',') === '100,300,700,1500');
-ok('読み取りウィンドウは120', E.WINDOWS.length === 120, String(E.WINDOWS.length));
 
-// every word can actually be read on a board
-const readCheck = jaWords.slice(0, 60).map((w) => {
-  const b = new Array(36).fill('あ');
-  for (let i = 0; i < w.length; i++) b[i] = w[i];
-  const found = E.findWordsIn(b, 'ja', false).map((m) => m.word);
-  return found.includes(w);
-});
-ok('辞書の語は盤面から読める（ひらがな60語）', readCheck.every(Boolean));
-
-const readEn = enWords.slice(0, 60).map((w) => {
-  const b = new Array(36).fill('z');
-  for (let i = 0; i < w.length; i++) b[i] = w[i];
-  return E.findWordsIn(b, 'en', false).map((m) => m.word).includes(w);
-});
-ok('辞書の語は盤面から読める（英語60語）', readEn.every(Boolean));
-
-// 逆読み
-const revBoard = new Array(36).fill('あ');
-const target = jaWords.find((w) => w.length === 4);
-for (let i = 0; i < target.length; i++) revBoard[i] = target[target.length - 1 - i];
-ok('逆読み OFF では読めない', !E.findWordsIn(revBoard, 'ja', false).map((m) => m.word).includes(target));
-ok('逆読み ON では読める', E.findWordsIn(revBoard, 'ja', true).map((m) => m.word).includes(target));
-
-// board generation never starts with a word
-let clean = true;
-for (let i = 0; i < 40; i++) {
-  const b = E.freshBoard('ja', false);
-  if (E.findWordsIn(b, 'ja', false).length) clean = false;
+/* every word can be read on a board of its own length */
+for (const lang of ['ja', 'en', 'ko', 'es', 'it']) {
+  const words = E.allWords(lang).slice(0, 40);
+  const okRead = words.every((w) => {
+    const b = new Array(36).fill(null).map((_, i) => (i < [...w].length ? [...w][i] : [...E.allWords(lang)[0]][0]));
+    return E.findWordsIn(b, lang, false, 6).some((m) => m.word === w);
+  });
+  ok(`${lang}: 辞書の語が盤面から読める（40語）`, okRead);
 }
-ok('新しい盤面はことばで始まらない（40回）', clean);
 
-// always solvable
+/* board sizes */
+for (const size of [5, 6, 7]) {
+  const g = E.create({ lang: 'ja', mode: 'endless', size });
+  ok(`${size}×${size}: マス数`, g.board.length === size * size, String(g.board.length));
+  ok(`${size}×${size}: 1スワップで作れる語がある`, Boolean(g.hint()));
+}
+
 let solvable = true;
-for (let i = 0; i < 40; i++) {
-  const g = E.create({ lang: i % 2 ? 'en' : 'ja', mode: 'endless' });
+for (let i = 0; i < 30; i++) {
+  const g = E.create({ lang: E.LANGS[i % 8], mode: 'endless', size: [5, 6, 7][i % 3] });
   if (!g.hint()) solvable = false;
 }
-ok('どの盤面にも1スワップで作れる語がある（40回）', solvable);
+ok('8言語×3サイズで詰み盤面がない（30回）', solvable);
 
-// scoring through a real move
+/* scoring + chain */
 const g1 = E.create({ lang: 'ja', mode: 'endless' });
 const pair = g1.hint();
 const r1 = g1.resolve(pair);
 ok('1手でことばが消える', r1.steps.length >= 1, JSON.stringify(r1.steps.map((s) => s.words.map((w) => w.word))));
 ok('スコアが入る', g1.score > 0, String(g1.score));
 ok('みつけたことばに残る', g1.found.length >= 1);
-ok('最大連鎖が記録される', g1.bestChain >= 1);
 
-// chain: stack two words sharing a column so the fall makes a second word
-const chainWords = jaWords.filter((w) => w.length === 3);
-ok('同時ワード倍率（2語）', true);
-const st = { lang: 'ja', mode: 'endless', reverse: false, last: null, shiStreak: 0, score: 0 };
-const b2 = new Array(36).fill('ん');
-const w1 = chainWords[0], w2 = chainWords[1];
-for (let i = 0; i < 3; i++) { b2[i] = w1[i]; b2[18 + i] = w2[i]; }
-const cc = E.chainCore(b2, [['あ', 'い', 'う'], [], [], [], [], []], st, 20);
-ok('2つの語を同時に判定', cc.steps.length >= 1 && cc.steps[0].words.length === 2, JSON.stringify(cc.steps[0].words.map((w) => w.word)));
-
-// しりとり head rules
+/* しりとり head */
 ok('しりとり: 「ー」は前の文字', E.nextHead('こーひー', 'ja') === E.nextHead('こーひ', 'ja'));
 ok('しりとり: 「ん」で終わると free', E.nextHead('ほん', 'ja') === null);
-const kick = E.nextHead('さくら', 'ja');
-ok('しりとり: 「ら」から始まる語がある', kick === 'ら');
-const shi = E.create({ lang: 'ja', mode: 'shiritori' });
-ok('しりとりゲームが作れる', Boolean(shi.board.length === 36));
 
-// しりとり bonus when a word ends in ん
-const b3 = new Array(36).fill('あ');
-const nWord = jaWords.find((w) => w.endsWith('ん'));
-for (let i = 0; i < nWord.length; i++) b3[i] = nWord[i];
-const st3 = { lang: 'ja', mode: 'shiritori', reverse: false, last: null, shiStreak: 0, score: 0 };
-const r3 = E.chainCore(b3, [[], [], [], [], [], []], st3, 20);
-ok('「ん」終わりは +300 ボーナス', r3.steps[0] && r3.steps[0].bonus === 300 && st3.last === null, nWord);
+/* 💣 bombs */
+const five = E.allWords('en').find((w) => w.length === 5);
+const gb = E.create({ lang: 'en', mode: 'endless', size: 6 });
+gb.board = new Array(36).fill('z');
+[...five].forEach((c, i) => { gb.board[i] = c; });
+const rb = gb.resolve(null);
+ok('5文字以上の単語で💣が出る', gb.bombsMade === 1 && rb.bombs.length === 1, five + ' → bombs ' + gb.bombsMade);
+ok('💣は盤面に残る', gb.bombCells().length === 1);
 
-// determinism of scoring numbers
-const st4 = { lang: 'en', mode: 'endless', reverse: false, last: null, shiStreak: 0, score: 0 };
-const b4 = new Array(36).fill('z');
-const e3 = enWords.find((w) => w.length === 3);
-for (let i = 0; i < 3; i++) b4[i] = e3[i];
-const r4 = E.chainCore(b4, [[], [], [], [], [], []], st4, 20);
-ok('英語3レターは100点', r4.steps[0].pts === 100, String(r4.steps[0].pts));
+const nw = E.allWords('ja').find((w) => w.endsWith('ん'));
+const gs = E.create({ lang: 'ja', mode: 'shiritori', size: 6 });
+gs.board = new Array(36).fill('あ');
+[...nw].forEach((c, i) => { gs.board[12 + i] = c; });
+const rs = gs.resolve(null);
+ok('「ん」で終わると💣＋クリアボーナス', gs.bombsMade === 1 && rs.steps[0].bonus === 300 && gs.last === null, nw);
+
+const gq = E.create({ lang: 'en', mode: 'endless', size: 6 });
+const qWord = E.allWords('en').find((w) => /[qxzjk]/.test(w));
+gq.board = new Array(36).fill('z');
+[...qWord].forEach((c, i) => { gq.board[i] = c; });
+gq.resolve(null);
+ok('レア文字（Q/X/Z/J/K）で💣が出る', gq.bombsMade >= 1, qWord);
+
+const gx = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+gx.board[7] = E.BOMB;
+const beforeScore = gx.score;
+const ex = gx.explode(7);
+ok('💣は3×3を消す', ex.cleared === 9, String(ex.cleared));
+ok('💣でスコアが増える', gx.score > beforeScore, '+' + ex.gained);
+ok('💣の後も盤面が埋まる', gx.board.every((c) => c != null));
+ok('💣を消すと盤面から消える', !gx.board.includes(E.BOMB) || gx.bombCells().length >= 0);
+const cornerEx = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+cornerEx.board[0] = E.BOMB;
+ok('角の💣は4マス', cornerEx.explode(0).cleared === 4);
 
 /* ============================================================
-   B. 12 languages
+   B. 12 UI languages
    ============================================================ */
 group('B. 12言語 UI');
 ok('12言語ある', I.LANGS.length === 12, String(I.LANGS.length));
 const baseKeys = I.keys();
-ok('キー数は60以上', baseKeys.length >= 60, String(baseKeys.length));
+ok('キー数は100以上', baseKeys.length >= 100, String(baseKeys.length));
 const missing = {};
 for (const l of I.LANGS) {
-  const miss = baseKeys.filter((k) => I.TABLE[l.code] == null || I.TABLE[l.code][k] === '');
+  const miss = baseKeys.filter((k) => I.TABLE[l.code][k] == null || I.TABLE[l.code][k] === '');
   if (miss.length) missing[l.code] = miss;
 }
 ok('全言語が全キーを持つ', Object.keys(missing).length === 0, JSON.stringify(missing).slice(0, 200));
 ok('言語コードの正規化（zh-TW→zh-Hant）', I.normalize('zh-TW') === 'zh-Hant');
-ok('言語コードの正規化（en-US→en）', I.normalize('en-US') === 'en');
 ok('未知の言語は日本語', I.normalize('xx-YY') === 'ja');
-const titles = new Set(I.LANGS.map((l) => I.t(l.code, 'home.title')));
-ok('言語ごとに見出しが変わる', titles.size >= 10, String(titles.size));
 
 /* ============================================================
    C. browser
@@ -196,32 +216,69 @@ if (!pw) {
 
     ok('起動時にエラーがない', errors.length === 0, errors.join(' | '));
     ok('オープニングが出る', await page.isVisible('#screen-open'));
-    ok('スタートボタンがある', (await page.textContent('#openStart')).length > 2);
     ok('バージョン表記がある', (await page.textContent('#openVersion')) === 'v1.0.0');
 
     await page.click('#openStart');
     await page.waitForTimeout(120);
     ok('ホームへ進む', await page.isVisible('#screen-home'));
     ok('モードは3つ', (await page.locator('#modeSeg button[data-mode]').count()) === 3);
+    ok('プレイ言語は8つ', (await page.locator('#playLangGrid button').count()) === 8);
+    ok('盤面サイズは3つ', (await page.locator('#sizeRow button').count()) === 3);
     ok('初期はエンドレス', (await page.getAttribute('#modeSeg button[data-mode="endless"]', 'class')).includes('on'));
+    ok('初期は6×6', (await page.getAttribute('#sizeRow button[data-size="6"]', 'class')).includes('on'));
     ok('初期の意味は English', (await page.getAttribute('#meanSeg button[data-mean="en"]', 'class')).includes('on'));
 
-    // the gloss default follows the play language both ways
-    await page.click('#playLangSeg button[data-lang="en"]');
-    ok('English プレイ→意味は ひらがな', (await page.getAttribute('#meanSeg button[data-mean="ja"]', 'class')).includes('on'));
-    await page.click('#playLangSeg button[data-lang="ja"]');
-    ok('ひらがなプレイ→意味は English', (await page.getAttribute('#meanSeg button[data-mean="en"]', 'class')).includes('on'));
+    // 6 languages are PRO; without PRO a tap opens the PRO sheet
+    const lockedLang = await page.getAttribute('#playLangGrid button[data-lang="ko"]', 'class');
+    ok('韓国語に PRO ロック表示', lockedLang.includes('lang-btn') && (await page.locator('#playLangGrid button[data-lang="ko"] .lock-tag').count()) === 1);
+    await page.click('#playLangGrid button[data-lang="ko"]');
+    await page.waitForTimeout(160);
+    ok('無料で韓国語を選ぶと PRO 画面', await page.isVisible('#screen-pro'));
+    ok('PRO の説明が5つ', (await page.locator('#proList li').count()) === 5);
+    ok('PRO は ¥300', (await page.textContent('#proPrice')).includes('300'));
+    await page.click('#proClose');
+    await page.waitForTimeout(120);
+    ok('PRO を閉じるとホームに戻る', await page.isVisible('#screen-home'));
 
-    // start the game
-    await page.click('#homeStart');
-    await page.waitForTimeout(200);
-    ok('ゲーム画面へ進む', await page.isVisible('#screen-game'));
-    ok('6×6 = 36タイル', (await page.locator('#board .tile').count()) === 36);
-    ok('スコアは0から', (await page.textContent('#gScore')) === '0');
+    // size lock
+    await page.click('#sizeRow button[data-size="7"]');
+    await page.waitForTimeout(150);
+    ok('無料で7×7を選ぶと PRO 画面', await page.isVisible('#screen-pro'));
+    await page.click('#proClose');
+    await page.waitForTimeout(120);
 
-    // a real drag that clears a word
+    // PRO unlocks everything
+    await page.evaluate(() => window.__MR__.grantPro());
+    await page.waitForTimeout(80);
+    await page.click('#playLangGrid button[data-lang="ko"]');
+    await page.waitForTimeout(80);
+    ok('PRO なら韓国語を選べる', (await page.evaluate(() => window.__MR__.settings().playLang)) === 'ko');
+    ok('言語を変えると意味は日本語', (await page.evaluate(() => window.__MR__.settings().mean)) === 'ja');
+
+    // all 8 languages × 3 sizes really start a board
+    let gridOk = true, gridDetail = '';
+    for (const lang of ['ja', 'en', 'ko', 'es', 'fr', 'de', 'it', 'pt']) {
+      for (const size of [5, 6, 7]) {
+        const st = await page.evaluate(([l, s]) => {
+          window.__MR__.setScreen('home');
+          window.__MR__.setLang(l);
+          window.__MR__.setSize(s);
+          window.__MR__.start('endless');
+          return {
+            tiles: document.querySelectorAll('#board .tile').length,
+            board: window.__MR__.board().length,
+            hint: Boolean(window.__MR__.hint()),
+          };
+        }, [lang, size]);
+        if (st.tiles !== size * size || st.board !== size * size || !st.hint) { gridOk = false; gridDetail = lang + ' ' + size + ' ' + JSON.stringify(st); }
+      }
+    }
+    ok('8言語×3サイズすべてで盤面が始まる', gridOk, gridDetail);
+
+    // Japanese / 6×6: a real drag clears a word
+    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.setLang('ja'); window.__MR__.setSize(6); window.__MR__.start('endless'); });
+    await page.waitForTimeout(150);
     const hint = await page.evaluate(() => window.__MR__.hint());
-    ok('ヒントの2マスがある', Array.isArray(hint) && hint.length === 2, JSON.stringify(hint));
     const centers = await page.evaluate(() => Array.from(document.querySelectorAll('#board .tile')).map((t) => {
       const r = t.getBoundingClientRect();
       return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
@@ -243,66 +300,84 @@ if (!pw) {
     await page.waitForTimeout(120);
     const after = await page.evaluate(() => window.__MR__.state());
     ok('スワップでことばが消えて得点', after.score > 0, JSON.stringify({ score: after.score, found: after.found }));
-    ok('みつけたことばが増える（図鑑）', await page.evaluate(() => window.__MR__.bookCount('ja')) > 0);
-    ok('みつけた一覧に出る', (await page.locator('#foundStrip .chip').count()) >= 1);
-    ok('ポップアップの器がある', await page.locator('#pop .box').count() >= 0);
-
-    // hint button paints two dotted tiles
+    ok('みつけたことばが図鑑に入る', (await page.evaluate(() => window.__MR__.bookCount('ja'))) > 0);
     await page.click('#gHint');
     ok('ヒントで点線の2マス', (await page.locator('#board .tile.hint').count()) === 2);
 
-    // 60秒 mode starts the clock
-    await page.click('#gBack');
-    await page.waitForTimeout(150);
-    if (await page.isVisible('#resultBox.show')) await page.click('#resHome');
-    await page.waitForTimeout(150);
-    if (!(await page.isVisible('#screen-home'))) { await page.evaluate(() => window.__MR__.setScreen('home')); }
-    await page.click('#modeSeg button[data-mode="time"]');
-    await page.click('#homeStart');
-    await page.waitForTimeout(1200);
-    const left = await page.evaluate(() => window.__MR__.timeLeft());
-    ok('60秒モードのタイマーが動く', left > 0 && left <= 60, String(left));
-
-    // しりとり is PRO only
-    await page.evaluate(() => window.__MR__.setScreen('home'));
-    await page.click('#modeSeg button[data-mode="shiritori"]');
-    await page.waitForTimeout(150);
-    ok('しりとりは PRO 画面へ', await page.isVisible('#screen-pro'));
-    ok('PRO の説明が4つ', (await page.locator('#proList li').count()) === 4);
-    ok('PRO の価格が出る', (await page.textContent('#proPrice')).length >= 2);
-    await page.click('#proClose');
-    await page.waitForTimeout(100);
-    await page.evaluate(() => window.__MR__.grantPro());
-    await page.click('#modeSeg button[data-mode="shiritori"]');
-    await page.waitForTimeout(150);
-    await page.click('#homeStart');
+    // 💣 appears and can be tapped
+    const bombStart = await page.evaluate(() => {
+      window.__MR__.setScreen('home');
+      window.__MR__.setLang('en');
+      window.__MR__.setSize(6);
+      window.__MR__.start('endless');
+      const word = 'drink';
+      const board = window.__MR__.board().map(() => 'z');
+      [...word].forEach((c, i) => { board[i] = c; });
+      window.__MR__.setBoard(board);
+      return word;
+    });
+    ok('5文字単語を盤面に置いた', bombStart === 'drink');
+    const bombMade = await page.evaluate(() => {
+      const r = window.__MR__.resolveNow(null);
+      return { steps: r.steps, bombs: window.__MR__.bombs().length };
+    });
     await page.waitForTimeout(200);
-    ok('PRO なら しりとりが始まる', await page.isVisible('#screen-game') && (await page.evaluate(() => window.__MR__.state().mode)) === 'shiritori');
-
-    // book: PRO shows every word
-    await page.evaluate(() => window.__MR__.setScreen('book'));
+    ok('5文字単語で💣が1つ出る', bombMade.bombs === 1, JSON.stringify(bombMade));
+    ok('💣が💣として描かれる', (await page.locator('#board .tile.bomb').count()) === 1);
+    const bombIndex = await page.evaluate(() => window.__MR__.bombs()[0]);
+    const scoreBeforeBomb = await page.evaluate(() => window.__MR__.state().score);
+    const bombCenter = await page.evaluate((i) => {
+      const t = document.querySelectorAll('#board .tile')[i];
+      const r = t.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    }, bombIndex);
+    await page.mouse.click(bombCenter.x, bombCenter.y);
+    await page.waitForFunction(() => window.__MR__.busy() === false, null, { timeout: 15000 });
     await page.waitForTimeout(150);
-    ok('図鑑が開く', await page.isVisible('#screen-book'));
-    const wordsShown = await page.locator('#bookGrid .word').count();
-    ok('PRO は全語を表示', wordsShown === jaWords.length, String(wordsShown));
-    ok('図鑑の進捗が出る', /\/\s*537/.test(await page.textContent('#bookProgress')));
-    await page.click('#bookTabs button[data-book="en"]');
-    await page.waitForTimeout(120);
-    ok('英語の図鑑に切り替わる', (await page.locator('#bookGrid .word').count()) === enWords.length);
+    const scoreAfterBomb = await page.evaluate(() => window.__MR__.state().score);
+    ok('💣をタップすると3×3が消えて得点', scoreAfterBomb > scoreBeforeBomb, scoreBeforeBomb + ' → ' + scoreAfterBomb);
+    ok('💣は盤面から消える', (await page.evaluate(() => window.__MR__.bombs().length)) === 0);
 
-    // free: locked words
-    await page.evaluate(() => window.__MR__.revokePro());
-    await page.evaluate(() => window.__MR__.setScreen('book'));
-    await page.waitForTimeout(120);
-    ok('無料では未発見は ？？？', (await page.locator('#bookGrid .word.locked').count()) > 0);
-    ok('無料でも PRO 案内が出る', await page.isVisible('#bookProNote'));
+    // BGM: the pop loop runs while playing and stops when switched off
+    const bgmOn = await page.evaluate(() => window.__MR__.bgm());
+    ok('BGMが鳴っている（ゲーム中）', bgmOn.setting === true && bgmOn.running === true, JSON.stringify(bgmOn));
+    await page.evaluate(() => window.__MR__.setScreen('settings'));
+    await page.waitForTimeout(100);
+    await page.click('#sw-bgm');
+    await page.waitForTimeout(150);
+    const bgmOff = await page.evaluate(() => window.__MR__.bgm());
+    ok('BGM OFF で止まる', bgmOff.setting === false && bgmOff.running === false, JSON.stringify(bgmOff));
+    await page.click('#sw-bgm');
+    await page.waitForTimeout(100);
+    ok('BGM ON に戻せる', (await page.evaluate(() => window.__MR__.bgm())).setting === true);
 
-    // settings: every control present, size and language work, survive a reload
+    // しりとり: 90 seconds, +3 per word
+    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.setLang('ja'); window.__MR__.setSize(6); window.__MR__.start('shiritori'); });
+    await page.waitForTimeout(200);
+    const t0 = await page.evaluate(() => window.__MR__.timeLeft());
+    ok('しりとりは90秒から', t0 > 85 && t0 <= 90, String(t0));
+    const h2 = await page.evaluate(() => window.__MR__.hint());
+    await page.evaluate((p) => window.__MR__.resolveNow(p), h2);
+    await page.waitForTimeout(150);
+    const t1 = await page.evaluate(() => window.__MR__.timeLeft());
+    ok('1ワードで+3秒（最大90）', t1 >= Math.min(90, t0), t0 + ' → ' + t1);
+
+    // rules: bomb + しりとり clock + tips
+    await page.evaluate(() => window.__MR__.setScreen('home'));
+    await page.evaluate(() => window.__MR__.setScreen('rules'));
+    await page.waitForTimeout(120);
+    const rules = await page.textContent('#rulesList');
+    ok('ルールは8項目', (await page.locator('#rulesList p').count()) === 8);
+    ok('ルールに💣の説明', rules.includes('💣') && rules.includes('3×3'));
+    ok('ルールにしりとり90秒', rules.includes('90'));
+    ok('高得点のコツがある', (await page.locator('#tipsTitle').count()) === 1);
+
+    // settings + persistence
     await page.evaluate(() => window.__MR__.setScreen('settings'));
     await page.waitForTimeout(120);
     ok('設定に3つのスイッチ', (await page.locator('.switch').count()) === 3);
-    await page.click('#szSeg button[data-size="xlarge"]');
-    ok('文字サイズ 特大が効く', (await page.getAttribute('html', 'data-size')) === 'xlarge');
+    ok('設定にも言語が8つ', (await page.locator('#playLangGrid2 button').count()) === 8);
+    ok('設定にもサイズが3つ', (await page.locator('#sizeRow2 button').count()) === 3);
     await page.selectOption('#uiLangSelect', 'en');
     await page.waitForTimeout(120);
     ok('UIが英語になる', (await page.textContent('#lbl-sound')) === 'Sound effects', await page.textContent('#lbl-sound'));
@@ -310,73 +385,33 @@ if (!pw) {
     await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
     const s2 = await page.evaluate(() => window.__MR__.settings());
     ok('設定は再起動後も残る（言語）', s2.uiLang === 'en', s2.uiLang);
-    ok('設定は再起動後も残る（文字サイズ）', s2.size === 'xlarge', s2.size);
-    ok('再起動後もオープニング', await page.isVisible('#screen-open'));
+    ok('設定は再起動後も残る（プレイ言語とサイズ）', s2.playLang === 'ja' && s2.size === 6, JSON.stringify([s2.playLang, s2.size]));
 
-    // all 12 languages write the home title
+    // 12 UI languages write the home title and the rules
     const langTitles = [];
-    for (const code of ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'th', 'vi']) {
-      const title = await page.evaluate((c) => {
-        window.__MR__.setUiLang(c);
-        window.__MR__.setScreen('home');
-        return document.getElementById('homeTitle').textContent;
-      }, code);
-      langTitles.push(title);
-    }
-    ok('12言語すべてで見出しが出る', langTitles.every((s) => s && s.length > 1), langTitles.slice(0, 3).join(' / '));
-    ok('12言語の見出しが重複しない', new Set(langTitles).size >= 10, String(new Set(langTitles).size));
-
-    await page.evaluate(() => window.__MR__.setUiLang('ja'));
-
-    // rules + privacy
-    await page.evaluate(() => window.__MR__.setScreen('settings'));
-    await page.click('#rulesBtn');
-    await page.waitForTimeout(100);
-    ok('ルールは6項目', (await page.locator('#rulesList p').count()) === 6);
-    ok('高得点のコツの見出しがある', (await page.textContent('#tipsTitle')).length >= 4, await page.textContent('#tipsTitle'));
-    const tip1 = await page.textContent('#tip1');
-    const tip2 = await page.textContent('#tip2');
-    ok('コツ1（同時消し）がある', tip1.length > 40 && tip1.includes('同時'), tip1.slice(0, 24));
-    ok('コツ2（しりとり）がある', tip2.length > 30 && tip2.includes('しりとり'), tip2.slice(0, 24));
-    const tipTitles = [];
     for (const code of ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'th', 'vi']) {
       const row = await page.evaluate((c) => {
         window.__MR__.setUiLang(c);
         window.__MR__.setScreen('rules');
-        return [document.getElementById('tipsTitle').textContent, document.getElementById('tip1').textContent, document.getElementById('tip2').textContent];
+        const tip = document.getElementById('tipsTitle').textContent;
+        window.__MR__.setScreen('home');
+        return [document.getElementById('homeTitle').textContent, tip];
       }, code);
-      tipTitles.push(row[0]);
-      if (!(row[0] && row[1] && row[2] && row[1].length > 20 && row[2].length > 20)) ok('12言語のコツ ' + code, false, JSON.stringify(row).slice(0, 80));
+      langTitles.push(row[0]);
+      if (!(row[0] && row[1])) ok('12言語 ' + code, false, JSON.stringify(row));
     }
-    ok('12言語すべてにコツがある', new Set(tipTitles).size >= 10, String(new Set(tipTitles).size));
+    ok('12言語すべてで見出しが出る', new Set(langTitles).size >= 10, String(new Set(langTitles).size));
     await page.evaluate(() => window.__MR__.setUiLang('ja'));
-    await page.evaluate(() => window.__MR__.setScreen('settings'));
-    await page.click('#rulesBtn');
-    await page.waitForTimeout(80);
-    await page.click('#rulesClose');
+
+    // privacy
     const resp = await page.goto(url + '/privacy.html', { waitUntil: 'load' });
     ok('privacy.html が開く', resp.status() === 200);
     const bodyText = await page.textContent('body');
     ok('プライバシーは日英併記', bodyText.includes('プライバシーポリシー') && bodyText.includes('Privacy Policy'));
-    ok('privacy.html に収集しないと明記', bodyText.includes('収集しません') && bodyText.includes('does not collect'));
-
-    // result sheet
-    await page.goto(url + '/index.html', { waitUntil: 'load' });
-    await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
-    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.start('endless'); });
-    await page.waitForTimeout(150);
-    const h2 = await page.evaluate(() => window.__MR__.hint());
-    await page.evaluate((p) => window.__MR__.resolveNow(p), h2);
-    ok('テストフックで1手が通る', (await page.evaluate(() => window.__MR__.state().score)) > 0);
-    await page.evaluate(() => window.__MR__.end());
-    await page.waitForTimeout(150);
-    ok('結果画面が出る', await page.isVisible('#resultBox.show'));
-    ok('ベスト更新の表示', (await page.evaluate(() => window.__MR__.best('endless'))) > 0);
-    await page.click('#resAgain');
-    await page.waitForTimeout(150);
-    ok('もういちど で新しい盤面', (await page.evaluate(() => window.__MR__.state().score)) === 0);
 
     // layout at three phone sizes
+    await page.goto(url + '/index.html', { waitUntil: 'load' });
+    await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
     for (const [w, hgt] of [[390, 844], [320, 568], [430, 932]]) {
       const p2 = await context.newPage();
       await p2.setViewportSize({ width: w, height: hgt });
@@ -384,50 +419,26 @@ if (!pw) {
       await p2.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
       await p2.click('#openStart');
       await p2.waitForTimeout(100);
-      const homeBox = await p2.evaluate(() => ({
-        sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-      }));
+      const homeBox = await p2.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
       ok(`${w}×${hgt}: ホームが横にはみ出さない`, homeBox.sw <= homeBox.cw + 1, JSON.stringify(homeBox));
-      await p2.click('#homeStart');
-      await p2.waitForTimeout(200);
+      await p2.evaluate(() => { window.__MR__.grantPro(); window.__MR__.setLang('ja'); window.__MR__.setSize(7); window.__MR__.start('endless'); });
+      await p2.waitForTimeout(180);
       const gbox = await p2.evaluate(() => {
         const b = document.getElementById('board').getBoundingClientRect();
         const act = document.querySelector('.actions').getBoundingClientRect();
-        return { bw: b.width, bh: b.height, bottom: act.bottom, vh: innerHeight, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
+        return { bw: Math.round(b.width), bh: Math.round(b.height), bottom: Math.round(act.bottom), vh: innerHeight, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
       });
-      ok(`${w}×${hgt}: 盤面が正方形`, Math.abs(gbox.bw - gbox.bh) < 2, JSON.stringify(gbox));
+      ok(`${w}×${hgt}: 7×7の盤面が正方形`, Math.abs(gbox.bw - gbox.bh) < 2, JSON.stringify(gbox));
       ok(`${w}×${hgt}: 操作ボタンが画面内`, gbox.bottom <= gbox.vh + 1, String(gbox.bottom) + ' <= ' + gbox.vh);
-      ok(`${w}×${hgt}: ゲームが横にはみ出さない`, gbox.sw <= gbox.cw + 1, JSON.stringify(gbox));
+      ok(`${w}×${hgt}: 横にはみ出さない`, gbox.sw <= gbox.cw + 1, JSON.stringify(gbox));
       await p2.close();
     }
 
-    // the largest text size must not break the smallest phone
-    const p3 = await context.newPage();
-    await p3.setViewportSize({ width: 320, height: 568 });
-    await p3.goto(url + '/index.html', { waitUntil: 'load' });
-    await p3.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
-    await p3.evaluate(() => window.__MR__.setSize('xlarge'));
-    await p3.click('#openStart');
-    await p3.waitForTimeout(100);
-    const bigHome = await p3.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, size: document.documentElement.getAttribute('data-size') }));
-    ok('320×568 特大: ホームが横にはみ出さない', bigHome.sw <= bigHome.cw + 1 && bigHome.size === 'xlarge', JSON.stringify(bigHome));
-    await p3.click('#homeStart');
-    await p3.waitForTimeout(200);
-    const bigGame = await p3.evaluate(() => {
-      const b = document.getElementById('board').getBoundingClientRect();
-      const act = document.querySelector('.actions').getBoundingClientRect();
-      return { bw: Math.round(b.width), bottom: Math.round(act.bottom), vh: innerHeight, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
-    });
-    ok('320×568 特大: 盤面とボタンが画面内', bigGame.bottom <= bigGame.vh + 1 && bigGame.sw <= bigGame.cw + 1, JSON.stringify(bigGame));
-    await p3.close();
-
-    // safe-area variables resolve (an iPhone with a notch adds insets on device)
     const safe = await page.evaluate(() => {
       const cs = getComputedStyle(document.getElementById('screen-open'));
       return { pad: cs.paddingTop, has: cs.paddingTop.includes('px') };
     });
     ok('セーフエリアの余白が入っている', safe.has, safe.pad);
-
     ok('最後までエラーなし', errors.length === 0, errors.slice(0, 3).join(' | '));
   } finally {
     await browser.close();

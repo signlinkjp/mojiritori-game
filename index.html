@@ -66,16 +66,18 @@
   <div class="opt-block">
     <div class="opt-row">
       <span class="lbl" id="optPlayLangLabel">プレイ言語</span>
-      <div class="seg mini" id="playLangSeg">
-        <button data-lang="ja" class="on" id="langJa">ひらがな</button>
-        <button data-lang="en" id="langEn">English</button>
-      </div>
+      <div class="lang-grid" id="playLangGrid"></div>
+    </div>
+    <div class="opt-row">
+      <span class="lbl" id="optSizeLabel">盤面サイズ</span>
+      <div class="size-row" id="sizeRow"></div>
     </div>
     <div class="opt-row">
       <span class="lbl" id="optMeanLabel">意味の訳語</span>
       <div class="seg mini" id="meanSeg">
         <button data-mean="ja" id="meanJa">ひらがな</button>
         <button data-mean="en" class="on" id="meanEn">English</button>
+        <button data-mean="self" id="meanSelf">補足</button>
         <button data-mean="off" id="meanOff">なし</button>
       </div>
     </div>
@@ -198,16 +200,18 @@
     <div class="card-head" id="lblGame">ゲーム</div>
     <div class="row col">
       <span id="lblPlayLang2">プレイ言語</span>
-      <div class="seg mini" id="playLangSeg2">
-        <button data-lang="ja" class="on" id="langJa2">ひらがな</button>
-        <button data-lang="en" id="langEn2">English</button>
-      </div>
+      <div class="lang-grid" id="playLangGrid2"></div>
+    </div>
+    <div class="row col">
+      <span id="lblSize2">盤面サイズ</span>
+      <div class="size-row" id="sizeRow2"></div>
     </div>
     <div class="row col">
       <span id="lblMean2">意味の訳語</span>
       <div class="seg mini" id="meanSeg2">
         <button data-mean="ja" id="meanJa2">ひらがな</button>
         <button data-mean="en" class="on" id="meanEn2">English</button>
+        <button data-mean="self" id="meanSelf2">補足</button>
         <button data-mean="off" id="meanOff2">なし</button>
       </div>
     </div>

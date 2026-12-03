@@ -32,12 +32,13 @@ App Store Connect の API では「アプリの新規作成」と「アプリ内
 | 表示名（英語） | MojiRitori PRO |
 | 価格 | ¥300（日本）／ 米国 $2.99 目安 |
 | ファミリー共有 | 可 |
+| 内容 | しりとりモード / 6言語プレイ（韓国語・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語） / 盤面サイズ 5×5・7×7 / 図鑑フル＋ヒント無制限 |
 
 説明（日本語）:
-> しりとりモード、図鑑の全ことばと意味、ヒント無制限が使える買い切りのアップグレードです。
+> しりとりモード、6言語プレイ（韓国語・西・仏・独・伊・葡）、盤面サイズ 5×5・7×7、図鑑の全ことばとヒント無制限が使える買い切りのアップグレードです。
 
 説明（英語）:
-> Unlock the word-chain mode, every word and meaning in the book, and unlimited hints. One-time purchase.
+> Unlock the word-chain mode, six more play languages (Korean, Spanish, French, German, Italian, Portuguese), the 5×5 and 7×7 boards, every word in the book and unlimited hints. One-time purchase.
 
 **注意**: アプリ内課金は「アプリ」を作った後でないと作成できません。作成後、状態が
 「提出準備完了」になると、アプリ内の PRO 画面に実際の価格（例 ¥300）が表示されます

@@ -1,0 +1,578 @@
+cat|猫|a small pet that meows
+dog|犬|a pet that barks
+sun|太陽|the star of the day
+run|走る|to move fast on foot
+fun|楽しさ|enjoyment
+big|大きい|large
+red|赤|the colour of blood
+cup|カップ|a drinking vessel
+map|地図|a drawing of an area
+key|鍵|it opens a lock
+pen|ペン|a writing tool
+ten|10|the number 10
+net|網|woven mesh
+bat|こうもり|a flying animal
+hat|帽子|headwear
+rat|鼠|a rodent
+mat|マット|a floor covering
+sat|座った|past of sit
+fat|太った|having much flesh
+bit|少し|a small piece
+fit|合う|to be the right size
+hit|打つ|to strike
+sit|座る|to take a seat
+pit|穴|a deep hole
+wit|機知|clever humour
+let|させる|to allow
+get|得る|to obtain
+set|置く|to put down
+bet|賭ける|to wager
+wet|濡れた|covered in water
+yet|まだ|up to now
+jet|ジェット機|a fast plane
+vet|獣医|an animal doctor
+met|会った|past of meet
+pet|ペット|a kept animal
+rot|腐る|to decay
+pot|鍋|a cooking vessel
+lot|たくさん|a large amount
+hot|熱い|very warm
+dot|点|a small round mark
+cot|簡易ベッド|a small bed
+not|ない|no
+got|得た|past of get
+dig|掘る|to make a hole
+fig|いちじく|a sweet fruit
+pig|豚|a farm animal
+wig|かつら|false hair
+rig|装置|equipment
+rib|肋骨|a chest bone
+kid|子供|a child
+lid|ふた|a cover
+did|した|past of do
+hid|隠した|past of hide
+bid|入札|an offer of price
+gap|隙間|an opening
+nap|昼寝|a short sleep
+lap|膝|the top of the thighs
+tap|蛇口|a water valve
+cap|帽子|a soft hat
+rap|ラップ|a fast rhyme
+sap|樹液|tree juice
+top|頂上|the highest point
+mop|モップ|a floor cleaner
+hop|跳ぶ|to jump on one foot
+pop|ポップ|popular music
+cop|警官|a police officer
+box|箱|a container
+fox|狐|a wild animal
+fix|直す|to repair
+mix|混ぜる|to stir together
+six|6|the number 6
+zip|ジップ|a fastener
+lip|唇|the edge of the mouth
+tip|先端|the point
+dip|浸す|to dunk
+rip|裂く|to tear
+sip|すする|to drink slowly
+hip|腰|the side of the body
+jaw|顎|the lower face
+paw|足|an animal's foot
+law|法律|a rule of society
+saw|鋸|a cutting tool
+raw|生の|not cooked
+bay|湾|a curved coast
+day|日|24 hours
+lay|置く|to put down
+may|〜かもしれない|it is possible
+pay|払う|to give money
+ray|光線|a beam of light
+say|言う|to speak
+way|道|a road or method
+hay|干し草|dried grass
+cab|タクシー|a taxi
+tab|タブ|a small flap
+nab|捕まえる|to catch
+dab|軽く触れる|to pat lightly
+lab|実験室|a laboratory
+jam|ジャム|fruit spread
+ram|雄羊|a male sheep
+ham|ハム|cured pork
+yam|山芋|a sweet potato
+dam|ダム|a water barrier
+gem|宝石|a precious stone
+hem|裾|a cloth edge
+hen|雌鶏|a female chicken
+den|巣穴|an animal's home
+men|男性たち|adult males
+bin|ごみ箱|a waste box
+fin|ひれ|a fish's limb
+pin|ピン|a small fastener
+tin|缶|a metal can
+win|勝つ|to be first
+din|騒音|a loud noise
+sin|罪|a wrong deed
+kin|親族|relatives
+gin|ジン|a liquor
+bun|パン|a small bread
+gun|銃|a firearm
+nun|修道女|a religious woman
+pun|駄洒落|a word joke
+ton|トン|a weight unit
+son|息子|a male child
+won|勝った|past of win
+bad|悪い|not good
+dad|お父さん|father
+lad|少年|a boy
+mad|怒った|angry
+pad|パッド|a soft cushion
+sad|悲しい|unhappy
+bag|袋|a container
+tag|札|a label
+wag|振る|to shake a tail
+rag|ぼろ布|an old cloth
+gag|猿轡|a joke or a mouth cover
+sag|たるむ|to droop
+nag|小言を言う|to scold
+egg|卵|a hen's product
+ice|氷|frozen water
+oil|油|a greasy liquid
+ore|鉱石|rock with metal
+aim|狙う|to point at
+art|芸術|creative work
+arm|腕|a limb
+ear|耳|the hearing organ
+eye|目|the seeing organ
+toe|足の指|a foot digit
+leg|脚|a limb for walking
+fee|料金|a charge
+pie|パイ|a baked pastry
+tie|ネクタイ|a neck band
+dye|染める|to colour cloth
+rye|ライ麦|a grain
+fry|揚げる|to cook in oil
+try|試す|to attempt
+cry|泣く|to weep
+dry|乾いた|not wet
+pry|こじ開ける|to force open
+sky|空|the space above
+shy|恥ずかしい|timid
+spy|スパイ|a secret agent
+why|なぜ|for what reason
+sly|ずるい|cunning
+fly|飛ぶ|to move in the air
+ply|重ねる|to layer
+ash|灰|burnt powder
+ask|尋ねる|to question
+ant|蟻|a small insect
+ape|類人猿|a large primate
+axe|斧|a chopping tool
+elk|大鹿|a large deer
+eel|うなぎ|a long fish
+owl|ふくろう|a night bird
+bee|蜂|a stinging insect
+bug|虫|a small insect
+bus|バス|a large road vehicle
+hog|豚|a pig
+ink|インク|writing fluid
+own|自分の|belonging to oneself
+off|切って|not on
+out|外へ|away from inside
+see|見る|to look at
+new|新しい|not old
+old|古い|not new
+far|遠い|a long way off
+low|低い|not high
+one|1|the number 1
+two|2|the number 2
+cake|ケーキ|a sweet baked food
+book|本|pages bound together
+tree|木|a tall plant
+star|星|a light in the night sky
+moon|月|the night light
+rain|雨|falling water
+snow|雪|frozen flakes
+wind|風|moving air
+fire|火|burning heat
+sand|砂|tiny grains
+rock|岩|a large stone
+lake|湖|a body of water
+hill|丘|a small mountain
+road|道|a way for cars
+park|公園|a public green
+door|ドア|an entrance panel
+wall|壁|the side of a room
+roof|屋根|the top of a house
+desk|机|a work table
+lamp|ランプ|a light
+ring|指輪|a finger band
+gold|金|a precious metal
+coin|硬貨|a piece of money
+card|カード|a stiff paper piece
+food|食べ物|what we eat
+milk|牛乳|a white drink
+rice|米|a grain
+fish|魚|a water animal
+meat|肉|animal flesh as food
+soup|スープ|a hot liquid dish
+salt|塩|a white seasoning
+corn|とうもろこし|a yellow grain
+bean|豆|a seed food
+pear|梨|a sweet fruit
+plum|梅|a small fruit
+lime|ライム|a green citrus
+kiwi|キウイ|a hairy fruit
+mint|ミント|a fresh herb
+rose|バラ|a fragrant flower
+leaf|葉|a plant's blade
+wood|木材|timber
+iron|鉄|a hard metal
+blue|青|the sky colour
+pink|ピンク|a light red
+gray|灰色|black and white mixed
+warm|暖かい|a little hot
+cold|寒い|not warm
+dark|暗い|without light
+soft|柔らかい|not hard
+hard|固い|not soft
+fast|速い|quick
+slow|遅い|not quick
+tall|高い|of great height
+tiny|小さい|very small
+huge|巨大な|very big
+kind|親切な|caring
+calm|穏やか|peaceful
+busy|忙しい|full of work
+easy|簡単|not hard
+lazy|怠惰な|not working
+rich|豊かな|having much money
+poor|貧しい|having little money
+loud|うるさい|noisy
+next|次の|coming after
+last|最後の|final
+open|開ける|not shut
+shut|閉じる|closed
+full|満杯|with no space
+half|半分|one of two parts
+twin|双子|one of two born together
+baby|赤ちゃん|a very young child
+girl|少女|a young female
+wife|妻|a married woman
+aunt|おば|a parent's sister
+lion|ライオン|a big cat
+bear|熊|a large wild animal
+wolf|狼|a wild dog
+deer|鹿|a forest animal
+frog|蛙|a jumping animal
+duck|鴨|a water bird
+goat|山羊|a horned farm animal
+crow|烏|a black bird
+seal|あざらし|a sea animal
+crab|蟹|a shelled sea animal
+swan|白鳥|a large white bird
+mole|もぐら|a digging animal
+hare|野兎|a fast rabbit
+dove|鳩|a gentle bird
+hawk|鷹|a hunting bird
+boat|ボート|a small vessel
+ship|船|a large vessel
+tram|路面電車|a street train
+jeep|ジープ|a sturdy car
+sled|そり|a snow vehicle
+bike|自転車|a bicycle
+hand|手|the body's grip
+foot|足|the body's base
+head|頭|the top of the body
+hair|髪|threads on the head
+face|顔|the front of the head
+nose|鼻|the smelling organ
+ears|耳|the hearing organs
+lips|唇|the mouth's edges
+neck|首|between head and body
+knee|膝|the leg joint
+arms|腕|the upper limbs
+legs|脚|the lower limbs
+skin|皮膚|the body's cover
+bone|骨|the body's frame
+mind|心|the thinking self
+love|愛|deep affection
+hope|希望|a wish for good
+fear|恐怖|being afraid
+time|時間|passing moments
+year|年|twelve months
+week|週|seven days
+hour|時間|sixty minutes
+date|日付|the day of the month
+work|仕事|a job
+home|家|where one lives
+room|部屋|a space in a house
+yard|庭|a house's ground
+city|都市|a big town
+town|町|a small city
+farm|農場|land for crops
+path|小道|a narrow way
+gate|門|a door in a fence
+step|一歩|one foot move
+ball|ボール|a round toy
+doll|人形|a toy figure
+gift|贈り物|a present
+note|メモ|a short writing
+poem|詩|a verse text
+song|歌|a music piece with words
+film|映画|a movie
+show|番組|a programme
+name|名前|what one is called
+word|言葉|a unit of speech
+line|線|a thin mark
+page|ページ|a sheet of a book
+plan|計画|an intended course
+idea|考え|a thought
+goal|目標|an aim
+task|仕事|a piece of work
+team|チーム|a group
+boss|上司|the leader at work
+mate|仲間|a friend
+wave|波|a moving swell
+tide|潮|the sea's rise
+reef|サンゴ礁|a coral ridge
+surf|波乗り|riding waves
+cave|洞窟|a rock hollow
+pond|池|a small lake
+lock|鍵|a fastener
+nail|釘|a metal pin
+rope|ロープ|a thick cord
+wire|電線|a metal thread
+tape|テープ|an adhesive strip
+glue|接着剤|a sticky paste
+soap|石けん|a washing bar
+comb|櫛|a hair tool
+fork|フォーク|an eating tool
+bowl|椀|a deep dish
+dish|皿|a plate
+oven|オーブン|a baking box
+sink|流し|a wash basin
+sofa|ソファ|a long seat
+walk|歩く|to go on foot
+jump|跳ぶ|to leap
+swim|泳ぐ|to move in water
+play|遊ぶ|to have fun
+sing|歌う|to make music with the voice
+read|読む|to look at words
+talk|話す|to speak
+look|見る|to see
+come|来る|to move nearer
+give|与える|to hand over
+take|取る|to pick up
+make|作る|to create
+bake|焼く|to cook in an oven
+cook|料理する|to prepare food
+boil|煮る|to heat to bubbling
+send|送る|to dispatch
+move|動く|to change place
+stop|止まる|to halt
+turn|曲がる|to change direction
+push|押す|to press away
+pull|引く|to draw toward
+fill|満たす|to make full
+pour|注ぐ|to tip out liquid
+wash|洗う|to clean with water
+wipe|拭く|to rub clean
+hold|持つ|to keep in the hand
+keep|保つ|to continue to have
+find|見つける|to discover
+seek|探す|to look for
+hide|隠す|to keep out of sight
+tell|話す|to inform
+hear|聞く|to catch sound
+feel|感じる|to sense
+wait|待つ|to stay until
+rest|休む|to relax
+kick|蹴る|to strike with the foot
+ride|乗る|to travel on
+dive|潜る|to go under water
+hunt|狩る|to chase for food
+feed|餌をやる|to give food
+grow|育つ|to become bigger
+rise|上がる|to go up
+fall|落ちる|to drop down
+lift|持ち上げる|to raise
+drop|落とす|to let fall
+spin|回す|to turn quickly
+flow|流れる|to run like water
+glow|光る|to give soft light
+melt|溶ける|to become liquid
+burn|燃える|to be on fire
+heal|治す|to make well
+help|助ける|to give aid
+save|救う|to rescue
+lend|貸す|to let borrow
+drink|飲む|to take liquid
+write|書く|to put words down
+speak|話す|to say words
+laugh|笑う|to make a happy sound
+smile|微笑む|to look happy
+dream|夢見る|to see in sleep
+think|考える|to use the mind
+learn|学ぶ|to gain knowledge
+teach|教える|to give lessons
+study|勉強する|to learn hard
+build|建てる|to construct
+break|壊す|to make broken
+start|始める|to begin
+begin|始まる|to start
+reach|届く|to arrive at
+touch|触れる|to put a hand on
+watch|見る|to look at for a while
+catch|捕まえる|to grab
+throw|投げる|to send through the air
+carry|運ぶ|to hold and move
+climb|登る|to go up
+dance|踊る|to move to music
+shine|輝く|to give light
+spark|火花|a small flash
+flash|閃光|a sudden light
+drift|漂う|to float along
+float|浮かぶ|to stay on water
+taste|味わう|to try with the tongue
+smell|匂う|to sense with the nose
+sleep|眠る|to rest with eyes shut
+clean|掃除する|to remove dirt
+sweep|掃く|to brush away
+count|数える|to add numbers up
+share|分ける|to give a part
+trade|貿易|buying and selling
+roast|焼く|to cook with dry heat
+apple|りんご|a round fruit
+grape|ぶどう|a vine fruit
+melon|メロン|a sweet fruit
+peach|桃|a soft fuzzy fruit
+lemon|レモン|a sour citrus
+sushi|寿司|vinegared rice with fish
+pizza|ピザ|a cheese flatbread
+salad|サラダ|a raw vegetable dish
+bread|パン|a baked staple
+onion|玉ねぎ|a layered vegetable
+sauce|ソース|a liquid flavour
+sugar|砂糖|a sweetener
+juice|ジュース|a fruit drink
+water|水|a clear liquid
+cream|クリーム|a rich dairy
+candy|飴|a sweet treat
+honey|はちみつ|bees' sweet
+wheat|小麦|a grain
+plant|植物|a growing green thing
+grass|草|low green growth
+stone|石|hard rock
+cloud|雲|a white sky shape
+storm|嵐|wild weather
+beach|浜辺|the sand by the sea
+coast|海岸|the sea's edge
+river|川|flowing water
+ocean|海|the great sea
+earth|地球|our planet
+world|世界|the whole earth
+comet|彗星|a tailed star
+orbit|軌道|a path round a star
+space|宇宙|beyond the sky
+laser|レーザー|a narrow light beam
+robot|ロボット|a machine being
+metal|金属|a hard shiny material
+steel|鋼|strong iron
+glass|ガラス|a clear hard material
+brick|れんが|a clay block
+cloth|布|woven fabric
+brush|筆|a painting tool
+paint|塗料|colouring liquid
+color|色|hue
+green|緑|the grass colour
+black|黒|the darkest colour
+white|白|the lightest colour
+brown|茶色|the wood colour
+olive|オリーブ|a dull green fruit
+beige|ベージュ|a pale tan
+amber|琥珀色|a golden brown
+ivory|象牙色|a creamy white
+march|行進|to walk in step
+month|月|about thirty days
+night|夜|the dark hours
+today|今日|this day
+child|子供|a young person
+woman|女性|an adult female
+table|テーブル|a flat furniture top
+chair|椅子|a seat with a back
+couch|ソファ|a long soft seat
+floor|床|the room's base
+shelf|棚|a flat board for things
+clock|時計|a time keeper
+phone|電話|a calling device
+radio|ラジオ|a sound receiver
+music|音楽|organised sound
+movie|映画|a filmed story
+story|物語|a told tale
+paper|紙|sheets for writing
+orange|オレンジ|a citrus fruit
+banana|バナナ|a long yellow fruit
+coffee|コーヒー|a dark hot drink
+butter|バター|a dairy spread
+cheese|チーズ|a dairy food
+tomato|トマト|a red fruit
+carrot|にんじん|an orange root
+potato|じゃがいも|a tuber
+pepper|こしょう|a hot spice
+garlic|にんにく|a strong bulb
+cousin|いとこ|a relative by uncle
+family|家族|parents and children
+friend|友達|a close companion
+mother|母|a female parent
+father|父|a male parent
+sister|姉妹|a female sibling
+school|学校|a place of learning
+doctor|医者|a healer
+farmer|農家|a crop grower
+singer|歌手|one who sings
+dancer|踊り手|one who dances
+driver|運転手|one who drives
+player|選手|one who plays
+artist|芸術家|a maker of art
+writer|作家|an author
+animal|動物|a living creature
+flower|花|a plant's bloom
+garden|庭|a planted ground
+forest|森|many trees
+summer|夏|the hot season
+winter|冬|the cold season
+spring|春|the warm season
+autumn|秋|the harvest season
+minute|分|sixty seconds
+second|秒|a moment
+moment|瞬間|a short time
+window|窓|a glass opening
+pencil|鉛筆|a writing stick
+crayon|クレヨン|a wax colour stick
+rubber|消しゴム|an eraser
+bottle|瓶|a narrow container
+island|島|land in the sea
+desert|砂漠|dry sandy land
+valley|谷|low land between hills
+meadow|草原|a grassy field
+planet|惑星|a world in space
+bright|明るい|full of light
+dreamy|夢のような|like a dream
+gentle|優しい|mild
+honest|正直な|truthful
+simple|簡単な|not complex
+strong|強い|having power
+silent|静かな|making no sound
+smooth|滑らかな|even to the touch
+sudden|突然の|without warning
+tender|柔らかい|soft and kind
+cloudy|曇った|full of clouds
+stormy|嵐の|wild and windy
+yellow|黄色|the lemon colour
+purple|紫|red and blue mixed
+silver|銀色|a pale metal colour
+golden|金色の|like gold
+bronze|青銅|a copper alloy
+violet|すみれ色|a bluish purple
+indigo|藍色|a deep blue
+cherry|さくらんぼ|a small red fruit

@@ -1,0 +1,537 @@
+ひつじ|羊|sheep
+きつね|狐|fox
+たぬき|狸|raccoon dog
+うさぎ|兎|rabbit
+ねずみ|鼠|mouse
+きりん|麒麟|giraffe
+ひょう|豹|leopard
+ぱんだ|パンダ|panda
+こあら|コアラ|koala
+とかげ|蜥蜴|lizard
+さかな|魚|fish
+くじら|鯨|whale
+いるか|海豚|dolphin
+あざらし|海豹|seal
+ぺんぎん|ペンギン|penguin
+くらげ|水母|jellyfish
+ひとで|海星|starfish
+とんぼ|蜻蛉|dragonfly
+ちょう|蝶|butterfly
+かえる|蛙|frog
+すずめ|雀|sparrow
+からす|烏|crow
+つばめ|燕|swallow
+ふくろう|梟|owl
+にわとり|鶏|chicken
+あひる|家鴨|duck
+しろくま|白熊|polar bear
+こぶた|子豚|piglet
+こうもり|蝙蝠|bat
+しまうま|縞馬|zebra
+かんがるー|カンガルー|kangaroo
+らくだ|駱駝|camel
+こじか|子鹿|fawn
+けもの|獣|beast
+どうぶつ|動物|animal
+こんちゅう|昆虫|insect
+きょうりゅう|恐竜|dinosaur
+まんもす|マンモス|mammoth
+みみずく|木菟|horned owl
+ごはん|ご飯|cooked rice
+おにぎり|お握り|rice ball
+たまご|卵|egg
+みるく|ミルク|milk
+ちーず|チーズ|cheese
+ばたー|バター|butter
+やさい|野菜|vegetable
+くだもの|果物|fruit
+りんご|林檎|apple
+みかん|蜜柑|mandarin orange
+ばなな|バナナ|banana
+いちご|苺|strawberry
+ぶどう|葡萄|grape
+さくらんぼ|桜ん坊|cherry
+すいか|西瓜|watermelon
+めろん|メロン|melon
+れもん|レモン|lemon
+かぼちゃ|南瓜|pumpkin
+にんじん|人参|carrot
+たまねぎ|玉葱|onion
+だいこん|大根|daikon radish
+きゅうり|胡瓜|cucumber
+とまと|トマト|tomato
+きゃべつ|キャベツ|cabbage
+はくさい|白菜|napa cabbage
+ごぼう|牛蒡|burdock
+れんこん|蓮根|lotus root
+さつまいも|薩摩芋|sweet potato
+とうもろこし|玉蜀黍|corn
+とうふ|豆腐|tofu
+しょうゆ|醤油|soy sauce
+さとう|砂糖|sugar
+あぶら|油|oil
+うどん|饂飩|udon noodles
+らーめん|ラーメン|ramen
+かれー|カレー|curry
+すーぷ|スープ|soup
+さらだ|サラダ|salad
+ころっけ|コロッケ|croquette
+てんぷら|天ぷら|tempura
+すきやき|すき焼き|sukiyaki
+まきずし|巻き寿司|sushi roll
+せんべい|煎餅|rice cracker
+ちょこ|チョコ|chocolate
+けーき|ケーキ|cake
+ぷりん|プリン|pudding
+あいす|アイス|ice cream
+よーぐると|ヨーグルト|yogurt
+じゅーす|ジュース|juice
+こーひー|コーヒー|coffee
+こうちゃ|紅茶|black tea
+おちゃ|お茶|green tea
+ここあ|ココア|cocoa
+うめぼし|梅干し|pickled plum
+のりまき|海苔巻き|nori roll
+おかず|お菜|side dish
+おやつ|お八つ|snack
+ぱすた|パスタ|pasta
+しちゅー|シチュー|stew
+やきとり|焼き鳥|grilled chicken
+やきそば|焼きそば|fried noodles
+たこやき|たこ焼き|takoyaki
+おこのみやき|お好み焼き|okonomiyaki
+たまごやき|卵焼き|rolled omelet
+かきごおり|かき氷|shaved ice
+りんごあめ|りんご飴|candy apple
+あんぱん|あんパン|bean-paste bun
+ぎゅうにゅう|牛乳|milk
+でざーと|デザート|dessert
+あさごはん|朝ご飯|breakfast
+ひるごはん|昼ご飯|lunch
+ばんごはん|晩ご飯|dinner
+おべんとう|お弁当|bento box
+みそしる|味噌汁|miso soup
+ぶたじる|豚汁|pork soup
+すましじる|澄まし汁|clear soup
+ふりかけ|振り掛け|rice seasoning
+つけもの|漬物|pickles
+たいよう|太陽|sun
+かみなり|雷|thunder
+たいふう|台風|typhoon
+はやし|林|grove
+こおり|氷|ice
+ゆきだるま|雪だるま|snowman
+かざん|火山|volcano
+はまべ|浜辺|beach
+さくら|桜|cherry blossom
+もみじ|紅葉|autumn leaves
+ひまわり|向日葵|sunflower
+すみれ|菫|violet
+たんぽぽ|蒲公英|dandelion
+あさがお|朝顔|morning glory
+かえで|楓|maple
+いちょう|銀杏|ginkgo
+きのこ|茸|mushroom
+どうくつ|洞窟|cave
+さばく|砂漠|desert
+みさき|岬|cape
+そよかぜ|そよ風|gentle breeze
+あらし|嵐|storm
+くもり|曇り|cloudiness
+あさひ|朝日|morning sun
+ゆうひ|夕日|setting sun
+よあけ|夜明け|dawn
+ゆうやけ|夕焼け|sunset glow
+まんげつ|満月|full moon
+みかづき|三日月|crescent moon
+せいざ|星座|constellation
+てんき|天気|weather
+きせつ|季節|season
+ゆうがた|夕方|evening
+よなか|夜中|midnight
+あした|明日|tomorrow
+きのう|昨日|yesterday
+きょう|今日|today
+あさって|明後日|day after tomorrow
+まいにち|毎日|every day
+こんや|今夜|tonight
+らいげつ|来月|next month
+せんしゅう|先週|last week
+ことし|今年|this year
+きょねん|去年|last year
+ことり|小鳥|small bird
+はなびら|花びら|petal
+うちゅう|宇宙|outer space
+わくせい|惑星|planet
+すいせい|彗星|comet
+いんせき|隕石|meteorite
+ぎんが|銀河|galaxy
+しんりん|森林|forest
+そうげん|草原|grassland
+たんぼ|田んぼ|rice field
+はたけ|畑|field
+はなばたけ|花畑|flower field
+やまみち|山道|mountain path
+ふもと|麓|foot of a mountain
+ちょうじょう|頂上|summit
+さんちょう|山頂|mountain top
+やまのぼり|山登り|mountain climbing
+うみべ|海辺|seaside
+みずべ|水辺|waterside
+かわら|川原|riverbed
+おかのうえ|丘の上|on a hill
+そらもよう|空模様|look of the sky
+くるま|車|car
+でんしゃ|電車|train
+じてんしゃ|自転車|bicycle
+ばいく|バイク|motorbike
+ひこうき|飛行機|airplane
+たくしー|タクシー|taxi
+とらっく|トラック|truck
+ろけっと|ロケット|rocket
+えれべーたー|エレベーター|elevator
+せんすいかん|潜水艦|submarine
+よっと|ヨット|yacht
+かぬー|カヌー|canoe
+さんりんしゃ|三輪車|tricycle
+いかだ|筏|raft
+へりこぷたー|ヘリコプター|helicopter
+ばしゃ|馬車|horse carriage
+きしゃ|汽車|steam train
+しんかんせん|新幹線|bullet train
+ふうせん|風船|balloon
+わたあめ|綿あめ|cotton candy
+かざぐるま|風車|pinwheel
+きゅうこう|急行|express train
+とっきゅう|特急|limited express
+ぱとかー|パトカー|police car
+どくしゃ|読者|reader
+つくえ|机|desk
+えんぴつ|鉛筆|pencil
+けしごむ|消しゴム|eraser
+のーと|ノート|notebook
+かばん|鞄|bag
+くつした|靴下|socks
+しゃつ|シャツ|shirt
+ぼうし|帽子|hat
+めがね|眼鏡|glasses
+とけい|時計|clock
+さいふ|財布|wallet
+でんわ|電話|telephone
+てれび|テレビ|television
+らじお|ラジオ|radio
+ぱそこん|パソコン|computer
+すまほ|スマホ|smartphone
+かめら|カメラ|camera
+はさみ|鋏|scissors
+こっぷ|コップ|cup
+れいぞうこ|冷蔵庫|refrigerator
+せんたくき|洗濯機|washing machine
+そうじき|掃除機|vacuum cleaner
+でんき|電気|electricity
+まくら|枕|pillow
+ふとん|布団|futon
+おふろ|お風呂|bath
+げんかん|玄関|entrance hall
+だいどころ|台所|kitchen
+てんじょう|天井|ceiling
+はしら|柱|pillar
+かいだん|階段|stairs
+がっこう|学校|school
+びょういん|病院|hospital
+ぎんこう|銀行|bank
+こうえん|公園|park
+としょかん|図書館|library
+くうこう|空港|airport
+えいがかん|映画館|cinema
+れすとらん|レストラン|restaurant
+おてら|お寺|temple
+じんじゃ|神社|shrine
+みなと|港|harbour
+いなか|田舎|countryside
+たてもの|建物|building
+おしいれ|押し入れ|closet
+ゆびわ|指輪|ring
+かがみ|鏡|mirror
+はぶらし|歯ブラシ|toothbrush
+たおる|タオル|towel
+せっけん|石けん|soap
+しゃんぷー|シャンプー|shampoo
+かびん|花瓶|vase
+ざぶとん|座布団|cushion
+かんばん|看板|signboard
+おもちゃ|玩具|toy
+ぬいぐるみ|縫い包み|stuffed toy
+はなび|花火|fireworks
+ふうりん|風鈴|wind chime
+たいこ|太鼓|drum
+ぎたー|ギター|guitar
+ぴあの|ピアノ|piano
+ほんだな|本棚|bookshelf
+たんす|箪笥|chest of drawers
+すとーぶ|ストーブ|stove
+れんじ|レンジ|microwave
+せんぷうき|扇風機|electric fan
+あんまき|あん巻き|bean-paste roll
+かべかけ|壁掛け|wall hanging
+はしご|梯子|ladder
+こども|子供|child
+おとな|大人|adult
+せんせい|先生|teacher
+がくせい|学生|student
+ともだち|友達|friend
+かぞく|家族|family
+おとうと|弟|younger brother
+いもうと|妹|younger sister
+いとこ|従兄弟|cousin
+むすこ|息子|son
+むすめ|娘|daughter
+あかちゃん|赤ちゃん|baby
+おとこ|男|man
+おんな|女|woman
+わかもの|若者|young person
+としより|年寄り|elderly person
+あたま|頭|head
+おなか|お腹|belly
+せなか|背中|back
+かみのけ|髪の毛|hair
+こころ|心|heart
+ちから|力|strength
+なみだ|涙|tears
+えがお|笑顔|smile
+いのち|命|life
+きぼう|希望|hope
+いきもの|生き物|living creature
+ひとみ|瞳|pupil of the eye
+てのひら|手のひら|palm of the hand
+うなじ|項|nape of the neck
+まゆげ|眉毛|eyebrow
+おかあさん|お母さん|mother
+おとうさん|お父さん|father
+おにいさん|お兄さん|older brother
+おねえさん|お姉さん|older sister
+おじいさん|お爺さん|grandfather
+おばあさん|お婆さん|grandmother
+きょうだい|兄弟|siblings
+なかま|仲間|companion
+しんゆう|親友|best friend
+あいぼう|相棒|partner
+げんき|元気|energy
+ゆうき|勇気|courage
+ほんき|本気|seriousness
+しゅみ|趣味|hobby
+しゅくだい|宿題|homework
+じゅぎょう|授業|class
+たいいく|体育|physical education
+おんがく|音楽|music
+えいご|英語|English language
+にほんご|日本語|Japanese language
+すうがく|数学|mathematics
+こくご|国語|Japanese class
+しゃかい|社会|society
+かがく|科学|science
+れきし|歴史|history
+べんきょう|勉強|study
+れんしゅう|練習|practice
+しあい|試合|match
+しごと|仕事|work
+かいぎ|会議|meeting
+しりょう|資料|document
+じかん|時間|time
+よてい|予定|schedule
+ひづけ|日付|date
+ばんごう|番号|number
+てがみ|手紙|letter
+はがき|葉書|postcard
+きって|切手|postage stamp
+ふうとう|封筒|envelope
+しんぶん|新聞|newspaper
+ざっし|雑誌|magazine
+えほん|絵本|picture book
+じてん|辞典|dictionary
+こよみ|暦|calendar
+ずかん|図鑑|illustrated book
+しゃしん|写真|photograph
+えいが|映画|film
+あるく|歩く|walk
+はしる|走る|run
+およぐ|泳ぐ|swim
+たべる|食べる|eat
+はなす|話す|speak
+つくる|作る|make
+あそぶ|遊ぶ|play
+おきる|起きる|get up
+わかる|分かる|understand
+おもう|思う|feel / think
+かんがえる|考える|think over
+はたらく|働く|work
+やすむ|休む|take a rest
+いそぐ|急ぐ|hurry
+まわる|回る|go around
+とまる|止まる|stop
+あがる|上がる|go up
+さがる|下がる|go down
+はいる|入る|enter
+ひらく|開く|open
+しめる|閉める|shut
+すてる|捨てる|throw away
+ひろう|拾う|pick up
+あげる|上げる|lift / give
+もらう|貰う|receive
+かりる|借りる|borrow
+かえす|返す|give back
+うたう|歌う|sing
+おどる|踊る|dance
+わらう|笑う|laugh
+さけぶ|叫ぶ|shout
+きえる|消える|vanish
+とける|溶ける|melt
+こおる|凍る|freeze
+もえる|燃える|burn
+ひかる|光る|shine
+かがやく|輝く|sparkle
+はれる|晴れる|clear up
+くもる|曇る|cloud over
+あける|開ける|open
+くれる|暮れる|get dark
+かざる|飾る|decorate
+ならぶ|並ぶ|line up
+すわる|座る|sit down
+ねがう|願う|wish
+いのる|祈る|pray
+まもる|守る|protect
+たすける|助ける|help
+おこる|怒る|get angry
+よろこぶ|喜ぶ|be glad
+かなしむ|悲しむ|be sad
+しんぱい|心配|worry
+がんばる|頑張る|do one's best
+はげます|励ます|encourage
+おしえる|教える|teach
+ならう|習う|learn
+しらべる|調べる|look up
+おぼえる|覚える|remember
+わすれる|忘れる|forget
+つかう|使う|use
+なおす|直す|fix
+こわす|壊す|break
+あつめる|集める|gather
+くばる|配る|hand out
+えらぶ|選ぶ|choose
+きめる|決める|decide
+まける|負ける|lose
+うごく|動く|move
+とどく|届く|be delivered
+はこぶ|運ぶ|carry
+つなぐ|繋ぐ|connect
+むすぶ|結ぶ|tie
+そだてる|育てる|bring up
+うえる|植える|plant
+さがす|探す|search
+みつける|見つける|find
+つたえる|伝える|tell
+かんじる|感じる|feel
+おもいだす|思い出す|recall
+ふりかえる|振り返る|look back
+はじめる|始める|begin
+おわる|終わる|finish
+すすむ|進む|go forward
+もどる|戻る|return
+わたる|渡る|cross over
+かよう|通う|go regularly
+すごす|過ごす|spend time
+ねむる|眠る|sleep
+めざめる|目覚める|wake up
+まにあう|間に合う|be in time
+いそぎ|急ぎ|haste
+まわり|周り|surroundings
+つづける|続ける|keep on
+やめる|止める|quit
+できる|出来る|can do
+おおきい|大きい|large
+ちいさい|小さい|small
+たかい|高い|high
+ひくい|低い|low
+ながい|長い|long
+みじかい|短い|short
+ふとい|太い|thick
+ほそい|細い|thin
+おもい|重い|heavy
+かるい|軽い|light
+あつい|熱い|hot
+さむい|寒い|cold
+あたたかい|暖かい|warm
+すずしい|涼しい|cool
+あかるい|明るい|bright
+くらい|暗い|dark
+あたらしい|新しい|new
+ふるい|古い|old
+はやい|速い|quick
+おそい|遅い|late
+つよい|強い|strong
+よわい|弱い|weak
+かたい|固い|hard
+やわらかい|柔らかい|soft
+うつくしい|美しい|beautiful
+かわいい|可愛い|cute
+すてき|素敵|lovely
+しずか|静か|quiet
+にぎやか|賑やか|lively
+おいしい|美味しい|tasty
+まずい|不味い|unpleasant to eat
+あまい|甘い|sweet
+からい|辛い|spicy
+しょっぱい|塩っぱい|salty
+すっぱい|酸っぱい|sour
+にがい|苦い|bitter
+やさしい|優しい|gentle
+きびしい|厳しい|strict
+うれしい|嬉しい|glad
+たのしい|楽しい|enjoyable
+かなしい|悲しい|sad
+さびしい|寂しい|lonely
+こわい|怖い|frightening
+ねむい|眠い|sleepy
+いたい|痛い|painful
+すごい|凄い|amazing
+ひどい|酷い|awful
+えらい|偉い|admirable
+かしこい|賢い|clever
+ただしい|正しい|correct
+けむり|煙|smoke
+ほこり|埃|dust
+めだか|目高|medaka fish
+ひがし|東|east
+みなみ|南|south
+くうき|空気|air
+ほのお|炎|flame
+みずうみ|湖|lake
+ひみつ|秘密|secret
+ねがい|願い|wish
+ちかい|誓い|oath
+やくそく|約束|promise
+たからもの|宝物|treasure
+ほうせき|宝石|jewel
+きんか|金貨|gold coin
+ぎんか|銀貨|silver coin
+こばん|小判|oval gold coin
+しんごう|信号|traffic signal
+こうつう|交通|traffic
+どうろ|道路|road
+いちば|市場|market
+すーぱー|スーパー|supermarket
+こんびに|コンビニ|convenience store
+でぱーと|デパート|department store
+おかね|お金|money
+つりせん|釣り銭|change
+せんえん|千円|1,000 yen
+こぜに|小銭|small change
+こんしゅう|今週|this week
+らいしゅう|来週|next week
+せんげつ|先月|last month
+まいつき|毎月|every month
+まいとし|毎年|every year
+おととし|一昨年|year before last
+こんばん|今晩|this evening
+しあさって|明々後日|three days ahead
+ゆうべ|昨夜|last night
