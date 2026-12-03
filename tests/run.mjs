@@ -333,6 +333,26 @@ if (!pw) {
     await page.click('#rulesBtn');
     await page.waitForTimeout(100);
     ok('ルールは6項目', (await page.locator('#rulesList p').count()) === 6);
+    ok('高得点のコツの見出しがある', (await page.textContent('#tipsTitle')).length >= 4, await page.textContent('#tipsTitle'));
+    const tip1 = await page.textContent('#tip1');
+    const tip2 = await page.textContent('#tip2');
+    ok('コツ1（同時消し）がある', tip1.length > 40 && tip1.includes('同時'), tip1.slice(0, 24));
+    ok('コツ2（しりとり）がある', tip2.length > 30 && tip2.includes('しりとり'), tip2.slice(0, 24));
+    const tipTitles = [];
+    for (const code of ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'th', 'vi']) {
+      const row = await page.evaluate((c) => {
+        window.__MR__.setUiLang(c);
+        window.__MR__.setScreen('rules');
+        return [document.getElementById('tipsTitle').textContent, document.getElementById('tip1').textContent, document.getElementById('tip2').textContent];
+      }, code);
+      tipTitles.push(row[0]);
+      if (!(row[0] && row[1] && row[2] && row[1].length > 20 && row[2].length > 20)) ok('12言語のコツ ' + code, false, JSON.stringify(row).slice(0, 80));
+    }
+    ok('12言語すべてにコツがある', new Set(tipTitles).size >= 10, String(new Set(tipTitles).size));
+    await page.evaluate(() => window.__MR__.setUiLang('ja'));
+    await page.evaluate(() => window.__MR__.setScreen('settings'));
+    await page.click('#rulesBtn');
+    await page.waitForTimeout(80);
     await page.click('#rulesClose');
     const resp = await page.goto(url + '/privacy.html', { waitUntil: 'load' });
     ok('privacy.html が開く', resp.status() === 200);
