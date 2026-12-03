@@ -51,7 +51,10 @@ em { font-style: normal; }
   max-width: 520px; margin: 0 auto;
 }
 .screen.show { display: flex; }
-#screen-home.show { justify-content: center; }
+/* Home is top-aligned: with 特大 text the content is taller than the phone, and a
+ * centred column would hide the top (and the あそぶ button) above the viewport. */
+#screen-home.show { justify-content: flex-start; }
+#screen-home .home-links { margin-top: auto; }
 #screen-game.show { justify-content: flex-start; gap: .5rem; }
 #screen-game .actions { margin-top: auto; }
 #screen-pro.show { justify-content: flex-start; }
@@ -156,7 +159,10 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 
 /* ---------- game ---------- */
 .game-bar { gap: .4rem; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .3rem; flex: 1; }
+.stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: .3rem; flex: 1; }
+/* the hearts keep their three ❤️ on one line */
+#heartChip { flex: none; }
+#heartChip strong { white-space: nowrap; }
 .stat { background: var(--panel); border: 1px solid var(--line); border-radius: .7rem; padding: .28rem .45rem .32rem; min-width: 0; }
 .stat small { display: block; font-size: .54rem; letter-spacing: .1em; color: var(--muted); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stat strong { font-size: .95rem; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -175,7 +181,10 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 
 .boardwrap { position: relative; width: 100%; max-width: min(92vw, 24rem); margin: .1rem auto; flex: 0 1 auto; min-height: 0; }
 .board {
-  position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: .28rem; padding: .38rem;
+  position: relative; display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 6), minmax(0, 1fr));
+  gap: .28rem; padding: .38rem;
   aspect-ratio: 1 / 1; border-radius: 1.1rem; border: 1px solid rgba(255, 255, 255, .13);
   background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02));
   box-shadow: 0 20px 40px -20px #000, inset 0 1px 0 rgba(255, 255, 255, .1);
@@ -245,9 +254,22 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 .coll { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: .4rem .55rem .45rem; flex: none; }
 .coll-head { display: flex; align-items: center; justify-content: space-between; font-size: .6rem; letter-spacing: .1em; color: var(--muted); font-weight: 800; margin-bottom: .3rem; }
 .coll-head b { color: var(--gold); font-size: .72rem; letter-spacing: 0; }
-.coll-body { display: flex; flex-wrap: wrap; gap: .22rem; max-height: 5.2rem; overflow: auto; scrollbar-width: none; }
-.coll-body::-webkit-scrollbar { display: none; }
+/* みつけた ことば: the list scrolls inside its own box (3 words used to be all
+ * that could be seen). The thin bar stays visible so it is clear it scrolls. */
+.coll-body {
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: .22rem;
+  min-height: 2.2rem; max-height: 6.6rem; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+  padding-right: .15rem;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .28) transparent;
+}
+.coll-body::-webkit-scrollbar { width: 3px; height: 3px; }
+.coll-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .28); border-radius: 3px; }
+.coll-body::-webkit-scrollbar-track { background: transparent; }
+button.chip { font: inherit; text-align: left; flex: 0 0 auto; max-width: 100%; cursor: pointer; }
 .chip { display: inline-flex; align-items: center; gap: .22rem; padding: .14rem .45rem; border-radius: .45rem; font-size: .76rem; font-weight: 800; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); animation: chipin .3s ease-out; }
+.chip:active { transform: translateY(1px); }
+.chip u { text-decoration: none; font-size: .56rem; font-weight: 900; color: #ffe0a3; background: rgba(255, 210, 122, .16); border-radius: .3rem; padding: 0 .2rem; }
 .chip i { font-style: normal; font-size: .56rem; color: #a99fd0; font-weight: 800; }
 .chip b { font-weight: 700; font-size: .62rem; color: #bdb3e2; }
 .chip.gold { background: rgba(255, 210, 122, .14); border-color: rgba(255, 210, 122, .35); color: #ffe6b0; }
@@ -256,6 +278,9 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 @keyframes chipin { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 .actions { display: grid; grid-template-columns: 1.05fr .9fr .9fr 1.15fr; gap: .35rem; flex: none; }
+/* auto mode: no 確定 button, so the three left buttons share the row */
+.actions.auto { grid-template-columns: 1fr 1fr 1fr; }
+.actions button[hidden] { display: none; }
 .actions button { padding: .5rem .3rem; border-radius: .8rem; font-size: .74rem; font-weight: 800; background: var(--panel-2); border: 1px solid var(--line); color: #e2dcfb; white-space: nowrap; }
 .actions button:disabled { opacity: .42; }
 .actions button.primary { background: linear-gradient(180deg, #ffd98a, #eda23a); border-color: rgba(255, 220, 150, .7); color: #2c2110; box-shadow: 0 6px 16px rgba(237, 162, 58, .28); }
@@ -333,6 +358,34 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 .pro-price { text-align: center; font-size: 1.35rem; font-weight: 900; color: var(--gold); }
 .pro-msg { min-height: 1.1rem; text-align: center; font-size: .74rem; color: #ffd0d0; }
 
+/* ---------- sheets: in-game settings, word meaning ---------- */
+.sheet {
+  position: fixed; inset: 0; z-index: 30; display: none; align-items: flex-end; justify-content: center;
+  padding: .8rem; padding-bottom: calc(var(--safe-b) + .9rem);
+  background: rgba(6, 3, 14, .74); backdrop-filter: blur(5px);
+}
+.sheet.show { display: flex; }
+.sheet-card {
+  width: 100%; max-width: 22rem; max-height: 78vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: .85rem .9rem 1rem; border-radius: 1.1rem; background: #1b1233;
+  border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 24px 70px #000c;
+  animation: sheetin .2s ease-out;
+}
+@keyframes sheetin { from { transform: translateY(14px); opacity: .6; } to { transform: none; opacity: 1; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.sheet-head b { font-size: .95rem; font-weight: 900; }
+.sheet-body { display: grid; gap: .35rem; }
+.sheet .row { padding: .5rem 0; font-size: .8rem; }
+.sheet .row .lbl { font-size: .62rem; letter-spacing: .1em; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+.sheet .hint-text { display: block; padding: .1rem 0 .2rem; line-height: 1.55; }
+.gs-seg button { font-size: .7rem; }
+.word-card { max-width: 20rem; }
+.ws-word { text-align: center; padding: .2rem 0 .6rem; font-size: clamp(1.5rem, 7.6vw, 2.1rem); font-weight: 900; color: #ffe6b0; text-shadow: 0 0 20px rgba(255, 190, 80, .4); }
+.ws-list { margin: 0; display: grid; gap: .35rem; }
+.ws-list > div { display: grid; grid-template-columns: 5.6em 1fr; gap: .5rem; align-items: baseline; padding: .45rem .6rem; border-radius: .6rem; background: var(--panel); border: 1px solid var(--line); }
+.ws-list dt { font-size: .64rem; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+.ws-list dd { margin: 0; font-size: .86rem; font-weight: 700; color: #efeafd; line-height: 1.4; }
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--safe-b) + 1.2rem); transform: translate(-50%, 1rem);
@@ -347,7 +400,7 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 @media (max-height: 700px) {
   .screen { gap: .35rem; }
   .boardwrap { max-width: min(84vw, 17rem); }
-  .coll-body { max-height: 3.4rem; }
+  .coll-body { max-height: 4.4rem; }
   .status { min-height: 1.8rem; }
   .tagline { display: none; }
 }
@@ -380,4 +433,10 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 html[data-size="xlarge"] .stat { padding: .22rem .3rem .26rem; }
 html[data-size="xlarge"] .stat small { font-size: .46rem; letter-spacing: .04em; }
 html[data-size="xlarge"] .stat strong { font-size: .86rem; }
-html[data-size="xlarge"] .stat #gHearts { font-size: .68rem; }
+html[data-size="xlarge"] .stat #gHearts { font-size: .66rem; letter-spacing: -.08em; }
+
+/* ---------- 特大: the home あそぶ button stays reachable near the top ---------- */
+html[data-size="xlarge"] .seg.modes .mode { padding: .5rem .7rem; }
+html[data-size="xlarge"] .seg.modes .mode small { font-size: .62rem; }
+html[data-size="xlarge"] .big-btn.home-start { padding: .75rem; font-size: 1.05rem; }
+html[data-size="xlarge"] .stat { padding: .2rem .26rem .24rem; }

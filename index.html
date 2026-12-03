@@ -58,6 +58,8 @@
     </button>
   </div>
 
+  <button class="big-btn home-start" id="homeStart">あそぶ</button>
+
   <div class="best-card">
     <small id="homeBestLabel">ベストスコア</small>
     <strong id="homeBestValue">0</strong>
@@ -90,8 +92,6 @@
     </div>
   </div>
 
-  <button class="big-btn" id="homeStart">あそぶ</button>
-
   <div class="home-links">
     <button class="link-btn" id="bookBtn"><span aria-hidden="true">📖</span><em id="bookBtnLabel">みつけたことば図鑑</em></button>
     <button class="link-btn" id="settingsBtn"><span aria-hidden="true">⚙</span><em id="settingsBtnLabel">設定</em></button>
@@ -108,7 +108,7 @@
       <div class="stat" id="thirdChip"><small id="gThirdLabel">ターン</small><strong id="gThird">15</strong></div>
       <div class="stat" id="heartChip" hidden><small id="gHeartLabel">ライフ</small><strong id="gHearts">❤️❤️❤️</strong></div>
     </div>
-    <button class="icon-btn" id="gMenuBtn" aria-label="メニュー">≡</button>
+    <button class="icon-btn" id="gMenuBtn" aria-label="設定">⚙</button>
   </header>
 
   <div class="status" id="status" aria-live="polite"></div>
@@ -131,11 +131,33 @@
     <div class="coll-body" id="foundStrip"><span class="chip empty-chip">まだ ないよ</span></div>
   </div>
 
-  <div class="actions">
+  <div class="actions" id="actions">
     <button id="gHint"><span aria-hidden="true">💡</span> <span id="gHintLabel">ヒント</span></button>
     <button id="gUndo"><span aria-hidden="true">↶</span> <span id="gUndoLabel">もどす</span></button>
     <button id="gReset"><span aria-hidden="true">⟲</span> <span id="gResetLabel">リセット</span></button>
     <button id="gConfirm" class="primary" disabled><span aria-hidden="true">✓</span> <span id="gConfirmLabel">確定</span></button>
+  </div>
+
+  <!-- プレイ中の設定（右上の ⚙） -->
+  <div class="sheet" id="gameSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <b id="gsTitle">設定</b>
+        <button class="icon-btn" id="gsClose" aria-label="とじる">×</button>
+      </div>
+      <div class="sheet-body" id="gsBody"></div>
+    </div>
+  </div>
+
+  <!-- みつけた ことばの いみ -->
+  <div class="sheet" id="wordSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-card word-card">
+      <div class="sheet-head">
+        <b id="wsTitle">ことばの いみ</b>
+        <button class="icon-btn" id="wsClose" aria-label="とじる">×</button>
+      </div>
+      <div class="sheet-body" id="wsBody"></div>
+    </div>
   </div>
 
   <div class="result" id="resultBox" role="dialog" aria-modal="true">
@@ -226,6 +248,11 @@
         <button data-rev="1" id="reverseOn2">ON</button>
       </div>
     </div>
+    <div class="row">
+      <span id="lbl-confirm">確定ボタン（手動）</span>
+      <button class="switch" id="sw-confirm" role="switch" aria-checked="false"><i></i></button>
+    </div>
+    <em class="hint-text" id="confirmNote"></em>
   </div>
 
   <div class="card">

@@ -58,6 +58,9 @@
     sound: true,
     bgm: true,
     vibe: true,
+    /* Build 108: OFF by default — a word clears by itself as soon as it is made.
+     * ON brings the 確定 button back for players learning the game. */
+    manualConfirm: false,
   });
 
   function readJson(key, fallback) {
@@ -85,6 +88,7 @@
     if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = 'ja';
     if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = s.playLang === 'en' ? 'ja' : 'en';
     if (!['endless', 'time', 'shiritori'].includes(s.mode)) s.mode = 'endless';
+    s.manualConfirm = raw.manualConfirm === true;
     return s;
   }
 
@@ -112,7 +116,13 @@
     dragFrom: null,
     pendingConfirm: 0,
     endedShown: false,
+    sheetPausedAt: 0,
   };
+
+  /* “{c}” in a UI string. */
+  const tf = (key, vars) => String(t(key)).replace(/\{c\}/g, (vars && vars.c) || '');
+  const esc = (s2) => String(s2 == null ? '' : s2).replace(/[&<>"']/g, (ch) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
   if (!S.settings.uiLang) S.settings.uiLang = MR_I18N.normalize((navigator.language || 'ja'));
   S.settings.uiLang = MR_I18N.normalize(S.settings.uiLang);
@@ -420,6 +430,8 @@
      ============================================================ */
   function show(screen) {
     S.screen = screen;
+    closeWordSheet();
+    closeGameSheet();
     qsa('.screen').forEach((el) => {
       const on = el.id === 'screen-' + screen;
       el.classList.toggle('show', on);
@@ -656,6 +668,7 @@
       if (g.mode === 'shiritori') {
         $('gHeartLabel').textContent = effectiveSize() === 'xlarge' ? '❤' : t('game.life');
         $('gHearts').textContent = '❤️'.repeat(Math.max(0, g.lives)) + '🖤'.repeat(Math.max(0, 3 - g.lives));
+        $('gHearts').title = String(Math.max(0, g.lives)) + ' / 3';
       }
     }
     const info = $('moveInfo');
@@ -664,15 +677,20 @@
       info.classList.toggle('empty', g.moveLimit !== Infinity && g.movesLeft === 0);
     }
     $('gHintLabel').textContent = t('game.hint');
+    $('gMenuBtn').setAttribute('aria-label', t('settings.title'));
     if ($('gUndoLabel')) $('gUndoLabel').textContent = t('game.undo');
     if ($('gResetLabel')) $('gResetLabel').textContent = t('game.reset');
     if ($('gConfirmLabel')) $('gConfirmLabel').textContent = t('game.confirm');
-    $('gConfirm').disabled = !liveWords.length || S.busy;
-    $('gConfirm').classList.toggle('ready', liveWords.length > 0 && !S.busy);
+    /* 確定 is only there in manual mode (the default clears by itself). */
+    const manual = Boolean(S.settings.manualConfirm);
+    $('gConfirm').hidden = !manual;
+    $('actions').classList.toggle('auto', !manual);
+    const ready = manual && liveWords.length > 0 && connected(liveWords) && !S.busy;
+    $('gConfirm').disabled = !ready;
+    $('gConfirm').classList.toggle('ready', ready);
     $('gUndo').disabled = !(g.turnHistory && g.turnHistory.length) || S.busy;
     $('gReset').disabled = S.busy;
     $('collHeadLabel').textContent = t('game.found');
-    $('gMenuBtn').setAttribute('aria-label', t('game.menu'));
   }
 
   function setStatus(html, cls) {
@@ -713,11 +731,16 @@
     setTimeout(() => { if (token === popToken) el.innerHTML = ''; }, 780);
   }
 
+  /* Every word this game has cleared, newest first. The same word may appear as
+   * many times as it was made — the list is a log, not a set. */
   function renderFoundStrip() {
     const g = S.game;
     const body = $('foundStrip');
-    const list = g.found.slice().reverse().slice(0, 30);
-    $('foundCount').textContent = String(g.found.length);
+    const log = (g.foundLog && g.foundLog.length) ? g.foundLog : (g.found || []);
+    const list = log.slice(-40).reverse();
+    const counts = new Map();
+    for (const w of log) counts.set(w, (counts.get(w) || 0) + 1);
+    $('foundCount').textContent = String(log.length);
     if (!list.length) {
       body.innerHTML = '<span class="chip empty-chip">' + t('book.empty') + '</span>';
       return;
@@ -725,10 +748,93 @@
     body.innerHTML = list.map((w) => {
       const cls = 'chip' + (w.length >= 5 ? ' gold' : '');
       const gl = g.glossOf(w);
-      return '<span class="' + cls + '">' + dispWord(w) + (gl ? '<b>（' + gl + '）</b>' : '') +
-        '<i>' + w.length + '</i></span>';
+      const n = counts.get(w) || 1;
+      return '<button type="button" class="' + cls + '" data-word="' + esc(w) + '">' +
+        esc(dispWord(w)) + (gl ? '<b>（' + esc(gl) + '）</b>' : '') +
+        (n > 1 ? '<u>×' + n + '</u>' : '') + '<i>' + w.length + '</i></button>';
     }).join('');
   }
+
+  /* ============================================================
+     word sheet: ひらがな / 漢字 / English / ぶんるい
+     ============================================================ */
+  function wordInfo(word) {
+    const g = S.game;
+    const lang = g ? g.lang : S.settings.playLang;
+    const row = MR_ENGINE.glossRow(lang, word) || ['', '', '', 'other'];
+    const items = [];
+    if (lang === 'ja') {
+      items.push([t('word.kana'), word]);
+      if (row[2] && row[2] !== word) items.push([t('word.kanji'), row[2]]);
+      if (row[1]) items.push([t('word.english'), row[1]]);
+    } else {
+      if (row[0]) items.push([t('word.ja'), row[0]]);
+      if (row[1] && row[1] !== word) items.push([t('word.english'), row[1]]);
+    }
+    const cat = row[3] || 'other';
+    items.push([t('word.category'), t('cat.' + cat)]);
+    return { word, items };
+  }
+
+  function openWordSheet(word) {
+    if (!word) return;
+    const info = wordInfo(word);
+    $('wsTitle').textContent = t('word.title');
+    $('wsClose').setAttribute('aria-label', t('word.close'));
+    $('wsBody').innerHTML =
+      '<div class="ws-word">' + esc(dispWord(info.word)) + '</div>' +
+      '<dl class="ws-list">' + info.items.map(([k, v]) =>
+        '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>';
+    $('wordSheet').classList.add('show');
+    $('wordSheet').setAttribute('aria-hidden', 'false');
+  }
+  function closeWordSheet() {
+    $('wordSheet').classList.remove('show');
+    $('wordSheet').setAttribute('aria-hidden', 'true');
+  }
+
+  /* ============================================================
+     in-game settings sheet (text size, sound, BGM, vibration,
+     meaning, 確定 button)
+     ============================================================ */
+  function renderGameSheet() {
+    const s = S.settings;
+    $('gsTitle').textContent = t('settings.title');
+    $('gsClose').setAttribute('aria-label', t('nav.close'));
+    const seg = (group, rows) => '<div class="seg mini gs-seg" data-group="' + group + '">' + rows.map(([v, label, on]) =>
+      '<button type="button" data-v="' + v + '"' + (on ? ' class="on"' : '') + '>' + esc(label) + '</button>').join('') + '</div>';
+    const sw = (key, label, on) => '<div class="row"><span>' + esc(label) + '</span>' +
+      '<button class="switch' + (on ? ' on' : '') + '" role="switch" data-sw="' + key + '" aria-checked="' + (on ? 'true' : 'false') + '"><i></i></button></div>';
+    $('gsBody').innerHTML =
+      '<div class="row col"><span class="lbl">' + t('settings.size') + '</span>' +
+        seg('text', [['normal', t('text.normal'), s.text === 'normal'], ['large', t('text.large'), s.text === 'large'], ['xlarge', t('text.xlarge'), s.text === 'xlarge']]) + '</div>' +
+      '<div class="row col"><span class="lbl">' + t('settings.mean') + '</span>' +
+        seg('mean', [['ja', t('lang.ja'), s.mean === 'ja'], ['en', t('lang.en'), s.mean === 'en'], ['self', t('opt.meanSelf'), s.mean === 'self'], ['off', t('opt.off'), s.mean === 'off']]) + '</div>' +
+      sw('sound', t('settings.sound'), s.sound) +
+      sw('bgm', t('settings.bgm'), s.bgm) +
+      sw('vibe', t('settings.vibe'), s.vibe) +
+      sw('confirm', t('settings.confirm'), s.manualConfirm) +
+      '<em class="hint-text">' + esc(t('settings.confirmNote')) + '</em>';
+  }
+
+  function openGameSheet() {
+    const g = S.game;
+    if (!g) return;
+    if (S.running && !S.paused) { S.paused = true; S.sheetPausedAt = performance.now(); }
+    renderGameSheet();
+    $('gameSheet').classList.add('show');
+    $('gameSheet').setAttribute('aria-hidden', 'false');
+  }
+  function closeGameSheet() {
+    $('gameSheet').classList.remove('show');
+    $('gameSheet').setAttribute('aria-hidden', 'true');
+    if (S.paused && S.sheetPausedAt) {
+      S.deadline += performance.now() - S.sheetPausedAt;
+      S.paused = false;
+      S.sheetPausedAt = 0;
+    }
+  }
+  const gameSheetOpen = () => $('gameSheet').classList.contains('show');
 
   function startGame(mode) {
     let m = mode || S.settings.mode || 'endless';    if (!['endless', 'time', 'shiritori'].includes(m)) m = 'endless';
@@ -743,6 +849,9 @@
     S.remaining = m === 'shiritori' ? 90 : 60;
     S.running = m === 'time' || m === 'shiritori';
     S.paused = false;
+    S.sheetPausedAt = 0;
+    closeWordSheet();
+    closeGameSheet();
     S.deadline = m === 'time' ? performance.now() + 60000 : m === 'shiritori' ? performance.now() + 90000 : 0;
     closeResult();
     S.bestThisRound = false;
@@ -790,6 +899,8 @@
     g.ended = true;
     stopTimer();
     clearTimeout(S.pendingConfirm);
+    closeWordSheet();
+    closeGameSheet();
     const best = recordBest(g.mode, g.score);
     S.bestThisRound = best;
     $('resTitle').textContent = reason === 'turns' ? t('result.turns')
@@ -838,11 +949,30 @@
     clearTimeout(S.pendingConfirm);
     S.busy = true;
     S.sel = null; S.hover = null; S.dragFrom = null; hintPair = null;
+    const t0 = performance.now();
     const res = g.confirm();
     const finalBoard = g.board.slice();
     renderHud();
 
-    if (!res.steps.length) {
+    /* The clock is stopped while the clear plays, so the seconds a chain earns
+     * are not eaten by the animation. */
+    const settleClock = () => { if (S.running) S.deadline += performance.now() - t0; };
+
+    if (res.blocked) {
+      liveWords = [];
+      g.board = res.beforeBoard.slice();
+      paint();
+      setStatus('<span class="dim">' + tf('game.needHead', { c: dispWord(res.need || '') }) + '</span>', 'warn');
+      Audio2.play('miss');
+      Native.haptic('warning');
+      toast(t('game.needHead').replace(/\{c\}/g, res.need || ''), 'warn');
+      settleClock();
+      S.busy = false;
+      if (res.over) endGame(res.over);
+      return;
+    }
+
+    if (!res.steps.length) {;
       g.board = res.beforeBoard.slice();
       liveWords = [];
       paint();
@@ -851,6 +981,7 @@
       Audio2.play('miss');
       Native.haptic('warning');
       if (lost) toast(t('game.lifeLost'), 'warn');
+      settleClock();
       S.busy = false;
       if (res.over) endGame(res.over);
       return;
@@ -903,6 +1034,7 @@
       setTimeout(() => { popCells = new Set(); paint(); }, 420);
     }
     paint();
+    settleClock();
     if (res.recoverSeconds) applyTime(res.recoverSeconds);
     if (res.lifeLost) toast(t('game.notConnected') + ' ❤️', 'warn');
     setStatus(res.note === 'reshuffle' ? t('game.reshuffle') : turnMessage(res), res.note === 'reshuffle' ? 'warn' : 'ok');
@@ -919,6 +1051,7 @@
     if (g.board[index] !== MR_ENGINE.BOMB) return;
     S.busy = true;
     S.sel = null; S.hover = null; S.dragFrom = null; hintPair = null;
+    const t0 = performance.now();
     liveWords = [];
     Audio2.play('bomb');
     Native.haptic('heavy');
@@ -966,6 +1099,7 @@
       popCells = new Set(res.noteCells);
       setTimeout(() => { popCells = new Set(); paint(); }, 420);
     }
+    if (S.running) S.deadline += performance.now() - t0;
     if (g.mode === 'shiritori' && res.cleared) applyTime(3);
     renderFoundStrip();
     paint();
@@ -1009,23 +1143,48 @@
 
   /* Reads the board after a move: highlights every word that would go, lights
    * up 確定, and folds the turn up by itself when the moves run out. */
+  /* しりとり: the character the next word has to start with, and whether the
+   * words on the board actually continue the chain. */
+  function headNeeded() {
+    const g = S.game;
+    if (!g || g.mode !== 'shiritori' || !g.last) return null;
+    return MR_ENGINE.nextHead(g.last, g.lang);
+  }
+  function connected(live) {
+    const need = headNeeded();
+    if (!need) return Boolean(live && live.length);
+    return Boolean(live && live.some((w) => w.word[0] === need));
+  }
+
+  /* Reads the board after a move: highlights every word that would go, lights
+   * up 確定, and clears / folds the turn by itself unless the player asked for
+   * the manual 確定 button. */
   function syncWords() {
     const g = S.game;
     if (!g) return;
     liveWords = g.words();
     paint();
-    if (liveWords.length) {
+    const need = headNeeded();
+    const ok = connected(liveWords);
+    if (liveWords.length && ok) {
       setStatus(liveWords.map((w) => '<span class="w">' + dispWord(w.word) + '</span>').join('') +
         '<span class="dim">' + (liveWords.length > 1 ? liveWords.length + ' ' + t('popup.multi')
           : liveWords[0].len + ' ' + (S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji'))) + '</span>' +
-        '<span class="dim"> ／ ' + t('game.tapConfirm') + '</span>', 'ok');
+        '<span class="dim"> ／ ' + (S.settings.manualConfirm ? t('game.tapConfirm') : t('game.autoMode')) + '</span>', 'ok');
       Audio2.play('tap');
+    } else if (liveWords.length && need) {
+      setStatus('<span class="dim">' + tf('game.needHead', { c: dispWord(need) }) + '</span>', 'warn');
     } else {
       setStatus('<span class="dim">' + (g.movesLeft === 0 ? t('game.noMoves') : t('game.dragMore')) + '</span>',
         g.movesLeft === 0 ? 'warn' : '');
     }
-    if (liveWords.length && g.movesLeft === 0) {
-      clearTimeout(S.pendingConfirm);
+    clearTimeout(S.pendingConfirm);
+    if (!S.settings.manualConfirm) {
+      /* auto: a finished word goes at once; with no moves left the turn is
+       * judged anyway (a miss costs the turn / a heart, never a stuck board). */
+      if (liveWords.length && ok) S.pendingConfirm = setTimeout(() => confirmTurn(), 430);
+      else if (g.movesLeft === 0) S.pendingConfirm = setTimeout(() => confirmTurn(), liveWords.length ? 1200 : 750);
+    } else if (liveWords.length && g.movesLeft === 0) {
       S.pendingConfirm = setTimeout(() => confirmTurn(), 750);
     }
   }
@@ -1055,6 +1214,7 @@
       if (!g || S.busy || g.ended || S.endedShown) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.preventDefault();
+      clearTimeout(S.pendingConfirm);
       Audio2.unlock();
       hintPair = null;
       const { i } = tileCellAt(e.clientX, e.clientY);
@@ -1189,6 +1349,10 @@
     $('lblPlayLang2').textContent = t('settings.playLang');
     $('lblMean2').textContent = t('settings.mean');
     $('lblReverse2').textContent = t('settings.reverse');
+    $('lbl-confirm').textContent = t('settings.confirm');
+    $('confirmNote').textContent = t('settings.confirmNote');
+    $('sw-confirm').classList.toggle('on', Boolean(S.settings.manualConfirm));
+    $('sw-confirm').setAttribute('aria-checked', S.settings.manualConfirm ? 'true' : 'false');
     $('lblPro').textContent = t('settings.pro');
     $('lblProState').textContent = isPro() ? t('settings.proOwned') : t('common.free');
     $('lblRules').textContent = t('settings.rules');
@@ -1196,9 +1360,9 @@
     $('lblReset').textContent = t('settings.reset');
     $('lblVersion').textContent = t('settings.version');
     $('versionValue').textContent = VERSION;
-    $('szNormal').textContent = t('size.normal');
-    $('szLarge').textContent = t('size.large');
-    $('szXlarge').textContent = t('size.xlarge');
+    $('szNormal').textContent = t('text.normal');
+    $('szLarge').textContent = t('text.large');
+    $('szXlarge').textContent = t('text.xlarge');
     qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.text));
     buildLangGrid($('playLangGrid2'), 'settings');
     buildSizeRow($('sizeRow2'));
@@ -1227,7 +1391,7 @@
      ============================================================ */
   function renderRules() {
     $('rulesTitle').textContent = t('rules.title');
-    const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.shiritoriTime', 'rules.bomb'];
+    const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.shiritoriTime', 'rules.bomb', 'rules.confirm'];
     $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>').join('');
     $('tipsTitle').textContent = t('rules.tipTitle');
     const tipHtml = (key) => t(key).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -1269,6 +1433,7 @@
     renderSettings();
     renderRules();
     if (S.game) { renderHud(); renderFoundStrip(); }
+    if (gameSheetOpen()) renderGameSheet();
     if ($('screen-book').classList.contains('show')) renderBook();
   }
 
@@ -1363,9 +1528,47 @@
       if (S.game && S.game.score > 0) endGame();
       else { stopTimer(); show('home'); renderHome(); }
     });
+    /* 右上は設定: プレイ中に文字サイズ・音・BGM・バイブ・訳語・確定ボタンを
+     * その場で変えられる（タイマーは設定を開いている間止まる）。 */
     $('gMenuBtn').addEventListener('click', () => {
       if (S.busy) return;
-      if (S.game && S.game.score > 0) endGame(); else { stopTimer(); show('home'); renderHome(); }
+      Audio2.play('tap');
+      openGameSheet();
+    });
+    $('gsClose').addEventListener('click', () => closeGameSheet());
+    $('gameSheet').addEventListener('click', (e) => {
+      if (e.target === $('gameSheet')) closeGameSheet();
+      const sw = e.target.closest('[data-sw]');
+      if (sw) {
+        const key = sw.dataset.sw;
+        if (key === 'confirm') S.settings.manualConfirm = !S.settings.manualConfirm;
+        else S.settings[key] = !S.settings[key];
+        saveSettings();
+        renderGameSheet();
+        if (S.game && !S.settings.manualConfirm && liveWords.length) syncWords(); else renderHud();
+        if (key === 'bgm') Audio2.sync();
+        if (key === 'vibe' && S.settings.vibe) Native.haptic('light');
+        if (key === 'sound' && S.settings.sound) Audio2.play('tap');
+        if ($('screen-settings').classList.contains('show')) renderSettings();
+        return;
+      }
+      const b = e.target.closest('.gs-seg button');
+      if (!b) return;
+      const group = b.closest('.gs-seg').dataset.group;
+      if (group === 'text' && TEXT_STEPS.includes(b.dataset.v)) { S.settings.text = b.dataset.v; saveSettings(); applySize(); }
+      if (group === 'mean' && ['ja', 'en', 'self', 'off'].includes(b.dataset.v)) { S.settings.mean = b.dataset.v; saveSettings(); renderFoundStrip(); }
+      renderGameSheet();
+      if ($('screen-settings').classList.contains('show')) renderSettings();
+    });
+    $('foundStrip').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-word]');
+      if (!chip) return;
+      Audio2.play('tap');
+      openWordSheet(chip.dataset.word);
+    });
+    $('wsClose').addEventListener('click', () => closeWordSheet());
+    $('wordSheet').addEventListener('click', (e) => {
+      if (e.target === $('wordSheet')) closeWordSheet();
     });
     $('gConfirm').addEventListener('click', () => confirmTurn());
     $('gUndo').addEventListener('click', () => {
@@ -1433,11 +1636,19 @@
         S.settings[key] = !S.settings[key];
         saveSettings();
         renderSettings();
+        if (S.game) renderHud();
         if (key === 'sound' && S.settings.sound) Audio2.play('tap');
         if (key === 'bgm') Audio2.sync();
         if (key === 'vibe' && S.settings.vibe) Native.haptic('light');
       });
     }
+    $('sw-confirm').addEventListener('click', () => {
+      S.settings.manualConfirm = !S.settings.manualConfirm;
+      saveSettings();
+      renderSettings();
+      if (S.game) { if (!S.settings.manualConfirm && liveWords.length) syncWords(); else renderHud(); }
+      Native.haptic('light');
+    });
 
     $('szSeg').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-size]');
@@ -1562,6 +1773,24 @@
     confirm: async () => { await confirmTurn(); return S.game ? S.game.snapshot() : null; },
     rules: () => (S.game ? { turns: S.game.turns, lives: S.game.lives, movesLeft: S.game.movesLeft, mode: S.game.mode } : null),
     setLast: (w) => { if (S.game) { S.game.last = w; return true; } return false; },
+    setManual: (v) => {
+      S.settings.manualConfirm = Boolean(v);
+      saveSettings();
+      if (S.game) { if (!S.settings.manualConfirm && liveWords.length) syncWords(); else renderHud(); }
+      return S.settings.manualConfirm;
+    },
+    manual: () => Boolean(S.settings.manualConfirm),
+    needHead: () => headNeeded(),
+    confirmVisible: () => !$('gConfirm').hidden,
+    foundLog: () => (S.game ? (S.game.foundLog || []).slice() : []),
+    foundShown: () => document.querySelectorAll('#foundStrip .chip[data-word]').length,
+    wordInfo: (w) => wordInfo(w),
+    openWord: (w) => { openWordSheet(w); return true; },
+    wordSheetOpen: () => $('wordSheet').classList.contains('show'),
+    openGameSettings: () => { openGameSheet(); return true; },
+    gameSheetOpen: () => gameSheetOpen(),
+    closeSheet: () => { closeGameSheet(); closeWordSheet(); },
+    cancelAuto: () => { clearTimeout(S.pendingConfirm); return true; },
     swap: (a, b) => {
       const g = S.game;
       const tmp = g.board[a]; g.board[a] = g.board[b]; g.board[b] = tmp;

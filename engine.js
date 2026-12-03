@@ -120,6 +120,16 @@ const MR_ENGINE = (() => {
 
   const wordScore = (len) => (len <= 3 ? 100 : len === 4 ? 300 : len === 5 ? 700 : len === 6 ? 1500 : len === 7 ? 2500 : 4000);
 
+  /* Seconds a 60秒 clear gives back: three chained words — or three words in one
+   * clear, which is what the player sees as a 3連鎖 — is always +3, and a 4+
+   * letter word +2. */
+  function timeRecovery(chains, maxLen, words) {
+    if (!words) return 0;
+    if (chains >= 3 || words >= 3) return 3;
+    if (maxLen >= 4) return 2;
+    return 0;
+  }
+
   /* ---------- geometry ---------- */
 
   function neighbours(i, size) {
@@ -355,7 +365,7 @@ const MR_ENGINE = (() => {
       const base = words.reduce((s, m) => s + wordScore(m.len), 0);
       const wm = 1 + 0.5 * (n - 1);
       const cm = chain === 1 ? 1 : Math.min(8, Math.pow(2, chain - 1));
-      let sm = 1, shiWord = null;
+      let sm = 1, shiWord = null, shiChain = null;
       if (st.mode === 'shiritori' && st.last) {
         const need = nextHead(st.last, st.lang);
         const hit = need ? words.find((m) => m.word[0] === need) : null;
@@ -363,6 +373,7 @@ const MR_ENGINE = (() => {
           st.shiStreak = (st.shiStreak || 0) + 1;
           sm = Math.min(3, 1.5 + 0.5 * (st.shiStreak - 1));
           shiWord = hit.word;
+          shiChain = need;
         }
       }
       const pts = Math.round(base * wm * cm * sm);
@@ -370,14 +381,19 @@ const MR_ENGINE = (() => {
 
       let bonus = 0, rescued = false, bombWanted = false;
       if (st.mode === 'shiritori') {
-        const lw = words[words.length - 1].word;
-        const rawTail = chars(lw).pop();
-        const head = nextHead(lw, st.lang);
-        if (rawTail === 'ん' || !head) {
-          if (rawTail === 'ん') { bonus = 300; st.score += bonus; bombWanted = true; }
-          st.last = null; st.shiStreak = 0; rescued = true;
-        } else {
-          st.last = lw;
+        /* The chain continues from the word that answered つぎ「〇」, even when a
+         * longer word cleared on the same step. A word that does not answer the
+         * head never becomes the next head. */
+        const lw = shiWord || (!st.last ? words[words.length - 1].word : null);
+        if (lw) {
+          const rawTail = chars(lw).pop();
+          const head = nextHead(lw, st.lang);
+          if (rawTail === 'ん' || !head) {
+            if (rawTail === 'ん') { bonus = 300; st.score += bonus; bombWanted = true; }
+            st.last = null; st.shiStreak = 0; rescued = true;
+          } else {
+            st.last = lw;
+          }
         }
       }
       /* a bomb for a long word or a rare letter, in any mode */
@@ -397,7 +413,7 @@ const MR_ENGINE = (() => {
       boostRefill(afterFall, filled, st.lang, chain, N);
 
       steps.push({
-        chain, base, wm, cm, sm, pts, bonus, shiWord, rescued, bombWanted,
+        chain, base, wm, cm, sm, pts, bonus, shiWord, shiChain, rescued, bombWanted,
         words: words.map((m) => ({ word: m.word, cells: m.cells.slice(), dir: m.dir, len: m.len, rev: !!m.rev })),
         beforeClear: board.slice(), afterClear, afterFall, cols, touched,
         lastAfter: st.last, shiAfter: st.shiStreak,
@@ -437,6 +453,7 @@ const MR_ENGINE = (() => {
       bestChain: 0,
       found: [],
       foundSet: new Set(),
+      foundLog: [],
       foundTotal: 0,
       last: null,
       shiStreak: 0,
@@ -458,6 +475,9 @@ const MR_ENGINE = (() => {
     g.words = () => findWordsIn(g.board, g.lang, g.reverse, g.size);
     g.hint = () => oneSwap(g.board, g.lang, g.reverse, g.size);
     g.bombCells = () => g.board.map((c, i) => (c === BOMB ? i : -1)).filter((i) => i >= 0);
+
+    /* しりとり: the character the next word has to start with (null in other modes). */
+    g.headNeeded = () => (g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null);
 
     g.glossOf = (word) => {
       if (g.mean === 'off') return '';
@@ -546,6 +566,7 @@ const MR_ENGINE = (() => {
         g.bestChain = Math.max(g.bestChain, step.chain);
         for (const m of step.words) {
           if (!g.foundSet.has(m.word)) { g.foundSet.add(m.word); g.found.push(m.word); }
+          g.foundLog.push(m.word);
           g.foundTotal++;
         }
       }
@@ -569,7 +590,7 @@ const MR_ENGINE = (() => {
       g.board = freshBoard(g.lang, g.reverse, g.size);
       g.supply = makeSupply(g.size);
       g.score = 0; g.bestChain = 0;
-      g.found = []; g.foundSet = new Set(); g.foundTotal = 0;
+      g.found = []; g.foundSet = new Set(); g.foundLog = []; g.foundTotal = 0;
       g.last = null; g.shiStreak = 0; g.ended = false;
       g.bombsMade = 0; g.bombsBlown = 0;
       g.turns = rules.turns; g.lives = rules.lives;
@@ -639,6 +660,19 @@ const MR_ENGINE = (() => {
       const beforeLast = g.last;
       const res = g.resolve(null);
       const steps = res.steps;
+      /* しりとり: a word that does not start with つぎ「〇」 is not cleared. The turn
+       * is judged as a miss (one heart) and the board goes back to its start. */
+      if (res.note === 'head') {
+        g.lives -= 1;
+        g.board = g.turnStart.slice();
+        g.beginTurn();
+        const over = g.lives <= 0 ? 'lives' : null;
+        if (over) { g.lives = 0; g.ended = true; }
+        return Object.assign({}, res, {
+          blocked: true, need: res.need, maxLen: 0, chains: 0, recoverTurns: 0, recoverSeconds: 0,
+          lifeLost: true, why: 'head', over, turns: g.turns, lives: g.lives, movesLeft: g.movesLeft,
+        });
+      }
       const flat = steps.reduce((a, s) => a.concat(s.words), []);
       const maxLen = flat.reduce((m, w) => Math.max(m, w.len), 0);
       const chains = steps.length;
@@ -652,10 +686,7 @@ const MR_ENGINE = (() => {
         g.turns = Math.min(g.maxTurns, g.turns + recoverTurns);
         if (g.turns <= 0) { g.turns = 0; why = 'turns'; }
       } else if (g.mode === 'time') {
-        if (steps.length) {
-          if (maxLen >= 4) recoverSeconds = 2;
-          if (chains >= 3) recoverSeconds = 3;
-        }
+        recoverSeconds = timeRecovery(chains, maxLen, flat.length);
       } else if (g.mode === 'shiritori') {
         const need = beforeLast ? nextHead(beforeLast, g.lang) : null;
         const connected = !need || steps.some((s) => s.shiWord);
@@ -682,6 +713,20 @@ const MR_ENGINE = (() => {
         g.board[pair[0]] = g.board[pair[1]];
         g.board[pair[1]] = t;
       }
+      /* しりとり: when words are on the board but none starts with つぎ「〇」, the
+       * board is not judged at all: nothing clears and no score is kept. */
+      const need = g.headNeeded();
+      if (need) {
+        const onBoard = findWordsIn(g.board, g.lang, g.reverse, g.size);
+        if (onBoard.length && !onBoard.some((m) => m.word[0] === need)) {
+          if (pair) {
+            const t2 = g.board[pair[0]];
+            g.board[pair[0]] = g.board[pair[1]];
+            g.board[pair[1]] = t2;
+          }
+          return { steps: [], gained: 0, note: 'head', need, bombs: [], beforeBoard };
+        }
+      }
       const before = { score: g.score };
       const st = { lang: g.lang, mode: g.mode, reverse: g.reverse, last: g.last, shiStreak: g.shiStreak, score: g.score };
       const res = chainCore(g.board, g.supply, st, 20, g.size);
@@ -693,6 +738,7 @@ const MR_ENGINE = (() => {
         g.bestChain = Math.max(g.bestChain, step.chain);
         for (const m of step.words) {
           if (!g.foundSet.has(m.word)) { g.foundSet.add(m.word); g.found.push(m.word); }
+          g.foundLog.push(m.word);
           g.foundTotal++;
         }
       }
@@ -726,7 +772,7 @@ const MR_ENGINE = (() => {
     g.snapshot = () => ({
       lang: g.lang, mode: g.mode, size: g.size, reverse: g.reverse, mean: g.mean,
       board: g.board.slice(), score: g.score, bestChain: g.bestChain,
-      found: g.found.slice(), foundTotal: g.foundTotal,
+      found: g.found.slice(), foundLog: g.foundLog.slice(), foundTotal: g.foundTotal,
       last: g.last, shiStreak: g.shiStreak, ended: g.ended,
       bombsMade: g.bombsMade, bombsBlown: g.bombsBlown,
       turns: g.turns, maxTurns: g.maxTurns, lives: g.lives,
@@ -742,7 +788,7 @@ const MR_ENGINE = (() => {
     SIZES, DEFAULT_SIZE, BOMB, LANGS, RARE,
     DICTS, GLOSSES,
     create, findWordsIn, freshBoard, oneSwap, plant, chainCore, nextHead,
-    wordScore, randomChar, gravityOn, neighbours, windowsFor, chars,
+    wordScore, randomChar, gravityOn, neighbours, windowsFor, chars, timeRecovery,
     dictSize: (lang) => DICTS[lang].list.length,
     allWords: (lang) => DICTS[lang].list.slice(),
     glossRow: (lang, word) => GLOSSES[lang][word] || null,
