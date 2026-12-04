@@ -51,13 +51,14 @@ bastard crap shit piss fuck fucked fucking damn hell devil satan demon nazi
 beer wines wine whisky whiskey vodka rum gin ale brandy cigar cigarette tobacco
 drug drugs dope cocaine heroin opium morphine narcotic hashish cannabis
 casino gamble gambling bet bets betting
+maim maimed maiming maims
 '''.split())
 
 SAFETY_TEXT = re.compile(
     r'俗|卑|差別|蔑称|殺|死|血|銃|砲|爆弾|テロ|戦争|戦闘|拷問|虐待|自殺|'
     r'性器|性交|性的|陰部|陰茎|阴茎|膣|肛門|排泄|糞|尿|裸|ヌード|ポルノ|わいせつ|猥褻|'
     r'売春|買春|強姦|レイプ|痴漢|近親|妊娠|避妊|自慰|勃起|精液|射精|セックス|'
-    r'処女|童貞|ジゴロ|男めかけ|不倫|情事|なぐ|殴|'
+    r'処女|童貞|ジゴロ|男めかけ|不倫|情事|なぐ|殴|不具|'
     r'麻薬|薬物|大麻|コカイン|ヘロイン|覚醒剤|'
     r'酒|アルコール|ビール|ワイン|ウイスキー|ウォッカ|タバコ|煙草|喫煙|'
     r'ギャンブル|賭|カジノ|パチンコ|'

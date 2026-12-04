@@ -34,7 +34,7 @@ const CATS = ['animal', 'food', 'plant', 'nature', 'person', 'action', 'feeling'
 /* Age 4+ safety: nothing about blood, death, weapons, war or sex. */
 const SAFETY = {
   ja: { exact: ['ころす', 'しぬ', 'しぼう', 'せんそう', 'じゅう', 'かたな', 'ち', 'きず', 'さつじん', 'たたかい', 'けん'], stem: ['ころ', 'さつ', 'しに'] },
-  en: { exact: ['gun', 'kill', 'murder', 'blood', 'sex', 'damn', 'dead', 'die', 'death', 'war', 'shoot', 'sword', 'knife'], stem: ['kill', 'murder'] },
+  en: { exact: ['gun', 'kill', 'murder', 'blood', 'sex', 'damn', 'dead', 'die', 'death', 'war', 'shoot', 'sword', 'knife', 'maim'], stem: ['kill', 'murder'] },
   ko: { exact: ['죽음', '전쟁', '칼', '성교'], stem: ['죽이', '살인'] },
   es: { exact: ['sangre', 'matar', 'muerte', 'morir', 'arma', 'guerra', 'sexo', 'cuchillo', 'pistola'], stem: ['matar', 'muerte'] },
   fr: { exact: ['sang', 'tuer', 'mort', 'mourir', 'arme', 'guerre', 'sexe', 'couteau', 'pistolet'], stem: ['tuer', 'mourir'] },

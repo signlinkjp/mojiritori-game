@@ -10915,7 +10915,6 @@ excavate|掘る|find by digging in the ground|action
 fob|時計入れポケット|a vest pocket to hold a pocket watch|other
 bridle|馬勒|headgear for a horse; includes a headstall and bit and reins to give…|other
 zippy|元気な|quick and energetic|other
-maim|不具にする|injure or wound seriously and leave permanent disfiguration or…|other
 loveliness|愛らしさ|the quality of being good looking and attractive|other
 interlude|間奏曲|a brief show (music or dance etc) inserted between the sections of a…|action
 villainous|悪人の|extremely wicked|other
