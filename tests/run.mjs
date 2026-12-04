@@ -801,6 +801,7 @@ if (!pw) {
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--font-render-hinting=none', '--mute-audio'],
     env: { ...process.env, LD_LIBRARY_PATH: fs.existsSync(libs) ? libs + ':' + (process.env.LD_LIBRARY_PATH || '') : (process.env.LD_LIBRARY_PATH || '') },
   });
+  let browser2 = null;   // the layout section's second browser, closed below
   try {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
@@ -1642,7 +1643,7 @@ if (!pw) {
      * playing page crashed Chromium (the app itself is fine — CI has more
      * room); a fresh browser keeps the layout checks independent. */
     await browser.close();
-    const browser2 = await chromium.launch({
+    browser2 = await chromium.launch({
       args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--font-render-hinting=none', '--mute-audio'],
       env: { ...process.env, LD_LIBRARY_PATH: fs.existsSync(libs) ? libs + ':' + (process.env.LD_LIBRARY_PATH || '') : (process.env.LD_LIBRARY_PATH || '') },
     });
@@ -1727,7 +1728,10 @@ if (!pw) {
     ok('最後までエラーなし', errors.length === 0, errors.slice(0, 3).join(' | '));
   } finally {
     try { await browser.close(); } catch (e) { /* already closed for the layout section */ }
-    try { if (typeof browser2 !== 'undefined') await browser2.close(); } catch (e) { /* noop */ }
+    try { if (browser2) await browser2.close(); } catch (e) { /* noop */ }
+    /* Keep-alive sockets held the static server open, so the step never ended
+     * on CI: drop the connections and then the server. */
+    try { server.closeAllConnections?.(); } catch (e) { /* noop */ }
     server.close();
   }
 }
@@ -1744,3 +1748,7 @@ if (failed.length) {
   process.exit(1);
 }
 console.log('All good.');
+/* `npm test` must return on its own for CI: exit once stdout is flushed, in
+ * case a browser helper process is still shutting down. */
+process.exitCode = 0;
+process.stdout.write('', () => process.exit(0));
