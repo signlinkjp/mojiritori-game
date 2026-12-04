@@ -2531,6 +2531,111 @@ const MR_I18N = (() => {
   };
   for (const code of Object.keys(BUILD112)) Object.assign(TABLE[code], BUILD112[code]);
 
+  /* Build 113: しりとりモードを外し、エンドレスと 60秒 の2モードに整理。
+   * ルールは「エンドレス（のこり手6手）」「60秒（4もじ以上＋2秒）」「ヒント・
+   * もどす・リセット」「シャッフル」の順に読めるようにし、しりとり専用の
+   * ルール（❤️・つなぎ文字・90秒）と💣の「ん」の記述を12言語から外す。 */
+  const BUILD113 = {
+    ja: {
+      'rules.r1': '① 文字を指でドラッグして、好きなマスへ動かせます。エンドレスは のこり手6手まで（60秒モードは時間内むげん）。2つのマスをタップしても入れかえできます。',
+      'rules.r6': '⑥ 💡ヒントは1回で のこり手を1手つかいます（60秒モードは無料）。のこり手が1手のときは つかえません。「もどす」「リセット」で じっくり考えられます。',
+      'rules.r7': '⑦ ことばが作れない盤面は 自動でシャッフルします。',
+      'rules.bomb': '💣ボム: 5もじ以上のことば、または Q X Z J K などのレアな文字を含むことばを作ると、盤面にボムが1つ出ます。ボムをタップ（またはスワップ）すると まわりの3×3マスが爆発して消え、上から文字が落ちて連鎖します。',
+      'rules.tip2': '**コツ2（60秒）**: 4もじ以上のことばで＋2秒、3連鎖で＋3秒。長いことばと連鎖をつなげて、時間をのばしながら高得点をねらおう。',
+    },
+    en: {
+      'rules.r1': '① Drag a letter tile to any square — up to 6 moves a hand in Endless (unlimited in the 60-second mode). Tapping two tiles also swaps them.',
+      'rules.r6': '⑥ Each 💡Hint spends 1 move (free in the 60-second mode). Hint is unavailable with 1 move left. Undo and Reset let you think it through.',
+      'rules.r7': '⑦ A board with no word left is shuffled for you.',
+      'rules.bomb': '💣 Bombs: a word of 5+ letters, or one with a rare letter (Q X Z J K), leaves a bomb on the board. Tap a bomb (or swap onto it) and the 3×3 around it blows up, new letters fall in and the board chains.',
+      'rules.tip2': '**Tip 2 (60 seconds)**: a 4+ letter word gives +2s and a 3 chain +3s. Keep long words and chains going to stretch the clock and the score.',
+    },
+    'zh-Hans': {
+      'rules.r1': '① 用手指把字块拖到任意格子。无尽模式每手最多6手（60秒模式不限次数）。点两个格子也能交换。',
+      'rules.r6': '⑥ 每次💡提示消耗1手（60秒模式免费）。只剩1手时无法使用提示。可以用“撤销”“重置”慢慢思考。',
+      'rules.r7': '⑦ 无法组词的盘面会自动重排。',
+      'rules.bomb': '💣 炸弹：5字以上的词，或含 Q X Z J K 等稀有字母的词，会在棋盘上留下一个炸弹。点击炸弹（或与其交换）会炸掉周围3×3格，新字母落下并连击。',
+      'rules.tip2': '**技巧2（60秒）**: 4字以上的词＋2秒，3连击＋3秒。用长词和连击延长时间，冲击高分。',
+    },
+    'zh-Hant': {
+      'rules.r1': '① 用手指把字塊拖到任意格子。無盡模式每手最多6手（60秒模式不限次數）。點兩個格子也能交換。',
+      'rules.r6': '⑥ 每次💡提示消耗1手（60秒模式免費）。只剩1手時無法使用提示。可以用「復原」「重設」慢慢思考。',
+      'rules.r7': '⑦ 無法組詞的盤面會自動重排。',
+      'rules.bomb': '💣 炸彈：5字以上的詞，或含 Q X Z J K 等稀有字母的詞，會在盤面留下一個炸彈。點擊炸彈（或與之交換）會炸掉周圍3×3格，新字母落下並連擊。',
+      'rules.tip2': '**技巧2（60秒）**: 4字以上的詞＋2秒，3連擊＋3秒。用長詞和連擊延長時間，衝擊高分。',
+    },
+    ko: {
+      'rules.r1': '① 글자를 손가락으로 끌어 원하는 칸으로 옮깁니다. 엔들리스는 남은 수 6까지(60초 모드는 시간 안에 무제한). 두 칸을 탭해서 바꿀 수도 있어요.',
+      'rules.r6': '⑥ 💡힌트는 한 번에 남은 수 1을 씁니다(60초 모드는 무료). 남은 수가 1이면 쓸 수 없습니다. 「되돌리기」「리셋」으로 천천히 생각하세요.',
+      'rules.r7': '⑦ 단어를 만들 수 없는 판은 자동으로 섞습니다.',
+      'rules.bomb': '💣 폭탄: 5글자 이상 단어, 또는 Q X Z J K 같은 희귀 글자가 들어간 단어를 만들면 판에 폭탄이 하나 생깁니다. 폭탄을 탭(또는 스왑)하면 주변 3×3이 폭발해 사라지고 새 글자가 떨어져 연쇄합니다.',
+      'rules.tip2': '**요령 2 (60초)**: 4글자 이상 단어는 +2초, 3연쇄는 +3초. 긴 단어와 연쇄로 시간을 늘리며 고득점을 노리세요.',
+    },
+    es: {
+      'rules.r1': '① Arrastra una ficha a cualquier casilla: hasta 6 jugadas por mano en Endless (ilimitadas en el modo de 60 segundos). Tocar dos casillas también las cambia.',
+      'rules.r6': '⑥ Cada 💡pista gasta 1 jugada (gratis en el modo de 60 segundos). Con 1 jugada restante no se puede usar. Deshacer y Reiniciar te dejan pensar con calma.',
+      'rules.r7': '⑦ Un tablero sin palabras se baraja solo.',
+      'rules.bomb': '💣 Bombas: una palabra de 5+ letras o con una letra rara (Q X Z J K) deja una bomba en el tablero. Toca la bomba (o cambia con ella) y el 3×3 de alrededor estalla; caen letras nuevas y se encadena.',
+      'rules.tip2': '**Consejo 2 (60 segundos)**: una palabra de 4+ letras da +2 s y una cadena de 3, +3 s. Encadena palabras largas para estirar el tiempo y la puntuación.',
+    },
+    fr: {
+      'rules.r1': '① Faites glisser une lettre vers n’importe quelle case : jusqu’à 6 coups par main en Endless (illimités en mode 60 secondes). Toucher deux cases les échange aussi.',
+      'rules.r6': '⑥ Chaque 💡indice coûte 1 coup (gratuit en mode 60 secondes). Impossible avec 1 coup restant. Annuler et Réinitialiser laissent le temps de réfléchir.',
+      'rules.r7': '⑦ Un plateau sans mot possible est mélangé automatiquement.',
+      'rules.bomb': '💣 Bombes : un mot de 5+ lettres ou avec une lettre rare (Q X Z J K) laisse une bombe sur le plateau. Touchez la bombe (ou échangez avec elle) : le 3×3 autour explose, de nouvelles lettres tombent et le plateau s’enchaîne.',
+      'rules.tip2': '**Astuce 2 (60 secondes)**: un mot de 4+ lettres donne +2 s et une chaîne de 3, +3 s. Enchaînez les mots longs pour allonger le temps et le score.',
+    },
+    de: {
+      'rules.r1': '① Ziehe eine Buchstabenkachel auf ein beliebiges Feld: bis zu 6 Züge pro Hand in Endless (im 60-Sekunden-Modus unbegrenzt). Zwei Felder antippen tauscht sie auch.',
+      'rules.r6': '⑥ Jeder 💡Tipp kostet 1 Zug (im 60-Sekunden-Modus gratis). Bei 1 Zug übrig nicht verfügbar. Rückgängig und Zurücksetzen lassen dich in Ruhe denken.',
+      'rules.r7': '⑦ Ein Feld ohne mögliches Wort wird automatisch gemischt.',
+      'rules.bomb': '💣 Bomben: Ein Wort mit 5+ Buchstaben oder mit einem seltenen Buchstaben (Q X Z J K) hinterlässt eine Bombe auf dem Feld. Tippe die Bombe an (oder tausche mit ihr): Das 3×3 drumherum explodiert, neue Buchstaben fallen nach und das Feld verkettet sich.',
+      'rules.tip2': '**Tipp 2 (60 Sekunden)**: Ein Wort mit 4+ Buchstaben gibt +2 s, eine 3er-Kette +3 s. Mit langen Wörtern und Ketten verlängerst du Zeit und Punktestand.',
+    },
+    pt: {
+      'rules.r1': '① Arraste uma letra para qualquer casa: até 6 jogadas por mão no Endless (ilimitadas no modo de 60 segundos). Tocar em duas casas também as troca.',
+      'rules.r6': '⑥ Cada 💡dica gasta 1 jogada (grátis no modo de 60 segundos). Com 1 jogada restante não dá para usar. Desfazer e Reiniciar ajudam a pensar.',
+      'rules.r7': '⑦ Um tabuleiro sem palavra é embaralhado sozinho.',
+      'rules.bomb': '💣 Bombas: uma palavra de 5+ letras ou com uma letra rara (Q X Z J K) deixa uma bomba no tabuleiro. Toque na bomba (ou troque com ela): o 3×3 ao redor explode, letras novas caem e o tabuleiro encadeia.',
+      'rules.tip2': '**Dica 2 (60 segundos)**: uma palavra de 4+ letras dá +2 s e uma cadeia de 3, +3 s. Encadeie palavras longas para esticar o tempo e a pontuação.',
+    },
+    ru: {
+      'rules.r1': '① Перетащите букву на любую клетку: до 6 ходов на руку в «Эндлесс» (в режиме 60 секунд — без ограничений). Нажатие на две клетки тоже меняет их местами.',
+      'rules.r6': '⑥ Каждая 💡подсказка стоит 1 ход (в режиме 60 секунд — бесплатно). При 1 ходе подсказка недоступна. «Отменить» и «Сброс» дают время подумать.',
+      'rules.r7': '⑦ Доска, где не осталось слов, перемешивается сама.',
+      'rules.bomb': '💣 Бомбы: слово из 5+ букв или с редкой буквой (Q X Z J K) оставляет на поле бомбу. Нажмите на бомбу (или поменяйте с ней) — вокруг взорвётся 3×3, упадут новые буквы и пойдёт цепочка.',
+      'rules.tip2': '**Совет 2 (60 секунд)**: слово из 4+ букв даёт +2 с, цепочка из 3 — +3 с. Длинные слова и цепочки продлевают время и счёт.',
+    },
+    th: {
+      'rules.r1': '① ลากตัวอักษรไปยังช่องไหนก็ได้ สูงสุด 6 ตาต่อมือในโหมดไม่สิ้นสุด (โหมด 60 วินาทีไม่จำกัด) แตะสองช่องก็สลับได้',
+      'rules.r6': '⑥ 💡คำใบ้แต่ละครั้งใช้ 1 ตา (โหมด 60 วินาทีใช้ฟรี) เหลือ 1 ตาใช้ไม่ได้ ใช้ «ย้อนกลับ» และ «รีเซ็ต» เพื่อคิดให้ดี',
+      'rules.r7': '⑦ กระดานที่ไม่มีคำจะถูกสลับให้อัตโนมัติ',
+      'rules.bomb': '💣 ระเบิด: คำ 5 ตัวขึ้นไป หรือคำที่มีตัวอักษรหายาก (Q X Z J K) จะทิ้งระเบิดไว้บนกระดานหนึ่งลูก แตะระเบิด (หรือสลับกับมัน) แล้ว 3×3 รอบ ๆ จะระเบิด มีตัวอักษรใหม่ตกลงมาและต่อเนื่องกัน',
+      'rules.tip2': '**เทคนิค 2 (60 วินาที)**: คำ 4 ตัวขึ้นไป +2 วินาที ต่อเนื่อง 3 ครั้ง +3 วินาที ต่อคำยาวและต่อเนื่องเพื่อยืดเวลาและทำคะแนน',
+    },
+    vi: {
+      'rules.r1': '① Kéo một chữ cái đến ô bất kỳ: tối đa 6 lượt mỗi tay ở Endless (không giới hạn ở chế độ 60 giây). Chạm hai ô cũng đổi chỗ.',
+      'rules.r6': '⑥ Mỗi 💡gợi ý tốn 1 lượt (miễn phí ở chế độ 60 giây). Còn 1 lượt thì không dùng được. «Hoàn tác» và «Đặt lại» để suy nghĩ thoải mái.',
+      'rules.r7': '⑦ Bàn không còn từ sẽ được xáo tự động.',
+      'rules.bomb': '💣 Bom: Từ 5 chữ cái trở lên, hoặc có chữ hiếm (Q X Z J K), để lại một quả bom trên bàn. Chạm vào bom (hoặc đổi với nó) thì vùng 3×3 quanh đó nổ, chữ mới rơi xuống và bàn sẽ nối tiếp.',
+      'rules.tip2': '**Mẹo 2 (60 giây)**: từ 4 chữ cái trở lên +2 giây, chuỗi 3 +3 giây. Nối từ dài và chuỗi để kéo dài thời gian và điểm số.',
+    },
+  };
+  for (const code of Object.keys(BUILD113)) Object.assign(TABLE[code], BUILD113[code]);
+
+  /* しりとりモードと一緒に画面から消えたキー。残しておくと「12言語が全キーを
+   * 持つ」検査の対象になり、使われない文言が保存され続けるため、全部の言語から
+   * 取り除く。 */
+  const REMOVED = [
+    'mode.shiritori', 'mode.shiritoriDesc', 'game.shiritori', 'popup.shiritori',
+    'popup.clear', 'rules.shiritoriTime', 'game.headWarn', 'game.needHead',
+    'game.next', 'game.life', 'game.lifeLost', 'game.notConnected',
+    'result.lives', 'result.turns', 'pro.f1',
+  ];
+  for (const code of Object.keys(TABLE)) {
+    for (const key of REMOVED) delete TABLE[code][key];
+  }
+
   function normalize(code) {
     if (!code) return 'ja';
     const raw = String(code).replace('_', '-');

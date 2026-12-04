@@ -110,7 +110,7 @@
     s.text = TEXT_STEPS.includes(raw.text) ? raw.text : (legacyText || 'normal');
     if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = 'ja';
     if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = s.playLang === 'en' ? 'ja' : 'en';
-    if (!['endless', 'time', 'shiritori'].includes(s.mode)) s.mode = 'endless';
+    if (!['endless', 'time'].includes(s.mode)) s.mode = 'endless';
     s.manualConfirm = raw.manualConfirm === true;
     if (!['normal', 'up'].includes(s.tempo)) s.tempo = 'normal';
     return s;
@@ -143,8 +143,6 @@
     sheetPausedAt: 0,
   };
 
-  /* “{c}” in a UI string. */
-  const tf = (key, vars) => String(t(key)).replace(/\{c\}/g, (vars && vars.c) || '');
   const esc = (s2) => String(s2 == null ? '' : s2).replace(/[&<>"']/g, (ch) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
@@ -159,9 +157,6 @@
 
   const isPro = () => Boolean(S.pro.owned);
 
-  /* しりとり is the only mode behind PRO; エンドレス and 60秒 are free. */
-  const modeFree = (mode) => mode === 'endless' || mode === 'time';
-
   /* A free play choice has to survive everything the save file can hold: a
    * mode that was free in an older build, a PRO choice whose purchase is no
    * longer confirmed, a text size saved into the board field. Whatever is
@@ -172,10 +167,9 @@
     S.settings.size = Number(S.settings.size);
     if (!TEXT_STEPS.includes(S.settings.text)) { S.settings.text = 'normal'; changed = true; }
     if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
-    if (!['endless', 'time', 'shiritori'].includes(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
+    if (!['endless', 'time'].includes(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
     if (!['normal', 'up'].includes(S.settings.tempo)) { S.settings.tempo = 'normal'; changed = true; }
     if (!isPro()) {
-      if (!modeFree(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
       if (!langFree(S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
       if (!sizeFree(S.settings.size)) { S.settings.size = 6; changed = true; }
     }
@@ -550,8 +544,6 @@
     $('modeEndlessDesc').textContent = t('mode.endlessDesc');
     $('modeTime').textContent = t('mode.time');
     $('modeTimeDesc').textContent = t('mode.timeDesc');
-    $('modeShiritori').textContent = t('mode.shiritori');
-    $('modeShiritoriDesc').textContent = t('mode.shiritoriDesc');
     $('optPlayLangLabel').textContent = t('opt.playLang');
     $('optMeanLabel').textContent = t('opt.mean');
     $('optReverseLabel').textContent = t('opt.reverse');
@@ -565,8 +557,6 @@
     $('meanOff').textContent = t('opt.off');
     $('reverseOn').textContent = t('settings.on');
     $('homeProBtn').textContent = isPro() ? t('pro.ownedBadge') : t('common.pro');
-    const lock = $('modeShiritoriLock');
-    if (lock) lock.hidden = isPro();
     buildLangGrid($('playLangGrid'), 'home');
     buildSizeRow($('sizeRow'));
     syncHomeOptions();
@@ -756,7 +746,7 @@
     $('gChain').textContent = g.bestChain ? String(g.bestChain) : '—';
     $('gScoreLabel').textContent = t('game.score');
     $('gChainLabel').textContent = effectiveSize() === 'xlarge' ? t('game.chainShort') : t('game.chain');
-    if (g.mode === 'time' || g.mode === 'shiritori') {
+    if (g.mode === 'time') {
       $('gThirdLabel').textContent = t('game.time');
       $('gThird').textContent = Math.max(0, Math.ceil(S.remaining)) + 's';
       $('thirdChip').classList.toggle('urgent', S.remaining <= 10);
@@ -766,15 +756,6 @@
       $('gThirdLabel').textContent = t('game.movesTitle');
       $('gThird').textContent = String(g.movesLeft);
       $('thirdChip').classList.toggle('urgent', g.movesLeft <= 1);
-    }
-    const hearts = $('heartChip');
-    if (hearts) {
-      hearts.hidden = g.mode !== 'shiritori';
-      if (g.mode === 'shiritori') {
-        $('gHeartLabel').textContent = effectiveSize() === 'xlarge' ? '❤' : t('game.life');
-        $('gHearts').textContent = '❤️'.repeat(Math.max(0, g.lives)) + '🖤'.repeat(Math.max(0, 3 - g.lives));
-        $('gHearts').title = String(Math.max(0, g.lives)) + ' / 3';
-      }
     }
     const info = $('moveInfo');
     if (info) {
@@ -805,7 +786,7 @@
     const manual = Boolean(S.settings.manualConfirm);
     $('gConfirm').hidden = !manual;
     $('actions').classList.toggle('auto', !manual);
-    const ready = manual && liveWords.length > 0 && connected(liveWords) && !S.busy;
+    const ready = manual && liveWords.length > 0 && !S.busy;
     $('gConfirm').disabled = !ready;
     $('gConfirm').classList.toggle('ready', ready);
     $('gUndo').disabled = !(g.turnHistory && g.turnHistory.length) || S.busy;
@@ -816,13 +797,7 @@
   function setStatus(html, cls) {
     const el = $('status');
     el.className = 'status ' + (cls || '');
-    let extra = '';
-    const g = S.game;
-    if (g && g.mode === 'shiritori' && g.last) {
-      const head = MR_ENGINE.nextHead(g.last, g.lang);
-      if (head) extra = '<span class="next">' + t('game.next') + '「' + dispWord(head) + '」</span>';
-    }
-    el.innerHTML = html + extra;
+    el.innerHTML = html;
   }
 
   let popToken = 0;
@@ -848,8 +823,6 @@
     const sub = [];
     const unit = S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji');
     sub.push(step.words[0].len + ' ' + unit);
-    if (step.shiWord) sub.push(t('popup.shiritori') + ' ×' + step.sm.toFixed(1));
-    if (step.bonus) sub.push(t('popup.clear') + ' +' + step.bonus);
     sub.push('+' + step.pts.toLocaleString());
     el.innerHTML =
       '<div class="box">' + badge +
@@ -990,22 +963,22 @@
   const gameSheetOpen = () => $('gameSheet').classList.contains('show');
 
   function startGame(mode) {
-    let m = mode || S.settings.mode || 'endless';    if (!['endless', 'time', 'shiritori'].includes(m)) m = 'endless';
+    let m = mode || S.settings.mode || 'endless';
+    if (!['endless', 'time'].includes(m)) m = 'endless';
     /* はじめる always plays. Only a locked choice keeps its PRO sheet up, so a
-     * locked mode or language left in the save file falls back to a free one
-     * and the home screen shows what is now selected. */
+     * locked language or board size left in the save file falls back to a free
+     * one and the home screen shows what is now selected. */
     fitSettings();
-    if (m === 'shiritori' && !isPro()) m = 'endless';
     S.settings.mode = m;
     saveSettings();
     S.hintsLeft = isPro() ? Infinity : 3;
-    S.remaining = m === 'shiritori' ? 90 : 60;
-    S.running = m === 'time' || m === 'shiritori';
+    S.remaining = 60;
+    S.running = m === 'time';
     S.paused = false;
     S.sheetPausedAt = 0;
     closeWordSheet();
     closeGameSheet();
-    S.deadline = m === 'time' ? performance.now() + 60000 : m === 'shiritori' ? performance.now() + 90000 : 0;
+    S.deadline = m === 'time' ? performance.now() + 60000 : 0;
     closeResult();
     S.bestThisRound = false;
     vanish = new Set(); fallSet = new Set(); popCells = new Set(); clearHint(); liveWords = []; burst = false;
@@ -1035,7 +1008,7 @@
     stopTimer();
     S.timer = setInterval(() => {
       const g = S.game;
-      if (!g || (g.mode !== 'time' && g.mode !== 'shiritori') || !S.running || S.paused || S.busy) return;
+      if (!g || g.mode !== 'time' || !S.running || S.paused || S.busy) return;
       S.remaining = Math.max(0, (S.deadline - performance.now()) / 1000);
       $('gThird').textContent = Math.ceil(S.remaining) + 's';
       $('thirdChip').classList.toggle('urgent', S.remaining <= 10);
@@ -1056,10 +1029,7 @@
     closeGameSheet();
     const best = recordBest(g.mode, g.score);
     S.bestThisRound = best;
-    const title = reason === 'turns' ? t('result.turns')
-      : reason === 'lives' ? t('result.lives')
-      : reason === 'time' ? t('result.timeup')
-      : t('result.quit');   /* back arrow / stopped by hand */
+    const title = reason === 'time' ? t('result.timeup') : t('result.quit');
     $('resTitle').textContent = title;
     $('resScoreLabel').textContent = t('result.score');
     $('resScore').textContent = g.score.toLocaleString();
@@ -1078,12 +1048,12 @@
 
   /* ---------- one turn ---------- */
 
-  /* Time comes back in 2–3 second bites in 60秒, and in 3-second bites per word
-   * in しりとり (never past the mode's ceiling). */
+  /* Time comes back in 2–3 second bites in 60秒 (never past the mode's
+   * ceiling). */
   function applyTime(seconds) {
     const g = S.game;
     if (!g || !seconds) return;
-    const cap = g.mode === 'shiritori' ? 90 : 99;
+    const cap = 99;
     S.remaining = Math.min(cap, Math.max(0, (S.deadline - performance.now()) / 1000) + seconds);
     S.deadline = performance.now() + S.remaining * 1000;
     renderHud();
@@ -1115,24 +1085,6 @@
      * are not eaten by the animation. */
     const settleClock = () => { if (S.running) S.deadline += performance.now() - t0; };
 
-    if (res.blocked) {
-      /* The engine already put the board back to the start of the turn. Showing
-       * res.beforeBoard here left the word that was refused sitting on the
-       * board while the engine did not have it, so the next read judged the
-       * same word again. */
-      liveWords = [];
-      paint();
-      setStatus('<span class="dim">' + tf('game.needHead', { c: dispWord(res.need || '') }) + '</span>', 'warn');
-      Audio2.play('miss');
-      Native.haptic('warning');
-      toast(t('game.lifeLost'), 'warn');
-      settleClock();
-      S.busy = false;
-      flushBomb();
-      if (res.over) endGame(res.over);
-      return;
-    }
-
     if (!res.steps.length) {
       /* Build 112: an empty hand in エンドレス resets the score and the engine
        * already put a fresh hand on an assured board — show that board, not the
@@ -1158,15 +1110,12 @@
         flushBomb();
         return;
       }
-      const lost = res.lifeLost;
-      setStatus('<span class="dim">' + (lost ? t('game.lifeLost') : t('game.noWord')) + '</span>', 'warn');
+      setStatus('<span class="dim">' + t('game.noWord') + '</span>', 'warn');
       Audio2.play('miss');
       Native.haptic('warning');
-      if (lost) toast(t('game.lifeLost'), 'warn');
       settleClock();
       S.busy = false;
       flushBomb();
-      if (res.over) endGame(res.over);
       return;
     }
 
@@ -1219,13 +1168,11 @@
     paint();
     settleClock();
     if (res.recoverSeconds) applyTime(res.recoverSeconds);
-    if (res.lifeLost) toast(t('game.notConnected') + ' ❤️', 'warn');
     setStatus(res.note === 'reshuffle' ? t('game.reshuffle') : turnMessage(res), res.note === 'reshuffle' ? 'warn' : 'ok');
     renderHud();
     S.busy = false;
     flushBomb();
     if (S.settings.playLang === 'en') $('board').dataset.en = '1';
-    if (res.over) endGame(res.over);
   }
 
   /* ---------- 💣 bomb ----------
@@ -1311,7 +1258,6 @@
       setTimeout(() => { popCells = new Set(); paint(); }, tp.note);
     }
     if (S.running) S.deadline += performance.now() - t0;
-    if (g.mode === 'shiritori' && res.cleared) applyTime(3);
     renderFoundStrip();
     paint();
     setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + t('game.bomb') + '</span>', 'ok');
@@ -1356,21 +1302,6 @@
   function hideGhost() { if (ghostEl) ghostEl.hidden = true; }
 
   /* Reads the board after a move: highlights every word that would go, lights
-   * up 確定, and folds the turn up by itself when the moves run out. */
-  /* しりとり: the character the next word has to start with, and whether the
-   * words on the board actually continue the chain. */
-  function headNeeded() {
-    const g = S.game;
-    if (!g || g.mode !== 'shiritori' || !g.last) return null;
-    return MR_ENGINE.nextHead(g.last, g.lang);
-  }
-  function connected(live) {
-    const need = headNeeded();
-    if (!need) return Boolean(live && live.length);
-    return Boolean(live && live.some((w) => w.word[0] === need));
-  }
-
-  /* Reads the board after a move: highlights every word that would go, lights
    * up 確定, and clears / folds the turn by itself unless the player asked for
    * the manual 確定 button. */
   function syncWords() {
@@ -1380,20 +1311,12 @@
     if (S.sel != null && g.board[S.sel] === MR_ENGINE.BOMB) S.sel = null;
     liveWords = g.words();
     paint();
-    const need = headNeeded();
-    const ok = connected(liveWords);
-    const wrong = Boolean(liveWords.length && need && !ok);
-    if (liveWords.length && ok) {
+    if (liveWords.length) {
       setStatus(liveWords.map((w) => '<span class="w">' + dispWord(w.word) + '</span>').join('') +
         '<span class="dim">' + (liveWords.length > 1 ? liveWords.length + ' ' + t('popup.multi')
           : liveWords[0].len + ' ' + (S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji'))) + '</span>' +
         '<span class="dim"> ／ ' + (S.settings.manualConfirm ? t('game.tapConfirm') : t('game.autoMode')) + '</span>', 'ok');
       Audio2.play('tap');
-    } else if (wrong) {
-      /* しりとり: a word that does not continue the chain is a miss — it is
-       * shown, warned about, and judged (❤️−1) after a pause long enough to
-       * undo or reset the turn. */
-      setStatus('<span class="dim">' + tf('game.headWarn', { c: dispWord(need) }) + '</span>', 'warn');
     } else {
       const out = g.movesLeft === 0
         ? (g.mode === 'endless' ? t('game.movesOut') : t('game.noMoves'))
@@ -1403,16 +1326,13 @@
     clearTimeout(S.pendingConfirm);
     const tp = tempoMs();
     if (!S.settings.manualConfirm) {
-      /* auto: a finished word goes at once; a word that does not answer つぎ「〇」
-       * is judged a beat later (so もどす/リセット can still save it); with no
-       * moves left the turn is judged anyway (a miss costs the turn / a heart,
-       * never a stuck board). */
-      if (liveWords.length && ok) S.pendingConfirm = setTimeout(() => confirmTurn(), tp.confirm);
-      else if (wrong) S.pendingConfirm = setTimeout(() => confirmTurn(), tp.wrongHead);
-      else if (g.movesLeft === 0) S.pendingConfirm = setTimeout(() => confirmTurn(), liveWords.length ? tp.waitWord : tp.waitMiss);
+      /* auto: a finished word goes at once; with no moves left the turn is
+       * judged anyway, so a miss never leaves a stuck board. */
+      if (liveWords.length) S.pendingConfirm = setTimeout(() => confirmTurn(), tp.confirm);
+      else if (g.movesLeft === 0) S.pendingConfirm = setTimeout(() => confirmTurn(), tp.waitMiss);
     } else if (g.movesLeft === 0) {
-      /* manual mode: 確定 cannot be pressed without a connecting word, so the
-       * turn is judged here instead of leaving the board stuck at 0 moves. */
+      /* manual mode: the turn is judged here instead of leaving the board
+       * stuck at 0 moves. */
       S.pendingConfirm = setTimeout(() => confirmTurn(), liveWords.length ? tp.manualWait : tp.waitMiss);
     }
   }
@@ -1656,7 +1576,7 @@
      ============================================================ */
   function renderRules() {
     $('rulesTitle').textContent = t('rules.title');
-    const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.curve', 'rules.shiritoriTime', 'rules.bomb', 'rules.confirm'];
+    const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.curve', 'rules.bomb', 'rules.confirm'];
     $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>').join('');
     $('tipsTitle').textContent = t('rules.tipTitle');
     const tipHtml = (key) => t(key).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -1671,7 +1591,10 @@
   function renderPro() {
     $('proTitle').textContent = t('pro.title');
     $('proLead').textContent = t('pro.lead');
-    $('proList').innerHTML = ['pro.f1', 'pro.f2', 'pro.f3', 'pro.f4', 'pro.f5'].map((k) => '<li>' + t(k) + '</li>').join('');
+    /* PRO の特典は、実際に開くものだけを並べる（Build 113: しりとりモードの
+     * 解放はなくなった）。f2=追加6言語 / f3=5×5・7×7 盤面 / f4=図鑑の全語と
+     * ヒント無制限 / f5=買い切り。 */
+    $('proList').innerHTML = ['pro.f2', 'pro.f3', 'pro.f4', 'pro.f5'].map((k) => '<li>' + t(k) + '</li>').join('');
     $('proBuy').textContent = isPro() ? t('pro.thanks') : t('pro.buy');
     $('proBuy').disabled = isPro();
     $('proRestore').textContent = t('pro.restore');
@@ -1680,10 +1603,9 @@
     $('proMsg').textContent = MojiPro.message();
   }
 
-  function openPro(reason) {
+  function openPro() {
     if (S.screen !== 'pro') S.proReturn = S.screen;
     renderPro();
-    $('proReason').textContent = reason === 'shiritori' ? t('mode.shiritoriDesc') : '';
     show('pro');
   }
 
@@ -1718,7 +1640,6 @@
       const b = e.target.closest('button[data-mode]');
       if (!b) return;
       Audio2.play('tap');
-      if (b.dataset.mode === 'shiritori' && !isPro()) { openPro('shiritori'); return; }
       S.settings.mode = b.dataset.mode;
       saveSettings();
       syncHomeOptions();
@@ -2077,8 +1998,7 @@
     undo: () => (S.game ? S.game.undoMove() : false),
     resetTurn: () => (S.game ? (S.game.resetTurn(), true) : false),
     confirm: async () => { await confirmTurn(); return S.game ? S.game.snapshot() : null; },
-    rules: () => (S.game ? { turns: S.game.turns, lives: S.game.lives, movesLeft: S.game.movesLeft, mode: S.game.mode } : null),
-    setLast: (w) => { if (S.game) { S.game.last = w; return true; } return false; },
+    rules: () => (S.game ? { turns: S.game.turns, movesLeft: S.game.movesLeft, mode: S.game.mode } : null),
     setManual: (v) => {
       S.settings.manualConfirm = Boolean(v);
       saveSettings();
@@ -2086,7 +2006,6 @@
       return S.settings.manualConfirm;
     },
     manual: () => Boolean(S.settings.manualConfirm),
-    needHead: () => headNeeded(),
     confirmVisible: () => !$('gConfirm').hidden,
     foundLog: () => (S.game ? (S.game.foundLog || []).slice() : []),
     foundShown: () => document.querySelectorAll('#foundStrip .chip[data-word]').length,

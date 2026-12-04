@@ -8,10 +8,10 @@
  * left→right or top→bottom and never steps back along that axis. 逆読み (reverse)
  * is the only thing that opens right→left and bottom→top starts.
  *
- * 💣 bombs: a tile that is not a letter. Making a word that ends in ん (Japanese),
- * is 5+ letters long, or uses a rare letter (Q X Z J K W) leaves a bomb on the
- * board. Tapping it (or swapping onto it) clears the 3×3 around it, then the
- * board falls and chains as usual.
+ * 💣 bombs: a tile that is not a letter. Making a word that is 5+ letters long,
+ * or uses a rare letter (Q X Z J K W), leaves a bomb on the board. Tapping it
+ * (or swapping onto it) clears the 3×3 around it, then the board falls and
+ * chains as usual.
  *
  * This file is pure: no DOM, no sound, no timers, so the unit tests can run it
  * in a plain Node context.
@@ -319,25 +319,6 @@ const MR_ENGINE = (() => {
       out.push(m);
     }
     return out;
-  }
-
-  /* ---------- しりとり head ---------- */
-
-  const SMALL_KANA = { 'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お' };
-  function nextHead(word, lang) {
-    if (!word) return null;
-    const arr = chars(word);
-    let c = arr[arr.length - 1];
-    if (c === 'ー') {
-      let i = arr.length - 2;
-      while (i >= 0 && arr[i] === 'ー') i--;
-      c = i >= 0 ? arr[i] : null;
-    }
-    if (!c) return null;
-    if (SMALL_KANA[c]) c = SMALL_KANA[c];
-    if (c === 'ん' || c === 'っ') return null;
-    const d = DICTS[lang || 'ja'];
-    return d.byFirst.has(c) ? c : null;
   }
 
   /* ---------- board generation ---------- */
@@ -1107,38 +1088,11 @@ const MR_ENGINE = (() => {
       const base = words.reduce((s, m) => s + wordScore(m.len), 0);
       const wm = 1 + 0.5 * (n - 1);
       const cm = chain === 1 ? 1 : Math.min(8, Math.pow(2, chain - 1));
-      let sm = 1, shiWord = null, shiChain = null;
-      if (st.mode === 'shiritori' && st.last) {
-        const need = nextHead(st.last, st.lang);
-        const hit = need ? words.find((m) => m.word[0] === need) : null;
-        if (hit) {
-          st.shiStreak = (st.shiStreak || 0) + 1;
-          sm = Math.min(3, 1.5 + 0.5 * (st.shiStreak - 1));
-          shiWord = hit.word;
-          shiChain = need;
-        }
-      }
-      const pts = Math.round(base * wm * cm * sm);
+      const pts = Math.round(base * wm * cm);
       st.score += pts;
 
-      let bonus = 0, rescued = false, bombWanted = false;
-      if (st.mode === 'shiritori') {
-        /* The chain continues from the word that answered つぎ「〇」, even when a
-         * longer word cleared on the same step. A word that does not answer the
-         * head never becomes the next head. */
-        const lw = shiWord || (!st.last ? words[words.length - 1].word : null);
-        if (lw) {
-          const rawTail = chars(lw).pop();
-          const head = nextHead(lw, st.lang);
-          if (rawTail === 'ん' || !head) {
-            if (rawTail === 'ん') { bonus = 300; st.score += bonus; bombWanted = true; }
-            st.last = null; st.shiStreak = 0; rescued = true;
-          } else {
-            st.last = lw;
-          }
-        }
-      }
-      /* a bomb for a long word or a rare letter, in any mode */
+      let bombWanted = false;
+      /* a bomb for a long word or a rare letter */
       for (const m of words) {
         if (m.len >= 5) bombWanted = true;
         const rare = RARE[st.lang] || '';
@@ -1152,14 +1106,12 @@ const MR_ENGINE = (() => {
       for (const c of cellSet) afterClear[c] = null;
       const afterFall = afterClear.slice();
       const { touched, filled } = gravityOn(afterFall, supply, st.lang, cols, N);
-      const nextNeed = st.mode === 'shiritori' && st.last ? nextHead(st.last, st.lang) : null;
-      boostRefill(afterFall, filled, st.lang, chain, N, st.reverse, nextNeed);
+      boostRefill(afterFall, filled, st.lang, chain, N, st.reverse, null);
 
       steps.push({
-        chain, base, wm, cm, sm, pts, bonus, shiWord, shiChain, rescued, bombWanted,
+        chain, base, wm, cm, pts, bombWanted,
         words: words.map((m) => ({ word: m.word, cells: m.cells.slice(), dir: m.dir, len: m.len, rev: !!m.rev })),
         beforeClear: board.slice(), afterClear, afterFall, cols, touched,
-        lastAfter: st.last, shiAfter: st.shiStreak,
       });
 
       board.splice(0, board.length, ...afterFall);
@@ -1170,18 +1122,16 @@ const MR_ENGINE = (() => {
 
   /* ---------- a playable game ---------- */
 
-  /* How each mode ends. `lives` is the hearts of しりとり and `moveLimit` how
-   * many free swaps one hand allows (60秒 lets the hand move without a limit).
+  /* How each mode ends. `moveLimit` is how many free swaps one hand allows
+   * (60秒 lets the hand move without a limit).
    *
    * Build 112: エンドレス has no turn countdown any more. Its only resource is
    * のこり手 — 6 swaps in a hand. A word cleared with at least one move in it
    * fills the hand again; a hand spent without a word sets the score back to 0
-   * and play carries on with 6 moves (Build 111's 15-turn countdown ended the
-   * run, which トモアキさん replaced with this endless loop). */
+   * and play carries on with 6 moves. */
   const MODE_RULES = {
-    endless: { turns: 0, maxTurns: 0, lives: 0, moveLimit: 6 },
-    time: { turns: 0, maxTurns: 0, lives: 0, moveLimit: Infinity },
-    shiritori: { turns: 0, maxTurns: 0, lives: 3, moveLimit: 6 },
+    endless: { turns: 0, maxTurns: 0, moveLimit: 6 },
+    time: { turns: 0, maxTurns: 0, moveLimit: Infinity },
   };
 
   function create(opts) {
@@ -1189,7 +1139,7 @@ const MR_ENGINE = (() => {
     const size = SIZES.includes(o.size) ? o.size : DEFAULT_SIZE;
     const g = {
       lang: DICTS[o.lang] ? o.lang : 'ja',
-      mode: ['endless', 'time', 'shiritori'].includes(o.mode) ? o.mode : 'endless',
+      mode: ['endless', 'time'].includes(o.mode) ? o.mode : 'endless',
       reverse: !!o.reverse,
       mean: ['ja', 'en', 'self', 'off'].includes(o.mean) ? o.mean : 'en',
       size,
@@ -1204,8 +1154,6 @@ const MR_ENGINE = (() => {
       foundLog: [],
       senseLog: [],
       foundTotal: 0,
-      last: null,
-      shiStreak: 0,
       ended: false,
       bombsMade: 0,
       bombsBlown: 0,
@@ -1213,7 +1161,6 @@ const MR_ENGINE = (() => {
     const rules = MODE_RULES[g.mode];
     g.turns = rules.turns;
     g.maxTurns = rules.maxTurns;
-    g.lives = rules.lives;
     g.moveLimit = rules.moveLimit;
     g.movesLeft = rules.moveLimit;
     g.turnStart = [];
@@ -1225,12 +1172,7 @@ const MR_ENGINE = (() => {
     /* Repeated hint taps walk through different answers, longest first. */
     g.hintCursor = 0;
     g.hintInfo = () => {
-      const need = g.headNeeded();
-      let sols = solutionsIn(g.board, g.lang, g.reverse, g.size);
-      if (need) {
-        const withHead = sols.filter((x) => x.word[0] === need);
-        if (withHead.length) sols = withHead;
-      }
+      const sols = solutionsIn(g.board, g.lang, g.reverse, g.size);
       if (!sols.length) return null;
       const N2 = g.size;
       const dist2 = (p, q) => Math.abs((p % N2) - (q % N2)) + Math.abs(((p / N2) | 0) - ((q / N2) | 0));
@@ -1287,9 +1229,6 @@ const MR_ENGINE = (() => {
     g.solutions = () => solutionsIn(g.board, g.lang, g.reverse, g.size);
     g.bombCells = () => g.board.map((c, i) => (c === BOMB ? i : -1)).filter((i) => i >= 0);
 
-    /* しりとり: the character the next word has to start with (null in other modes). */
-    g.headNeeded = () => (g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null);
-
     g.sensesOf = (word) => (SENSES[g.lang][word] || []).slice();
     g.senseRow = (word, i) => {
       const list = SENSES[g.lang][word] || [];
@@ -1326,22 +1265,21 @@ const MR_ENGINE = (() => {
     };
 
     g.ensureSolvable = () => {
-      const prefer = g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null;
       /* Build 110 #2: three different answers — three places the player can
        * move — are the floor, not "at least one". 4+ letter words are the ones
        * worth choosing between, and the ones counted here sit within two cells
        * of their swap, so the player can see them. */
       const NEED = 3;
       const changed = [];
-      let st = spotStats(g.board, g.lang, g.reverse, g.size, prefer);
+      let st = spotStats(g.board, g.lang, g.reverse, g.size);
       const done = () => st.nearSpots >= NEED && st.nearWords >= NEED;
       if (!done()) {
         for (let round = 0; round < 4 && !done(); round++) {
-          const top = topUpBoard(g.board, g.lang, g.reverse, g.size, { need: NEED, prefer });
+          const top = topUpBoard(g.board, g.lang, g.reverse, g.size, { need: NEED });
           for (const c of top.cells) changed.push(c);
           /* The top-up's own count can be optimistic (a later planting may
            * swallow an answer), so the board is measured again after it. */
-          st = spotStats(g.board, g.lang, g.reverse, g.size, prefer);
+          st = spotStats(g.board, g.lang, g.reverse, g.size);
         }
       }
       if (done()) return changed.length ? { kind: 'plant', cells: changed } : null;
@@ -1349,31 +1287,14 @@ const MR_ENGINE = (() => {
       /* Nothing left to plant into: rebuild until a board carries three
        * visible answers, which a crafted board almost always does. */
       for (let t = 0; t < 4; t++) {
-        const fresh = freshBoard(g.lang, g.reverse, g.size, prefer);
-        const f2 = spotStats(fresh, g.lang, g.reverse, g.size, prefer);
+        const fresh = freshBoard(g.lang, g.reverse, g.size);
+        const f2 = spotStats(fresh, g.lang, g.reverse, g.size);
         if (f2.nearSpots >= NEED && f2.nearWords >= NEED && !findWordsIn(fresh, g.lang, g.reverse, g.size).length) {
           g.board = fresh;
           return { kind: 'reshuffle', cells: [] };
         }
       }
       return changed.length ? { kind: 'plant', cells: changed } : null;
-    };
-
-    g.forceChar = (ch) => {
-      if (!ch || g.board.indexOf(ch) >= 0) return null;
-      const idx = [];
-      for (let i = 0; i < g.board.length; i++) if (g.board[i] !== ch && g.board[i] !== BOMB) idx.push(i);
-      for (let k = idx.length - 1; k > 0; k--) {
-        const j = (Math.random() * (k + 1)) | 0;
-        const t = idx[k]; idx[k] = idx[j]; idx[j] = t;
-      }
-      for (const i of idx) {
-        const old = g.board[i];
-        g.board[i] = ch;
-        if (!findWordsIn(g.board, g.lang, g.reverse, g.size).length) { g.board[i] = old; return i; }
-        g.board[i] = old;
-      }
-      return null;
     };
 
     /* Leaves one bomb on a plain tile that no word is using. */
@@ -1411,8 +1332,8 @@ const MR_ENGINE = (() => {
       const afterFall = afterClear.slice();
       const cols = [...new Set(cells.map((c) => c % N))];
       const { touched, filled } = gravityOn(afterFall, g.supply, g.lang, cols, N);
-      boostRefill(afterFall, filled, g.lang, 1, N, g.reverse, g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null);
-      const st = { lang: g.lang, mode: g.mode, reverse: g.reverse, last: g.last, shiStreak: g.shiStreak, score: g.score };
+      boostRefill(afterFall, filled, g.lang, 1, N, g.reverse, null);
+      const st = { lang: g.lang, mode: g.mode, reverse: g.reverse, score: g.score };
       const res = chainCore(afterFall, g.supply, st, 20, N);
       const steps = res.steps.map((s) => Object.assign({}, s, { chain: s.chain + 1 }));
       for (const step of steps) {
@@ -1420,8 +1341,6 @@ const MR_ENGINE = (() => {
         for (const m of step.words) g.noteWord(m);
       }
       g.score = st.score;
-      g.last = st.last;
-      g.shiStreak = st.shiStreak;
       g.board = res.board.slice();
       g.supply = res.supply.map((a) => a.slice());
       const fix = g.ensureSolvable();
@@ -1449,9 +1368,9 @@ const MR_ENGINE = (() => {
       g.supply = makeSupply(g.size);
       g.score = 0; g.bestChain = 0;
       g.found = []; g.foundSet = new Set(); g.foundLog = []; g.senseLog = []; g.foundTotal = 0;
-      g.last = null; g.shiStreak = 0; g.ended = false;
+      g.ended = false;
       g.bombsMade = 0; g.bombsBlown = 0;
-      g.turns = rules.turns; g.lives = rules.lives;
+      g.turns = rules.turns;
       g.ensureSolvable();
       g.beginTurn();
       return g;
@@ -1511,27 +1430,11 @@ const MR_ENGINE = (() => {
      *             a hand spent with no word resets the score to 0 and play
      *             carries on (Build 112, no game over of its own)
      * time        no turn is spent; 4+ letters gives +2s and 3+ chains +3s
-     * shiritori   a word that does not continue from the last one, or no word at
-     *             all, costs a heart; every word gives seconds back
      * A turn with no word puts the board back as it was, so a miss never leaves
      * a broken board behind. */
     g.confirm = () => {
-      const beforeLast = g.last;
       const res = g.resolve(null);
       const steps = res.steps;
-      /* しりとり: a word that does not start with つぎ「〇」 is not cleared. The turn
-       * is judged as a miss (one heart) and the board goes back to its start. */
-      if (res.note === 'head') {
-        g.lives -= 1;
-        g.board = g.turnStart.slice();
-        g.beginTurn();
-        const over = g.lives <= 0 ? 'lives' : null;
-        if (over) { g.lives = 0; g.ended = true; }
-        return Object.assign({}, res, {
-          blocked: true, need: res.need, maxLen: 0, chains: 0, recoverTurns: 0, recoverSeconds: 0,
-          lifeLost: true, why: 'head', over, turns: g.turns, lives: g.lives, movesLeft: g.movesLeft,
-        });
-      }
       const flat = steps.reduce((a, s) => a.concat(s.words), []);
       const maxLen = flat.reduce((m, w) => Math.max(m, w.len), 0);
       const chains = steps.length;
@@ -1539,7 +1442,7 @@ const MR_ENGINE = (() => {
        * history below, so it is read first). */
       const usedMoves = g.turnHistory.length;
       const keptMoves = g.movesLeft;
-      let recoverTurns = 0, recoverSeconds = 0, lifeLost = false, why = null;
+      let recoverTurns = 0, recoverSeconds = 0;
       let didReset = false, scoreReset = 0, resetFix = null;
       if (g.mode === 'endless') {
         /* のこり手 is the whole resource. A word fills the hand; a hand spent
@@ -1549,7 +1452,6 @@ const MR_ENGINE = (() => {
           scoreReset = g.score;
           g.score = 0;
           didReset = true;
-          why = 'moves';
           g.board = g.turnStart.slice();
           resetFix = g.ensureSolvable();
         } else if (!steps.length) {
@@ -1557,26 +1459,17 @@ const MR_ENGINE = (() => {
         }
       } else if (g.mode === 'time') {
         recoverSeconds = timeRecovery(chains, maxLen, flat.length);
-      } else if (g.mode === 'shiritori') {
-        const need = beforeLast ? nextHead(beforeLast, g.lang) : null;
-        const connected = !need || steps.some((s) => s.shiWord);
-        if (!steps.length) { g.lives -= 1; lifeLost = true; why = 'noword'; }
-        else if (!connected) { g.lives -= 1; lifeLost = true; why = 'disconnect'; }
-        recoverSeconds = steps.length ? Math.min(9, 3 * flat.length) : 0;
-        if (g.lives <= 0) { g.lives = 0; why = 'lives'; }
       }
-      if (g.mode !== 'endless' && !steps.length) g.board = g.turnStart.slice();
+      if (g.mode === 'time' && !steps.length) g.board = g.turnStart.slice();
       g.beginTurn();
       if (g.mode === 'endless' && !didReset) {
         /* Only a word cleared after a move fills the hand again; a miss keeps
          * whatever was left, and a word that fell into place costs no move. */
         if (!steps.length || usedMoves === 0) g.movesLeft = Math.min(keptMoves, g.moveLimit);
       }
-      const over = g.mode === 'shiritori' ? (g.lives <= 0 ? 'lives' : null) : null;
-      if (over) g.ended = true;
       return Object.assign({}, res, {
         beforeBoard: res.beforeBoard, maxLen, chains, recoverTurns, recoverSeconds,
-        lifeLost, why, over, turns: g.turns, lives: g.lives, movesLeft: g.movesLeft,
+        turns: g.turns, movesLeft: g.movesLeft,
         usedMoves, didReset, scoreReset,
         resetFix: resetFix ? resetFix.kind : null,
         resetCells: resetFix && resetFix.cells ? resetFix.cells : [],
@@ -1590,22 +1483,8 @@ const MR_ENGINE = (() => {
         g.board[pair[0]] = g.board[pair[1]];
         g.board[pair[1]] = t;
       }
-      /* しりとり: when words are on the board but none starts with つぎ「〇」, the
-       * board is not judged at all: nothing clears and no score is kept. */
-      const need = g.headNeeded();
-      if (need) {
-        const onBoard = findWordsIn(g.board, g.lang, g.reverse, g.size);
-        if (onBoard.length && !onBoard.some((m) => m.word[0] === need)) {
-          if (pair) {
-            const t2 = g.board[pair[0]];
-            g.board[pair[0]] = g.board[pair[1]];
-            g.board[pair[1]] = t2;
-          }
-          return { steps: [], gained: 0, note: 'head', need, bombs: [], beforeBoard };
-        }
-      }
       const before = { score: g.score };
-      const st = { lang: g.lang, mode: g.mode, reverse: g.reverse, last: g.last, shiStreak: g.shiStreak, score: g.score };
+      const st = { lang: g.lang, mode: g.mode, reverse: g.reverse, score: g.score };
       const res = chainCore(g.board, g.supply, st, 20, g.size);
       if (!res.steps.length) {
         g.score = before.score;
@@ -1616,8 +1495,6 @@ const MR_ENGINE = (() => {
         for (const m of step.words) g.noteWord(m);
       }
       g.score = st.score;
-      g.last = st.last;
-      g.shiStreak = st.shiStreak;
       g.board = res.board.slice();
       g.supply = res.supply.map((a) => a.slice());
 
@@ -1630,25 +1507,21 @@ const MR_ENGINE = (() => {
       }
 
       let note = null, noteCells = [];
-      if (g.mode === 'shiritori' && g.last) {
-        const at = g.forceChar(nextHead(g.last, g.lang));
-        if (at != null) noteCells.push(at);
-      }
       const fix = g.ensureSolvable();
       if (fix) {
         if (fix.kind === 'reshuffle') note = 'reshuffle';
         else { note = 'plant'; noteCells = noteCells.concat(fix.cells); }
       }
-      return { steps: res.steps, gained: st.score - before.score, note, noteCells, bombs, last: g.last, shiStreak: g.shiStreak, beforeBoard };
+      return { steps: res.steps, gained: st.score - before.score, note, noteCells, bombs, beforeBoard };
     };
 
     g.snapshot = () => ({
       lang: g.lang, mode: g.mode, size: g.size, reverse: g.reverse, mean: g.mean,
       board: g.board.slice(), score: g.score, bestChain: g.bestChain,
       found: g.found.slice(), foundLog: g.foundLog.slice(), senseLog: g.senseLog.slice(), foundTotal: g.foundTotal,
-      last: g.last, shiStreak: g.shiStreak, ended: g.ended,
+      ended: g.ended,
       bombsMade: g.bombsMade, bombsBlown: g.bombsBlown,
-      turns: g.turns, maxTurns: g.maxTurns, lives: g.lives,
+      turns: g.turns, maxTurns: g.maxTurns,
       movesLeft: g.movesLeft, moveLimit: g.moveLimit,
     });
 
@@ -1660,7 +1533,7 @@ const MR_ENGINE = (() => {
   return {
     SIZES, DEFAULT_SIZE, BOMB, LANGS, RARE, VOWEL_ROWS, vowelRow,
     DICTS, GLOSSES, SENSES,
-    create, findWordsIn, freshBoard, oneSwap, plant, chainCore, nextHead,
+    create, findWordsIn, freshBoard, oneSwap, plant, chainCore,
     solutionsIn, curvedWordsIn, CURVE_MIN, topUpBoard, plantCurvedInto, plantWordInto, spotStats,
     wordScore, randomChar, gravityOn, neighbours, windowsFor, chars, timeRecovery,
     dictSize: (lang) => DICTS[lang].list.length,

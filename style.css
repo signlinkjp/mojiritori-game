@@ -131,7 +131,7 @@ body[data-screen="game"] .screen#screen-game { overflow: hidden; }
 .size-row .size-btn { font-size: .74rem; padding: .5rem .2rem; }
 
 /* ---------- home ---------- */
-.seg.modes { flex-direction: column; gap: .3rem; padding: 0; background: none; border: 0; flex: none; }
+.seg.modes { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: 0; background: none; border: 0; flex: none; }
 .seg.modes .mode {
   position: relative; text-align: left; padding: .65rem .8rem; border-radius: .95rem;
   background: var(--panel); border: 1px solid var(--line); display: grid; gap: .1rem;
