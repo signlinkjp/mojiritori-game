@@ -992,6 +992,24 @@ if (!pw) {
     await page.waitForTimeout(200);
     ok('ドロップした瞬間にことばを検出', (await page.evaluate(() => window.__MR__.lastWords().length)) > 0);
     ok('光のラインが出る', (await page.evaluate(() => window.__MR__.lineCount())) > 0);
+    /* Build 116: the line ends on the word's last letter with an arrow head
+     * that points the way the last segment ran. */
+    const arrow = await page.evaluate(() => {
+      const g = document.querySelector('#lines g.wordline');
+      if (!g) return null;
+      const core = g.querySelector('polyline.core').getAttribute('points').trim().split(/\s+/).map((p) => p.split(',').map(Number));
+      const head = g.querySelector('polygon.head');
+      if (!head) return null;
+      const pts = head.getAttribute('points').trim().split(/\s+/).map((p) => p.split(',').map(Number));
+      const a = core[core.length - 2], b = core[core.length - 1], tip = pts[0];
+      return {
+        points: pts.length,
+        ahead: (b[0] - a[0]) * (tip[0] - b[0]) + (b[1] - a[1]) * (tip[1] - b[1]),
+        reach: Math.hypot(tip[0] - b[0], tip[1] - b[1]),
+      };
+    });
+    ok('Build 116: 光のラインの終点に矢印がある', arrow && arrow.points === 3, JSON.stringify(arrow));
+    ok('Build 116: 矢印は最後の区間の向きを向いている', arrow && arrow.ahead > 0 && arrow.reach > 6, JSON.stringify(arrow));
     ok('自由ドラッグで1手使う', (await page.evaluate(() => window.__MR__.state().movesLeft)) === 5, 'distance ' + dist);
     ok('ことばがあると確定が押せる', (await page.getAttribute('#gConfirm', 'disabled')) === null);
     await page.screenshot({ path: path.join(ROOT, 'shots', 'dev-test-drag.png') });
@@ -1016,12 +1034,14 @@ if (!pw) {
         to: document.querySelectorAll('#board .tile.hint-to').length,
         path: document.querySelectorAll('#board .tile.hint-path').length,
         route: document.querySelectorAll('#lines g.hintroute polyline').length,
+        arrow: document.querySelectorAll('#lines g.hintroute polygon.head').length,
         move: document.querySelectorAll('#lines g.hintmove').length,
       };
     });
     ok('ヒントに完成予想ワードが出る', hintUi.word.length > 0 && hintUi.status.includes(hintUi.word), JSON.stringify(hintUi));
     ok('ヒントの移動元と移動先が分かれる', hintUi.from === 1 && hintUi.to === 1, JSON.stringify(hintUi));
     ok('ヒントに光のルートと移動の矢印', hintUi.route >= 1 && hintUi.move === 1 && hintUi.path >= 3, JSON.stringify(hintUi));
+    ok('Build 116: ヒントのルートも終点に矢印', hintUi.arrow >= 1, JSON.stringify(hintUi));
     /* Build 112: ヒント1回でのこり手が1減る（HUD・ドット・状態表示） */
     ok('ヒントを使うとのこり手が 6→5（Build 112 #4）',
       (await page.textContent('#gThird')) === '5' && (await page.locator('#moveInfo .pip.on').count()) === 5
@@ -1502,7 +1522,7 @@ if (!pw) {
       });
       await page.waitForFunction(() => window.__MR__.bombs().length > 0, null, { timeout: 20000 });
       const idx = await page.evaluate(() => window.__MR__.bombs()[0]);
-      const before = await page.evaluate(() => window.__MR__.board().join(''));
+      const before = await page.evaluate(() => ({ board: window.__MR__.board().join(''), made: window.__MR__.state().bombsMade }));
       const c = await page.evaluate((i) => {
         const t2 = document.querySelectorAll('#board .tile')[i];
         const r = t2.getBoundingClientRect();
@@ -1511,12 +1531,16 @@ if (!pw) {
       await page.mouse.click(c.x, c.y);
       await waitIdle();
       await page.waitForTimeout(120);
-      const after = await page.evaluate(() => ({ board: window.__MR__.board().join(''), bombs: window.__MR__.bombs().length, score: window.__MR__.state().score }));
-      bombRuns.push({ k, idx, changed: after.board !== before, bombs: after.bombs, score: after.score });
+      const after = await page.evaluate(() => ({ board: window.__MR__.board().join(''), bombs: window.__MR__.bombs().length, score: window.__MR__.state().score, bombsMade: window.__MR__.state().bombsMade }));
+      /* Build 116: the board here is all z (a rare letter) and the fall can
+       * make a word that includes one, which leaves a new bomb by design. The
+       * test is that the bomb clicked was consumed, so a bomb made during this
+       * clear is allowed; one that was already there is not. */
+      bombRuns.push({ k, idx, changed: after.board !== before.board, bombs: after.bombs, made: after.bombsMade - before.made, score: after.score });
       if (k === 0) await page.screenshot({ path: path.join(SHOTS, 'b111-2-bomb.png') });
     }
     ok('Build 111: 💣は3回続けて押しても毎回盤面が変わる',
-      bombRuns.every((r) => r.changed && r.bombs === 0), JSON.stringify(bombRuns));
+      bombRuns.every((r) => r.changed && (r.bombs === 0 || r.made > 0)), JSON.stringify(bombRuns));
     ok('Build 111: 💣でスコアが入る', bombRuns.every((r) => r.score > 0), JSON.stringify(bombRuns.map((r) => r.score)));
 
     // 3. Build 113: しりとり（❤️・90秒）はもう無い

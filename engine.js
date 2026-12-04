@@ -33,6 +33,20 @@ const MR_ENGINE = (() => {
     pt: 'qxzjk',
   };
 
+  /* Build 116 — English gets a little more vowel.
+   *
+   * The dictionary's letters are counted as they appear in words, and word
+   * first letters are counted separately because the board and every refill
+   * favour letters a word can start with (Build 111). Both counts leave the
+   * vowels thin: a 7×7 board met a vowel on about one tile in five, so a
+   * fall after a clear rarely lined up as a word on its own and the chain
+   * assist had to do the work. Building the pools with a larger weight on
+   * A E I O U raises the vowels on the board and in the falling letters, and
+   * the clear answers back more often. `node tools/tune-vowels.mjs` sweeps
+   * the value and `node tools/sim-chains.mjs` measures the result. */
+  const EN_VOWELS = 'aeiou';
+  const EN_VOWEL_BOOST = 1.5;
+
   const DICTS = {};
   const GLOSSES = {};
   const SENSES = {};
@@ -81,7 +95,11 @@ const MR_ENGINE = (() => {
         for (const c of chars(w)) freq.set(c, (freq.get(c) || 0) + 1);
       }
     }
-    const entries = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, Math.pow(n, 0.78)]);
+    let entries = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, Math.pow(n, 0.78)]);
+    /* Build 116: the English vowel boost (see EN_VOWEL_BOOST). */
+    if (lang === 'en' && EN_VOWEL_BOOST !== 1) {
+      entries = entries.map(([c, w]) => [c, EN_VOWELS.indexOf(c) >= 0 ? w * EN_VOWEL_BOOST : w]);
+    }
     const total = entries.reduce((s, e) => s + e[1], 0) || 1;
     let acc = 0;
     const cum = entries.map(([c, w]) => { acc += w; return [c, acc / total]; });
@@ -570,14 +588,19 @@ const MR_ENGINE = (() => {
       for (const c of extra) { if (fill.length >= want) break; fill.push(c); }
     }
     /* Fill with the least used letter of the bag each time, so no letter takes
-     * over the board (Build 111: く ×9 on a 6×6 read as a defect). */
+     * over the board (Build 111: く ×9 on a 6×6 read as a defect).
+     * Build 116: an English vowel counts EN_VOWEL_BOOST, so the board it fills
+     * carries the same vowel mix the falling letters do — measured on the
+     * count it is given, not on how often the letter happens to be picked. */
+    const letterWeight = (c) => (lang === 'en' && EN_VOWELS.indexOf(c) >= 0 ? EN_VOWEL_BOOST : 1);
     const used = new Map(fill.map((c) => [c, 0]));
     const nextLetter = () => {
+      const score = (c) => used.get(c) / letterWeight(c);
       let min = Infinity;
-      for (const c of fill) min = Math.min(min, used.get(c));
-      const low = fill.filter((c) => used.get(c) === min);
+      for (const c of fill) min = Math.min(min, score(c));
+      const low = fill.filter((c) => score(c) <= min + 1e-9);
       const ch = low[rnd(low.length)];
-      used.set(ch, used.get(ch) + 1);
+      used.set(ch, used.get(ch) + letterWeight(ch));
       return ch;
     };
     for (let i = 0; i < b.length; i++) {
@@ -1044,10 +1067,13 @@ const MR_ENGINE = (() => {
    * letter at `letter`, then a planted answer at `plant`, and one retry at
    * `force` when neither happened.
    *
-   * English now knows 17,589 words (Build 115), so a fall lands on a word by
-   * itself about 45% of the time — already at the top of the 35–45% range.
-   * English therefore gets no help at all, and a small `calm` breaks up an
-   * accidental answer now and then, keeping 300 measured clears at ~39%. */
+   * English knows 17,589 words (Build 115), so a fall lands on a word by
+   * itself a good part of the time. Build 116 gives English more vowels (see
+   * EN_VOWEL_BOOST), which raises that on its own, so English still gets no
+   * help at all; a small `calm` breaks up an accidental answer now and then
+   * and keeps a clear from always turning into a long chain. `node
+   * tools/sim-chains.mjs 1200 en 7` measures about 45% of clears chaining
+   * twice or more (39% before Build 116). */
   const CHAIN = {
     en: { letter: 0, plant: 0, force: 0, calm: 0.15 },
     other: { letter: 0.07, plant: 1, force: 0.06, calm: 0 },

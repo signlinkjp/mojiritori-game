@@ -661,6 +661,35 @@
     renderHud();
   }
 
+  /* Build 116 — the arrow at the end of a lit route.
+   *
+   * The line ends on the centre of the word's last letter, so the head sits
+   * there and points the way the last segment travelled: right for a
+   * left→right word, down for a top→bottom one, and the closing step of a
+   * curved word (L/N/V/W/Z) for a route that turns. Sized from the tile, so
+   * it is the same weight on a 5×5 board and a 7×7 one. */
+  function appendArrow(g, pts, cls) {
+    if (!pts || pts.length < 2) return;
+    const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+    const ang = Math.atan2(last.y - prev.y, last.x - prev.x);
+    const r = (S.tiles[0] ? S.tiles[0].offsetWidth : 44) / 2;
+    const headLen = Math.max(9, r * 0.78);
+    const halfW = Math.max(7, r * 0.52);
+    const tipX = last.x + Math.cos(ang) * r * 0.72;
+    const tipY = last.y + Math.sin(ang) * r * 0.72;
+    const baseX = tipX - Math.cos(ang) * headLen;
+    const baseY = tipY - Math.sin(ang) * headLen;
+    const nx = -Math.sin(ang), ny = Math.cos(ang);
+    const head = document.createElementNS(NS, 'polygon');
+    head.setAttribute('points', [
+      tipX + ',' + tipY,
+      (baseX + nx * halfW) + ',' + (baseY + ny * halfW),
+      (baseX - nx * halfW) + ',' + (baseY - ny * halfW),
+    ].join(' '));
+    head.setAttribute('class', cls);
+    g.appendChild(head);
+  }
+
   function drawLines(words) {
     const svg = $('lines');
     const board = $('board');
@@ -677,7 +706,8 @@
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'wordline' + (burst ? ' burst' : ''));
       g.dataset.word = m.word;
-      for (const cls of ['glow', 'core']) {
+      /* The edge keeps the white core readable on the light board (Build 116). */
+      for (const cls of ['edge', 'glow', 'core']) {
         const pl = document.createElementNS(NS, 'polyline');
         pl.setAttribute('points', pts.map((p) => p.x + ',' + p.y).join(' '));
         pl.setAttribute('fill', 'none');
@@ -688,9 +718,10 @@
       }
       const last = pts[pts.length - 1];
       const cap = document.createElementNS(NS, 'circle');
-      cap.setAttribute('cx', last.x); cap.setAttribute('cy', last.y); cap.setAttribute('r', 6);
+      cap.setAttribute('cx', last.x); cap.setAttribute('cy', last.y); cap.setAttribute('r', 7);
       cap.setAttribute('class', 'cap');
       g.appendChild(cap);
+      appendArrow(g, pts, 'head');
       svg.appendChild(g);
     }
   }
@@ -719,6 +750,9 @@
         pl.setAttribute('stroke-dasharray', len);
         g.appendChild(pl);
       }
+      /* Build 116: the hint route ends with the same arrow head, so the way
+       * the word runs is as plain as the lit line. */
+      appendArrow(g, pts, 'head');
       svg.appendChild(g);
     }
     const a = centerOf(hintInfo.a), b = centerOf(hintInfo.b);
