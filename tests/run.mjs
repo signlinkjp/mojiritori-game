@@ -859,7 +859,7 @@ if (!pw) {
     ok('初期のプレイ言語は English（Build 114）', (await page.getAttribute('#playLangGrid button[data-lang="en"]', 'class')).includes('on')
       && (await page.evaluate(() => window.__MR__.settings().playLang)) === 'en');
     ok('無料の初期盤面は7×7（Build 114）', (await page.evaluate(() => window.__MR__.settings().size)) === 7);
-    ok('タイトルは English Puzzle', (await page.title()) === 'English Puzzle');
+    ok('タイトルは イングリッシュパズル（日本語UI）', (await page.title()) === 'イングリッシュパズル');
     ok('ひらがなに PRO ロック表示（Build 114）',
       (await page.locator('#playLangGrid button[data-lang="ja"] .lock-tag').count()) === 1);
     ok('English には PRO ロックが無い',

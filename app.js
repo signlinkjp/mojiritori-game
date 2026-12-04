@@ -1620,7 +1620,7 @@
      ============================================================ */
   function applyLanguage() {
     document.documentElement.lang = S.settings.uiLang;
-    document.title = 'English Puzzle';
+    document.title = S.settings.uiLang === 'ja' ? 'イングリッシュパズル' : 'English Puzzle';
     renderOpen();
     renderHome();
     renderSettings();
