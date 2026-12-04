@@ -761,9 +761,11 @@
       $('gThird').textContent = Math.max(0, Math.ceil(S.remaining)) + 's';
       $('thirdChip').classList.toggle('urgent', S.remaining <= 10);
     } else {
-      $('gThirdLabel').textContent = t('game.turns');
-      $('gThird').textContent = String(g.turns);
-      $('thirdChip').classList.toggle('urgent', g.turns <= 3);
+      /* Build 112: エンドレス has no turns — the third box is のこり手, the six
+       * moves of the hand (the bar under the board shows them as dots). */
+      $('gThirdLabel').textContent = t('game.movesTitle');
+      $('gThird').textContent = String(g.movesLeft);
+      $('thirdChip').classList.toggle('urgent', g.movesLeft <= 1);
     }
     const hearts = $('heartChip');
     if (hearts) {
@@ -776,10 +778,25 @@
     }
     const info = $('moveInfo');
     if (info) {
-      info.textContent = g.moveLimit === Infinity ? t('game.movesFree') : t('game.movesLeft') + ' ' + g.movesLeft + ' / ' + g.moveLimit;
+      /* Build 112: the endless HUD already shows のこり手 N, so the bar under
+       * it shows the hand as dots instead of repeating “のこり 6 / 6”. */
+      const dots = g.mode === 'endless' && g.moveLimit !== Infinity;
+      info.classList.toggle('pips', dots);
+      if (dots) {
+        info.innerHTML = Array.from({ length: g.moveLimit }, (_, i) =>
+          '<i class="pip' + (i < g.movesLeft ? ' on' : '') + '"></i>').join('');
+        info.setAttribute('aria-label', t('game.movesTitle') + ' ' + g.movesLeft + ' / ' + g.moveLimit);
+      } else {
+        info.textContent = g.moveLimit === Infinity ? t('game.movesFree') : t('game.movesLeft') + ' ' + g.movesLeft + ' / ' + g.moveLimit;
+      }
       info.classList.toggle('empty', g.moveLimit !== Infinity && g.movesLeft === 0);
     }
     $('gHintLabel').textContent = t('game.hint');
+    /* のこり手 1 ではヒントを使えない（Build 112）。押せない見た目にする。 */
+    const hintOff = g.hintBlocked();
+    $('gHint').disabled = hintOff;
+    $('gHint').setAttribute('aria-disabled', hintOff ? 'true' : 'false');
+    $('gHint').title = hintOff ? t('game.hintBlocked') : '';
     $('gMenuBtn').setAttribute('aria-label', t('settings.title'));
     if ($('gUndoLabel')) $('gUndoLabel').textContent = t('game.undo');
     if ($('gResetLabel')) $('gResetLabel').textContent = t('game.reset');
@@ -809,6 +826,16 @@
   }
 
   let popToken = 0;
+  /* A full-width notice over the board (Build 112: のこり手 0 → score reset).
+   * Shares the pop token with the word popup, so whichever comes last wins. */
+  function showNotice(html) {
+    const el = $('pop');
+    el.innerHTML = '<div class="box">' + html + '</div>';
+    el.classList.add('show');
+    const token = ++popToken;
+    setTimeout(() => { if (token === popToken) el.classList.remove('show'); }, 1900);
+    setTimeout(() => { if (token === popToken) el.innerHTML = ''; }, 2300);
+  }
   function showPopup(step) {
     const el = $('pop');
     const main = step.words.map((w) => dispWord(w.word));
@@ -1106,10 +1133,31 @@
       return;
     }
 
-    if (!res.steps.length) {;
-      g.board = res.beforeBoard.slice();
+    if (!res.steps.length) {
+      /* Build 112: an empty hand in エンドレス resets the score and the engine
+       * already put a fresh hand on an assured board — show that board, not the
+       * arrangement that did not make a word. */
+      if (!res.didReset) g.board = res.beforeBoard.slice();
       liveWords = [];
+      if (res.resetCells && res.resetCells.length) {
+        popCells = new Set(res.resetCells);
+        setTimeout(() => { popCells = new Set(); paint(); }, tp.note);
+      }
       paint();
+      if (res.didReset) {
+        /* ベストスコアは残す: record the score that is being reset before it goes. */
+        if (recordBest(g.mode, res.scoreReset)) S.bestThisRound = true;
+        showNotice('<div class="main multi">' + esc(t('game.movesZero')) + '</div>' +
+          '<div class="gloss">' + esc(t('game.scoreReset')) + '</div>' +
+          '<div class="sub">' + esc(t('game.resetContinue')) + '</div>');
+        setStatus('<span class="dim">' + esc(t('game.movesZero')) + ' ' + esc(t('game.scoreReset')) + '</span>', 'warn');
+        Audio2.play('miss');
+        Native.haptic('warning');
+        settleClock();
+        S.busy = false;
+        flushBomb();
+        return;
+      }
       const lost = res.lifeLost;
       setStatus('<span class="dim">' + (lost ? t('game.lifeLost') : t('game.noWord')) + '</span>', 'warn');
       Audio2.play('miss');
@@ -1269,6 +1317,8 @@
     setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + t('game.bomb') + '</span>', 'ok');
     Audio2.play('clear', 4);
     S.busy = false;
+    /* A bomb on a spent hand still hands over to 確定 / the score reset. */
+    if (g.mode === 'endless' && g.movesLeft === 0) syncWords();
     flushBomb();
   }
 
@@ -1345,8 +1395,10 @@
        * undo or reset the turn. */
       setStatus('<span class="dim">' + tf('game.headWarn', { c: dispWord(need) }) + '</span>', 'warn');
     } else {
-      setStatus('<span class="dim">' + (g.movesLeft === 0 ? t('game.noMoves') : t('game.dragMore')) + '</span>',
-        g.movesLeft === 0 ? 'warn' : '');
+      const out = g.movesLeft === 0
+        ? (g.mode === 'endless' ? t('game.movesOut') : t('game.noMoves'))
+        : t('game.dragMore');
+      setStatus('<span class="dim">' + out + '</span>', g.movesLeft === 0 ? 'warn' : '');
     }
     clearTimeout(S.pendingConfirm);
     const tp = tempoMs();
@@ -1831,16 +1883,24 @@
     $('gHint').addEventListener('click', () => {
       const g = S.game;
       if (!g || S.busy || g.ended) return;
+      /* Build 112: のこり手 1 ではヒント禁止（ボタンは disabled だが念のため）. */
+      if (g.hintBlocked()) {
+        setStatus('<span class="dim">' + esc(t('game.hintBlocked')) + '</span>', 'warn');
+        return;
+      }
       if (!isPro() && S.hintsLeft <= 0) { openPro(); return; }
       let info = g.hintInfo();
       if (!info) { g.ensureSolvable(); info = g.hintInfo(); paint(); }
       if (info) {
+        /* ヒント1回＝のこり手1手（60秒は手数むげんなので減らない）. */
+        if (!g.spendHint()) { renderHud(); return; }
         if (!isPro()) S.hintsLeft--;
         hintPair = [info.a, info.b];
         hintInfo = info;
         paint();
         setStatus('<span class="w">' + esc(dispWord(info.word)) + '</span><span class="dim">' +
-          t('game.hintMake') + ' ／ ' + t('game.hintPair') + '</span>', 'ok');
+          t('game.hintMake') + ' ／ ' + t('game.hintPair') + '</span>' +
+          (g.hintCostsMove() ? '<span class="next">' + esc(t('game.hintCost')) + '</span>' : ''), 'ok');
         Audio2.play('tap');
       } else {
         clearHint();
@@ -2001,6 +2061,7 @@
   window.__MR__ = {
     version: VERSION,
     state: () => (S.game ? S.game.snapshot() : null),
+    best: (mode) => bestOf(mode || (S.game ? S.game.mode : S.settings.mode || 'endless')),
     screen: () => S.screen,
     settings: () => Object.assign({}, S.settings),
     setScreen: (s) => { show(s); if (s === 'book') renderBook(); if (s === 'settings') renderSettings(); },

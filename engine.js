@@ -1170,16 +1170,16 @@ const MR_ENGINE = (() => {
 
   /* ---------- a playable game ---------- */
 
-  /* How each mode ends. `turns` is the 持ちターン of the relaxed mode, `lives`
-   * the hearts of しりとり, and `moveLimit` how many free swaps one turn allows
-   * (60秒 lets the hand move without a limit).
+  /* How each mode ends. `lives` is the hearts of しりとり and `moveLimit` how
+   * many free swaps one hand allows (60秒 lets the hand move without a limit).
    *
-   * Build 111: エンドレス is a straight countdown — every 確定 spends one turn
-   * and nothing refunds it. The old ＋1/＋2 turn rule gave a good turn back its
-   * turn, so the counter sat at 15 (or climbed to 20) for the whole session and
-   * a run never ended; トモアキさん asked for 残り手0 to be a real game over. */
+   * Build 112: エンドレス has no turn countdown any more. Its only resource is
+   * のこり手 — 6 swaps in a hand. A word cleared with at least one move in it
+   * fills the hand again; a hand spent without a word sets the score back to 0
+   * and play carries on with 6 moves (Build 111's 15-turn countdown ended the
+   * run, which トモアキさん replaced with this endless loop). */
   const MODE_RULES = {
-    endless: { turns: 15, maxTurns: 15, lives: 0, moveLimit: 6 },
+    endless: { turns: 0, maxTurns: 0, lives: 0, moveLimit: 6 },
     time: { turns: 0, maxTurns: 0, lives: 0, moveLimit: Infinity },
     shiritori: { turns: 0, maxTurns: 0, lives: 3, moveLimit: 6 },
   };
@@ -1274,6 +1274,16 @@ const MR_ENGINE = (() => {
       const h = g.hintInfo();
       return h ? [h.a, h.b] : null;
     };
+    /* Build 112: one 💡Hint is worth one move of the hand. At のこり手 1 the
+     * hint is not offered at all, so a hint can never eat the last move. 60秒
+     * has no move limit, so there it stays free. */
+    g.hintCostsMove = () => g.moveLimit !== Infinity;
+    g.hintBlocked = () => g.ended || (g.hintCostsMove() && g.movesLeft <= 1);
+    g.spendHint = () => {
+      if (g.hintBlocked()) return false;
+      if (g.hintCostsMove()) g.movesLeft -= 1;
+      return true;
+    };
     g.solutions = () => solutionsIn(g.board, g.lang, g.reverse, g.size);
     g.bombCells = () => g.board.map((c, i) => (c === BOMB ? i : -1)).filter((i) => i >= 0);
 
@@ -1341,7 +1351,7 @@ const MR_ENGINE = (() => {
       for (let t = 0; t < 4; t++) {
         const fresh = freshBoard(g.lang, g.reverse, g.size, prefer);
         const f2 = spotStats(fresh, g.lang, g.reverse, g.size, prefer);
-        if (f2.nearSpots >= NEED && f2.nearWords >= NEED) {
+        if (f2.nearSpots >= NEED && f2.nearWords >= NEED && !findWordsIn(fresh, g.lang, g.reverse, g.size).length) {
           g.board = fresh;
           return { kind: 'reshuffle', cells: [] };
         }
@@ -1415,7 +1425,11 @@ const MR_ENGINE = (() => {
       g.board = res.board.slice();
       g.supply = res.supply.map((a) => a.slice());
       const fix = g.ensureSolvable();
+      /* Build 112: a bomb does not hand back a fresh のこり手 — the hand stays
+       * as it was, so a bomb on a spent hand cannot skip the score reset. */
+      const keptMoves = g.movesLeft;
       g.beginTurn();
+      if (g.mode === 'endless') g.movesLeft = Math.min(keptMoves, g.moveLimit);
       return {
         kind: 'bomb', index, cells, cleared, pts,
         fall: { afterClear, afterFall, touched },
@@ -1427,6 +1441,11 @@ const MR_ENGINE = (() => {
 
     g.reset = () => {
       g.board = freshBoard(g.lang, g.reverse, g.size);
+      /* A starting board never carries a finished word: the first read would
+       * clear it by itself and hand out points for nothing. */
+      for (let t = 0; t < 6 && findWordsIn(g.board, g.lang, g.reverse, g.size).length; t++) {
+        g.board = freshBoard(g.lang, g.reverse, g.size);
+      }
       g.supply = makeSupply(g.size);
       g.score = 0; g.bestChain = 0;
       g.found = []; g.foundSet = new Set(); g.foundLog = []; g.senseLog = []; g.foundTotal = 0;
@@ -1488,8 +1507,9 @@ const MR_ENGINE = (() => {
 
     /* 確定: judge the arranged board, score it, and start the next turn.
      *
-     * endless     the turn is spent — 15 turns, one per 確定, no refund; at 0
-     *             turns the run is over (Build 111)
+     * endless     のこり手 — a word cleared after ≥1 move fills the hand (6);
+     *             a hand spent with no word resets the score to 0 and play
+     *             carries on (Build 112, no game over of its own)
      * time        no turn is spent; 4+ letters gives +2s and 3+ chains +3s
      * shiritori   a word that does not continue from the last one, or no word at
      *             all, costs a heart; every word gives seconds back
@@ -1515,10 +1535,26 @@ const MR_ENGINE = (() => {
       const flat = steps.reduce((a, s) => a.concat(s.words), []);
       const maxLen = flat.reduce((m, w) => Math.max(m, w.len), 0);
       const chains = steps.length;
+      /* How much of the hand was spent before this 確定 (beginTurn clears the
+       * history below, so it is read first). */
+      const usedMoves = g.turnHistory.length;
+      const keptMoves = g.movesLeft;
       let recoverTurns = 0, recoverSeconds = 0, lifeLost = false, why = null;
+      let didReset = false, scoreReset = 0, resetFix = null;
       if (g.mode === 'endless') {
-        g.turns -= 1;
-        if (g.turns <= 0) { g.turns = 0; why = 'turns'; }
+        /* のこり手 is the whole resource. A word fills the hand; a hand spent
+         * with no word resets the score and a new hand starts on an assured
+         * board — the run never stops on its own (Build 112). */
+        if (!steps.length && keptMoves <= 0) {
+          scoreReset = g.score;
+          g.score = 0;
+          didReset = true;
+          why = 'moves';
+          g.board = g.turnStart.slice();
+          resetFix = g.ensureSolvable();
+        } else if (!steps.length) {
+          g.board = g.turnStart.slice();
+        }
       } else if (g.mode === 'time') {
         recoverSeconds = timeRecovery(chains, maxLen, flat.length);
       } else if (g.mode === 'shiritori') {
@@ -1529,14 +1565,21 @@ const MR_ENGINE = (() => {
         recoverSeconds = steps.length ? Math.min(9, 3 * flat.length) : 0;
         if (g.lives <= 0) { g.lives = 0; why = 'lives'; }
       }
-      if (!steps.length) g.board = g.turnStart.slice();
+      if (g.mode !== 'endless' && !steps.length) g.board = g.turnStart.slice();
       g.beginTurn();
-      const over = g.mode === 'endless' ? (g.turns <= 0 ? 'turns' : null)
-        : g.mode === 'shiritori' ? (g.lives <= 0 ? 'lives' : null) : null;
+      if (g.mode === 'endless' && !didReset) {
+        /* Only a word cleared after a move fills the hand again; a miss keeps
+         * whatever was left, and a word that fell into place costs no move. */
+        if (!steps.length || usedMoves === 0) g.movesLeft = Math.min(keptMoves, g.moveLimit);
+      }
+      const over = g.mode === 'shiritori' ? (g.lives <= 0 ? 'lives' : null) : null;
       if (over) g.ended = true;
       return Object.assign({}, res, {
         beforeBoard: res.beforeBoard, maxLen, chains, recoverTurns, recoverSeconds,
         lifeLost, why, over, turns: g.turns, lives: g.lives, movesLeft: g.movesLeft,
+        usedMoves, didReset, scoreReset,
+        resetFix: resetFix ? resetFix.kind : null,
+        resetCells: resetFix && resetFix.cells ? resetFix.cells : [],
       });
     };
 

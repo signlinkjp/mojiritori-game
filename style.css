@@ -417,6 +417,11 @@ button.chip { font: inherit; text-align: left; flex: 0 0 auto; max-width: 100%; 
 .movebar { position: absolute; top: -1.25rem; right: .1rem; display: flex; justify-content: flex-end; align-items: center; gap: .35rem; }
 .movebar span { font-size: .6rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); background: rgba(255, 255, 255, .05); border-radius: 999px; padding: .12rem .5rem; }
 .movebar span.empty { color: #ffc0a0; background: rgba(255, 140, 90, .12); }
+/* Build 112: エンドレスののこり手は点で見せる（HUD の数字と重複しない） */
+#moveInfo.pips { display: flex; align-items: center; gap: 4px; padding: .2rem .5rem; background: rgba(24, 16, 44, .92); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 4px 10px -6px #000; }
+#moveInfo .pip { display: block; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .2); }
+#moveInfo .pip.on { background: #ffd98a; box-shadow: 0 0 5px rgba(255, 210, 120, .8); }
+#moveInfo.empty .pip.on { background: #ff9d7a; }
 .tile.lifted { outline: 2px dashed rgba(255, 230, 168, .9); outline-offset: -3px; filter: brightness(.75); transform: scale(.94); }
 .tile.sel { outline: 3px solid #fff2c8; outline-offset: -2px; z-index: 3; transform: scale(1.06); box-shadow: 0 0 22px rgba(255, 220, 130, .7); }
 .tile.hover { outline: 2.5px dashed #ffe6a8; outline-offset: -3px; filter: brightness(1.2); }
@@ -490,3 +495,8 @@ html[data-tempo="up"] .tile.hint-from, html[data-tempo="up"] .tile.hint-to { ani
 }
 .tile.hint-from::after { content: '1'; background: #ffd27a; }
 .tile.hint-to::after { content: '2'; background: #8fe6ff; }
+
+/* 320px + 特大: the four-character のこり手 label still fits its HUD box */
+@media (max-width: 340px) {
+  html[data-size="xlarge"] .stats { gap: .18rem; }
+}
