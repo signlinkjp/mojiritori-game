@@ -184,17 +184,30 @@ const put = (g, word, fill) => g.setBoard(lineBoard(word, fill));
   ok('ことばにならないターンは盤面を戻す', JSON.stringify(g.board) === JSON.stringify(g.turnStart));
   put(g, 'らーめん');
   const r2 = g.confirm();
-  ok('4もじの語でターンが回復する', r2.steps.length > 0 && r2.recoverTurns >= 1 && g.turns >= 14, String(g.turns) + ' +' + r2.recoverTurns);
-  ok('4もじ以上の回復量は+1以上', r2.maxLen >= 4 && r2.recoverTurns >= 1, 'maxLen ' + r2.maxLen);
+  ok('4もじ以上の語でもターンは回復しない（Build 111）', r2.steps.length > 0 && r2.recoverTurns === 0 && g.turns === 13,
+    String(g.turns) + ' +' + r2.recoverTurns);
+  ok('4もじ以上の語は得点だけ残る', r2.maxLen >= 4 && r2.gained > 0, 'maxLen ' + r2.maxLen + ' +' + r2.gained);
   put(g, 'すいか');
   const r3 = g.confirm();
-  ok('3もじだけの語は回復しない（連鎖なしなら）', r3.maxLen !== 3 || r3.chains > 1 || r3.recoverTurns === 0, JSON.stringify({ maxLen: r3.maxLen, chains: r3.chains, rec: r3.recoverTurns }));
-  ok('ターンは20を超えない', g.turns <= 20, String(g.turns));
+  ok('3もじの語も同じく1ターン使う', r3.recoverTurns === 0 && g.turns === 12, JSON.stringify({ turns: g.turns, rec: r3.recoverTurns }));
+  ok('ターンは15を超えない（残りターンは減るだけ）', g.turns <= 15, String(g.turns));
 }
 {
   const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
   for (let i = 0; i < 15; i++) { put(g, 'ぬぬぬ'); g.confirm(); }
   ok('ターン0でゲームオーバー', g.turns === 0 && g.ended === true, String(g.turns));
+}
+{
+  /* Build 111 #1: a good player also reaches 0 — a 4+ letter word no longer
+   * pays the turn back, so the counter is a real countdown. */
+  const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+  for (let i = 0; i < 14; i++) { put(g, 'さかな'); g.confirm(); }
+  ok('15ターン目までは続く（14確定後は残り1）', g.turns === 1 && !g.ended, String(g.turns));
+  put(g, 'さかな');
+  const last = g.confirm();
+  ok('ことばを作り続けても15確定でゲームオーバー', g.turns === 0 && g.ended === true && last.over === 'turns',
+    JSON.stringify({ turns: g.turns, ended: g.ended, over: last.over }));
+  ok('ゲームオーバー時はスコアが残る', g.score > 0, String(g.score));
 }
 
 /* time: unlimited moves, 4+ letters gives +2s, a 3連鎖 gives +3s */
@@ -405,7 +418,7 @@ group('A5. 複数の答え・曲がり連結（Build 109 #2）');
     if (sols.some((s) => s.len >= 6)) longBoards++;
   }
   ok('6×6のどの盤面にも4もじ以上の答えが3つ以上', minFour >= 3, 'min ' + minFour);
-  ok('1手で作れる答えはいつも複数（20以上）', minAll >= 20, 'min ' + minAll);
+  ok('1手で作れる答えはいつも複数（Build 111: 文字を絞ったので15以上）', minAll >= 15, 'min ' + minAll);
   ok('6もじ以上の答えがたまに出る（40盤面で10回以上）', longBoards >= 10, longBoards + '/' + T);
 }
 {
@@ -610,6 +623,140 @@ group('A7. 複数の移動箇所（Build 110 #2）');
 }
 
 /* ============================================================
+   A8. しりとりの❤️（Build 111 #3）
+   ============================================================ */
+group('A8. しりとりの❤️（Build 111 #3）');
+{
+  const g = E.create({ lang: 'ja', mode: 'shiritori', size: 6 });
+  ok('しりとりは❤️3つで始まる', g.lives === 3, String(g.lives));
+  g.last = 'すいか';            /* つぎ「か」 */
+  g.beginTurn();
+  put(g, 'りんご');
+  const r1 = g.confirm();
+  ok('つながらない語は❤️−1（lifeLost）', r1.lifeLost === true && r1.blocked === true && g.lives === 2,
+    JSON.stringify({ lifeLost: r1.lifeLost, blocked: r1.blocked, lives: g.lives }));
+  ok('つながらない語は得点にならない', g.score === 0 && r1.steps.length === 0, String(g.score));
+  ok('つながらない語のあとも❤️は減り続けない（1回で止まる）', (() => {
+    const before = g.lives;
+    g.beginTurn();                     /* 同じ盤面のまま次のターンに入っても */
+    return g.lives === before;
+  })(), String(g.lives));
+  put(g, 'かいもの');
+  const r2 = g.confirm();
+  ok('つながる語は❤️を減らさない', r2.steps.length > 0 && g.lives === 2, String(g.lives));
+  g.last = 'すいか';
+  for (let k = 0; k < 2; k++) { put(g, 'りんご'); g.confirm(); }
+  ok('❤️0でゲームオーバー（つながらない語を重ねた場合）', g.lives === 0 && g.ended === true, String(g.lives));
+}
+{
+  /* ことばを作らなかったターンも❤️−1（手数を使い切ったとき） */
+  const g = E.create({ lang: 'ja', mode: 'shiritori', size: 6 });
+  for (let i = 0; i < 6; i++) g.move(i, i + 30);
+  ok('しりとり: 6手使い切ると手数0', g.movesLeft === 0, String(g.movesLeft));
+  put(g, 'ぬぬぬ');
+  const r = g.confirm();
+  ok('ことばにならないターンも❤️−1', r.lifeLost === true && r.why === 'noword' && g.lives === 2,
+    JSON.stringify({ why: r.why, lives: g.lives }));
+  g.lives = 1;
+  put(g, 'ぬぬぬ');
+  const r2 = g.confirm();
+  ok('❤️0でゲームオーバー（ことばなし）', r2.over === 'lives' && g.ended === true, String(g.lives));
+}
+
+/* ============================================================
+   A9. 💣はいつでも確実に発動する（Build 111 #2）
+   ============================================================ */
+group('A9. 💣はいつでも確実に発動する（Build 111 #2）');
+{
+  const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+  let okAll = true, detail = [];
+  for (let k = 0; k < 6; k++) {
+    const at = (k * 7 + 3) % 36;
+    g.board[at] = E.BOMB;
+    const before = g.board.join('');
+    const score0 = g.score;
+    const r = g.explode(at);
+    const st = E.spotStats(g.board, 'ja', false, 6);
+    const changed = g.board.join('') !== before;
+    const good = Boolean(r) && changed && r.cleared >= 4 && g.score > score0 && st.nearSpots >= 3;
+    if (!good) { okAll = false; detail.push({ k, cleared: r && r.cleared, changed, near: st.nearSpots }); }
+  }
+  ok('💣は6回連続で確実に盤面を変える', okAll, JSON.stringify(detail));
+  ok('💣のあとはいつも「動かせる答え」が3つ以上', okAll);
+  const g2 = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+  ok('💣でないマスを爆発させても何も起きない', g2.explode(5) === null);
+  ok('💣は盤面に残らず消える（爆発するたびに1つ減る）', (() => {
+    const g3 = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+    g3.board[0] = E.BOMB; g3.board[35] = E.BOMB;
+    g3.explode(0);
+    return g3.bombCells().indexOf(0) < 0;
+  })());
+}
+{
+  /* 5もじ以上・レア文字・「ん」で💣が出て、その場で使える */
+  const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+  const w = E.allWords('ja').find((x) => [...x].length >= 5 && !x.endsWith('ん'));
+  g.board = new Array(36).fill('を');
+  [...w].forEach((c, i) => { g.board[i] = c; });
+  g.resolve(null);
+  ok('5もじの語で💣が出る（日本語）', g.bombsMade >= 1, w + ' → ' + g.bombsMade);
+  const at = g.bombCells()[0];
+  ok('出た💣はすぐ使える', at != null && Boolean(g.explode(at)), String(at));
+}
+
+/* ============================================================
+   A10. 日本語の盤面（Build 111 #4）
+   ============================================================ */
+group('A10. 日本語の盤面（Build 111 #4）');
+{
+  const starter = (c) => E.DICTS.ja.byFirst.has(c);
+  const distinct = [], dead = [], four = [], near = [], adjacent = [];
+  const T = 24;
+  for (let k = 0; k < T; k++) {
+    const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+    const b = g.board;
+    distinct.push(new Set(b).size);
+    dead.push(b.filter((c) => !starter(c)).length / b.length);
+    const sols = E.solutionsIn(b, 'ja', false, 6);
+    four.push(sols.filter((x) => x.len >= 4).length);
+    const st = E.spotStats(b, 'ja', false, 6);
+    near.push(st.nearSpots);
+    adjacent.push(sols.filter((x) => x.len >= 4
+      && Math.abs((x.a % 6) - (x.b % 6)) + Math.abs(((x.a / 6) | 0) - ((x.b / 6) | 0)) <= 1).length);
+  }
+  const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  ok('日本語の盤面の文字は19種類以下（Build 110 は平均25）', Math.max(...distinct) <= 19,
+    'min ' + Math.min(...distinct) + ' / avg ' + avg(distinct).toFixed(1) + ' / max ' + Math.max(...distinct));
+  ok('日本語の盤面: ことばを始められない文字は25%以下', Math.max(...dead) <= 0.25,
+    'avg ' + (avg(dead) * 100).toFixed(1) + '% / max ' + (Math.max(...dead) * 100).toFixed(1) + '%');
+  ok('日本語の盤面: 4もじ以上の答えが4つ以上', Math.min(...four) >= 4 && avg(four) >= 10,
+    'min ' + Math.min(...four) + ' / avg ' + avg(four).toFixed(1));
+  ok('日本語の盤面: 動かせる場所が3つ以上', Math.min(...near) >= 3, 'min ' + Math.min(...near));
+  ok('日本語の盤面: 隣どうしの1手で作れる4もじ以上が平均2つ以上', avg(adjacent) >= 2,
+    'avg ' + avg(adjacent).toFixed(2) + ' / max ' + Math.max(...adjacent));
+  /* 英語と比べて見つけやすさが落ちていないこと */
+  const enNear = [];
+  for (let k = 0; k < T; k++) {
+    const g = E.create({ lang: 'en', mode: 'endless', size: 6 });
+    enNear.push(E.spotStats(g.board, 'en', false, 6).nearWords);
+  }
+  const jaNear = [];
+  for (let k = 0; k < T; k++) {
+    const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+    jaNear.push(E.spotStats(g.board, 'ja', false, 6).nearWords);
+  }
+  ok('日本語の「見える答え」は英語と同程度以上', avg(jaNear) >= avg(enNear) * 0.9,
+    'ja ' + avg(jaNear).toFixed(2) + ' / en ' + avg(enNear).toFixed(2));
+  ok('日本語の盤面に出来上がったことばが残っていない', (() => {
+    for (let k = 0; k < 10; k++) {
+      const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+      if (E.findWordsIn(g.board, 'ja', false, 6).length) return false;
+    }
+    return true;
+  })());
+}
+
+/* ============================================================
    B. 12 UI languages
    ============================================================ */
 group('B. 12言語 UI');
@@ -651,7 +798,7 @@ if (!pw) {
   const { server, url } = await startServer(ROOT);
   const libs = '/workspace/work/dorokei-game/.browser-libs/usr/lib/x86_64-linux-gnu';
   const browser = await chromium.launch({
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--font-render-hinting=none', '--mute-audio'],
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--font-render-hinting=none', '--mute-audio'],
     env: { ...process.env, LD_LIBRARY_PATH: fs.existsSync(libs) ? libs + ':' + (process.env.LD_LIBRARY_PATH || '') : (process.env.LD_LIBRARY_PATH || '') },
   });
   try {
@@ -1134,14 +1281,23 @@ if (!pw) {
     });
     ok('しりとりの❤️3つが1行に収まる', heartsOneLine.h < heartsOneLine.fs * 1.9, JSON.stringify(heartsOneLine));
 
-    // しりとり 自動モード: a wrong head waits, a right head clears by itself
+    // しりとり 自動モード: a wrong head waits, warns, then costs a heart; a right head clears by itself
     await page.evaluate(() => { window.__MR__.setManual(false); window.__MR__.start('shiritori'); });
     await page.waitForTimeout(250);
+    const hearts0 = await page.textContent('#gHearts');
     await page.evaluate(() => window.__MR__.setLast('すいか'));
     await setLine('いにん');
-    await page.waitForTimeout(1400);
-    ok('しりとり自動モード: 頭がちがう語は自動で消えない',
-      (await page.evaluate(() => window.__MR__.lastWords().length)) > 0 && (await page.evaluate(() => window.__MR__.state().score)) === 0);
+    await page.waitForTimeout(700);
+    ok('しりとり自動モード: 頭がちがう語はすぐには消えない（❤️もまだ）',
+      (await page.evaluate(() => window.__MR__.lastWords().length)) > 0 && (await page.evaluate(() => window.__MR__.state().score)) === 0
+      && (await page.textContent('#gHearts')) === hearts0, await page.textContent('#gHearts'));
+    await page.waitForTimeout(1700);
+    await waitIdle();
+    ok('しりとり自動モード: 頭がちがう語は❤️−1で判定され、盤面が戻る（Build 111）',
+      (await page.textContent('#gHearts')) !== hearts0
+      && (await page.evaluate(() => window.__MR__.lastWords().length)) === 0
+      && (await page.textContent('#status')).includes('つくろう'),
+      JSON.stringify({ hearts: await page.textContent('#gHearts'), status: await page.textContent('#status') }));
     await setLine('かいもの');
     await page.waitForTimeout(1600);
     await waitIdle();
@@ -1163,7 +1319,137 @@ if (!pw) {
       t61 > t60, t60 + ' → ' + t61);
     await page.screenshot({ path: path.join(ROOT, 'shots', 'dev-test-60s-recover.png') });
 
-    // Build 109: テンポ設定（標準 / テンポアップ）
+    /* ============================================================
+       Build 111: the four points トモアキさん reported (#51869)
+       ============================================================ */
+    const SHOTS = path.join(ROOT, '..', '..', 'downloads', 'mojiritori-b111-preview');
+    fs.mkdirSync(SHOTS, { recursive: true });
+
+    // 1. エンドレス: 残り手（ターン）が0になったらゲームオーバー
+    await page.evaluate(() => {
+      window.__MR__.setUiLang('ja');
+      window.__MR__.setManual(true);
+      window.__MR__.setScreen('home');
+      window.__MR__.setLang('ja');
+      window.__MR__.setSize(6);
+      window.__MR__.start('endless');
+    });
+    await page.waitForTimeout(200);
+    ok('Build 111: エンドレスのHUDは15ターンから', (await page.textContent('#gThird')) === '15');
+    for (let i = 0; i < 14; i++) {
+      await setLine('さかな');
+      await page.evaluate(() => window.__MR__.cancelAuto());
+      await page.evaluate(() => window.__MR__.confirm());
+      await waitIdle();
+    }
+    const beforeLast = await page.evaluate(() => ({ turns: window.__MR__.state().turns, hud: document.getElementById('gThird').textContent, result: document.getElementById('resultBox').classList.contains('show') }));
+    ok('Build 111: ことばを作り続けても残りターンは減る（14確定で残り1）', beforeLast.turns === 1 && beforeLast.hud === '1' && !beforeLast.result, JSON.stringify(beforeLast));
+    await setLine('さかな');
+    await page.evaluate(() => window.__MR__.cancelAuto());
+    await page.evaluate(() => window.__MR__.confirm());
+    await waitIdle();
+    await page.waitForTimeout(150);
+    const over = await page.evaluate(() => ({
+      result: document.getElementById('resultBox').classList.contains('show'),
+      title: document.getElementById('resTitle').textContent,
+      score: document.getElementById('resScore').textContent,
+      again: document.getElementById('resAgain').textContent,
+      turns: window.__MR__.state().turns,
+    }));
+    ok('Build 111: 残りターン0でゲームオーバー画面（スコア＋もういちど）',
+      over.result === true && over.title.includes('ターン') && over.score !== '0' && over.again.length > 0, JSON.stringify(over));
+    await page.screenshot({ path: path.join(SHOTS, 'b111-1-endless-over.png') });
+    await page.click('#resAgain');
+    await page.waitForTimeout(300);
+    const restarted = await page.evaluate(() => ({ turns: window.__MR__.state().turns, hud: document.getElementById('gThird').textContent, result: document.getElementById('resultBox').classList.contains('show') }));
+    ok('Build 111: 「もういちど」で15ターンからやり直せる', restarted.turns === 15 && restarted.hud === '15' && restarted.result === false, JSON.stringify(restarted));
+
+    // 2. 💣 は押せばいつでも確実に盤面が変わる（3回連続・演出中のタップも）
+    await page.evaluate(() => { window.__MR__.setManual(false); window.__MR__.setLang('en'); window.__MR__.setScreen('home'); window.__MR__.start('endless'); });
+    await page.waitForTimeout(200);
+    const bombRuns = [];
+    for (let k = 0; k < 3; k++) {
+      await page.evaluate(() => {
+        window.__MR__.setBoard(new Array(36).fill('z').map((c, i) => (i < 5 ? 'drink'[i] : c)));
+      });
+      await page.waitForFunction(() => window.__MR__.bombs().length > 0, null, { timeout: 20000 });
+      const idx = await page.evaluate(() => window.__MR__.bombs()[0]);
+      const before = await page.evaluate(() => window.__MR__.board().join(''));
+      const c = await page.evaluate((i) => {
+        const t2 = document.querySelectorAll('#board .tile')[i];
+        const r = t2.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      }, idx);
+      await page.mouse.click(c.x, c.y);
+      await waitIdle();
+      await page.waitForTimeout(120);
+      const after = await page.evaluate(() => ({ board: window.__MR__.board().join(''), bombs: window.__MR__.bombs().length, score: window.__MR__.state().score }));
+      bombRuns.push({ k, idx, changed: after.board !== before, bombs: after.bombs, score: after.score });
+      if (k === 0) await page.screenshot({ path: path.join(SHOTS, 'b111-2-bomb.png') });
+    }
+    ok('Build 111: 💣は3回続けて押しても毎回盤面が変わる',
+      bombRuns.every((r) => r.changed && r.bombs === 0), JSON.stringify(bombRuns));
+    ok('Build 111: 💣でスコアが入る', bombRuns.every((r) => r.score > 0), JSON.stringify(bombRuns.map((r) => r.score)));
+
+    // 3. しりとり: ❤️が減って0でゲームオーバー
+    await page.evaluate(() => { window.__MR__.setManual(false); window.__MR__.setScreen('home'); window.__MR__.setLang('ja'); window.__MR__.start('shiritori'); });
+    await page.waitForTimeout(250);
+    ok('Build 111: しりとりは❤️3つで始まる', (await page.textContent('#gHearts')) === '❤️❤️❤️', await page.textContent('#gHearts'));
+    const lifeSteps = [];
+    for (let k = 0; k < 3; k++) {
+      await page.evaluate(() => window.__MR__.setLast('すいか'));   /* つぎ「か」 */
+      await setLine('りんご');                                        /* つながらない */
+      await page.waitForTimeout(2300);
+      await waitIdle();
+      lifeSteps.push(await page.evaluate(() => ({
+        hearts: document.getElementById('gHearts').textContent,
+        lives: window.__MR__.state().lives,
+        result: document.getElementById('resultBox').classList.contains('show'),
+        title: document.getElementById('resTitle').textContent,
+      })));
+      if (k < 2) await page.waitForTimeout(150);
+    }
+    ok('Build 111: しりとりでつながらない語は❤️−1',
+      lifeSteps[0].hearts === '❤️❤️🖤' && lifeSteps[0].lives === 2, JSON.stringify(lifeSteps));
+    ok('Build 111: ❤️0でゲームオーバー画面',
+      lifeSteps[2].lives === 0 && lifeSteps[2].result === true && lifeSteps[2].title.includes('ライフ'), JSON.stringify(lifeSteps[2]));
+    await page.screenshot({ path: path.join(SHOTS, 'b111-3-shiritori-lives.png') });
+
+    // 4. 日本語の盤面: 文字の種類を絞り、見つけやすく
+    const jaBoards = [];
+    for (let k = 0; k < 5; k++) {
+      const row = await page.evaluate(() => {
+        window.__MR__.setScreen('home');
+        window.__MR__.setLang('ja');
+        window.__MR__.start('endless');
+        const b = window.__MR__.board();
+        const st = window.__MR__.solutions().filter((x) => x.len >= 4);
+        return {
+          distinct: new Set(b).size,
+          four: st.length,
+          near: st.filter((x) => Math.abs((x.a % 6) - (x.b % 6)) + Math.abs(((x.a / 6) | 0) - ((x.b / 6) | 0)) <= 2).length,
+          hint: Boolean(window.__MR__.hint()),
+        };
+      });
+      jaBoards.push(row);
+      if (k === 0) await page.screenshot({ path: path.join(SHOTS, 'b111-4-ja-board.png') });
+    }
+    ok('Build 111: 日本語の盤面の文字は19種類以下', jaBoards.every((r) => r.distinct <= 19), JSON.stringify(jaBoards));
+    ok('Build 111: 日本語の盤面に4もじ以上の答えが4つ以上', jaBoards.every((r) => r.four >= 4), JSON.stringify(jaBoards.map((r) => r.four)));
+    ok('Build 111: 日本語の盤面に「見える答え」が3つ以上', jaBoards.every((r) => r.near >= 3), JSON.stringify(jaBoards.map((r) => r.near)));
+    ok('Build 111: 日本語の盤面にヒントがある', jaBoards.every((r) => r.hint === true));
+
+    // rules: the new 15-turn / heart text
+    await page.evaluate(() => window.__MR__.setScreen('rules'));
+    await page.waitForTimeout(120);
+    const rulesB111 = await page.textContent('#rulesList');
+    await page.waitForTimeout(1950);   /* let the last toast fade before the shot */
+    ok('Build 111: ルールに「ターンは増えない」',
+      rulesB111.includes('ターンは増えません') && rulesB111.includes('15ターン'), rulesB111.slice(0, 120));
+    ok('Build 111: ルールにしりとりの❤️−1', rulesB111.includes('つながらない') && rulesB111.includes('❤️−1'));
+    await page.screenshot({ path: path.join(SHOTS, 'b111-5-rules.png') });
+
+    // Build 109: テンポ設定孫（標準 / テンポアップ）
     await page.evaluate(() => {
       window.__MR__.setUiLang('ja');
       window.__MR__.setManual(false);
@@ -1342,8 +1628,31 @@ if (!pw) {
     // layout at three phone sizes
     await page.goto(url + '/index.html', { waitUntil: 'load' });
     await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
+    /* The safe-area check needs the playing page, so it runs before that page is
+     * closed: this machine runs Chromium in about half a gigabyte of free RAM
+     * and opening the layout pages next to a live game page crashed the
+     * renderer (the game itself was fine — CI has more room). */
+    const safe = await page.evaluate(() => {
+      const cs = getComputedStyle(document.getElementById('screen-open'));
+      return { pad: cs.paddingTop, has: cs.paddingTop.includes('px') };
+    });
+    ok('セーフエリアの余白が入っている', safe.has, safe.pad);
+    /* Free the whole first browser before the layout pages. This machine has
+     * about half a gigabyte of free RAM and a second renderer beside the
+     * playing page crashed Chromium (the app itself is fine — CI has more
+     * room); a fresh browser keeps the layout checks independent. */
+    await browser.close();
+    const browser2 = await chromium.launch({
+      args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--font-render-hinting=none', '--mute-audio'],
+      env: { ...process.env, LD_LIBRARY_PATH: fs.existsSync(libs) ? libs + ':' + (process.env.LD_LIBRARY_PATH || '') : (process.env.LD_LIBRARY_PATH || '') },
+    });
+    const context2 = await browser2.newContext({
+      viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
+      locale: 'ja-JP', timezoneId: 'Asia/Tokyo', colorScheme: 'dark',
+      hasTouch: true, isMobile: true,
+    });
     for (const [w, hgt] of [[390, 844], [320, 568], [430, 932]]) {
-      const p2 = await context.newPage();
+      const p2 = await context2.newPage();
       await p2.setViewportSize({ width: w, height: hgt });
       await p2.goto(url + '/index.html', { waitUntil: 'load' });
       await p2.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
@@ -1380,7 +1689,7 @@ if (!pw) {
     }
 
     // 特大 text keeps the game usable
-    const p3 = await context.newPage();
+    const p3 = await context2.newPage();
     await p3.setViewportSize({ width: 390, height: 844 });
     await p3.goto(url + '/index.html', { waitUntil: 'load' });
     await p3.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
@@ -1415,14 +1724,10 @@ if (!pw) {
     await p3.screenshot({ path: path.join(ROOT, 'shots', 'dev-test-xlarge.png') });
     await p3.close();
 
-    const safe = await page.evaluate(() => {
-      const cs = getComputedStyle(document.getElementById('screen-open'));
-      return { pad: cs.paddingTop, has: cs.paddingTop.includes('px') };
-    });
-    ok('セーフエリアの余白が入っている', safe.has, safe.pad);
     ok('最後までエラーなし', errors.length === 0, errors.slice(0, 3).join(' | '));
   } finally {
-    await browser.close();
+    try { await browser.close(); } catch (e) { /* already closed for the layout section */ }
+    try { if (typeof browser2 !== 'undefined') await browser2.close(); } catch (e) { /* noop */ }
     server.close();
   }
 }

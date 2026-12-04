@@ -63,17 +63,57 @@ const MR_ENGINE = (() => {
 
   /* ---------- per-language pools and patterns (built on first use) ---------- */
 
+  /* Two pools per language: every letter, and the letters that can *begin* a
+   * word. Build 111 uses the second one for the board, because a filler tile
+   * that cannot start a word is nearly dead weight — for Japanese that is ん,
+   * っ, ー and the small kana (ゃゅょ…), which took about one tile in six on
+   * the 6×6 board while English spent every tile on a usable letter. */
   const POOLS = {};
-  function poolFor(lang) {
-    if (POOLS[lang]) return POOLS[lang];
+  function poolFor(lang, starterOnly) {
+    const key = lang + (starterOnly ? ':start' : '');
+    if (POOLS[key]) return POOLS[key];
     const freq = new Map();
-    for (const w of DICTS[lang].list) for (const c of chars(w)) freq.set(c, (freq.get(c) || 0) + 1);
+    for (const w of DICTS[lang].list) {
+      if (starterOnly) {
+        const c = chars(w)[0];
+        freq.set(c, (freq.get(c) || 0) + 1);
+      } else {
+        for (const c of chars(w)) freq.set(c, (freq.get(c) || 0) + 1);
+      }
+    }
     const entries = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, Math.pow(n, 0.78)]);
     const total = entries.reduce((s, e) => s + e[1], 0) || 1;
     let acc = 0;
     const cum = entries.map(([c, w]) => { acc += w; return [c, acc / total]; });
-    POOLS[lang] = { cum };
-    return POOLS[lang];
+    POOLS[key] = { cum, items: entries };
+    return POOLS[key];
+  }
+
+  function pickFrom(pool) {
+    if (!pool.cum.length) return null;
+    const r = Math.random();
+    let lo = 0, hi = pool.cum.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (pool.cum[mid][1] < r) lo = mid + 1; else hi = mid;
+    }
+    return pool.cum[lo][0];
+  }
+
+  /* Distinct letters taken from a pool by weight, without replacement: the
+   * alphabet one board is built from. */
+  function sampleDistinct(pool, k) {
+    const items = pool.items.slice();
+    const out = [];
+    let total = items.reduce((s, e) => s + e[1], 0);
+    while (out.length < k && items.length && total > 0) {
+      let r = Math.random() * total, acc = 0, idx = items.length - 1;
+      for (let i = 0; i < items.length; i++) { acc += items[i][1]; if (acc >= r) { idx = i; break; } }
+      out.push(items[idx][0]);
+      total -= items[idx][1];
+      items.splice(idx, 1);
+    }
+    return out;
   }
 
   const PATTERNS = {};
@@ -94,16 +134,17 @@ const MR_ENGINE = (() => {
     return map;
   }
 
+  /* A fallen letter is very often a letter a word can start with (88%); the
+   * rest keeps the few letters that only live inside a word (ん・っ・ゃ…) so
+   * words that need them can still arrive from the supply. */
   function randomChar(lang) {
-    const p = poolFor(lang);
-    if (!p.cum.length) return 'a';
-    const r = Math.random();
-    let lo = 0, hi = p.cum.length - 1;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (p.cum[mid][1] < r) lo = mid + 1; else hi = mid;
-    }
-    return p.cum[lo][0];
+    const starter = poolFor(lang, true);
+    if (starter.cum.length && Math.random() < 0.88) return pickFrom(starter);
+    const any = poolFor(lang, false);
+    const c = pickFrom(any);
+    if (c) return c;
+    const s = pickFrom(starter);
+    return s || 'a';
   }
 
   /* ---------- reading windows per board size ---------- */
@@ -132,6 +173,21 @@ const MR_ENGINE = (() => {
   }
 
   const wordScore = (len) => (len <= 3 ? 100 : len === 4 ? 300 : len === 5 ? 700 : len === 6 ? 1500 : len === 7 ? 2500 : 4000);
+
+  /* The vowel row of a kana: 0=あ 1=い 2=う 3=え 4=お 5=その他. The screen
+   * paints each row its own colour, so the board's alphabet is kept spread
+   * over these rows (app.js reads this table too). */
+  const VOWEL_ROWS = [
+    ['あかさたなはまやらわがざだばぱぁゃ', 0],
+    ['いきしちにひみりぎじぢびぴ', 1],
+    ['うくすつぬふむゆるぐずづぶぷゅ', 2],
+    ['えけせてねへめれげぜでべぺ', 3],
+    ['おこそとのほもよろをごぞどぼぽょ', 4],
+    ['んっー', 5],
+  ];
+  const VOWEL_OF = {};
+  for (const [row, k] of VOWEL_ROWS) for (const c of row) VOWEL_OF[c] = k;
+  const vowelRow = (ch) => (VOWEL_OF[ch] == null ? 5 : VOWEL_OF[ch]);
 
   /* Seconds a 60秒 clear gives back: three chained words — or three words in one
    * clear, which is what the player sees as a 3連鎖 — is always +3, and a 4+
@@ -286,10 +342,27 @@ const MR_ENGINE = (() => {
 
   /* ---------- board generation ---------- */
 
-  /* Letters with no finished word: the board every mode starts from. */
+  /* Letters with no finished word: the board every mode starts from.
+   *
+   * Build 111 — the Japanese board's alphabet is now concentrated. English has
+   * 26 letters and a 6×6 board shows about 17 of them, so the same letter
+   * comes back two or three times; hiragana has 46+ (with 濁音・半濁音・小書き
+   * about 77 turn up) and the old board spread 25 different kana over 36 tiles,
+   * which made a word almost impossible to see at a glance. The board is now
+   * filled from a bag of 10–14 of the commonest word-initial letters (plus a
+   * few others), so the same kana repeats and words can be spotted and built —
+   * the puzzle-game feel English already had. */
+  function letterBag(lang, N) {
+    const pool = poolFor(lang, true);
+    const want = Math.max(8, Math.min(15, Math.round(N * 2.05)));
+    const bag = sampleDistinct(pool, want);
+    return bag.length ? bag : [randomChar(lang)];
+  }
+
   function freshLetters(lang, N, reverse) {
     const b = new Array(N * N);
-    for (let i = 0; i < b.length; i++) b[i] = randomChar(lang);
+    const bag = letterBag(lang, N);
+    for (let i = 0; i < b.length; i++) b[i] = Math.random() < 0.8 ? bag[rnd(bag.length)] : randomChar(lang);
     for (let guard = 0; guard < 40; guard++) {
       const ws = findWordsIn(b, lang, !!reverse, N);
       if (!ws.length) break;
@@ -356,9 +429,17 @@ const MR_ENGINE = (() => {
     const prefer = o.prefer || null;
     const pool = poolFor2(lang, len, o.common);
     if (!pool.length) return null;
-    const pref = prefer ? pool.filter((w) => w[0] === prefer) : null;
+    /* Prefer a word that reuses a letter already on the board: the answers then
+     * share letters, so the board's alphabet stays small (Build 111) and the
+     * player can build one answer with the letters of another. */
+    let base = pool;
+    if (o.share && o.share.size) {
+      const shared = pool.filter((w) => chars(w).some((c) => o.share.has(c)));
+      if (shared.length >= 6) base = shared;
+    }
+    const pref = prefer ? base.filter((w) => w[0] === prefer) : null;
     if (prefer && o.allowOther === false && (!pref || !pref.length)) return null;
-    const finalPool = (prefer && o.allowOther === false) ? pref : ((pref && pref.length >= 3) ? pref : pool);
+    const finalPool = (prefer && o.allowOther === false) ? pref : ((pref && pref.length >= 3) ? pref : base);
     const wins = windowsFor(N).filter((w) => w.cells.length === len
       && w.cells.every((c) => b[c] !== BOMB && (!avail || avail.has(c)) && (!protect || !protect.has(c)) && !used.has(c)));
     if (!wins.length) return null;
@@ -475,6 +556,85 @@ const MR_ENGINE = (() => {
     return null;
   }
 
+  /* Build 111 — the board's letters are taken from its own answers.
+   *
+   * Planting a word writes new letters into the grid, so the alphabet a player
+   * meets is the bag (10–14 kana) plus everything the planted words brought,
+   * and hiragana spread out to 25 different kana over 36 tiles again. Here the
+   * cells the answers do not use are refilled with the letters of the answers
+   * themselves, so the same kana repeats — the way an English board repeats
+   * E, R, A… and the way a word puzzle is meant to read. Cells of a planted
+   * word and the cell holding its missing letter are kept as they are, and the
+   * refill never leaves a finished word standing. */
+  function concentrateLetters(b, lang, reverse, N, plants, prefer) {
+    const protect = new Set();
+    const bag = [];
+    for (const p of plants || []) {
+      if (!p) continue;
+      for (const c of p.cells) { protect.add(c); if (b[c] != null && b[c] !== BOMB) bag.push(b[c]); }
+      if (p.src != null) protect.add(p.src);
+    }
+    if (prefer) bag.push(prefer);
+    /* One copy of each answer letter: two answers that both use く must not
+     * make く the letter half the board is built from. */
+    const starters = new Set(poolFor(lang, true).items.map((e) => e[0]));
+    let fill = [...new Set(bag)].filter((c) => starters.has(c));
+    if (fill.length < 4) fill = [...new Set(bag)];
+    if (!fill.length) return;
+    /* A board needs enough different letters to read like a word puzzle; when
+     * the answers are short, a few common letters join the bag. */
+    const want = Math.max(8, Math.min(13, Math.round(N * 2)));
+    if (fill.length < want) {
+      const extra = sampleDistinct(poolFor(lang, true), want).filter((c) => fill.indexOf(c) < 0);
+      for (const c of extra) { if (fill.length >= want) break; fill.push(c); }
+    }
+    /* Fill with the least used letter of the bag each time, so no letter takes
+     * over the board (Build 111: く ×9 on a 6×6 read as a defect). */
+    const used = new Map(fill.map((c) => [c, 0]));
+    const nextLetter = () => {
+      let min = Infinity;
+      for (const c of fill) min = Math.min(min, used.get(c));
+      const low = fill.filter((c) => used.get(c) === min);
+      const ch = low[rnd(low.length)];
+      used.set(ch, used.get(ch) + 1);
+      return ch;
+    };
+    for (let i = 0; i < b.length; i++) {
+      if (protect.has(i) || b[i] === BOMB) continue;
+      b[i] = nextLetter();
+    }
+    for (let guard = 0; guard < 24; guard++) {
+      const ws = findWordsIn(b, lang, reverse, N);
+      if (!ws.length) break;
+      for (const m of ws) {
+        for (const c of m.cells) {
+          if (protect.has(c)) continue;
+          let ch = nextLetter();
+          if (ch === b[c]) ch = nextLetter();
+          b[c] = ch;
+        }
+      }
+    }
+    /* Keep the colours: four answers can be all そ・も・こ, and the screen paints
+     * each vowel row its own colour, so a few plain cells are moved to letters
+     * of a row the board is missing. */
+    if (lang === 'ja') {
+      const rows = new Set(b.map(vowelRow));
+      const missing = [0, 1, 2, 3, 4].filter((r) => !rows.has(r));
+      const others = missing.length
+        ? poolFor(lang, true).items.filter(([c]) => missing.indexOf(vowelRow(c)) >= 0)
+        : [];
+      for (let n = 0; n < 4 && others.length; n++) {
+        const free = [];
+        for (let i = 0; i < b.length; i++) if (!protect.has(i) && b[i] !== BOMB) free.push(i);
+        if (!free.length) break;
+        const at = free[rnd(free.length)];
+        b[at] = others[rnd(others.length)][0];
+        protect.add(at);
+      }
+    }
+  }
+
   /* A board that offers several answers at once (Build 110 #2).
    *
    * Build 109 already planted words "one letter away", but each missing letter
@@ -499,31 +659,43 @@ const MR_ENGINE = (() => {
     for (let attempt = 0; attempt < 6; attempt++) {
       const b = freshLetters(lang, N, reverse);
       const used = new Set();
+      const plants = [];
+      const planted = new Set();
       let four = 0;
       backup = b;
+      const opts = plantOpts(used);
+      opts.share = planted;
       /* One curved answer on most boards, planted while the board is free so
        * its turning path still fits. */
       if (Math.random() < 0.75) {
         const lens2 = longChance ? [6, 5, 4] : [4, 5, 6];
         for (const L of lens2) {
-          const p = plantCurvedInto(b, lang, reverse, N, L, plantOpts(used));
-          if (p) { if (p.len >= 4) four++; break; }
+          const p = plantCurvedInto(b, lang, reverse, N, L, opts);
+          if (p) { plants.push(p); for (const c of p.cells) planted.add(b[c]); if (p.len >= 4) four++; break; }
         }
       }
+      /* Build 111: 4–5 letter answers are the ones a player can build by hand,
+       * so they come first and in more places. */
       const lengths = [];
       if (longChance) lengths.push(N >= 7 && Math.random() < 0.5 ? 7 : 6);
-      lengths.push(4, 5, 4, 3, 4, 3);
+      lengths.push(4, 5, 4, 5, 4, 3, 4);
       for (const L of lengths) {
         if (four >= want) break;
-        const p = plantWordInto(b, lang, reverse, N, L, plantOpts(used));
-        if (p && p.len >= 4) four++;
+        const p = plantWordInto(b, lang, reverse, N, L, opts);
+        if (p) { plants.push(p); for (const c of p.cells) planted.add(b[c]); if (p.len >= 4) four++; }
       }
+      concentrateLetters(b, lang, reverse, N, plants, head);
       /* A board with fewer than three 4+ answers is not worth checking: the
-       * plants themselves are the answers. */
+       * plants themselves are the answers. Among boards that pass, the one with
+       * the tighter alphabet wins (Build 111), so a rare 24-kana board does not
+       * slip through when a 16-kana one was also made. */
       if (four >= 3) {
         const st = spotStats(b, lang, reverse, N, head);
-        if (st.nearSpots > bestSpots) { best = b; bestSpots = st.nearSpots; }
-        if (st.nearSpots >= 3 && st.nearWords >= 3) return b;
+        const distinct = new Set(b).size;
+        const cap = Math.round(N * 3.2);
+        const rank = st.nearSpots * 100 - distinct;
+        if (!best || rank > bestSpots) { best = b; bestSpots = rank; }
+        if (st.nearSpots >= 3 && st.nearWords >= 3 && distinct <= cap) return b;
       } else if (!best) {
         best = b; bestSpots = four;
       }
@@ -1000,9 +1172,14 @@ const MR_ENGINE = (() => {
 
   /* How each mode ends. `turns` is the 持ちターン of the relaxed mode, `lives`
    * the hearts of しりとり, and `moveLimit` how many free swaps one turn allows
-   * (60秒 lets the hand move without a limit). */
+   * (60秒 lets the hand move without a limit).
+   *
+   * Build 111: エンドレス is a straight countdown — every 確定 spends one turn
+   * and nothing refunds it. The old ＋1/＋2 turn rule gave a good turn back its
+   * turn, so the counter sat at 15 (or climbed to 20) for the whole session and
+   * a run never ended; トモアキさん asked for 残り手0 to be a real game over. */
   const MODE_RULES = {
-    endless: { turns: 15, maxTurns: 20, lives: 0, moveLimit: 6 },
+    endless: { turns: 15, maxTurns: 15, lives: 0, moveLimit: 6 },
     time: { turns: 0, maxTurns: 0, lives: 0, moveLimit: Infinity },
     shiritori: { turns: 0, maxTurns: 0, lives: 3, moveLimit: 6 },
   };
@@ -1311,8 +1488,8 @@ const MR_ENGINE = (() => {
 
     /* 確定: judge the arranged board, score it, and start the next turn.
      *
-     * endless     the turn is spent; a 4+ letter word gives +1 turn and 2+ chains
-     *             +1 (+2 from the third chain), so only good turns keep you alive
+     * endless     the turn is spent — 15 turns, one per 確定, no refund; at 0
+     *             turns the run is over (Build 111)
      * time        no turn is spent; 4+ letters gives +2s and 3+ chains +3s
      * shiritori   a word that does not continue from the last one, or no word at
      *             all, costs a heart; every word gives seconds back
@@ -1341,11 +1518,6 @@ const MR_ENGINE = (() => {
       let recoverTurns = 0, recoverSeconds = 0, lifeLost = false, why = null;
       if (g.mode === 'endless') {
         g.turns -= 1;
-        if (steps.length) {
-          if (maxLen >= 4) recoverTurns += 1;
-          if (chains >= 2) recoverTurns += (chains >= 3 ? 2 : 1);
-        }
-        g.turns = Math.min(g.maxTurns, g.turns + recoverTurns);
         if (g.turns <= 0) { g.turns = 0; why = 'turns'; }
       } else if (g.mode === 'time') {
         recoverSeconds = timeRecovery(chains, maxLen, flat.length);
@@ -1443,7 +1615,7 @@ const MR_ENGINE = (() => {
   }
 
   return {
-    SIZES, DEFAULT_SIZE, BOMB, LANGS, RARE,
+    SIZES, DEFAULT_SIZE, BOMB, LANGS, RARE, VOWEL_ROWS, vowelRow,
     DICTS, GLOSSES, SENSES,
     create, findWordsIn, freshBoard, oneSwap, plant, chainCore, nextHead,
     solutionsIn, curvedWordsIn, CURVE_MIN, topUpBoard, plantCurvedInto, plantWordInto, spotStats,

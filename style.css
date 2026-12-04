@@ -298,6 +298,9 @@ button.chip { font: inherit; text-align: left; flex: 0 0 auto; max-width: 100%; 
 .result-card .big { font-size: 2.3rem; font-weight: 900; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .result-card p { font-size: .76rem; color: #cfc6ee; margin: .45rem 0 .2rem; }
 .best-flash { display: inline-block; margin-bottom: .3rem; padding: .15rem .6rem; border-radius: .5rem; font-size: .7rem; font-weight: 900; background: linear-gradient(180deg, #ff9f43, #ec6f2a); }
+/* Build 111: a class with display beats the [hidden] attribute, so the badge
+ * was showing even when this run did not set a record. */
+.best-flash[hidden] { display: none; }
 .result-actions { display: grid; gap: .4rem; margin-top: .6rem; }
 .result-actions .big-btn { font-size: .92rem; padding: .7rem; }
 

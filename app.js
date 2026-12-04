@@ -18,12 +18,12 @@
    * shortens every wait (430ms → 200ms before an automatic clear) and the CSS
    * side shortens the clear / drop animations with html[data-tempo="up"]. */
   const TEMPO = {
-    normal: { confirm: 430, waitWord: 1200, waitMiss: 750, manualWait: 750,
+    normal: { confirm: 430, waitWord: 1200, waitMiss: 750, manualWait: 750, wrongHead: 1400,
       preClear: 220, burst: 300, popup: 360, vanish: 150, refill: 70, fall: 240,
       popupHide: 470, popupClear: 780, note: 420,
       blastPre: 260, blastFall: 260, blastBurst: 280, blastPopup: 340,
       blastVanish: 140, blastRefill: 60, blastFall2: 220 },
-    up: { confirm: 200, waitWord: 700, waitMiss: 480, manualWait: 480,
+    up: { confirm: 200, waitWord: 700, waitMiss: 480, manualWait: 480, wrongHead: 850,
       preClear: 110, burst: 170, popup: 210, vanish: 90, refill: 45, fall: 140,
       popupHide: 280, popupClear: 470, note: 260,
       blastPre: 150, blastFall: 150, blastBurst: 160, blastPopup: 200,
@@ -190,7 +190,7 @@
     return typeof v === 'number' ? v : 0;
   }
   function recordBest(mode, score) {
-    if (score <= bestOf(mode)) return false;
+    if (score <= 0 || score <= bestOf(mode)) return false;
     S.records.best[bestKey(mode)] = score;
     saveRecords();
     return true;
@@ -607,14 +607,9 @@
     return { x: tile.offsetLeft + tile.offsetWidth / 2, y: tile.offsetTop + tile.offsetHeight / 2 };
   }
 
-  const VOWELS = [
-    ['あかさたなはまやらわがざだばぱぁゃ', 0],
-    ['いきしちにひみりぎじぢびぴ', 1],
-    ['うくすつぬふむゆるぐずづぶぷゅ', 2],
-    ['えけせてねへめれげぜでべぺ', 3],
-    ['おこそとのほもよろをごぞどぼぽょ', 4],
-    ['んっー', 5],
-  ];
+  /* The vowel row of a kana is also its tile colour. The table lives in the
+   * engine, which keeps the board's alphabet spread over the same rows. */
+  const VOWELS = MR_ENGINE.VOWEL_ROWS;
   const JA_COLOR = {};
   for (const [chars, k] of VOWELS) for (const c of chars) JA_COLOR[c] = k;
 
@@ -1034,8 +1029,11 @@
     closeGameSheet();
     const best = recordBest(g.mode, g.score);
     S.bestThisRound = best;
-    $('resTitle').textContent = reason === 'turns' ? t('result.turns')
-      : reason === 'lives' ? t('result.lives') : t('result.timeup');
+    const title = reason === 'turns' ? t('result.turns')
+      : reason === 'lives' ? t('result.lives')
+      : reason === 'time' ? t('result.timeup')
+      : t('result.quit');   /* back arrow / stopped by hand */
+    $('resTitle').textContent = title;
     $('resScoreLabel').textContent = t('result.score');
     $('resScore').textContent = g.score.toLocaleString();
     $('resDetail').innerHTML =
@@ -1091,15 +1089,19 @@
     const settleClock = () => { if (S.running) S.deadline += performance.now() - t0; };
 
     if (res.blocked) {
+      /* The engine already put the board back to the start of the turn. Showing
+       * res.beforeBoard here left the word that was refused sitting on the
+       * board while the engine did not have it, so the next read judged the
+       * same word again. */
       liveWords = [];
-      g.board = res.beforeBoard.slice();
       paint();
       setStatus('<span class="dim">' + tf('game.needHead', { c: dispWord(res.need || '') }) + '</span>', 'warn');
       Audio2.play('miss');
       Native.haptic('warning');
-      toast(t('game.needHead').replace(/\{c\}/g, res.need || ''), 'warn');
+      toast(t('game.lifeLost'), 'warn');
       settleClock();
       S.busy = false;
+      flushBomb();
       if (res.over) endGame(res.over);
       return;
     }
@@ -1115,6 +1117,7 @@
       if (lost) toast(t('game.lifeLost'), 'warn');
       settleClock();
       S.busy = false;
+      flushBomb();
       if (res.over) endGame(res.over);
       return;
     }
@@ -1172,11 +1175,38 @@
     setStatus(res.note === 'reshuffle' ? t('game.reshuffle') : turnMessage(res), res.note === 'reshuffle' ? 'warn' : 'ok');
     renderHud();
     S.busy = false;
+    flushBomb();
     if (S.settings.playLang === 'en') $('board').dataset.en = '1';
     if (res.over) endGame(res.over);
   }
 
-  /* ---------- 💣 bomb ---------- */
+  /* ---------- 💣 bomb ----------
+   *
+   * Build 111: a bomb tap is never dropped. Tapping the 💣 while a clear is
+   * still playing used to be swallowed by the S.busy guard (the bomb looked
+   * inert), and a tap that landed on the bomb at the moment the board changed
+   * could select it as a swap tile instead of blowing it up. The tap is now
+   * kept and the bomb goes off as soon as the animation ends, a tap on the 💣
+   * always explodes it, and a bomb never becomes the selected tile. */
+  let queuedBomb = -1;
+  function queueBomb(index) {
+    const g = S.game;
+    if (!g || g.ended || S.endedShown) return false;
+    if (g.board[index] !== MR_ENGINE.BOMB) return false;
+    if (S.busy) { queuedBomb = index; return true; }
+    blast(index);
+    return true;
+  }
+  function flushBomb() {
+    if (queuedBomb < 0) return;
+    const i = queuedBomb;
+    queuedBomb = -1;
+    setTimeout(() => {
+      const g = S.game;
+      if (g && !S.busy && !S.endedShown && !g.ended && g.board[i] === MR_ENGINE.BOMB) blast(i);
+    }, 20);
+  }
+
   async function blast(index) {
     const g = S.game;
     if (!g || S.busy || S.endedShown) return;
@@ -1239,6 +1269,7 @@
     setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + t('game.bomb') + '</span>', 'ok');
     Audio2.play('clear', 4);
     S.busy = false;
+    flushBomb();
   }
 
   /* ---------- pointer input: free drag, or tap two tiles ---------- */
@@ -1295,38 +1326,49 @@
   function syncWords() {
     const g = S.game;
     if (!g) return;
+    /* A 💣 may have landed where the selected tile is no longer a letter. */
+    if (S.sel != null && g.board[S.sel] === MR_ENGINE.BOMB) S.sel = null;
     liveWords = g.words();
     paint();
     const need = headNeeded();
     const ok = connected(liveWords);
+    const wrong = Boolean(liveWords.length && need && !ok);
     if (liveWords.length && ok) {
       setStatus(liveWords.map((w) => '<span class="w">' + dispWord(w.word) + '</span>').join('') +
         '<span class="dim">' + (liveWords.length > 1 ? liveWords.length + ' ' + t('popup.multi')
           : liveWords[0].len + ' ' + (S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji'))) + '</span>' +
         '<span class="dim"> ／ ' + (S.settings.manualConfirm ? t('game.tapConfirm') : t('game.autoMode')) + '</span>', 'ok');
       Audio2.play('tap');
-    } else if (liveWords.length && need) {
-      setStatus('<span class="dim">' + tf('game.needHead', { c: dispWord(need) }) + '</span>', 'warn');
+    } else if (wrong) {
+      /* しりとり: a word that does not continue the chain is a miss — it is
+       * shown, warned about, and judged (❤️−1) after a pause long enough to
+       * undo or reset the turn. */
+      setStatus('<span class="dim">' + tf('game.headWarn', { c: dispWord(need) }) + '</span>', 'warn');
     } else {
       setStatus('<span class="dim">' + (g.movesLeft === 0 ? t('game.noMoves') : t('game.dragMore')) + '</span>',
         g.movesLeft === 0 ? 'warn' : '');
     }
     clearTimeout(S.pendingConfirm);
+    const tp = tempoMs();
     if (!S.settings.manualConfirm) {
-      /* auto: a finished word goes at once; with no moves left the turn is
-       * judged anyway (a miss costs the turn / a heart, never a stuck board). */
-      const tp = tempoMs();
+      /* auto: a finished word goes at once; a word that does not answer つぎ「〇」
+       * is judged a beat later (so もどす/リセット can still save it); with no
+       * moves left the turn is judged anyway (a miss costs the turn / a heart,
+       * never a stuck board). */
       if (liveWords.length && ok) S.pendingConfirm = setTimeout(() => confirmTurn(), tp.confirm);
+      else if (wrong) S.pendingConfirm = setTimeout(() => confirmTurn(), tp.wrongHead);
       else if (g.movesLeft === 0) S.pendingConfirm = setTimeout(() => confirmTurn(), liveWords.length ? tp.waitWord : tp.waitMiss);
-    } else if (liveWords.length && g.movesLeft === 0) {
-      S.pendingConfirm = setTimeout(() => confirmTurn(), tempoMs().manualWait);
+    } else if (g.movesLeft === 0) {
+      /* manual mode: 確定 cannot be pressed without a connecting word, so the
+       * turn is judged here instead of leaving the board stuck at 0 moves. */
+      S.pendingConfirm = setTimeout(() => confirmTurn(), liveWords.length ? tp.manualWait : tp.waitMiss);
     }
   }
 
   function doMove(a, b) {
     const g = S.game;
     if (!g || a === b) return false;
-    if (b != null && g.board[b] === MR_ENGINE.BOMB) { blast(b); return false; }
+    if (b != null && g.board[b] === MR_ENGINE.BOMB) { queueBomb(b); return false; }
     if (!g.move(a, b)) {
       Audio2.play('miss');
       setStatus('<span class="dim">' + t('game.noMoves') + '</span>', 'warn');
@@ -1345,14 +1387,25 @@
 
     board.addEventListener('pointerdown', (e) => {
       const g = S.game;
-      if (!g || S.busy || g.ended || S.endedShown) return;
+      if (!g) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const hit = tileCellAt(e.clientX, e.clientY);
+      /* A 💣 tap counts even while a clear is playing: the tap is kept and the
+       * bomb goes off when the animation ends, so it is never swallowed. */
+      if (!g.ended && !S.endedShown && g.board[hit.i] === MR_ENGINE.BOMB) {
+        e.preventDefault();
+        Audio2.unlock();
+        clearTimeout(S.pendingConfirm);
+        S.sel = null;
+        queueBomb(hit.i);
+        return;
+      }
+      if (S.busy || g.ended || S.endedShown) return;
       e.preventDefault();
       clearTimeout(S.pendingConfirm);
       Audio2.unlock();
       clearHint();
-      const { i } = tileCellAt(e.clientX, e.clientY);
-      if (g.board[i] === MR_ENGINE.BOMB) { blast(i); return; }
+      const { i } = hit;
       /* tapping a second tile completes the swap */
       if (S.sel != null && S.sel !== i) {
         const from = S.sel;
@@ -1399,6 +1452,9 @@
         if (hover != null && hover !== d.from) doMove(d.from, hover);
         else { paint(); setStatus('<span class="dim">' + t('game.cancel') + '</span>'); }
       } else {
+        /* the tap may have landed on a 💣 that fell in under the finger */
+        const at = tileCellAt(e.clientX, e.clientY).i;
+        if (S.game && S.game.board[at] === MR_ENGINE.BOMB) { queueBomb(at); return; }
         S.sel = d.from;
         paint();
         setStatus('<span class="dim">' + t('game.pickSecond') + '</span>', 'ok');
