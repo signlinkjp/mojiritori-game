@@ -1,4 +1,4 @@
-/* SpellChain — game engine.
+/* English Puzzle — game engine.
  *
  * 5×5, 6×6 or 7×7 board; drag to swap neighbouring tiles; words of 3+ characters
  * read left→right / top→bottom (or backwards when 逆読み is on) vanish, the rest
@@ -719,23 +719,30 @@ const MR_ENGINE = (() => {
       found.set(word, { word, len: chars(word).length, a, b: c, cells: cells.slice(), curve: true, turns });
     };
     const test = (s, cells, turns) => {
-      for (let i = 0; i < s.length; i++) {
+      /* One array for the whole path: a swap no longer rebuilds it for every
+       * pair, which is what made a 17k-word board take 160ms to craft. */
+      const len = s.length;
+      const arr = chars(s);
+      for (let i = 0; i < len; i++) {
         const key = s.slice(0, i) + '?' + s.slice(i + 1);
         const cand = pat.get(key);
         if (!cand) continue;
         for (const ch of cand) {
           if (ch === s[i]) continue;
           const made = s.slice(0, i) + ch + s.slice(i + 1);
-          const rev = chars(made).reverse().join('');
-          const word = dict.has(made) ? made : (reverse && dict.has(rev) ? rev : null);
+          const hit = dict.has(made);
+          let word = hit ? made : null;
+          if (!word && reverse) {
+            const rev = chars(made).reverse().join('');
+            if (dict.has(rev)) word = rev;
+          }
           if (!word) continue;
           const src = (at.get(ch) || []).find((x) => cells.indexOf(x) < 0);
           if (src == null) continue;
-          add(word, src, cells[i], dict.has(made) ? cells : [...cells].reverse(), turns);
+          add(word, src, cells[i], hit ? cells : [...cells].reverse(), turns);
         }
       }
-      for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) {
-        const arr = chars(s);
+      for (let i = 0; i < len; i++) for (let j = i + 1; j < len; j++) {
         const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
         const made = arr.join('');
         if (dict.has(made)) add(made, cells[i], cells[j], cells, turns);
@@ -743,6 +750,7 @@ const MR_ENGINE = (() => {
           const rev = chars(made).reverse().join('');
           if (dict.has(rev)) add(rev, cells[i], cells[j], [...cells].reverse(), turns);
         }
+        arr[j] = arr[i]; arr[i] = t;
       }
     };
     const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -793,15 +801,16 @@ const MR_ENGINE = (() => {
     for (const w of windowsFor(N)) {
       const cells = w.cells, L = cells.length;
       const arr = [];
+      let str = '';
       let ok = true;
       for (const c of cells) {
         const ch = b[c];
         if (ch == null || ch === BOMB) { ok = false; break; }
-        arr.push(ch);
+        arr.push(ch); str += ch;
       }
       if (!ok) continue;
       for (let i = 0; i < L; i++) {
-        const key = arr.map((ch, k) => (k === i ? '?' : ch)).join('');
+        const key = str.slice(0, i) + '?' + str.slice(i + 1);
         const cand = pat.get(key);
         if (!cand) continue;
         for (const ch of cand) {
@@ -809,8 +818,12 @@ const MR_ENGINE = (() => {
           arr[i] = ch;
           const made = arr.join('');
           arr[i] = b[cells[i]];
-          const rev = chars(made).reverse().join('');
-          const word = dict.has(made) ? made : (reverse && dict.has(rev) ? rev : null);
+          const hit = dict.has(made);
+          let word = hit ? made : null;
+          if (!word && reverse) {
+            const rev = chars(made).reverse().join('');
+            if (dict.has(rev)) word = rev;
+          }
           if (!word) continue;
           const src = (at.get(ch) || []).find((x) => cells.indexOf(x) < 0);
           if (src == null) continue;
@@ -1025,18 +1038,28 @@ const MR_ENGINE = (() => {
     return { touched, filled };
   }
 
-  /* How often one clear is allowed to answer back with a word of its own.
-   * English short words share so few letters that a fall alone rarely lines
-   * up (200 measured clears: 19–21% chained twice). One helped cell per clear,
-   * at this chance, brings it to the 35–45% the brief asks for while keeping
-   * the average chain around 1.8–2.0 and the longest around 6. */
-  const CHAIN_FORCE = 0.06;
+  /* How a clear is allowed to answer back with a word of its own.
+   *
+   * Japanese and the other languages keep the Build 114 tuning: a helped
+   * letter at `letter`, then a planted answer at `plant`, and one retry at
+   * `force` when neither happened.
+   *
+   * English now knows 17,589 words (Build 115), so a fall lands on a word by
+   * itself about 45% of the time — already at the top of the 35–45% range.
+   * English therefore gets no help at all, and a small `calm` breaks up an
+   * accidental answer now and then, keeping 300 measured clears at ~39%. */
+  const CHAIN = {
+    en: { letter: 0, plant: 0, force: 0, calm: 0.15 },
+    other: { letter: 0.07, plant: 1, force: 0.06, calm: 0 },
+  };
+  const chainCfg = (lang) => CHAIN[lang] || CHAIN.other;
 
   function boostRefill(board, cells, lang, chain, size, reverse, prefer) {
     if (chain > 3) return 0;
     const N = size || DEFAULT_SIZE;
     const pat = patternsFor(lang);
-    const prob = lang === 'en' ? 0.11 : 0.07;
+    const cfg = chainCfg(lang);
+    const prob = cfg.letter;
     let made = 0;
     /* Turns one fallen letter into a letter that finishes a word through it. */
     const finishWordAt = (c) => {
@@ -1070,7 +1093,7 @@ const MR_ENGINE = (() => {
      * them is tried again — at CHAIN_FORCE, and only once — so a clear has a
      * real chance to answer back without every clear turning into a long
      * chain. Older builds only had the per-letter chance. */
-    if (!made && cells.length && Math.random() < CHAIN_FORCE) {
+    if (!made && cells.length && Math.random() < cfg.force) {
       const order = cells.slice();
       for (let i = order.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = order[i]; order[i] = order[j]; order[j] = t; }
       for (const c of order) if (finishWordAt(c)) { made++; break; }
@@ -1080,7 +1103,17 @@ const MR_ENGINE = (() => {
      * the fall did not already make a word: planting writes over the fallen
      * cells (Build 114 — it used to erase the very word a boost had just made,
      * which is why so many clears did not chain). */
-    if (!made && cells.length) {
+    if (!made && cells.length && Math.random() < cfg.calm) {
+      for (let guard = 0; guard < 3; guard++) {
+        const ws = findWordsIn(board, lang, !!reverse, N);
+        if (!ws.length) break;
+        const m = pick(ws);
+        const local = m.cells.filter((c) => cells.indexOf(c) >= 0);
+        const c = local.length ? pick(local) : pick(m.cells);
+        board[c] = randomChar(lang);
+      }
+    }
+    if (!made && cells.length && Math.random() < cfg.plant) {
       const available = new Set(cells.filter((c) => board[c] !== BOMB));
       const used = new Set();
       let planted = 0;

@@ -1,4 +1,4 @@
-# SpellChain — App Store Connect 登録メモ
+# イングリッシュパズル / English Puzzle — App Store Connect 登録メモ
 
 App Store Connect の API では「アプリの新規作成」と「アプリ内課金の作成」ができないため、
 この2つだけは App Store Connect の画面で作る。以下はそのまま入力できる値。
@@ -8,41 +8,41 @@ App Store Connect の API では「アプリの新規作成」と「アプリ内
 | 項目 | 値 |
 | --- | --- |
 | プラットフォーム | iOS |
-| 名前 | SpellChain |
+| 名前 | イングリッシュパズル |
 | プライマリ言語 | 日本語 |
 | バンドル ID | `jp.signlink.MojiRitori` |
 | SKU | `MOJIRITORI001` |
 | ユーザアクセス | フルアクセス |
 
-- 価格: 無料（アプリ内課金で PRO ¥200）
+- 価格: 無料（アプリ内課金で PRO ¥300）
 - カテゴリ: ゲーム › パズル ／ 副カテゴリ: 教育
 - 年齢制限: 4+
 - 著作権: © 2026 Sign Link
 
-英名（英語ストア用）: **SpellChain**
+英名（英語ストア用）: **English Puzzle**（409 の場合は `English Puzzle: Word Chain`）
 
 ## 2. アプリ内課金（PRO）
 
 | 項目 | 値 |
 | --- | --- |
 | タイプ | 非消耗型（Consumable ではない） |
-| 参照名 | SpellChain PRO |
+| 参照名 | English Puzzle PRO |
 | 製品 ID | `jp.signlink.MojiRitori.pro` |
-| 表示名（日本語） | SpellChain PRO |
-| 表示名（英語） | SpellChain PRO |
-| 価格 | ¥200（日本）／ 米国 $1.99 目安 |
+| 表示名（日本語） | イングリッシュパズル PRO |
+| 表示名（英語） | English Puzzle PRO |
+| 価格 | ¥300（日本・基準地域 JPN）／ 米国 $1.99 目安 |
 | ファミリー共有 | 可 |
-| 内容 | 7言語プレイ（ひらがな・韓国語・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語） / 盤面サイズ 5×5・6×6 / 図鑑フル＋ヒント無制限 |
+| 内容 | ひらがな＋韓国語・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語の7言語 / 盤面サイズ 5×5・6×6 / 図鑑フル＋ヒント無制限 |
 
 説明（日本語）:
-> 7言語プレイ（ひらがな・韓国語・西・仏・独・伊・葡）、盤面サイズ 5×5・6×6、図鑑の全ことばとヒント無制限が使える買い切りのアップグレードです。無料では English・7×7 で遊べます。
+> ひらがな＋韓国語・西・仏・独・伊・葡の7言語、盤面サイズ 5×5・6×6、図鑑の全ことばとヒント無制限が使える買い切りのアップグレードです。無料では English・7×7 で遊べます。
 
 説明（英語）:
 > Unlock seven play languages (Hiragana, Korean, Spanish, French, German, Italian, Portuguese), the 5×5 and 6×6 boards, every word in the book and unlimited hints. One-time purchase. English on the 7×7 board is free.
 
 **注意**: アプリ内課金は「アプリ」を作った後でないと作成できません。作成後、状態が
-「提出準備完了」になると、アプリ内の PRO 画面に実際の価格（例 ¥200）が表示されます
-（それまでは ¥200 の固定表示で、購入ボタンはストアからの応答を待ちます）。
+「提出準備完了」になると、アプリ内の PRO 画面に実際の価格（例 ¥300）が表示されます
+（それまでは ¥300 の固定表示で、購入ボタンはストアからの応答を待ちます）。
 
 ## 3. すでに済んでいること（API で実施済み）
 

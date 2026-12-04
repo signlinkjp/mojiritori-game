@@ -2,7 +2,7 @@
   "name": "mojiritori",
   "version": "1.0.0",
   "private": true,
-  "description": "SpellChain — ことばをつなぐ ワードパズル（Capacitor 8 / iOS / v1.0.0）",
+  "description": "イングリッシュパズル / English Puzzle — ことばをつなぐ ワードパズル（Capacitor 8 / iOS / v1.0.0）",
   "license": "UNLICENSED",
   "scripts": {
     "data": "node tools/make-data.mjs",

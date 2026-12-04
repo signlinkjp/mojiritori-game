@@ -1,4 +1,4 @@
-/* SpellChain — UI text in 12 languages.
+/* English Puzzle — UI text in 12 languages.
  *
  * Keys are flat and every language carries the same set; tests/locales check
  * that no language is missing a key. The game words themselves keep their own
@@ -21,7 +21,7 @@ const MR_I18N = (() => {
   ];
 
   const ja = {
-    'app.sub': 'スペルチェイン',
+    'app.sub': 'イングリッシュパズル',
     'app.tagline': 'English と ひらがなで ことばをつなごう',
     'open.tap': 'タップしてスタート',
     'open.best': 'ベスト',
@@ -99,7 +99,7 @@ const MR_I18N = (() => {
     'settings.reverse': '逆読み',
     'settings.on': 'ON',
     'settings.off': 'OFF',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'イングリッシュパズル PRO',
     'settings.proOwned': 'PRO 購入済み',
     'settings.rules': 'ルール・あそびかた',
     'settings.privacy': 'プライバシーポリシー',
@@ -109,7 +109,7 @@ const MR_I18N = (() => {
     'size.normal': '標準',
     'size.large': '大',
     'size.xlarge': '特大',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'イングリッシュパズル PRO',
     'pro.lead': 'ことばの世界を もっと広く。',
     'pro.f1': 'しりとりモードが 遊べる',
     'pro.f2': '図鑑の全ことばと 意味を解放',
@@ -188,7 +188,7 @@ const MR_I18N = (() => {
   };
 
   const en = {
-    'app.sub': 'Word Chain Puzzle',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'Chain words in hiragana or English',
     'open.tap': 'TAP TO START',
     'open.best': 'Best',
@@ -266,7 +266,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'Reverse reading',
     'settings.on': 'ON',
     'settings.off': 'OFF',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'PRO unlocked',
     'settings.rules': 'How to play',
     'settings.privacy': 'Privacy policy',
@@ -276,7 +276,7 @@ const MR_I18N = (() => {
     'size.normal': 'Normal',
     'size.large': 'Large',
     'size.xlarge': 'X-Large',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'A wider world of words.',
     'pro.f1': 'Word chain mode unlocked',
     'pro.f2': 'Every word and meaning in the book',
@@ -355,7 +355,7 @@ const MR_I18N = (() => {
   };
 
   const zhHans = {
-    'app.sub': '词语接龙拼图',
+    'app.sub': 'English Puzzle',
     'app.tagline': '用平假名和英语连接词语',
     'open.tap': '点击开始',
     'open.best': '最高分',
@@ -433,7 +433,7 @@ const MR_I18N = (() => {
     'settings.reverse': '反向读取',
     'settings.on': '开',
     'settings.off': '关',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': '已购买 PRO',
     'settings.rules': '规则与玩法',
     'settings.privacy': '隐私政策',
@@ -443,7 +443,7 @@ const MR_I18N = (() => {
     'size.normal': '标准',
     'size.large': '大',
     'size.xlarge': '特大',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': '让词语的世界更宽广。',
     'pro.f1': '解锁接龙模式',
     'pro.f2': '解锁图鉴全部词语和释义',
@@ -522,7 +522,7 @@ const MR_I18N = (() => {
   };
 
   const zhHant = {
-    'app.sub': '詞語接龍拼圖',
+    'app.sub': 'English Puzzle',
     'app.tagline': '用平假名和英語連接詞語',
     'open.tap': '輕觸開始',
     'open.best': '最高分',
@@ -600,7 +600,7 @@ const MR_I18N = (() => {
     'settings.reverse': '反向讀取',
     'settings.on': '開',
     'settings.off': '關',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': '已購買 PRO',
     'settings.rules': '規則與玩法',
     'settings.privacy': '隱私權政策',
@@ -610,7 +610,7 @@ const MR_I18N = (() => {
     'size.normal': '標準',
     'size.large': '大',
     'size.xlarge': '特大',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': '讓詞語的世界更寬廣。',
     'pro.f1': '解鎖接龍模式',
     'pro.f2': '解鎖圖鑑全部詞語與釋義',
@@ -689,7 +689,7 @@ const MR_I18N = (() => {
   };
 
   const ko = {
-    'app.sub': '단어 잇기 퍼즐',
+    'app.sub': 'English Puzzle',
     'app.tagline': '히라가나와 영어로 단어를 이어요',
     'open.tap': '탭하여 시작',
     'open.best': '최고',
@@ -767,7 +767,7 @@ const MR_I18N = (() => {
     'settings.reverse': '거꾸로 읽기',
     'settings.on': '켬',
     'settings.off': '끔',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'PRO 구매 완료',
     'settings.rules': '규칙과 놀이 방법',
     'settings.privacy': '개인정보 처리방침',
@@ -777,7 +777,7 @@ const MR_I18N = (() => {
     'size.normal': '보통',
     'size.large': '크게',
     'size.xlarge': '아주 크게',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': '단어의 세계를 더 넓게.',
     'pro.f1': '끝말잇기 모드 해금',
     'pro.f2': '도감의 모든 단어와 뜻 해금',
@@ -856,7 +856,7 @@ const MR_I18N = (() => {
   };
 
   const es = {
-    'app.sub': 'Puzle de palabras encadenadas',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'Encadena palabras en hiragana o inglés',
     'open.tap': 'TOCA PARA EMPEZAR',
     'open.best': 'Récord',
@@ -934,7 +934,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'Lectura inversa',
     'settings.on': 'Sí',
     'settings.off': 'No',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'PRO desbloqueado',
     'settings.rules': 'Cómo jugar',
     'settings.privacy': 'Política de privacidad',
@@ -944,7 +944,7 @@ const MR_I18N = (() => {
     'size.normal': 'Normal',
     'size.large': 'Grande',
     'size.xlarge': 'Muy grande',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'Un mundo de palabras más amplio.',
     'pro.f1': 'Modo encadenar desbloqueado',
     'pro.f2': 'Todas las palabras y significados',
@@ -1023,7 +1023,7 @@ const MR_I18N = (() => {
   };
 
   const fr = {
-    'app.sub': 'Puzzle de mots enchaînés',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'Enchaînez des mots en hiragana ou en anglais',
     'open.tap': 'TOUCHEZ POUR JOUER',
     'open.best': 'Record',
@@ -1101,7 +1101,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'Lecture inversée',
     'settings.on': 'Oui',
     'settings.off': 'Non',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'PRO débloqué',
     'settings.rules': 'Comment jouer',
     'settings.privacy': 'Politique de confidentialité',
@@ -1111,7 +1111,7 @@ const MR_I18N = (() => {
     'size.normal': 'Normal',
     'size.large': 'Grand',
     'size.xlarge': 'Très grand',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'Un monde de mots plus vaste.',
     'pro.f1': 'Mode enchaînement débloqué',
     'pro.f2': 'Tous les mots et leurs sens',
@@ -1190,7 +1190,7 @@ const MR_I18N = (() => {
   };
 
   const de = {
-    'app.sub': 'Wortketten-Puzzle',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'Wörter in Hiragana oder Englisch aneinanderreihen',
     'open.tap': 'TIPPEN ZUM START',
     'open.best': 'Bestwert',
@@ -1268,7 +1268,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'Rückwärts lesen',
     'settings.on': 'Ein',
     'settings.off': 'Aus',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'PRO freigeschaltet',
     'settings.rules': 'Spielregeln',
     'settings.privacy': 'Datenschutz',
@@ -1278,7 +1278,7 @@ const MR_I18N = (() => {
     'size.normal': 'Normal',
     'size.large': 'Groß',
     'size.xlarge': 'Sehr groß',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'Eine größere Welt der Wörter.',
     'pro.f1': 'Wortketten-Modus frei',
     'pro.f2': 'Alle Wörter und Bedeutungen',
@@ -1357,7 +1357,7 @@ const MR_I18N = (() => {
   };
 
   const pt = {
-    'app.sub': 'Quebra-cabeça de palavras',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'Encadeie palavras em hiragana ou inglês',
     'open.tap': 'TOQUE PARA COMEÇAR',
     'open.best': 'Recorde',
@@ -1435,7 +1435,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'Leitura inversa',
     'settings.on': 'Sim',
     'settings.off': 'Não',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'PRO liberado',
     'settings.rules': 'Como jogar',
     'settings.privacy': 'Política de privacidade',
@@ -1445,7 +1445,7 @@ const MR_I18N = (() => {
     'size.normal': 'Normal',
     'size.large': 'Grande',
     'size.xlarge': 'Muito grande',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'Um mundo de palavras mais amplo.',
     'pro.f1': 'Modo encadear liberado',
     'pro.f2': 'Todas as palavras e significados',
@@ -1524,7 +1524,7 @@ const MR_I18N = (() => {
   };
 
   const ru = {
-    'app.sub': 'Головоломка слов',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'Соединяйте слова хираганой или по-английски',
     'open.tap': 'НАЖМИТЕ, ЧТОБЫ НАЧАТЬ',
     'open.best': 'Рекорд',
@@ -1602,7 +1602,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'Обратное чтение',
     'settings.on': 'Вкл',
     'settings.off': 'Выкл',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'PRO открыт',
     'settings.rules': 'Правила',
     'settings.privacy': 'Политика конфиденциальности',
@@ -1612,7 +1612,7 @@ const MR_I18N = (() => {
     'size.normal': 'Обычный',
     'size.large': 'Крупный',
     'size.xlarge': 'Очень крупный',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'Мир слов шире.',
     'pro.f1': 'Режим цепочки открыт',
     'pro.f2': 'Все слова и значения в книге',
@@ -1691,7 +1691,7 @@ const MR_I18N = (() => {
   };
 
   const th = {
-    'app.sub': 'ปริศนาต่อคำ',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'ต่อคำด้วยฮิรางานะหรือภาษาอังกฤษ',
     'open.tap': 'แตะเพื่อเริ่ม',
     'open.best': 'สถิติ',
@@ -1769,7 +1769,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'อ่านย้อน',
     'settings.on': 'เปิด',
     'settings.off': 'ปิด',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'ปลดล็อก PRO แล้ว',
     'settings.rules': 'กติกาและวิธีเล่น',
     'settings.privacy': 'นโยบายความเป็นส่วนตัว',
@@ -1779,7 +1779,7 @@ const MR_I18N = (() => {
     'size.normal': 'ปกติ',
     'size.large': 'ใหญ่',
     'size.xlarge': 'ใหญ่พิเศษ',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'โลกของคำกว้างขึ้น',
     'pro.f1': 'ปลดล็อกโหมดต่อคำ',
     'pro.f2': 'เปิดทุกคำและความหมายในสมุด',
@@ -1858,7 +1858,7 @@ const MR_I18N = (() => {
   };
 
   const vi = {
-    'app.sub': 'Câu đố nối chữ',
+    'app.sub': 'English Puzzle',
     'app.tagline': 'Nối từ bằng hiragana hoặc tiếng Anh',
     'open.tap': 'CHẠM ĐỂ BẮT ĐẦU',
     'open.best': 'Kỷ lục',
@@ -1936,7 +1936,7 @@ const MR_I18N = (() => {
     'settings.reverse': 'Đọc ngược',
     'settings.on': 'Bật',
     'settings.off': 'Tắt',
-    'settings.pro': 'SpellChain PRO',
+    'settings.pro': 'English Puzzle PRO',
     'settings.proOwned': 'Đã mở PRO',
     'settings.rules': 'Luật chơi',
     'settings.privacy': 'Chính sách bảo mật',
@@ -1946,7 +1946,7 @@ const MR_I18N = (() => {
     'size.normal': 'Chuẩn',
     'size.large': 'Lớn',
     'size.xlarge': 'Rất lớn',
-    'pro.title': 'SpellChain PRO',
+    'pro.title': 'English Puzzle PRO',
     'pro.lead': 'Thế giới từ ngữ rộng hơn.',
     'pro.f1': 'Mở chế độ nối từ',
     'pro.f2': 'Mở toàn bộ từ và nghĩa trong sổ',

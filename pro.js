@@ -1,4 +1,4 @@
-/* SpellChain — PRO purchase bridge (StoreKit 2 on iOS).
+/* English Puzzle — PRO purchase bridge (StoreKit 2 on iOS).
  *
  *   store        the native StoreKit plugin answered; its answer is the truth
  *   unavailable  a native build without the plugin: PRO stays closed
@@ -17,7 +17,7 @@ const MojiPro = (() => {
   const state = {
     mode: 'preview',
     owned: false,
-    price: '¥200',
+    price: '¥300',
     status: 'idle',
     busy: false,
     note: '',
@@ -136,7 +136,7 @@ const MojiPro = (() => {
   }
 
   function priceLabel() {
-    return state.price || '¥200';
+    return state.price || '¥300';
   }
 
   function message() {

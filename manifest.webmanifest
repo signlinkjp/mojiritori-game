@@ -1,6 +1,6 @@
 {
-  "name": "SpellChain — スペルチェイン",
-  "short_name": "SpellChain",
+  "name": "English Puzzle — イングリッシュパズル",
+  "short_name": "English Puzzle",
   "description": "English と ひらがなで ことばをつなぐ 7×7 ワードパズル。",
   "lang": "ja",
   "start_url": "./index.html",

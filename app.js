@@ -1,4 +1,4 @@
-/* SpellChain — screens and everything the player touches.
+/* English Puzzle — screens and everything the player touches.
  *
  * The engine (engine.js) judges words; this file owns the DOM: the opening,
  * the mode screen, the board animation, the word book, the settings and the
@@ -1620,7 +1620,7 @@
      ============================================================ */
   function applyLanguage() {
     document.documentElement.lang = S.settings.uiLang;
-    document.title = 'SpellChain';
+    document.title = 'English Puzzle';
     renderOpen();
     renderHome();
     renderSettings();

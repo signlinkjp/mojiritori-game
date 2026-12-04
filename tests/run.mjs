@@ -1,4 +1,4 @@
-/* SpellChain — `npm test`
+/* English Puzzle — `npm test`
  *
  * Part A  the eight dictionaries in a plain Node context: sizes, meanings for
  *         every word, the Age 4+ safety list, scoring, chains, 💣 bombs, and
@@ -39,14 +39,14 @@ vm.runInContext('globalThis.__E = MR_ENGINE; globalThis.__I = MR_I18N;', ctx);
 const E = ctx.__E;
 const I = ctx.__I;
 
-const NEED = { ja: 8000, en: 900, ko: 400, es: 400, fr: 400, de: 400, it: 400, pt: 400 };
+const NEED = { ja: 8000, en: 10000, ko: 400, es: 400, fr: 400, de: 400, it: 400, pt: 400 };
 ok('8つのプレイ言語', E.LANGS.length === 8, E.LANGS.join(','));
 for (const lang of E.LANGS) {
   const n = E.dictSize(lang);
   ok(`${lang}: ${NEED[lang]}語以上`, n >= NEED[lang], n + ' 語');
 }
 ok('ひらがなは3〜7もじのみ', E.allWords('ja').every((w) => /^[ぁ-んー]{3,7}$/.test(w)));
-ok('英語は3〜6レターのみ', E.allWords('en').every((w) => /^[a-z]{3,6}$/.test(w)));
+ok('英語は3〜10レターのみ', E.allWords('en').every((w) => /^[a-z]{3,10}$/.test(w)));
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   const bad = E.allWords(lang).filter((w) => [...w].length < 3 || [...w].length > 6);
   ok(`${lang}: すべて3〜6もじ`, bad.length === 0, bad.slice(0, 5).join(' '));
@@ -722,10 +722,13 @@ group('A10. 日本語の盤面（Build 111 #4）');
     const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
     jaNear.push(E.spotStats(g.board, 'ja', false, 6).nearWords);
   }
-  /* English grew from 640 to 960 words in Build 114, so its boards carry more
-   * answers by nature; the Japanese board only has to stay close. */
-  ok('日本語の「見える答え」は英語に大きく劣らない', avg(jaNear) >= avg(enNear) * 0.6,
-    'ja ' + avg(jaNear).toFixed(2) + ' / en ' + avg(enNear).toFixed(2));
+  /* English grew from 640 to 17,589 words in Build 115, so its boards carry
+   * far more answers than a 10k-word Japanese board can. Each language is now
+   * held to its own floor instead of a ratio between them. */
+  ok('日本語の「見える答え」が6つ以上', avg(jaNear) >= 6,
+    'ja ' + avg(jaNear).toFixed(2));
+  ok('英語の「見える答え」が10以上（17,589語）', avg(enNear) >= 10,
+    'en ' + avg(enNear).toFixed(2));
   ok('日本語の盤面に出来上がったことばが残っていない', (() => {
     for (let k = 0; k < 10; k++) {
       const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
@@ -856,7 +859,7 @@ if (!pw) {
     ok('初期のプレイ言語は English（Build 114）', (await page.getAttribute('#playLangGrid button[data-lang="en"]', 'class')).includes('on')
       && (await page.evaluate(() => window.__MR__.settings().playLang)) === 'en');
     ok('無料の初期盤面は7×7（Build 114）', (await page.evaluate(() => window.__MR__.settings().size)) === 7);
-    ok('タイトルは SpellChain', (await page.title()) === 'SpellChain');
+    ok('タイトルは English Puzzle', (await page.title()) === 'English Puzzle');
     ok('ひらがなに PRO ロック表示（Build 114）',
       (await page.locator('#playLangGrid button[data-lang="ja"] .lock-tag').count()) === 1);
     ok('English には PRO ロックが無い',
@@ -894,12 +897,12 @@ if (!pw) {
     await page.waitForTimeout(160);
     ok('無料で韓国語を選ぶと PRO 画面', await page.isVisible('#screen-pro'));
     ok('PRO の説明が4つ（しりとり解放は無い）', (await page.locator('#proList li').count()) === 4);
-    ok('PRO のタイトルは SpellChain PRO', (await page.textContent('#proTitle')).includes('SpellChain PRO'));
+    ok('PRO のタイトルは イングリッシュパズル PRO', (await page.textContent('#proTitle')).includes('イングリッシュパズル PRO'));
     const proText = await page.textContent('#proList');
     ok('PRO の特典にしりとりが無い', !proText.includes('しりとり') && !proText.includes('Word chain'));
     ok('PRO の特典に7言語・盤面・図鑑・ヒント・買い切りがある',
       proText.includes('7言語') && proText.includes('ひらがな') && proText.includes('5×5') && proText.includes('6×6') && proText.includes('図鑑') && proText.includes('ヒント') && proText.includes('買い切り'), proText);
-    ok('PRO は ¥200（Build 114）', (await page.textContent('#proPrice')).includes('200'));
+    ok('PRO は ¥300（Build 115）', (await page.textContent('#proPrice')).includes('300'));
     await page.click('#proClose');
     await page.waitForTimeout(120);
     ok('PRO を閉じるとホームに戻る', await page.isVisible('#screen-home'));
@@ -1852,7 +1855,7 @@ if (!pw) {
    ============================================================ */
 const failed = results.filter((r) => !r.pass);
 console.log('\n' + '─'.repeat(64));
-console.log(`SpellChain tests: ${results.length - failed.length}/${results.length} passed`);
+console.log(`English Puzzle tests: ${results.length - failed.length}/${results.length} passed`);
 if (failed.length) {
   console.log('FAILED:');
   for (const f of failed) console.log('  · ' + f.name + (f.extra ? ' — ' + f.extra : ''));
