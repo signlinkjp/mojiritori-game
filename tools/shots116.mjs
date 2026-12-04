@@ -143,6 +143,11 @@ await page.waitForTimeout(350);
 await shot('b116-13-home-xlarge');
 await page.evaluate(() => { window.__MR__.setText('normal'); });
 
+/* The privacy page keeps the same bright tone. */
+await page.goto(url + '/privacy.html', { waitUntil: 'load' });
+await page.waitForTimeout(300);
+await shot('b116-14-privacy');
+
 console.log('shots in', OUT);
 await browser.close();
 server.closeAllConnections?.();
