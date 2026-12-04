@@ -2241,6 +2241,138 @@ const MR_I18N = (() => {
   };
   for (const code of Object.keys(EXTRA)) Object.assign(TABLE[code], EXTRA[code]);
 
+
+  /* Build 109: テンポ設定, the extra ぶんるい and the "find it again" note. */
+  const BUILD109 = {
+    ja: {
+      'settings.tempo': 'テンポ',
+      'tempo.normal': '標準（こども向け）',
+      'tempo.up': 'テンポアップ',
+      'tempo.note': 'テンポアップは、ことばが はやく消えて パズルらしい 爽快感で遊べます。',
+      'word.more': 'つづけて みつけると べつの いみが ふえるよ',
+      'cat.skill': 'ことば・スキル',
+    },
+    en: {
+      'settings.tempo': 'Tempo',
+      'tempo.normal': 'Standard (for kids)',
+      'tempo.up': 'Tempo up',
+      'tempo.note': 'Tempo up clears words faster for a snappier puzzle feel.',
+      'word.more': 'Find it again to reveal another meaning',
+      'cat.skill': 'Words & skills',
+    },
+    'zh-Hans': {
+      'settings.tempo': '节奏',
+      'tempo.normal': '标准（儿童）',
+      'tempo.up': '加速',
+      'tempo.note': '加速模式下词语消失得更快，更有解谜的爽快感。',
+      'word.more': '再次找到它，会解锁另一个含义',
+      'cat.skill': '词语・技能',
+    },
+    'zh-Hant': {
+      'settings.tempo': '節奏',
+      'tempo.normal': '標準（兒童）',
+      'tempo.up': '加速',
+      'tempo.note': '加速模式下詞語消失得更快，更有解謎的爽快感。',
+      'word.more': '再次找到它，會解鎖另一個含義',
+      'cat.skill': '詞語・技能',
+    },
+    ko: {
+      'settings.tempo': '템포',
+      'tempo.normal': '표준(어린이용)',
+      'tempo.up': '템포 업',
+      'tempo.note': '템포 업은 단어가 더 빨리 사라져 퍼즐처럼 시원하게 즐길 수 있어요.',
+      'word.more': '다시 찾으면 다른 뜻이 열려요',
+      'cat.skill': '말・기술',
+    },
+    es: {
+      'settings.tempo': 'Ritmo',
+      'tempo.normal': 'Estándar (niños)',
+      'tempo.up': 'Ritmo rápido',
+      'tempo.note': 'El ritmo rápido borra las palabras antes, para un juego más ágil.',
+      'word.more': 'Vuelve a encontrarla para descubrir otro significado',
+      'cat.skill': 'Palabras y habilidades',
+    },
+    fr: {
+      'settings.tempo': 'Rythme',
+      'tempo.normal': 'Standard (enfants)',
+      'tempo.up': 'Rythme rapide',
+      'tempo.note': 'Le rythme rapide efface les mots plus vite, pour un jeu plus nerveux.',
+      'word.more': 'Retrouve le mot pour révéler un autre sens',
+      'cat.skill': 'Mots et savoir-faire',
+    },
+    de: {
+      'settings.tempo': 'Tempo',
+      'tempo.normal': 'Standard (Kinder)',
+      'tempo.up': 'Tempo hoch',
+      'tempo.note': 'Hohes Tempo lässt Wörter schneller verschwinden – für ein flotteres Spiel.',
+      'word.more': 'Noch einmal finden für eine weitere Bedeutung',
+      'cat.skill': 'Wörter & Können',
+    },
+    pt: {
+      'settings.tempo': 'Ritmo',
+      'tempo.normal': 'Padrão (crianças)',
+      'tempo.up': 'Ritmo rápido',
+      'tempo.note': 'O ritmo rápido apaga as palavras mais depressa, para um jogo mais ágil.',
+      'word.more': 'Encontre de novo para revelar outro significado',
+      'cat.skill': 'Palavras e habilidades',
+    },
+    ru: {
+      'settings.tempo': 'Темп',
+      'tempo.normal': 'Обычный (для детей)',
+      'tempo.up': 'Быстрый темп',
+      'tempo.note': 'В быстром темпе слова исчезают раньше — игра становится бодрее.',
+      'word.more': 'Найдите слово снова, чтобы открыть другое значение',
+      'cat.skill': 'Слова и навыки',
+    },
+    th: {
+      'settings.tempo': 'จังหวะ',
+      'tempo.normal': 'ปกติ (สำหรับเด็ก)',
+      'tempo.up': 'จังหวะเร็ว',
+      'tempo.note': 'จังหวะเร็วทำให้คำหายไวขึ้น เล่นได้สนุกกระชับกว่า',
+      'word.more': 'เจอคำนี้อีกครั้งเพื่อเปิดความหมายอื่น',
+      'cat.skill': 'คำและทักษะ',
+    },
+    vi: {
+      'settings.tempo': 'Nhịp độ',
+      'tempo.normal': 'Chuẩn (cho trẻ em)',
+      'tempo.up': 'Nhịp nhanh',
+      'tempo.note': 'Nhịp nhanh làm từ biến mất sớm hơn, chơi đã tay hơn.',
+      'word.more': 'Tìm lại từ này để mở nghĩa khác',
+      'cat.skill': 'Từ ngữ và kỹ năng',
+    },
+  };
+  for (const code of Object.keys(BUILD109)) Object.assign(TABLE[code], BUILD109[code]);
+
+
+  /* Build 109 #2: the hint that shows which word a swap will make. */
+  const BUILD109B = {
+    ja: { 'game.hintDo': 'ひかる2マスを スワップ → 「{w}」', 'game.hintMake': 'が できます',
+      'rules.curve': '⑧ 曲がり連結: 4もじ以上なら、上下左右に曲がる L・N・V・W・Z 型のルートでも ことばが消えます（ななめは不可・同じマスは1回だけ）。長いことば ＞ 直線 ＞ 曲がり の順に優先されます。' },
+    en: { 'game.hintDo': 'Swap the two lit tiles → “{w}”', 'game.hintMake': 'can be made',
+      'rules.curve': '⑧ Curved words: a word of 4+ letters may turn as it is read (L, N, V, W, Z shapes) through up/down/left/right neighbours, never diagonally and never the same cell twice. Longer words come before straight words, which come before curved ones.' },
+    'zh-Hans': { 'game.hintDo': '交换发亮的两格 →「{w}」', 'game.hintMake': '可以组成',
+      'rules.curve': '⑧ 弯曲连接：4个字以上的词可以沿上下左右相邻的格子转弯（L、N、V、W、Z 形），不能斜走，也不能重复同一格。较长的词优先于直线词，直线词优先于弯曲词。' },
+    'zh-Hant': { 'game.hintDo': '交換發亮的兩格 →「{w}」', 'game.hintMake': '可以組成',
+      'rules.curve': '⑧ 彎曲連接：4個字以上的詞可以沿上下左右相鄰的格子轉彎（L、N、V、W、Z 形），不能斜走，也不能重複同一格。較長的詞優先於直線詞，直線詞優先於彎曲詞。' },
+    ko: { 'game.hintDo': '빛나는 두 칸을 바꾸면 → 「{w}」', 'game.hintMake': '완성!',
+      'rules.curve': '⑧ 꺾인 연결: 4글자 이상은 상하좌우로 인접한 칸을 따라 L·N·V·W·Z 모양으로 꺾여도 단어가 사라집니다(대각선 불가, 같은 칸 두 번 불가). 긴 단어 > 직선 > 꺾인 순서로 우선합니다.' },
+    es: { 'game.hintDo': 'Cambia las dos casillas iluminadas → «{w}»', 'game.hintMake': 'se puede formar',
+      'rules.curve': '⑧ Palabras en curva: las de 4+ letras pueden girar (formas L, N, V, W, Z) por casillas vecinas en vertical u horizontal, sin diagonales ni repetir casilla. Las palabras largas mandan sobre las rectas, y estas sobre las curvas.' },
+    fr: { 'game.hintDo': 'Échange les deux cases allumées → « {w} »', 'game.hintMake': 'est possible',
+      'rules.curve': '⑧ Mots courbés : un mot de 4+ lettres peut tourner (formes L, N, V, W, Z) en suivant des cases voisines horizontalement ou verticalement, sans diagonale ni case répétée. Un mot long passe avant un mot droit, qui passe avant un mot courbé.' },
+    de: { 'game.hintDo': 'Tausche die zwei leuchtenden Felder → „{w}“', 'game.hintMake': 'ist möglich',
+      'rules.curve': '⑧ Gebogene Wörter: Wörter mit 4+ Buchstaben dürfen abbiegen (L-, N-, V-, W-, Z-Form) über waagerecht/senkrecht benachbarte Felder, ohne Diagonale und ohne Feld doppelt. Längere Wörter gehen vor geraden, gerade vor gebogenen.' },
+    pt: { 'game.hintDo': 'Troque as duas casas acesas → “{w}”', 'game.hintMake': 'pode ser formada',
+      'rules.curve': '⑧ Palavras curvas: palavras de 4+ letras podem virar (formas L, N, V, W, Z) por casas vizinhas na horizontal/vertical, sem diagonal e sem repetir casa. Palavras longas vêm antes das retas, e as retas antes das curvas.' },
+    ru: { 'game.hintDo': 'Поменяйте две подсвеченные клетки → «{w}»', 'game.hintMake': 'можно составить',
+      'rules.curve': '⑧ Изогнутые слова: слово из 4+ букв может поворачивать (формы L, N, V, W, Z) по соседним клеткам по горизонтали/вертикали, без диагоналей и без повторов клетки. Длинные слова важнее прямых, прямые — важнее изогнутых.' },
+    th: { 'game.hintDo': 'สลับช่องที่สว่างสองช่อง → “{w}”', 'game.hintMake': 'สร้างได้',
+      'rules.curve': '⑧ คำแบบหักมุม: คำ 4 ตัวขึ้นไปสามารถเลี้ยวได้ (รูป L, N, V, W, Z) โดยใช้ช่องที่อยู่ติดกันแนวนอน/แนวตั้ง ไม่ทแยง และไม่ซ้ำช่อง คำยาวจะมาก่อนคำตรง และคำตรงมาก่อนคำหักมุม' },
+    vi: { 'game.hintDo': 'Đổi hai ô sáng → “{w}”', 'game.hintMake': 'có thể tạo',
+      'rules.curve': '⑧ Từ gấp khúc: từ 4 chữ cái trở lên có thể rẽ (hình L, N, V, W, Z) qua các ô kề ngang/dọc, không chéo và không lặp ô. Từ dài ưu tiên hơn từ thẳng, từ thẳng hơn từ gấp khúc.' },
+  };
+  for (const code of Object.keys(BUILD109B)) Object.assign(TABLE[code], BUILD109B[code]);
+
   function normalize(code) {
     if (!code) return 'ja';
     const raw = String(code).replace('_', '-');

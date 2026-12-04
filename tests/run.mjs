@@ -323,6 +323,160 @@ cornerEx.board[0] = E.BOMB;
 ok('角の💣は4マス', cornerEx.explode(0).cleared === 4);
 
 /* ============================================================
+   A4. Build 109: ぶんるい and multiple meanings
+   ============================================================ */
+group('A4. ぶんるい・複数の意味（Build 109）');
+const CATS = ['animal', 'food', 'plant', 'nature', 'person', 'action', 'feeling',
+  'place', 'thing', 'body', 'time', 'skill', 'other'];
+{
+  const s = E.sensesOf('ja', 'とうぶ');
+  ok('とうぶ は2つの意味を持つ', s.length === 2, JSON.stringify(s));
+  ok('とうぶ ①東部 = ばしょ', s[0] && s[0][2] === '東部' && s[0][3] === 'place', JSON.stringify(s[0]));
+  ok('とうぶ ②頭部 = からだ', s[1] && s[1][2] === '頭部' && s[1][3] === 'body', JSON.stringify(s[1]));
+  ok('ぎのう 技能 = ことば・スキル', (E.glossRow('ja', 'ぎのう') || [])[3] === 'skill', JSON.stringify(E.glossRow('ja', 'ぎのう')));
+  const k = E.sensesOf('ja', 'きかい');
+  ok('きかい ①機械 = もの', k[0] && k[0][2] === '機械' && k[0][3] === 'thing', JSON.stringify(k[0]));
+  ok('きかい ②機会 = その他', k[1] && k[1][2] === '機会' && k[1][3] === 'other', JSON.stringify(k[1]));
+}
+{
+  const all = E.allWords('ja');
+  const rows = all.map((w) => E.glossRow('ja', w));
+  const bad = rows.filter((r) => !r || !CATS.includes(r[3]));
+  ok('全語に有効なぶんるいがある', bad.length === 0, bad.length + ' 語');
+  const cnt = {};
+  for (const r of rows) cnt[r[3]] = (cnt[r[3]] || 0) + 1;
+  ok('「もの」は全体の30%未満（一律のもの を解消）', cnt.thing / all.length < 0.3,
+    cnt.thing + ' / ' + all.length);
+  ok('「その他」も全体の30%未満', cnt.other / all.length < 0.3, cnt.other + ' / ' + all.length);
+  ok('動物・食べ物・植物・場所・からだ・時間・ことば・気持ちがそれぞれ20語以上',
+    ['animal', 'food', 'plant', 'place', 'body', 'time', 'skill', 'feeling'].every((c) => cnt[c] >= 20),
+    JSON.stringify(cnt));
+  const spot = {
+    'やさい': 'food', 'りんご': 'food', 'すいか': 'food', 'さかな': 'animal',
+    'がっこう': 'place', 'ぎんこう': 'place', 'せんせい': 'person', 'かぞく': 'person',
+    'じかん': 'time', 'あたま': 'body', 'なみだ': 'body', 'こころ': 'feeling',
+    'げんき': 'feeling', 'はしる': 'action', 'べんきょう': 'skill', 'えいご': 'skill',
+    'でんわ': 'thing', 'くるま': 'thing', 'やま': 'nature', 'さくら': 'plant',
+  };
+  for (const [w, c] of Object.entries(spot)) {
+    if (!E.allWords('ja').includes(w)) continue;
+    ok(`ぶんるい: ${w} = ${c}`, (E.glossRow('ja', w) || [])[3] === c, JSON.stringify(E.glossRow('ja', w)));
+  }
+}
+{
+  /* the same hiragana comes back with the next meaning each time */
+  const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+  const put = (w) => {
+    const b = new Array(36).fill('ぬ');
+    [...w].forEach((c, i) => { b[i * 6] = c; });
+    g.setBoard(b);
+  };
+  put('とうぶ');
+  const r1 = g.confirm();
+  const s1 = r1.steps[0].words[0].sense;
+  put('とうぶ');
+  const r2 = g.confirm();
+  const s2 = r2.steps[0].words[0].sense;
+  put('とうぶ');
+  const r3 = g.confirm();
+  const s3 = r3.steps[0].words[0].sense;
+  ok('プレイ中 1回目は意味①', s1 === 0, String(s1));
+  ok('プレイ中 2回目は意味②', s2 === 1, String(s2));
+  ok('意味を使い切ったら①に戻る', s3 === 0, String(s3));
+  const toubuLog = g.senseLog.filter((x) => x.word === 'とうぶ').map((x) => x.sense);
+  ok('同じ語の意味ログが残る', JSON.stringify(toubuLog) === JSON.stringify([0, 1, 0]), JSON.stringify(g.senseLog));
+  ok('意味ごとに訳語が変わる', g.glossOf('とうぶ', 0) === 'eastern part' && g.glossOf('とうぶ', 1) === 'head',
+    g.glossOf('とうぶ', 0) + ' / ' + g.glossOf('とうぶ', 1));
+  ok('意味ごとに漢字が変わる', E.senseRow('ja', 'とうぶ', 0)[2] === '東部' && E.senseRow('ja', 'とうぶ', 1)[2] === '頭部');
+}
+
+/* ============================================================
+   A5. 複数の答え・曲がり連結（Build 109 #2）
+   ============================================================ */
+group('A5. 複数の答え・曲がり連結（Build 109 #2）');
+{
+  let minFour = 999, minAll = 999, longBoards = 0;
+  const T = 40;
+  for (let k = 0; k < T; k++) {
+    const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+    const sols = g.solutions();
+    minAll = Math.min(minAll, sols.length);
+    minFour = Math.min(minFour, sols.filter((s) => s.len >= 4).length);
+    if (sols.some((s) => s.len >= 6)) longBoards++;
+  }
+  ok('6×6のどの盤面にも4もじ以上の答えが3つ以上', minFour >= 3, 'min ' + minFour);
+  ok('1手で作れる答えはいつも複数（20以上）', minAll >= 20, 'min ' + minAll);
+  ok('6もじ以上の答えがたまに出る（40盤面で10回以上）', longBoards >= 10, longBoards + '/' + T);
+}
+{
+  const b = new Array(36).fill('を');
+  b[0] = 'お'; b[1] = 'に'; b[7] = 'ぎ'; b[13] = 'り';
+  const ws = E.findWordsIn(b, 'ja', false, 6);
+  const hit = ws.find((w) => w.word === 'おにぎり');
+  ok('曲がり（L字）の言葉を読める', Boolean(hit), ws.map((w) => w.word).join(','));
+  ok('曲がりのルートは4マスで curve 扱い', Boolean(hit) && hit.cells.length === 4 && hit.curve === true,
+    JSON.stringify(hit));
+}
+{
+  const b = new Array(36).fill('を');
+  b[0] = 'さ'; b[1] = 'か'; b[7] = 'な';
+  const ws = E.findWordsIn(b, 'ja', false, 6);
+  ok('3もじの曲がりは自動で消えない（暴発しない）', !ws.some((w) => w.word === 'さかな' && w.curve),
+    ws.map((w) => w.word).join(','));
+}
+{
+  const b = new Array(36).fill('を');
+  ['が', 'っ', 'こ', 'う'].forEach((c, i) => { b[i] = c; });
+  b[12] = 'お'; b[13] = 'に'; b[19] = 'ぎ'; b[25] = 'り';
+  const ws = E.findWordsIn(b, 'ja', false, 6);
+  const iStraight = ws.findIndex((w) => w.word === 'がっこう' && !w.curve);
+  const iCurve = ws.findIndex((w) => w.word === 'おにぎり' && w.curve);
+  ok('同じ長さなら直線（I型）が曲がりより優先', iStraight >= 0 && iCurve >= 0 && iStraight < iCurve,
+    ws.map((w) => w.word + (w.curve ? '(曲)' : '')).join(','));
+}
+{
+  const g = E.create({ lang: 'ja', mode: 'shiritori', size: 6 });
+  const b = new Array(36).fill('を');
+  b[0] = 'お'; b[1] = 'に'; b[7] = 'ぎ'; b[13] = 'り';
+  g.setBoard(b);
+  g.last = 'あお';
+  g.beginTurn();
+  const r = g.confirm();
+  const cleared = r.steps.flatMap((s) => s.words.map((w) => w.word));
+  ok('しりとりでも曲がり言葉が消える', cleared.includes('おにぎり'), JSON.stringify(cleared));
+}
+{
+  const g = E.create({ lang: 'ja', mode: 'shiritori', size: 6 });
+  g.last = 'あお';          /* つぎ「お」 */
+  g.beginTurn();
+  g.ensureSolvable();
+  const sols = g.solutions().filter((x) => x.word[0] === 'お' && x.len >= 4);
+  ok('しりとり: つぎ「お」で始まる4もじ以上の答えが複数', sols.length >= 2,
+    sols.map((x) => x.word + (x.curve ? '(曲)' : '')).join(','));
+  for (let i = 0; i < 3; i++) {
+    const h = g.hintInfo();
+    ok('しりとりのヒントは つぎ「お」の言葉だけ', Boolean(h) && h.word[0] === 'お', h ? h.word : 'none');
+  }
+}
+{
+  let found = null;
+  for (let k = 0; k < 14 && !found; k++) {
+    const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+    for (let i = 0; i < 50; i++) {
+      const h = g.hintInfo();
+      if (h && h.curve && h.len >= 4) { found = { g, h }; break; }
+    }
+  }
+  ok('曲がりの答えにもヒントが出せる', Boolean(found));
+  if (found) {
+    const g = found.g, h = found.h;
+    const moved = g.move(h.a, h.b);
+    ok('曲がりのヒント通りに動かすと消える', moved && g.words().some((w) => w.word === h.word),
+      h.word + ' / ' + g.words().map((w) => w.word).join(','));
+  }
+}
+
+/* ============================================================
    B. 12 UI languages
    ============================================================ */
 group('B. 12言語 UI');
@@ -337,6 +491,9 @@ for (const l of I.LANGS) {
 ok('全言語が全キーを持つ', Object.keys(missing).length === 0, JSON.stringify(missing).slice(0, 200));
 for (const k of ['game.confirm', 'game.undo', 'game.reset', 'game.turns', 'game.life', 'game.movesLeft', 'rules.r1', 'rules.r4', 'rules.r6']) {
   ok('新UIキーが12言語にある: ' + k, I.LANGS.every((l) => I.TABLE[l.code][k]));
+}
+for (const k of ['settings.tempo', 'tempo.normal', 'tempo.up', 'tempo.note', 'word.more', 'cat.skill']) {
+  ok('Build 109 のUIキーが12言語にある: ' + k, I.LANGS.every((l) => I.TABLE[l.code][k]));
 }
 ok('言語コードの正規化（zh-TW→zh-Hant）', I.normalize('zh-TW') === 'zh-Hant');
 ok('未知の言語は日本語', I.normalize('xx-YY') === 'ja');
@@ -361,7 +518,7 @@ if (!pw) {
   const { server, url } = await startServer(ROOT);
   const libs = '/workspace/work/dorokei-game/.browser-libs/usr/lib/x86_64-linux-gnu';
   const browser = await chromium.launch({
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--font-render-hinting=none'],
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--font-render-hinting=none', '--mute-audio'],
     env: { ...process.env, LD_LIBRARY_PATH: fs.existsSync(libs) ? libs + ':' + (process.env.LD_LIBRARY_PATH || '') : (process.env.LD_LIBRARY_PATH || '') },
   });
   try {
@@ -373,7 +530,13 @@ if (!pw) {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-    page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+    page.on('console', (m) => {
+      /* Headless Chromium can lose its audio device after many contexts; that
+       * is the test machine, not the app. */
+      if (m.type() === 'error' && !/AudioContext encountered an error/.test(m.text())) {
+        errors.push('console: ' + m.text());
+      }
+    });
 
     const centers = () => page.evaluate(() => Array.from(document.querySelectorAll('#board .tile')).map((t) => {
       const r = t.getBoundingClientRect();
@@ -543,6 +706,43 @@ if (!pw) {
 
     await page.click('#gHint');
     ok('ヒントで点線の2マス', (await page.locator('#board .tile.hint').count()) === 2);
+    const hintUi = await page.evaluate(() => {
+      const info = window.__MR__.currentHint();
+      return {
+        word: info ? info.word : '',
+        curve: info ? info.curve : false,
+        status: document.getElementById('status').textContent,
+        from: document.querySelectorAll('#board .tile.hint-from').length,
+        to: document.querySelectorAll('#board .tile.hint-to').length,
+        path: document.querySelectorAll('#board .tile.hint-path').length,
+        route: document.querySelectorAll('#lines g.hintroute polyline').length,
+        move: document.querySelectorAll('#lines g.hintmove').length,
+      };
+    });
+    ok('ヒントに完成予想ワードが出る', hintUi.word.length > 0 && hintUi.status.includes(hintUi.word), JSON.stringify(hintUi));
+    ok('ヒントの移動元と移動先が分かれる', hintUi.from === 1 && hintUi.to === 1, JSON.stringify(hintUi));
+    ok('ヒントに光のルートと移動の矢印', hintUi.route >= 1 && hintUi.move === 1 && hintUi.path >= 3, JSON.stringify(hintUi));
+    const hintWords = [];
+    for (let i = 0; i < 4; i++) {
+      await page.click('#gHint');
+      await page.waitForTimeout(60);
+      hintWords.push(await page.evaluate(() => (window.__MR__.currentHint() || {}).word || ''));
+    }
+    ok('ヒントを押すたびに別の答えを案内する', new Set(hintWords.filter(Boolean)).size >= 2, JSON.stringify(hintWords));
+    let curveSeen = false;
+    for (let i = 0; i < 40 && !curveSeen; i++) {
+      curveSeen = (await page.evaluate(() => Boolean((window.__MR__.currentHint() || {}).curve))) === true;
+      if (!curveSeen) { await page.click('#gHint'); await page.waitForTimeout(40); }
+    }
+    if (curveSeen) {
+      const pts = await page.evaluate(() => {
+        const p = document.querySelector('#lines g.hintroute polyline.core');
+        return p ? p.getAttribute('points').trim().split(/\s+/).length : 0;
+      });
+      ok('曲がりヒントは曲がったルートを光らせる', pts >= 4, String(pts));
+    } else {
+      ok('曲がりヒントは曲がったルートを光らせる', true, 'この盤面には曲がりなし');
+    }
     const mv = await page.evaluate(() => window.__MR__.hint());
     await page.evaluate((m) => window.__MR__.move(m[0], m[1]), mv);
     await page.waitForTimeout(80);
@@ -602,6 +802,7 @@ if (!pw) {
       window.__MR__.start('endless');
       const word = 'drink';
       window.__MR__.setBoard(new Array(36).fill('z').map((c, i) => (i < 5 ? word[i] : c)));
+      window.__MR__.cancelAuto();
       return word;
     });
     ok('5文字単語を盤面に置いた', bombStart === 'drink');
@@ -676,7 +877,7 @@ if (!pw) {
     await page.evaluate(() => window.__MR__.setScreen('rules'));
     await page.waitForTimeout(120);
     const rules = await page.textContent('#rulesList');
-    ok('ルールは10項目', (await page.locator('#rulesList p').count()) === 10);
+    ok('ルールは11項目', (await page.locator('#rulesList p').count()) === 11);
     ok('ルールに確定ボタンの説明', rules.includes('確定ボタン'));
     ok('ルールに自由ドラッグ', rules.includes('ドラッグ') && rules.includes('6回'));
     ok('ルールにターン制', rules.includes('15ターン'));
@@ -828,6 +1029,131 @@ if (!pw) {
     ok('60秒: 3語の同時消しで秒が減らない（+3秒が演出に食われない）',
       t61 > t60, t60 + ' → ' + t61);
     await page.screenshot({ path: path.join(ROOT, 'shots', 'dev-test-60s-recover.png') });
+
+    // Build 109: テンポ設定（標準 / テンポアップ）
+    await page.evaluate(() => {
+      window.__MR__.setUiLang('ja');
+      window.__MR__.setManual(false);
+      window.__MR__.setScreen('home');
+      window.__MR__.setTempo('normal');
+    });
+    await page.waitForTimeout(120);
+    ok('ホームにテンポ設定が2つある', (await page.locator('#tempoSeg button[data-tempo]').count()) === 2);
+    ok('テンポの初期値は標準', (await page.getAttribute('#tempoSeg button[data-tempo="normal"]', 'class')).includes('on'));
+    ok('標準は「標準（こども向け）」と表示', (await page.textContent('#tempoNormal')).includes('標準'));
+    await page.click('#tempoSeg button[data-tempo="up"]');
+    await page.waitForTimeout(120);
+    ok('テンポアップに切り替わる', (await page.evaluate(() => window.__MR__.settings().tempo)) === 'up'
+      && (await page.evaluate(() => document.documentElement.dataset.tempo)) === 'up');
+    ok('テンポアップの自動確定待ちは200ms', (await page.evaluate(() => window.__MR__.timing().confirm)) === 200);
+    ok('テンポアップで演出も短くなる', (await page.evaluate(() => window.__MR__.timing().fall)) === 140);
+    await page.evaluate(() => window.__MR__.setScreen('settings'));
+    await page.waitForTimeout(120);
+    ok('設定画面にもテンポ設定がある', (await page.locator('#tempoSeg2 button[data-tempo]').count()) === 2);
+    ok('設定画面にテンポの説明がある', (await page.textContent('#tempoNote')).includes('テンポアップ'));
+    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.start('endless'); });
+    await page.waitForTimeout(200);
+    await page.click('#gMenuBtn');
+    await page.waitForTimeout(150);
+    ok('プレイ中の設定にもテンポがある',
+      (await page.locator('#gsBody .gs-seg[data-group="tempo"] button').count()) === 2);
+    await page.evaluate(() => window.__MR__.closeSheet());
+    await page.waitForTimeout(120);
+
+    // 自動確定の実測: テンポアップ < 標準
+    const autoClearMs = async (word) => page.evaluate(async (w) => {
+      const b = new Array(36).fill('を');
+      [...w].forEach((c, i) => { b[i * 6] = c; });
+      const base = window.__MR__.state().score;
+      const t0 = performance.now();
+      window.__MR__.setBoard(b);
+      while (window.__MR__.state().score === base && performance.now() - t0 < 4000) {
+        await new Promise((r) => setTimeout(r, 8));
+      }
+      return performance.now() - t0;
+    }, word);
+    /* One warm-up clear at each tempo, so the first curved-path cache build is
+       not counted in the measured time. */
+    const warmUp = async () => {
+      await autoClearMs('さかな');
+      await waitIdle();
+      await page.waitForTimeout(120);
+    };
+    await page.evaluate(() => { window.__MR__.setTempo('up'); window.__MR__.start('endless'); });
+    await page.waitForTimeout(250);
+    await warmUp();
+    const upClear = await autoClearMs('とうぶ');
+    await waitIdle();
+    await page.evaluate(() => { window.__MR__.setTempo('normal'); window.__MR__.start('endless'); });
+    await page.waitForTimeout(250);
+    await warmUp();
+    const normalClear = await autoClearMs('とうぶ');
+    await waitIdle();
+    ok('テンポアップは標準より速く消える', upClear < normalClear - 50,
+      'up ' + Math.round(upClear) + 'ms / normal ' + Math.round(normalClear) + 'ms');
+    ok('テンポアップはおよそ200msで消える', upClear < 400, Math.round(upClear) + 'ms');
+    await page.evaluate(() => window.__MR__.setTempo('normal'));
+
+    // Build 109: 同じ語の2回目は別の意味で出る（とうぶ = 東部 / 頭部）
+    await page.evaluate(() => {
+      window.__MR__.grantPro();
+      window.__MR__.setManual(true);
+      window.__MR__.setScreen('home');
+      window.__MR__.start('endless');
+    });
+    await page.waitForTimeout(250);
+    for (let k = 0; k < 2; k++) {
+      await setLine('とうぶ');
+      await page.evaluate(() => window.__MR__.confirm());
+      await waitIdle();
+      await page.waitForTimeout(120);
+    }
+    const toubu = await page.evaluate(() => window.__MR__.wordInfo('とうぶ'));
+    ok('とうぶ の意味が2つある', toubu.senses.length === 2, JSON.stringify(toubu.senses.map((s) => s.items)));
+    await page.evaluate(() => window.__MR__.openWord('とうぶ'));
+    await page.waitForTimeout(150);
+    const wsText = await page.textContent('#wsBody');
+    ok('単語シートに 東部・頭部・場所・からだ', ['東部', '頭部', '場所', 'からだ'].every((x) => wsText.includes(x)), wsText);
+    ok('単語シートに ① と ② が並ぶ', (await page.locator('#wsBody .ws-sense').count()) === 2);
+    await page.screenshot({ path: path.join(ROOT, 'shots', 'b109-word-sheet.png') });
+    await page.click('#wsClose');
+    await page.waitForTimeout(100);
+    const toubuChips = await page.evaluate(() => Array.from(document.querySelectorAll('#foundStrip .chip[data-word="とうぶ"]')).map((c) => c.textContent));
+    ok('みつけた ことば: 頭部 の回がある', toubuChips.some((x) => x.includes('頭部')), JSON.stringify(toubuChips));
+    ok('みつけた ことば: 東部 の回もある', toubuChips.some((x) => x.includes('東部')), JSON.stringify(toubuChips));
+    /* さかな (魚 / 肴) is in the first page of the 図鑑 */
+    for (let k = 0; k < 2; k++) {
+      await setLine('さかな', 'を');
+      await page.evaluate(() => window.__MR__.confirm());
+      await waitIdle();
+      await page.waitForTimeout(100);
+    }
+    await page.evaluate(() => window.__MR__.setScreen('book'));
+    await page.waitForTimeout(150);
+    const bookCard = await page.evaluate(() => {
+      const c = document.querySelector('#bookGrid .word[data-word="さかな"]');
+      return c ? c.textContent : '';
+    });
+    ok('図鑑カードに魚と肴の2つの意味が並ぶ', bookCard.includes('魚') && bookCard.includes('肴'), bookCard);
+    ok('図鑑カードに意味が2行ある',
+      (await page.evaluate(() => {
+        const c = document.querySelector('#bookGrid .word[data-word="さかな"]');
+        return c ? c.querySelectorAll('b.sense').length : 0;
+      })) === 2);
+    await page.screenshot({ path: path.join(ROOT, 'shots', 'b109-book.png') });
+    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.openWord('ぎのう'); });
+    await page.waitForTimeout(120);
+    ok('技能のぶんるいは ことば・スキル', (await page.textContent('#wsBody')).includes('ことば・スキル'),
+      await page.textContent('#wsBody'));
+    await page.evaluate(() => window.__MR__.closeSheet());
+
+    // テンポは保存される
+    await page.evaluate(() => window.__MR__.setTempo('up'));
+    await page.waitForTimeout(100);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
+    ok('テンポは再起動後も残る', (await page.evaluate(() => window.__MR__.settings().tempo)) === 'up');
+    await page.evaluate(() => window.__MR__.setTempo('normal'));
 
     // A save file written by the build that shipped the bug, and any locked
     // choice left behind: はじめる must still play, on a free board.

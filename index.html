@@ -75,6 +75,13 @@
       <div class="size-row" id="sizeRow"></div>
     </div>
     <div class="opt-row">
+      <span class="lbl" id="optTempoLabel">テンポ</span>
+      <div class="seg mini" id="tempoSeg">
+        <button data-tempo="normal" class="on" id="tempoNormal">標準</button>
+        <button data-tempo="up" id="tempoUp">テンポアップ</button>
+      </div>
+    </div>
+    <div class="opt-row">
       <span class="lbl" id="optMeanLabel">意味の訳語</span>
       <div class="seg mini" id="meanSeg">
         <button data-mean="ja" id="meanJa">ひらがな</button>
@@ -146,17 +153,6 @@
         <button class="icon-btn" id="gsClose" aria-label="とじる">×</button>
       </div>
       <div class="sheet-body" id="gsBody"></div>
-    </div>
-  </div>
-
-  <!-- みつけた ことばの いみ -->
-  <div class="sheet" id="wordSheet" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="sheet-card word-card">
-      <div class="sheet-head">
-        <b id="wsTitle">ことばの いみ</b>
-        <button class="icon-btn" id="wsClose" aria-label="とじる">×</button>
-      </div>
-      <div class="sheet-body" id="wsBody"></div>
     </div>
   </div>
 
@@ -248,6 +244,14 @@
         <button data-rev="1" id="reverseOn2">ON</button>
       </div>
     </div>
+    <div class="row col">
+      <span id="lblTempo2">テンポ</span>
+      <div class="seg mini" id="tempoSeg2">
+        <button data-tempo="normal" class="on" id="tempoNormal2">標準</button>
+        <button data-tempo="up" id="tempoUp2">テンポアップ</button>
+      </div>
+    </div>
+    <em class="hint-text" id="tempoNote"></em>
     <div class="row">
       <span id="lbl-confirm">確定ボタン（手動）</span>
       <button class="switch" id="sw-confirm" role="switch" aria-checked="false"><i></i></button>
@@ -296,6 +300,17 @@
   <button class="ghost-btn" id="proRestore">購入を復元</button>
   <p class="pro-msg" id="proMsg"></p>
 </section>
+
+  <!-- みつけた ことばの いみ -->
+  <div class="sheet" id="wordSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-card word-card">
+      <div class="sheet-head">
+        <b id="wsTitle">ことばの いみ</b>
+        <button class="icon-btn" id="wsClose" aria-label="とじる">×</button>
+      </div>
+      <div class="sheet-body" id="wsBody"></div>
+    </div>
+  </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

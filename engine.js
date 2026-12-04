@@ -31,6 +31,7 @@ const MR_ENGINE = (() => {
 
   const DICTS = {};
   const GLOSSES = {};
+  const SENSES = {};
   for (const lang of LANGS) {
     const list = (typeof MR_WORDS !== 'undefined' && MR_WORDS[lang]) ? MR_WORDS[lang] : [];
     const set = new Set(list);
@@ -42,6 +43,14 @@ const MR_ENGINE = (() => {
     }
     DICTS[lang] = { set, list: [...set], byFirst };
     GLOSSES[lang] = (typeof MR_GLOSS !== 'undefined' && MR_GLOSS[lang]) ? MR_GLOSS[lang] : {};
+    const src = (typeof MR_SENSES !== 'undefined' && MR_SENSES[lang]) ? MR_SENSES[lang] : null;
+    const map = {};
+    if (src) {
+      for (const w of Object.keys(src)) map[w] = src[w];
+    } else {
+      for (const w of Object.keys(GLOSSES[lang])) map[w] = [GLOSSES[lang][w]];
+    }
+    SENSES[lang] = map;
   }
 
   const rnd = (n) => Math.floor(Math.random() * n);
@@ -143,6 +152,74 @@ const MR_ENGINE = (() => {
 
   /* ---------- word detection ---------- */
 
+  /* Prefixes prune the curved-path search: a path only continues while some
+   * dictionary word starts with its letters. */
+  const PREFIXES = {};
+  function prefixesFor(lang) {
+    if (PREFIXES[lang]) return PREFIXES[lang];
+    const set = new Set();
+    for (const w of DICTS[lang].list) {
+      for (let i = 1; i <= w.length; i++) set.add(w.slice(0, i));
+    }
+    PREFIXES[lang] = set;
+    return set;
+  }
+
+  /* Words that turn while they are read: L, N, V, W, Z and other orthogonal
+   * paths, no diagonal and no cell twice. A path keeps moving right (or down)
+   * overall, so it cannot wander backwards. Curved words start at 4 letters:
+   * measured on real boards, 3-letter curves fire about 7 times per random
+   * move (before the player means them), while 4+ fire under once. */
+  const CURVE_MIN = 4;
+  function curvedWordsIn(b, lang, reverse, size, minLen) {
+    const N = size || DEFAULT_SIZE;
+    const min = minLen || CURVE_MIN;
+    const dict = DICTS[lang].set;
+    const pref = prefixesFor(lang);
+    const maxLen = Math.min(7, N);
+    const found = new Map();
+    const add = (word, cells, turns) => {
+      const key = word + ':' + cells.join(',');
+      const prev = found.get(key);
+      if (!prev || turns < prev.turns) {
+        found.set(key, { word, cells: cells.slice(), dir: 'curve', len: chars(word).length, rev: false, curve: true, turns });
+      }
+    };
+    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const walk = (x, y, sx, sy, visited, s, cells, axis, turns, px, py) => {
+      if (s.length >= min && dict.has(s)) add(s, cells, turns);
+      if (reverse && s.length >= min) {
+        const r = chars(s).reverse().join('');
+        if (dict.has(r)) add(r, [...cells].reverse(), turns);
+      }
+      if (s.length >= maxLen) return;
+      for (const [dx, dy] of DIRS) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+        const ni = ny * N + nx;
+        if (visited.has(ni)) continue;
+        if (axis === 'h' && nx < sx) continue;
+        if (axis === 'v' && ny < sy) continue;
+        const ch = b[ni];
+        if (ch == null || ch === BOMB) continue;
+        const ns = s + ch;
+        if (!pref.has(ns)) continue;
+        const turn = (px < 0 || (dx !== px || dy !== py)) ? 1 : 0;
+        visited.add(ni); cells.push(ni);
+        walk(nx, ny, sx, sy, visited, ns, cells, axis, turns + turn, dx, dy);
+        cells.pop(); visited.delete(ni);
+      }
+    };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const ch = b[y * N + x];
+      if (ch == null || ch === BOMB || !pref.has(ch)) continue;
+      const visited = new Set([y * N + x]);
+      walk(x, y, x, y, visited, ch, [y * N + x], 'h', 0, -1, -1);
+      walk(x, y, x, y, visited, ch, [y * N + x], 'v', 0, -1, -1);
+    }
+    return [...found.values()];
+  }
+
   function findWordsIn(b, lang, reverse, size) {
     const N = size || DEFAULT_SIZE;
     const dict = DICTS[lang].set;
@@ -155,13 +232,15 @@ const MR_ENGINE = (() => {
         s += ch;
       }
       if (blocked) continue;
-      if (dict.has(s)) raw.push({ word: s, cells: w.cells, dir: w.dir, len: chars(s).length, rev: false });
+      if (dict.has(s)) raw.push({ word: s, cells: w.cells, dir: w.dir, len: chars(s).length, rev: false, curve: false });
       if (reverse) {
         const r = chars(s).reverse().join('');
-        if (r !== s && dict.has(r)) raw.push({ word: r, cells: [...w.cells].reverse(), dir: w.dir, len: chars(r).length, rev: true });
+        if (r !== s && dict.has(r)) raw.push({ word: r, cells: [...w.cells].reverse(), dir: w.dir, len: chars(r).length, rev: true, curve: false });
       }
     }
-    raw.sort((a, b) => b.len - a.len || a.cells[0] - b.cells[0]);
+    for (const c of curvedWordsIn(b, lang, reverse, N, CURVE_MIN)) raw.push(c);
+    /* Longest first, and a straight word wins a tie against a curved one. */
+    raw.sort((a, b) => b.len - a.len || (a.curve ? 1 : 0) - (b.curve ? 1 : 0) || a.cells[0] - b.cells[0]);
     const used = new Set(), out = [];
     for (const m of raw) {
       if (m.cells.some((c) => used.has(c))) continue;
@@ -192,16 +271,357 @@ const MR_ENGINE = (() => {
 
   /* ---------- board generation ---------- */
 
-  function freshBoard(lang, reverse, size) {
-    const N = size || DEFAULT_SIZE;
+  /* Letters with no finished word: the board every mode starts from. */
+  function freshLetters(lang, N, reverse) {
     const b = new Array(N * N);
     for (let i = 0; i < b.length; i++) b[i] = randomChar(lang);
     for (let guard = 0; guard < 40; guard++) {
-      const ws = findWordsIn(b, lang, reverse, N);
+      const ws = findWordsIn(b, lang, !!reverse, N);
       if (!ws.length) break;
       for (const m of ws) for (const c of m.cells) b[c] = randomChar(lang);
     }
     return b;
+  }
+
+  /* ---------- a board with several answers, sometimes a long one ----------
+   *
+   * A word is planted as "one letter away": its window holds the word except
+   * one letter, and the letter it needs sits in another free cell, so one free
+   * swap finishes it. Planting several words this way makes one move offer
+   * more than a single answer, and about 45% of boards are given a 6-letter
+   * word (a 7-letter word on the 7×7 board). */
+  const POOL_BY_LEN = {};
+  function wordsOfLength(lang, len) {
+    const key = lang + ':' + len;
+    if (!POOL_BY_LEN[key]) POOL_BY_LEN[key] = DICTS[lang].list.filter((w) => chars(w).length === len);
+    return POOL_BY_LEN[key];
+  }
+
+  function plantWordInto(b, lang, reverse, size, len, opts) {
+    const N = size || DEFAULT_SIZE;
+    const o = opts || {};
+    const avail = o.available || null;
+    const protect = o.protect || null;
+    const used = o.used || new Set();
+    const prefer = o.prefer || null;
+    const pool = wordsOfLength(lang, len);
+    if (!pool.length) return null;
+    const pref = prefer ? pool.filter((w) => w[0] === prefer) : null;
+    if (prefer && o.allowOther === false && (!pref || !pref.length)) return null;
+    const finalPool = (prefer && o.allowOther === false) ? pref : ((pref && pref.length >= 3) ? pref : pool);
+    const wins = windowsFor(N).filter((w) => w.cells.length === len
+      && w.cells.every((c) => b[c] !== BOMB && (!avail || avail.has(c)) && (!protect || !protect.has(c)) && !used.has(c)));
+    if (!wins.length) return null;
+    const tries = Math.min(200, wins.length * 5);
+    for (let t = 0; t < tries; t++) {
+      const cells = pick(wins).cells;
+      const w = pick(finalPool);
+      const arr = chars(w);
+      const d = rnd(len);
+      const need = arr[d];
+      let wrong;
+      do { wrong = randomChar(lang); } while (wrong === need);
+      const free = [];
+      for (let i = 0; i < b.length; i++) {
+        if (b[i] !== BOMB && (!avail || avail.has(i)) && (!protect || !protect.has(i)) && !used.has(i)
+          && cells.indexOf(i) < 0 && b[i] !== need) free.push(i);
+      }
+      if (!free.length) continue;
+      const src = pick(free);
+      const backup = cells.map((c) => b[c]);
+      const bsrc = b[src];
+      for (let i = 0; i < len; i++) b[cells[i]] = arr[i];
+      b[cells[d]] = wrong;
+      b[src] = need;
+      if (!findWordsIn(b, lang, reverse, N).length) {
+        cells.forEach((c) => used.add(c));
+        used.add(src);
+        return { word: w, cells, src, len };
+      }
+      for (let i = 0; i < len; i++) b[cells[i]] = backup[i];
+      b[src] = bsrc;
+    }
+    return null;
+  }
+
+  /* A curved word planted the same way: its letters lie along an L/N/V/W/Z
+   * path except one, and the missing letter waits in another cell. */
+  function plantCurvedInto(b, lang, reverse, size, len, opts) {
+    const N = size || DEFAULT_SIZE;
+    const o = opts || {};
+    const avail = o.available || null;
+    const protect = o.protect || null;
+    const used = o.used || new Set();
+    const prefer = o.prefer || null;
+    const pool = wordsOfLength(lang, len);
+    if (!pool.length) return null;
+    const pref = prefer ? pool.filter((w) => w[0] === prefer) : null;
+    const finalPool = (prefer && o.allowOther === false) ? (pref || []) : ((pref && pref.length >= 3) ? pref : pool);
+    if (!finalPool.length) return null;
+    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const allowed = (c) => b[c] !== BOMB && (!avail || avail.has(c)) && (!protect || !protect.has(c)) && !used.has(c);
+    const makePath = () => {
+      const sx = rnd(N), sy = rnd(N);
+      const start = sy * N + sx;
+      if (!allowed(start)) return null;
+      const axis = Math.random() < 0.5 ? 'h' : 'v';
+      const cells = [start], visited = new Set([start]);
+      let px = -1, py = -1, turns = 0;
+      while (cells.length < len) {
+        const x = cells[cells.length - 1] % N, y = (cells[cells.length - 1] / N) | 0;
+        const step = [];
+        for (const [dx, dy] of DIRS) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+          if (axis === 'h' && nx < sx) continue;
+          if (axis === 'v' && ny < sy) continue;
+          const ni = ny * N + nx;
+          if (visited.has(ni) || !allowed(ni)) continue;
+          step.push([nx, ny, ni, dx, dy]);
+        }
+        if (!step.length) return null;
+        /* Turn when possible so the path is not just a straight line. */
+        const turnable = step.filter(([,,, dx, dy]) => px >= 0 && (dx !== px || dy !== py));
+        const choices = (turns === 0 && turnable.length) ? turnable : step;
+        const [nx, ny, ni, dx, dy] = pick(choices);
+        if (px >= 0 && (dx !== px || dy !== py)) turns++;
+        cells.push(ni); visited.add(ni); px = dx; py = dy;
+      }
+      if (!turns) return null;
+      return cells;
+    };
+    for (let t = 0; t < 160; t++) {
+      const cells = makePath();
+      if (!cells) continue;
+      const w = pick(finalPool);
+      const arr = chars(w);
+      const d = rnd(len);
+      const need = arr[d];
+      let wrong;
+      do { wrong = randomChar(lang); } while (wrong === need);
+      const free = [];
+      for (let i = 0; i < b.length; i++) {
+        if (!allowed(i) || cells.indexOf(i) >= 0 || b[i] === need) continue;
+        free.push(i);
+      }
+      if (!free.length) continue;
+      const src = pick(free);
+      const backup = cells.map((c) => b[c]);
+      const bsrc = b[src];
+      for (let i = 0; i < len; i++) b[cells[i]] = arr[i];
+      b[cells[d]] = wrong;
+      b[src] = need;
+      if (!findWordsIn(b, lang, reverse, N).length) {
+        cells.forEach((c) => used.add(c));
+        used.add(src);
+        return { word: w, cells, src, len, curve: true };
+      }
+      for (let i = 0; i < len; i++) b[cells[i]] = backup[i];
+      b[src] = bsrc;
+    }
+    return null;
+  }
+
+  function craftBoard(lang, reverse, size) {
+    const N = size || DEFAULT_SIZE;
+    const longChance = Math.random() < 0.45;
+    for (let attempt = 0; attempt < 14; attempt++) {
+      const b = freshLetters(lang, N, reverse);
+      const used = new Set();
+      let good = 0, curved = false;
+      const lengths = [];
+      if (longChance) lengths.push(N >= 7 && Math.random() < 0.5 ? 7 : 6);
+      lengths.push(4, 4, 5, 3, 3);
+      /* One curved answer on most boards, planted while the board is free so
+       * its turning path still fits. */
+      if (Math.random() < 0.85) {
+        const lens2 = longChance ? [6, 5, 4] : [4, 5, 6];
+        for (const L of lens2) {
+          const p = plantCurvedInto(b, lang, reverse, N, L, { used });
+          if (p) { good++; curved = true; break; }
+        }
+      }
+      for (const L of lengths) {
+        const p = plantWordInto(b, lang, reverse, N, L, { used });
+        if (p && p.len >= 4) good++;
+        if (good >= 3 && !longChance && curved) break;
+      }
+      if (good >= 3) return b;
+    }
+    return freshLetters(lang, N, reverse);
+  }
+
+  function freshBoard(lang, reverse, size) {
+    return craftBoard(lang, reverse, size);
+  }
+
+  /* Every different word one free swap can finish, with the pair to swap.
+   * A window can be fixed either by bringing one letter from elsewhere or by
+   * exchanging two letters inside the window. */
+  /* The same idea on curved paths: one letter may be brought in from another
+   * cell, or two letters of the path may be exchanged. */
+  function curvedSolutionsIn(b, lang, reverse, size, minLen) {
+    const N = size || DEFAULT_SIZE;
+    const min = minLen || CURVE_MIN;
+    const dict = DICTS[lang].set;
+    const pat = patternsFor(lang);
+    const pref = prefixesFor(lang);
+    const maxLen = Math.min(7, N);
+    const at = new Map();
+    for (let i = 0; i < b.length; i++) {
+      const ch = b[i];
+      if (ch == null || ch === BOMB) continue;
+      if (!at.has(ch)) at.set(ch, []);
+      at.get(ch).push(i);
+    }
+    const found = new Map();
+    const add = (word, a, c, cells, turns) => {
+      if (found.has(word)) return;
+      found.set(word, { word, len: chars(word).length, a, b: c, cells: cells.slice(), curve: true, turns });
+    };
+    const test = (s, cells, turns) => {
+      for (let i = 0; i < s.length; i++) {
+        const key = s.slice(0, i) + '?' + s.slice(i + 1);
+        const cand = pat.get(key);
+        if (!cand) continue;
+        for (const ch of cand) {
+          if (ch === s[i]) continue;
+          const made = s.slice(0, i) + ch + s.slice(i + 1);
+          const rev = chars(made).reverse().join('');
+          const word = dict.has(made) ? made : (reverse && dict.has(rev) ? rev : null);
+          if (!word) continue;
+          const src = (at.get(ch) || []).find((x) => cells.indexOf(x) < 0);
+          if (src == null) continue;
+          add(word, src, cells[i], dict.has(made) ? cells : [...cells].reverse(), turns);
+        }
+      }
+      for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) {
+        const arr = chars(s);
+        const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        const made = arr.join('');
+        if (dict.has(made)) add(made, cells[i], cells[j], cells, turns);
+        else if (reverse) {
+          const rev = chars(made).reverse().join('');
+          if (dict.has(rev)) add(rev, cells[i], cells[j], [...cells].reverse(), turns);
+        }
+      }
+    };
+    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const walk = (x, y, sx, sy, visited, s, cells, axis, turns, px, py) => {
+      if (s.length >= min) test(s, cells, turns);
+      if (s.length >= maxLen) return;
+      for (const [dx, dy] of DIRS) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+        const ni = ny * N + nx;
+        if (visited.has(ni)) continue;
+        if (axis === 'h' && nx < sx) continue;
+        if (axis === 'v' && ny < sy) continue;
+        const ch = b[ni];
+        if (ch == null || ch === BOMB) continue;
+        const ns = s + ch;
+        const turn = (px < 0 || dx !== px || dy !== py) ? 1 : 0;
+        visited.add(ni); cells.push(ni);
+        walk(nx, ny, sx, sy, visited, ns, cells, axis, turns + turn, dx, dy);
+        cells.pop(); visited.delete(ni);
+      }
+    };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const ch = b[y * N + x];
+      if (ch == null || ch === BOMB || !pref.has(ch)) continue;
+      const visited = new Set([y * N + x]);
+      walk(x, y, x, y, visited, ch, [y * N + x], 'h', 0, -1, -1);
+      walk(x, y, x, y, visited, ch, [y * N + x], 'v', 0, -1, -1);
+    }
+    return [...found.values()];
+  }
+
+  function solutionsIn(b, lang, reverse, size) {
+    const N = size || DEFAULT_SIZE;
+    const pat = patternsFor(lang);
+    const dict = DICTS[lang].set;
+    const at = new Map();
+    for (let i = 0; i < b.length; i++) {
+      const ch = b[i];
+      if (ch == null || ch === BOMB) continue;
+      if (!at.has(ch)) at.set(ch, []);
+      at.get(ch).push(i);
+    }
+    const found = new Map();
+    const add = (word, a, c, cells, curve, turns) => {
+      if (!found.has(word)) found.set(word, { word, len: chars(word).length, a, b: c, cells: cells.slice(), curve: !!curve, turns: turns || 0 });
+    };
+    for (const w of windowsFor(N)) {
+      const cells = w.cells, L = cells.length;
+      const arr = [];
+      let ok = true;
+      for (const c of cells) {
+        const ch = b[c];
+        if (ch == null || ch === BOMB) { ok = false; break; }
+        arr.push(ch);
+      }
+      if (!ok) continue;
+      for (let i = 0; i < L; i++) {
+        const key = arr.map((ch, k) => (k === i ? '?' : ch)).join('');
+        const cand = pat.get(key);
+        if (!cand) continue;
+        for (const ch of cand) {
+          if (ch === arr[i]) continue;
+          arr[i] = ch;
+          const made = arr.join('');
+          arr[i] = b[cells[i]];
+          const rev = chars(made).reverse().join('');
+          const word = dict.has(made) ? made : (reverse && dict.has(rev) ? rev : null);
+          if (!word) continue;
+          const src = (at.get(ch) || []).find((x) => cells.indexOf(x) < 0);
+          if (src == null) continue;
+          add(word, src, cells[i], cells);
+        }
+      }
+      for (let i = 0; i < L; i++) for (let j = i + 1; j < L; j++) {
+        const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        const made = arr.join('');
+        arr[j] = arr[i]; arr[i] = t;
+        if (dict.has(made)) add(made, cells[i], cells[j], cells);
+        else if (reverse) {
+          const rev = chars(made).reverse().join('');
+          if (dict.has(rev)) add(rev, cells[i], cells[j], cells);
+        }
+      }
+    }
+    for (const x of curvedSolutionsIn(b, lang, reverse, N, CURVE_MIN)) add(x.word, x.a, x.b, x.cells, true, x.turns);
+    return [...found.values()];
+  }
+
+  /* Plants more answers into the cells that are free (or newly fallen). */
+  function topUpBoard(b, lang, reverse, size, opts) {
+    const o = opts || {};
+    const need = o.need == null ? 3 : o.need;
+    const prefer = o.prefer || null;
+    const avail = o.available || null;
+    const changed = [];
+    const sols = solutionsIn(b, lang, reverse, size);
+    const useful = (x) => x.len >= 4 && (!prefer || x.word[0] === prefer);
+    let have = sols.filter(useful).length;
+    const protect = new Set();
+    for (const x of sols) {
+      if (!useful(x)) continue;
+      protect.add(x.a); protect.add(x.b);
+      for (const c of x.cells) protect.add(c);
+    }
+    const used = new Set();
+    const lengths = [4, 5, 4, 6, 3, 3];
+    for (const L of lengths) {
+      if (have >= need) break;
+      const p = plantWordInto(b, lang, reverse, size, L, {
+        available: avail, protect, used, prefer, allowOther: false,
+      });
+      if (!p) continue;
+      for (const c of p.cells) changed.push(c);
+      changed.push(p.src);
+      if (p.len >= 4 && (!prefer || p.word[0] === prefer)) have++;
+    }
+    return changed;
   }
 
   /* One free move that makes a word anywhere on the board.
@@ -318,7 +738,7 @@ const MR_ENGINE = (() => {
     return { touched, filled };
   }
 
-  function boostRefill(board, cells, lang, chain, size) {
+  function boostRefill(board, cells, lang, chain, size, reverse, prefer) {
     if (chain > 3) return 0;
     const pat = patternsFor(lang);
     const prob = lang === 'en' ? 0.17 : 0.34;
@@ -346,6 +766,22 @@ const MR_ENGINE = (() => {
         made++;
         break;
       }
+    }
+    /* The letters that just fell in can also be shaped into one or two
+     * answers, so the board keeps offering choices after a clear. */
+    if (cells.length) {
+      const available = new Set(cells.filter((c) => board[c] !== BOMB));
+      const used = new Set();
+      let planted = 0;
+      const lengths = [];
+      if (available.size >= 6 && Math.random() < 0.3) lengths.push(6);
+      lengths.push(4, 4, 5, 3);
+      for (const L of lengths) {
+        if (planted >= 2) break;
+        if (!plantWordInto(board, lang, !!reverse, size, L, { available, used, prefer, allowOther: false })) continue;
+        planted++;
+      }
+      made += planted;
     }
     return made;
   }
@@ -410,7 +846,8 @@ const MR_ENGINE = (() => {
       for (const c of cellSet) afterClear[c] = null;
       const afterFall = afterClear.slice();
       const { touched, filled } = gravityOn(afterFall, supply, st.lang, cols, N);
-      boostRefill(afterFall, filled, st.lang, chain, N);
+      const nextNeed = st.mode === 'shiritori' && st.last ? nextHead(st.last, st.lang) : null;
+      boostRefill(afterFall, filled, st.lang, chain, N, st.reverse, nextNeed);
 
       steps.push({
         chain, base, wm, cm, sm, pts, bonus, shiWord, shiChain, rescued, bombWanted,
@@ -454,6 +891,7 @@ const MR_ENGINE = (() => {
       found: [],
       foundSet: new Set(),
       foundLog: [],
+      senseLog: [],
       foundTotal: 0,
       last: null,
       shiStreak: 0,
@@ -473,15 +911,59 @@ const MR_ENGINE = (() => {
     g.dictSize = () => DICTS[g.lang].list.length;
     g.allWords = () => DICTS[g.lang].list.slice();
     g.words = () => findWordsIn(g.board, g.lang, g.reverse, g.size);
-    g.hint = () => oneSwap(g.board, g.lang, g.reverse, g.size);
+    /* Repeated hint taps walk through different answers, longest first. */
+    g.hintCursor = 0;
+    g.hintInfo = () => {
+      const need = g.headNeeded();
+      let sols = solutionsIn(g.board, g.lang, g.reverse, g.size);
+      if (need) {
+        const withHead = sols.filter((x) => x.word[0] === need);
+        if (withHead.length) sols = withHead;
+      }
+      if (!sols.length) return null;
+      sols.sort((x, y) => ((y.len >= 4) - (x.len >= 4)) || (y.len - x.len) || ((x.curve ? 1 : 0) - (y.curve ? 1 : 0)) || x.word.localeCompare(y.word));
+      const total = sols.length;
+      const start = (g.hintCursor || 0) % total;
+      let chosen = sols[start], best = start;
+      /* A same-length word can sit on the same cells and win the clear first.
+       * Only hint words that are still there after the swap. */
+      for (let k = 0; k < Math.min(total, 10); k++) {
+        const cand = sols[(start + k) % total];
+        const b = g.board.slice();
+        const t = b[cand.a]; b[cand.a] = b[cand.b]; b[cand.b] = t;
+        const key = cand.cells.join(',');
+        if (findWordsIn(b, g.lang, g.reverse, g.size).some((w) => w.word === cand.word && w.cells.join(',') === key)) {
+          chosen = cand; best = (start + k) % total; break;
+        }
+      }
+      g.hintCursor = (best + 1) % total;
+      return {
+        a: chosen.a, b: chosen.b, word: chosen.word, len: chosen.len, cells: chosen.cells.slice(), curve: !!chosen.curve,
+        count: sols.filter((x) => x.len >= 4).length,
+      };
+    };
+    g.hint = () => {
+      const h = g.hintInfo();
+      return h ? [h.a, h.b] : null;
+    };
+    g.solutions = () => solutionsIn(g.board, g.lang, g.reverse, g.size);
     g.bombCells = () => g.board.map((c, i) => (c === BOMB ? i : -1)).filter((i) => i >= 0);
 
     /* しりとり: the character the next word has to start with (null in other modes). */
     g.headNeeded = () => (g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null);
 
-    g.glossOf = (word) => {
+    g.sensesOf = (word) => (SENSES[g.lang][word] || []).slice();
+    g.senseRow = (word, i) => {
+      const list = SENSES[g.lang][word] || [];
+      if (!list.length) return null;
+      return list[((i % list.length) + list.length) % list.length];
+    };
+    /* Each clear of a word shows its next meaning: とうぶ is 東部 the first
+     * time, 頭部 the second, then back to 東部. */
+    g.glossOf = (word, sense) => {
       if (g.mean === 'off') return '';
-      const row = GLOSSES[g.lang][word];
+      const list = SENSES[g.lang][word] || [];
+      const row = list.length ? list[((sense || 0) % list.length + list.length) % list.length] : GLOSSES[g.lang][word];
       if (!row) return '';
       if (g.mean === 'self') {
         if (row[2]) return row[2];
@@ -492,16 +974,31 @@ const MR_ENGINE = (() => {
       if (!text || text === word) return '';
       return text;
     };
+    /* Counts how many times this word has already been found this game and
+     * stores it as the word's meaning for this clear. */
+    g.noteWord = (m) => {
+      if (!g.senseLog) g.senseLog = [];
+      const before = g.senseLog.filter((x) => x.word === m.word).length;
+      const list = SENSES[g.lang][m.word] || [];
+      m.sense = list.length ? before % list.length : 0;
+      g.senseLog.push({ word: m.word, sense: m.sense });
+      if (!g.foundSet.has(m.word)) { g.foundSet.add(m.word); g.found.push(m.word); }
+      g.foundLog.push(m.word);
+      g.foundTotal++;
+    };
 
     g.ensureSolvable = () => {
-      const playable = () => Boolean(oneSwap(g.board, g.lang, g.reverse, g.size));
-      if (playable()) return null;
       const prefer = g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null;
-      for (let k = 0; k < 60; k++) {
+      /* 4+ letter answers are the ones worth choosing between: keep three on
+       * the board, and top up the new cells when a chain has eaten them. */
+      const changed = topUpBoard(g.board, g.lang, g.reverse, g.size, { need: 3, prefer });
+      if (changed.length) return { kind: 'plant', cells: changed };
+      if (oneSwap(g.board, g.lang, g.reverse, g.size)) return null;
+      for (let k = 0; k < 40; k++) {
         const cells = plant(g.board, g.lang, g.reverse, g.size, prefer);
-        if (cells && playable()) return { kind: 'plant', cells };
+        if (cells && oneSwap(g.board, g.lang, g.reverse, g.size)) return { kind: 'plant', cells };
         g.board = freshBoard(g.lang, g.reverse, g.size);
-        if (playable()) return { kind: 'reshuffle', cells: [] };
+        if (oneSwap(g.board, g.lang, g.reverse, g.size)) return { kind: 'reshuffle', cells: [] };
       }
       return { kind: 'reshuffle', cells: [] };
     };
@@ -558,17 +1055,13 @@ const MR_ENGINE = (() => {
       const afterFall = afterClear.slice();
       const cols = [...new Set(cells.map((c) => c % N))];
       const { touched, filled } = gravityOn(afterFall, g.supply, g.lang, cols, N);
-      boostRefill(afterFall, filled, g.lang, 1, N);
+      boostRefill(afterFall, filled, g.lang, 1, N, g.reverse, g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null);
       const st = { lang: g.lang, mode: g.mode, reverse: g.reverse, last: g.last, shiStreak: g.shiStreak, score: g.score };
       const res = chainCore(afterFall, g.supply, st, 20, N);
       const steps = res.steps.map((s) => Object.assign({}, s, { chain: s.chain + 1 }));
       for (const step of steps) {
         g.bestChain = Math.max(g.bestChain, step.chain);
-        for (const m of step.words) {
-          if (!g.foundSet.has(m.word)) { g.foundSet.add(m.word); g.found.push(m.word); }
-          g.foundLog.push(m.word);
-          g.foundTotal++;
-        }
+        for (const m of step.words) g.noteWord(m);
       }
       g.score = st.score;
       g.last = st.last;
@@ -590,7 +1083,7 @@ const MR_ENGINE = (() => {
       g.board = freshBoard(g.lang, g.reverse, g.size);
       g.supply = makeSupply(g.size);
       g.score = 0; g.bestChain = 0;
-      g.found = []; g.foundSet = new Set(); g.foundLog = []; g.foundTotal = 0;
+      g.found = []; g.foundSet = new Set(); g.foundLog = []; g.senseLog = []; g.foundTotal = 0;
       g.last = null; g.shiStreak = 0; g.ended = false;
       g.bombsMade = 0; g.bombsBlown = 0;
       g.turns = rules.turns; g.lives = rules.lives;
@@ -736,11 +1229,7 @@ const MR_ENGINE = (() => {
       }
       for (const step of res.steps) {
         g.bestChain = Math.max(g.bestChain, step.chain);
-        for (const m of step.words) {
-          if (!g.foundSet.has(m.word)) { g.foundSet.add(m.word); g.found.push(m.word); }
-          g.foundLog.push(m.word);
-          g.foundTotal++;
-        }
+        for (const m of step.words) g.noteWord(m);
       }
       g.score = st.score;
       g.last = st.last;
@@ -772,7 +1261,7 @@ const MR_ENGINE = (() => {
     g.snapshot = () => ({
       lang: g.lang, mode: g.mode, size: g.size, reverse: g.reverse, mean: g.mean,
       board: g.board.slice(), score: g.score, bestChain: g.bestChain,
-      found: g.found.slice(), foundLog: g.foundLog.slice(), foundTotal: g.foundTotal,
+      found: g.found.slice(), foundLog: g.foundLog.slice(), senseLog: g.senseLog.slice(), foundTotal: g.foundTotal,
       last: g.last, shiStreak: g.shiStreak, ended: g.ended,
       bombsMade: g.bombsMade, bombsBlown: g.bombsBlown,
       turns: g.turns, maxTurns: g.maxTurns, lives: g.lives,
@@ -786,12 +1275,18 @@ const MR_ENGINE = (() => {
 
   return {
     SIZES, DEFAULT_SIZE, BOMB, LANGS, RARE,
-    DICTS, GLOSSES,
+    DICTS, GLOSSES, SENSES,
     create, findWordsIn, freshBoard, oneSwap, plant, chainCore, nextHead,
+    solutionsIn, curvedWordsIn, CURVE_MIN, topUpBoard, plantCurvedInto, plantWordInto,
     wordScore, randomChar, gravityOn, neighbours, windowsFor, chars, timeRecovery,
     dictSize: (lang) => DICTS[lang].list.length,
     allWords: (lang) => DICTS[lang].list.slice(),
     glossRow: (lang, word) => GLOSSES[lang][word] || null,
+    sensesOf: (lang, word) => (SENSES[lang][word] || []).slice(),
+    senseRow: (lang, word, i) => {
+      const list = SENSES[lang][word] || [];
+      return list.length ? list[((i % list.length) + list.length) % list.length] : null;
+    },
     glossIn: (lang, word, mean, catLabel) => {
       if (mean === 'off') return '';
       const row = GLOSSES[lang][word];

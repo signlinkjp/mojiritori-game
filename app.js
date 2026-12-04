@@ -14,6 +14,26 @@
   const qsa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  /* The pace of a clear. 標準 is the gentle, child-friendly one; テンポアップ
+   * shortens every wait (430ms → 200ms before an automatic clear) and the CSS
+   * side shortens the clear / drop animations with html[data-tempo="up"]. */
+  const TEMPO = {
+    normal: { confirm: 430, waitWord: 1200, waitMiss: 750, manualWait: 750,
+      preClear: 220, burst: 300, popup: 360, vanish: 150, refill: 70, fall: 240,
+      popupHide: 470, popupClear: 780, note: 420,
+      blastPre: 260, blastFall: 260, blastBurst: 280, blastPopup: 340,
+      blastVanish: 140, blastRefill: 60, blastFall2: 220 },
+    up: { confirm: 200, waitWord: 700, waitMiss: 480, manualWait: 480,
+      preClear: 110, burst: 170, popup: 210, vanish: 90, refill: 45, fall: 140,
+      popupHide: 280, popupClear: 470, note: 260,
+      blastPre: 150, blastFall: 150, blastBurst: 160, blastPopup: 200,
+      blastVanish: 80, blastRefill: 40, blastFall2: 130 },
+  };
+  const tempoMs = () => TEMPO[S.settings.tempo] || TEMPO.normal;
+  function applyTempo() {
+    document.documentElement.setAttribute('data-tempo', S.settings.tempo === 'up' ? 'up' : 'normal');
+  }
+
   const VERSION = '1.0.0';
   const KEY_SETTINGS = 'mr.settings.v1';
   const KEY_RECORDS = 'mr.records.v1';
@@ -61,6 +81,9 @@
     /* Build 108: OFF by default — a word clears by itself as soon as it is made.
      * ON brings the 確定 button back for players learning the game. */
     manualConfirm: false,
+    /* 標準 is the gentle pace for children; テンポアップ clears and drops
+     * faster for the puzzle-game feel. */
+    tempo: 'normal',
   });
 
   function readJson(key, fallback) {
@@ -89,12 +112,13 @@
     if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = s.playLang === 'en' ? 'ja' : 'en';
     if (!['endless', 'time', 'shiritori'].includes(s.mode)) s.mode = 'endless';
     s.manualConfirm = raw.manualConfirm === true;
+    if (!['normal', 'up'].includes(s.tempo)) s.tempo = 'normal';
     return s;
   }
 
   const S = {
     settings: loadSettings(),
-    records: Object.assign({ best: {}, book: {} }, readJson(KEY_RECORDS, {})),
+    records: Object.assign({ best: {}, book: {}, senses: {} }, readJson(KEY_RECORDS, {})),
     pro: Object.assign({ owned: false, checked: 0 }, readJson(KEY_PRO, {})),
     screen: 'open',
     game: null,
@@ -149,6 +173,7 @@
     if (!TEXT_STEPS.includes(S.settings.text)) { S.settings.text = 'normal'; changed = true; }
     if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
     if (!['endless', 'time', 'shiritori'].includes(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
+    if (!['normal', 'up'].includes(S.settings.tempo)) { S.settings.tempo = 'normal'; changed = true; }
     if (!isPro()) {
       if (!modeFree(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
       if (!langFree(S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
@@ -174,12 +199,34 @@
     const list = S.records.book[lang];
     return Array.isArray(list) ? list : [];
   }
-  function bookAdd(lang, words) {
+  /* records.senses[lang][word] = how many meanings of the word have been seen.
+   * Old saves have only records.book, so a found word counts as one meaning. */
+  function senseBookOf(lang) {
+    const m = S.records.senses && S.records.senses[lang];
+    return m && typeof m === 'object' ? m : {};
+  }
+  function discoveredSenses(lang, word) {
+    const n = Number(senseBookOf(lang)[word] || 0);
+    return Math.max(n, bookOf(lang).includes(word) ? 1 : 0);
+  }
+  function bookAdd(lang, items) {
     const list = bookOf(lang);
     const set = new Set(list);
-    let added = 0;
-    for (const w of words) if (!set.has(w)) { set.add(w); list.push(w); added++; }
-    if (added) { S.records.book[lang] = list; saveRecords(); }
+    const senseMap = senseBookOf(lang);
+    let added = 0, senses = 0;
+    for (const item of items) {
+      const w = typeof item === 'string' ? item : item.word;
+      const sense = typeof item === 'string' ? 0 : (item.sense || 0);
+      if (!set.has(w)) { set.add(w); list.push(w); added++; }
+      const next = Math.max(sense + 1, Number(senseMap[w] || 0));
+      if (next > Number(senseMap[w] || 0)) { senseMap[w] = next; senses++; }
+    }
+    if (added) S.records.book[lang] = list;
+    if (senses) {
+      S.records.senses = S.records.senses || {};
+      S.records.senses[lang] = senseMap;
+    }
+    if (added || senses) saveRecords();
     return added;
   }
 
@@ -509,6 +556,9 @@
     $('optMeanLabel').textContent = t('opt.mean');
     $('optReverseLabel').textContent = t('opt.reverse');
     $('optSizeLabel').textContent = t('opt.size');
+    $('optTempoLabel').textContent = t('settings.tempo');
+    $('tempoNormal').textContent = t('tempo.normal');
+    $('tempoUp').textContent = t('tempo.up');
     $('meanJa').textContent = t('lang.ja');
     $('meanEn').textContent = t('lang.en');
     $('meanSelf').textContent = t('opt.meanSelf');
@@ -527,6 +577,7 @@
     qsa('#playLangGrid button').forEach((b) => b.classList.toggle('on', b.dataset.lang === S.settings.playLang));
     qsa('#meanSeg button').forEach((b) => b.classList.toggle('on', b.dataset.mean === S.settings.mean));
     qsa('#reverseSeg button').forEach((b) => b.classList.toggle('on', (b.dataset.rev === '1') === S.settings.reverse));
+    qsa('#tempoSeg button').forEach((b) => b.classList.toggle('on', b.dataset.tempo === S.settings.tempo));
     const m = S.settings.mode || 'endless';
     $('homeBestValue').textContent = bestOf(m).toLocaleString();
   }
@@ -578,7 +629,7 @@
   const dispChar = (ch) => (S.settings.playLang === 'en' ? ch.toUpperCase() : ch);
   const dispWord = (w) => (S.settings.playLang === 'en' ? w.toUpperCase() : w);
 
-  let vanish = new Set(), fallSet = new Set(), popCells = new Set(), hintPair = null, liveWords = [], burst = false;
+  let vanish = new Set(), fallSet = new Set(), popCells = new Set(), hintPair = null, hintInfo = null, liveWords = [], burst = false;
 
   function paint() {
     ensureTiles();
@@ -606,12 +657,16 @@
       if (i === S.sel) cls += ' sel';
       if (i === S.hover) cls += ' hover';
       if (hintPair && hintPair.indexOf(i) >= 0) cls += ' hint';
+      if (hintInfo && hintInfo.cells && hintInfo.cells.indexOf(i) >= 0) cls += ' hint-path';
+      if (hintInfo && i === hintInfo.a) cls += ' hint-from';
+      if (hintInfo && i === hintInfo.b) cls += ' hint-to';
       if (vanish.has(i)) cls += ' vanish';
       if (fallSet.has(i)) cls += ' fall';
       if (popCells.has(i)) cls += ' popin';
       tile.className = cls;
     }
     drawLines(liveWords);
+    drawHint();
     renderHud();
   }
 
@@ -623,27 +678,80 @@
     qsa('g.wordline', svg).forEach((g) => g.remove());
     if (!words || !words.length) return;
     for (const m of words) {
-      const a = centerOf(m.cells[0]);
-      const b = centerOf(m.cells[m.cells.length - 1]);
-      const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      /* A curved word (L/N/V/W/Z) lights its whole route, not just the ends. */
+      const pts = m.cells.map((c) => centerOf(c));
+      let len = 0;
+      for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      len = len || 1;
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'wordline' + (burst ? ' burst' : ''));
       g.dataset.word = m.word;
       for (const cls of ['glow', 'core']) {
-        const ln = document.createElementNS(NS, 'line');
-        ln.setAttribute('x1', a.x); ln.setAttribute('y1', a.y);
-        ln.setAttribute('x2', b.x); ln.setAttribute('y2', b.y);
-        ln.setAttribute('class', cls);
-        ln.style.setProperty('--len', len);
-        ln.setAttribute('stroke-dasharray', len);
-        g.appendChild(ln);
+        const pl = document.createElementNS(NS, 'polyline');
+        pl.setAttribute('points', pts.map((p) => p.x + ',' + p.y).join(' '));
+        pl.setAttribute('fill', 'none');
+        pl.setAttribute('class', cls);
+        pl.style.setProperty('--len', len);
+        pl.setAttribute('stroke-dasharray', len);
+        g.appendChild(pl);
       }
+      const last = pts[pts.length - 1];
       const cap = document.createElementNS(NS, 'circle');
-      cap.setAttribute('cx', b.x); cap.setAttribute('cy', b.y); cap.setAttribute('r', 6);
+      cap.setAttribute('cx', last.x); cap.setAttribute('cy', last.y); cap.setAttribute('r', 6);
       cap.setAttribute('class', 'cap');
       g.appendChild(cap);
       svg.appendChild(g);
     }
+  }
+
+  /* The hint: the word a swap makes, the route it will light, and an arrow
+   * from the tile to move to the tile it goes to. */
+  function drawHint() {
+    const svg = $('lines');
+    if (!svg) return;
+    qsa('g.hintroute, g.hintmove', svg).forEach((g) => g.remove());
+    if (!hintInfo) return;
+    const cells = hintInfo.cells || [];
+    if (cells.length > 1) {
+      const pts = cells.map((c) => centerOf(c));
+      let len = 0;
+      for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      len = len || 1;
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'hintroute');
+      for (const cls of ['glow', 'core']) {
+        const pl = document.createElementNS(NS, 'polyline');
+        pl.setAttribute('points', pts.map((p) => p.x + ',' + p.y).join(' '));
+        pl.setAttribute('fill', 'none');
+        pl.setAttribute('class', cls);
+        pl.style.setProperty('--len', len);
+        pl.setAttribute('stroke-dasharray', len);
+        g.appendChild(pl);
+      }
+      svg.appendChild(g);
+    }
+    const a = centerOf(hintInfo.a), b = centerOf(hintInfo.b);
+    const ang = Math.atan2(b.y - a.y, b.x - a.x);
+    const g2 = document.createElementNS(NS, 'g');
+    g2.setAttribute('class', 'hintmove');
+    const ln = document.createElementNS(NS, 'line');
+    ln.setAttribute('x1', a.x); ln.setAttribute('y1', a.y);
+    ln.setAttribute('x2', b.x); ln.setAttribute('y2', b.y);
+    g2.appendChild(ln);
+    const head = 11;
+    const tri = document.createElementNS(NS, 'polygon');
+    tri.setAttribute('points', [
+      b.x + ',' + b.y,
+      (b.x - head * Math.cos(ang - 0.42)) + ',' + (b.y - head * Math.sin(ang - 0.42)),
+      (b.x - head * Math.cos(ang + 0.42)) + ',' + (b.y - head * Math.sin(ang + 0.42)),
+    ].join(' '));
+    g2.appendChild(tri);
+    svg.appendChild(g2);
+  }
+
+  function clearHint() {
+    hintInfo = null;
+    hintPair = null;
   }
 
   function renderHud() {
@@ -713,7 +821,8 @@
     let badge = '';
     if (step.chain > 1) badge = '<div class="badge">' + step.chain + ' ' + t('popup.chain') + '</div>';
     else if (multi) badge = '<div class="badge">' + main.length + ' ' + t('popup.multi') + '</div>';
-    const gloss = step.words.length === 1 ? S.game.glossOf(step.words[0].word) : '';
+    const first = step.words[0];
+    const gloss = step.words.length === 1 ? S.game.glossOf(first.word, first.sense) : '';
     const sub = [];
     const unit = S.settings.playLang === 'en' ? t('popup.letters') : t('popup.moji');
     sub.push(step.words[0].len + ' ' + unit);
@@ -727,8 +836,9 @@
       '<div class="sub">' + sub.join(' ／ ') + '</div></div>';
     el.classList.add('show');
     const token = ++popToken;
-    setTimeout(() => { if (token === popToken) el.classList.remove('show'); }, 470);
-    setTimeout(() => { if (token === popToken) el.innerHTML = ''; }, 780);
+    const tp = tempoMs();
+    setTimeout(() => { if (token === popToken) el.classList.remove('show'); }, tp.popupHide);
+    setTimeout(() => { if (token === popToken) el.innerHTML = ''; }, tp.popupClear);
   }
 
   /* Every word this game has cleared, newest first. The same word may appear as
@@ -737,7 +847,9 @@
     const g = S.game;
     const body = $('foundStrip');
     const log = (g.foundLog && g.foundLog.length) ? g.foundLog : (g.found || []);
-    const list = log.slice(-40).reverse();
+    const senseLog = g.senseLog || [];
+    const entries = log.map((w, i) => ({ word: w, sense: senseLog[i] ? senseLog[i].sense : 0 }));
+    const list = entries.slice(-40).reverse();
     const counts = new Map();
     for (const w of log) counts.set(w, (counts.get(w) || 0) + 1);
     $('foundCount').textContent = String(log.length);
@@ -745,11 +857,12 @@
       body.innerHTML = '<span class="chip empty-chip">' + t('book.empty') + '</span>';
       return;
     }
-    body.innerHTML = list.map((w) => {
+    body.innerHTML = list.map((e) => {
+      const w = e.word;
       const cls = 'chip' + (w.length >= 5 ? ' gold' : '');
-      const gl = g.glossOf(w);
+      const gl = g.glossOf(w, e.sense);
       const n = counts.get(w) || 1;
-      return '<button type="button" class="' + cls + '" data-word="' + esc(w) + '">' +
+      return '<button type="button" class="' + cls + '" data-word="' + esc(w) + '" data-sense="' + e.sense + '">' +
         esc(dispWord(w)) + (gl ? '<b>（' + esc(gl) + '）</b>' : '') +
         (n > 1 ? '<u>×' + n + '</u>' : '') + '<i>' + w.length + '</i></button>';
     }).join('');
@@ -758,33 +871,49 @@
   /* ============================================================
      word sheet: ひらがな / 漢字 / English / ぶんるい
      ============================================================ */
-  function wordInfo(word) {
+  const CIRCLED = ['①', '②', '③', '④', '⑤'];
+  const dispWordFor = (lang, w) => (lang === 'en' ? String(w).toUpperCase() : w);
+
+  /* One sheet holds every meaning that has been found. とうぶ shows 東部 the
+   * first time and 頭部 the second; PRO shows every meaning the word has. */
+  function wordInfo(word, langOverride) {
     const g = S.game;
-    const lang = g ? g.lang : S.settings.playLang;
-    const row = MR_ENGINE.glossRow(lang, word) || ['', '', '', 'other'];
-    const items = [];
-    if (lang === 'ja') {
-      items.push([t('word.kana'), word]);
-      if (row[2] && row[2] !== word) items.push([t('word.kanji'), row[2]]);
-      if (row[1]) items.push([t('word.english'), row[1]]);
-    } else {
-      if (row[0]) items.push([t('word.ja'), row[0]]);
-      if (row[1] && row[1] !== word) items.push([t('word.english'), row[1]]);
-    }
-    const cat = row[3] || 'other';
-    items.push([t('word.category'), t('cat.' + cat)]);
-    return { word, items };
+    const lang = langOverride || (g ? g.lang : S.settings.playLang);
+    const all = MR_ENGINE.sensesOf(lang, word);
+    const rows = all.length ? all : [MR_ENGINE.glossRow(lang, word) || ['', '', '', 'other']];
+    const seen = Math.max(1, discoveredSenses(lang, word));
+    const shown = isPro() ? rows.length : Math.min(rows.length, seen);
+    const senses = rows.slice(0, shown).map((row) => {
+      const items = [];
+      if (lang === 'ja') {
+        items.push([t('word.kana'), word]);
+        if (row[2] && row[2] !== word) items.push([t('word.kanji'), row[2]]);
+        if (row[1]) items.push([t('word.english'), row[1]]);
+      } else {
+        if (row[0]) items.push([t('word.ja'), row[0]]);
+        if (row[1] && row[1] !== word) items.push([t('word.english'), row[1]]);
+      }
+      items.push([t('word.category'), t('cat.' + (row[3] || 'other'))]);
+      return { items };
+    });
+    return { word, lang, senses, items: senses[0].items, more: rows.length > shown };
   }
 
-  function openWordSheet(word) {
+  function openWordSheet(word, langOverride) {
     if (!word) return;
-    const info = wordInfo(word);
+    const info = wordInfo(word, langOverride);
     $('wsTitle').textContent = t('word.title');
     $('wsClose').setAttribute('aria-label', t('word.close'));
+    const multi = info.senses.length > 1;
+    const blocks = info.senses.map((sense, i) =>
+      '<div class="ws-sense">' +
+      (multi ? '<div class="ws-num">' + CIRCLED[i] + '</div>' : '') +
+      '<dl class="ws-list">' + sense.items.map(([k, v]) =>
+        '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl></div>').join('');
     $('wsBody').innerHTML =
-      '<div class="ws-word">' + esc(dispWord(info.word)) + '</div>' +
-      '<dl class="ws-list">' + info.items.map(([k, v]) =>
-        '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>';
+      '<div class="ws-word">' + esc(dispWordFor(info.lang, info.word)) + '</div>' +
+      blocks +
+      (info.more ? '<p class="ws-more">' + esc(t('word.more')) + '</p>' : '');
     $('wordSheet').classList.add('show');
     $('wordSheet').setAttribute('aria-hidden', 'false');
   }
@@ -808,6 +937,8 @@
     $('gsBody').innerHTML =
       '<div class="row col"><span class="lbl">' + t('settings.size') + '</span>' +
         seg('text', [['normal', t('text.normal'), s.text === 'normal'], ['large', t('text.large'), s.text === 'large'], ['xlarge', t('text.xlarge'), s.text === 'xlarge']]) + '</div>' +
+      '<div class="row col"><span class="lbl">' + t('settings.tempo') + '</span>' +
+        seg('tempo', [['normal', t('tempo.normal'), s.tempo === 'normal'], ['up', t('tempo.up'), s.tempo === 'up']]) + '</div>' +
       '<div class="row col"><span class="lbl">' + t('settings.mean') + '</span>' +
         seg('mean', [['ja', t('lang.ja'), s.mean === 'ja'], ['en', t('lang.en'), s.mean === 'en'], ['self', t('opt.meanSelf'), s.mean === 'self'], ['off', t('opt.off'), s.mean === 'off']]) + '</div>' +
       sw('sound', t('settings.sound'), s.sound) +
@@ -855,7 +986,7 @@
     S.deadline = m === 'time' ? performance.now() + 60000 : m === 'shiritori' ? performance.now() + 90000 : 0;
     closeResult();
     S.bestThisRound = false;
-    vanish = new Set(); fallSet = new Set(); popCells = new Set(); hintPair = null; liveWords = []; burst = false;
+    vanish = new Set(); fallSet = new Set(); popCells = new Set(); clearHint(); liveWords = []; burst = false;
     S.sel = null; S.hover = null; S.dragFrom = null; S.endedShown = false;
     clearTimeout(S.pendingConfirm);
     S.game = MR_ENGINE.create({
@@ -948,8 +1079,9 @@
     if (!g || S.busy || S.endedShown) return;
     clearTimeout(S.pendingConfirm);
     S.busy = true;
-    S.sel = null; S.hover = null; S.dragFrom = null; hintPair = null;
+    S.sel = null; S.hover = null; S.dragFrom = null; clearHint();
     const t0 = performance.now();
+    const tp = tempoMs();
     const res = g.confirm();
     const finalBoard = g.board.slice();
     renderHud();
@@ -992,7 +1124,7 @@
     liveWords = res.steps[0].words;
     burst = false;
     paint();
-    await sleep(220);
+    await sleep(tp.preClear);
 
     for (const step of res.steps) {
       liveWords = step.words;
@@ -1000,28 +1132,28 @@
       paint();
       Audio2.play(step.chain > 1 ? 'chain' : 'clear', step.chain > 1 ? step.chain + 1 : step.words[0].len);
       Native.haptic(step.chain > 1 ? 'success' : 'light');
-      await sleep(300);
+      await sleep(tp.burst);
       burst = false;
-      bookAdd(g.lang, step.words.map((w) => w.word));
+      bookAdd(g.lang, step.words);
       renderHud();
       renderFoundStrip();
       showPopup(step);
-      await sleep(360);
+      await sleep(tp.popup);
 
       liveWords = [];
       vanish = new Set(step.words.flatMap((m) => m.cells));
       paint();
-      await sleep(150);
+      await sleep(tp.vanish);
 
       vanish = new Set();
       g.board = step.afterClear.slice();
       paint();
-      await sleep(70);
+      await sleep(tp.refill);
 
       g.board = step.afterFall.slice();
       fallSet = new Set(step.touched);
       paint();
-      await sleep(240);
+      await sleep(tp.fall);
       fallSet = new Set();
     }
 
@@ -1031,7 +1163,7 @@
     if (res.bombs && res.bombs.length) toast(t('game.bombMade'), 'boom');
     if (res.noteCells && res.noteCells.length) {
       popCells = new Set(res.noteCells);
-      setTimeout(() => { popCells = new Set(); paint(); }, 420);
+      setTimeout(() => { popCells = new Set(); paint(); }, tp.note);
     }
     paint();
     settleClock();
@@ -1050,8 +1182,9 @@
     if (!g || S.busy || S.endedShown) return;
     if (g.board[index] !== MR_ENGINE.BOMB) return;
     S.busy = true;
-    S.sel = null; S.hover = null; S.dragFrom = null; hintPair = null;
+    S.sel = null; S.hover = null; S.dragFrom = null; clearHint();
     const t0 = performance.now();
+    const tp = tempoMs();
     liveWords = [];
     Audio2.play('bomb');
     Native.haptic('heavy');
@@ -1061,43 +1194,43 @@
     vanish = new Set(res.cells);
     popCells = new Set(res.cells);
     paint();
-    await sleep(260);
+    await sleep(tp.blastPre);
     vanish = new Set();
     popCells = new Set();
     g.board = res.fall.afterFall.slice();
     fallSet = new Set(res.fall.touched);
     paint();
-    await sleep(260);
+    await sleep(tp.blastFall);
     fallSet = new Set();
     for (const step of res.steps) {
       liveWords = step.words;
       burst = true;
       paint();
       Audio2.play('chain', step.chain + 1);
-      await sleep(280);
+      await sleep(tp.blastBurst);
       burst = false;
-      bookAdd(g.lang, step.words.map((w) => w.word));
+      bookAdd(g.lang, step.words);
       showPopup(step);
       renderFoundStrip();
-      await sleep(340);
+      await sleep(tp.blastPopup);
       liveWords = [];
       vanish = new Set(step.words.flatMap((m) => m.cells));
       paint();
-      await sleep(140);
+      await sleep(tp.blastVanish);
       vanish = new Set();
       g.board = step.afterClear.slice();
       paint();
-      await sleep(60);
+      await sleep(tp.blastRefill);
       g.board = step.afterFall.slice();
       fallSet = new Set(step.touched);
       paint();
-      await sleep(220);
+      await sleep(tp.blastFall2);
       fallSet = new Set();
     }
     liveWords = [];
     if (res.noteCells && res.noteCells.length) {
       popCells = new Set(res.noteCells);
-      setTimeout(() => { popCells = new Set(); paint(); }, 420);
+      setTimeout(() => { popCells = new Set(); paint(); }, tp.note);
     }
     if (S.running) S.deadline += performance.now() - t0;
     if (g.mode === 'shiritori' && res.cleared) applyTime(3);
@@ -1182,10 +1315,11 @@
     if (!S.settings.manualConfirm) {
       /* auto: a finished word goes at once; with no moves left the turn is
        * judged anyway (a miss costs the turn / a heart, never a stuck board). */
-      if (liveWords.length && ok) S.pendingConfirm = setTimeout(() => confirmTurn(), 430);
-      else if (g.movesLeft === 0) S.pendingConfirm = setTimeout(() => confirmTurn(), liveWords.length ? 1200 : 750);
+      const tp = tempoMs();
+      if (liveWords.length && ok) S.pendingConfirm = setTimeout(() => confirmTurn(), tp.confirm);
+      else if (g.movesLeft === 0) S.pendingConfirm = setTimeout(() => confirmTurn(), liveWords.length ? tp.waitWord : tp.waitMiss);
     } else if (liveWords.length && g.movesLeft === 0) {
-      S.pendingConfirm = setTimeout(() => confirmTurn(), 750);
+      S.pendingConfirm = setTimeout(() => confirmTurn(), tempoMs().manualWait);
     }
   }
 
@@ -1198,7 +1332,7 @@
       setStatus('<span class="dim">' + t('game.noMoves') + '</span>', 'warn');
       return false;
     }
-    hintPair = null;
+    clearHint();
     Audio2.play('move');
     Native.haptic('light');
     syncWords();
@@ -1216,7 +1350,7 @@
       e.preventDefault();
       clearTimeout(S.pendingConfirm);
       Audio2.unlock();
-      hintPair = null;
+      clearHint();
       const { i } = tileCellAt(e.clientX, e.clientY);
       if (g.board[i] === MR_ENGINE.BOMB) { blast(i); return; }
       /* tapping a second tile completes the swap */
@@ -1288,6 +1422,20 @@
   /* ============================================================
      the word book
      ============================================================ */
+  /* Each found word lists the meanings that have been discovered: kanji,
+   * English and ぶんるい on one card. */
+  function s2senseRows(rows, lang) {
+    return rows.map((row, i) => {
+      const cat = t('cat.' + (row[3] || 'other'));
+      const kanji = lang === 'ja' ? (row[2] && row[2] !== row[0] ? row[2] : row[0]) : row[0];
+      const en = row[1] || '';
+      const head = rows.length > 1 ? CIRCLED[i] + ' ' : '';
+      const bits = [kanji, en].filter((x) => x && x !== '');
+      return '<b class="sense">' + esc(head) + (bits.length ? esc(bits.join(' / ')) : '') +
+        '<small>' + esc(cat) + '</small></b>';
+    }).join('');
+  }
+
   let bookLang = 'ja';
   let bookFilter = 'all';
   let bookShown = 400;
@@ -1318,10 +1466,14 @@
       if (!has && !showAll) {
         return '<div class="word locked"><span class="w">' + t('book.locked') + '</span><i>' + w.length + '</i></div>';
       }
-      const gloss = MR_ENGINE.glossIn(lang, w, S.settings.mean, (cat) => t('cat.' + cat));
       const cls = 'word' + (has ? ' found' : ' pro-only') + (w.length >= 5 ? ' long' : '');
-      return '<div class="' + cls + '"><span class="w">' + (lang === 'en' ? w.toUpperCase() : w) + '</span>' +
-        (gloss ? '<b>' + gloss + '</b>' : '') + '<i>' + w.length + '</i></div>';
+      const rows = MR_ENGINE.sensesOf(lang, w);
+      const all = rows.length ? rows : [MR_ENGINE.glossRow(lang, w) || ['', '', '', 'other']];
+      const shown = has && !showAll ? Math.min(all.length, discoveredSenses(lang, w)) : (has ? all.length : 1);
+      const senseRows = s2senseRows(all.slice(0, Math.max(1, shown)), lang);
+      return '<div class="' + cls + '" data-word="' + esc(w) + '" data-lang="' + lang + '">' +
+        '<span class="w">' + (lang === 'en' ? w.toUpperCase() : w) + '</span>' +
+        senseRows + '<i>' + w.length + '</i></div>';
     }).join('') + (list.length > page.length
       ? '<button class="more-btn" data-more="1">' + t('book.more') + ' (' + (list.length - page.length) + ')</button>'
       : '');
@@ -1349,6 +1501,11 @@
     $('lblPlayLang2').textContent = t('settings.playLang');
     $('lblMean2').textContent = t('settings.mean');
     $('lblReverse2').textContent = t('settings.reverse');
+    $('lblTempo2').textContent = t('settings.tempo');
+    $('tempoNote').textContent = t('tempo.note');
+    $('tempoNormal2').textContent = t('tempo.normal');
+    $('tempoUp2').textContent = t('tempo.up');
+    qsa('#tempoSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.tempo === S.settings.tempo));
     $('lbl-confirm').textContent = t('settings.confirm');
     $('confirmNote').textContent = t('settings.confirmNote');
     $('sw-confirm').classList.toggle('on', Boolean(S.settings.manualConfirm));
@@ -1391,7 +1548,7 @@
      ============================================================ */
   function renderRules() {
     $('rulesTitle').textContent = t('rules.title');
-    const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.shiritoriTime', 'rules.bomb', 'rules.confirm'];
+    const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.curve', 'rules.shiritoriTime', 'rules.bomb', 'rules.confirm'];
     $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>').join('');
     $('tipsTitle').textContent = t('rules.tipTitle');
     const tipHtml = (key) => t(key).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -1518,6 +1675,26 @@
       syncHomeOptions();
     });
 
+    const chooseTempo = (value) => {
+      if (!['normal', 'up'].includes(value) || value === S.settings.tempo) return false;
+      S.settings.tempo = value;
+      saveSettings();
+      applyTempo();
+      return true;
+    };
+    $('tempoSeg').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-tempo]');
+      if (!b) return;
+      Audio2.play('tap');
+      if (chooseTempo(b.dataset.tempo)) syncHomeOptions();
+    });
+    $('tempoSeg2').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-tempo]');
+      if (!b) return;
+      Audio2.play('tap');
+      if (chooseTempo(b.dataset.tempo)) renderSettings();
+    });
+
     $('homeStart').addEventListener('click', () => { Audio2.play('tap'); startGame(S.settings.mode || 'endless'); });
     $('bookBtn').addEventListener('click', () => { Audio2.play('tap'); show('book'); renderBook(); });
     $('settingsBtn').addEventListener('click', () => { Audio2.play('tap'); show('settings'); renderSettings(); });
@@ -1556,6 +1733,7 @@
       if (!b) return;
       const group = b.closest('.gs-seg').dataset.group;
       if (group === 'text' && TEXT_STEPS.includes(b.dataset.v)) { S.settings.text = b.dataset.v; saveSettings(); applySize(); }
+      if (group === 'tempo' && ['normal', 'up'].includes(b.dataset.v)) { S.settings.tempo = b.dataset.v; saveSettings(); applyTempo(); }
       if (group === 'mean' && ['ja', 'en', 'self', 'off'].includes(b.dataset.v)) { S.settings.mean = b.dataset.v; saveSettings(); renderFoundStrip(); }
       renderGameSheet();
       if ($('screen-settings').classList.contains('show')) renderSettings();
@@ -1577,6 +1755,7 @@
       clearTimeout(S.pendingConfirm);
       if (!g.undoMove()) return;
       S.sel = null;
+      clearHint();
       Audio2.play('tap');
       syncWords();
       renderHud();
@@ -1587,7 +1766,7 @@
       clearTimeout(S.pendingConfirm);
       g.resetTurn();
       S.sel = null;
-      hintPair = null;
+      clearHint();
       Audio2.play('tap');
       syncWords();
       renderHud();
@@ -1597,15 +1776,19 @@
       const g = S.game;
       if (!g || S.busy || g.ended) return;
       if (!isPro() && S.hintsLeft <= 0) { openPro(); return; }
-      let pair = g.hint();
-      if (!pair) { g.ensureSolvable(); pair = g.hint(); paint(); }
-      if (pair) {
+      let info = g.hintInfo();
+      if (!info) { g.ensureSolvable(); info = g.hintInfo(); paint(); }
+      if (info) {
         if (!isPro()) S.hintsLeft--;
-        hintPair = pair;
+        hintPair = [info.a, info.b];
+        hintInfo = info;
         paint();
-        setStatus('<span class="dim">' + t('game.hintPair') + '</span>', 'ok');
+        setStatus('<span class="w">' + esc(dispWord(info.word)) + '</span><span class="dim">' +
+          t('game.hintMake') + ' ／ ' + t('game.hintPair') + '</span>', 'ok');
         Audio2.play('tap');
       } else {
+        clearHint();
+        paint();
         setStatus('<span class="dim">' + t('game.noHint') + '</span>', 'warn');
       }
     });
@@ -1623,9 +1806,11 @@
     $('bookProNote').addEventListener('click', () => openPro());
     $('bookGrid').addEventListener('click', (e) => {
       const more = e.target.closest('[data-more]');
-      if (!more) return;
-      bookShown += BOOK_STEP;
-      renderBook();
+      if (more) { bookShown += BOOK_STEP; renderBook(); return; }
+      const card = e.target.closest('[data-word]');
+      if (!card) return;
+      Audio2.play('tap');
+      openWordSheet(card.dataset.word, card.dataset.lang || bookLang);
     });
 
     $('settingsBack').addEventListener('click', () => { show('home'); renderHome(); });
@@ -1683,7 +1868,7 @@
     $('privacyBtn').addEventListener('click', () => { window.location.href = 'privacy.html'; });
     $('resetBtn').addEventListener('click', () => {
       if (!window.confirm(t('settings.resetAsk'))) return;
-      S.records = { best: {}, book: {} };
+      S.records = { best: {}, book: {}, senses: {} };
       saveRecords();
       toast(t('settings.reset'));
       renderSettings();
@@ -1728,6 +1913,7 @@
     bindEvents();
     applyLanguage();
     applySize();
+    applyTempo();
     show('open');
     renderOpen();
     Native.textScale().then((step) => {
@@ -1767,6 +1953,9 @@
     setBoard: (a) => { S.game.setBoard(a); liveWords = []; syncWords(); },
     words: () => (S.game ? S.game.words().map((w) => w.word) : []),
     hint: () => (S.game ? S.game.hint() : null),
+    hintInfo: () => (S.game ? S.game.hintInfo() : null),
+    currentHint: () => (hintInfo ? Object.assign({}, hintInfo) : null),
+    solutions: () => (S.game ? S.game.solutions() : []),
     move: (a, b) => doMove(a, b),
     undo: () => (S.game ? S.game.undoMove() : false),
     resetTurn: () => (S.game ? (S.game.resetTurn(), true) : false),
@@ -1784,7 +1973,20 @@
     confirmVisible: () => !$('gConfirm').hidden,
     foundLog: () => (S.game ? (S.game.foundLog || []).slice() : []),
     foundShown: () => document.querySelectorAll('#foundStrip .chip[data-word]').length,
-    wordInfo: (w) => wordInfo(w),
+    wordInfo: (w, lang) => wordInfo(w, lang),
+    senses: (w, lang) => MR_ENGINE.sensesOf(lang || (S.game ? S.game.lang : S.settings.playLang), w),
+    senseLog: () => (S.game && S.game.senseLog ? S.game.senseLog.slice() : []),
+    discovered: (w, lang) => discoveredSenses(lang || (S.game ? S.game.lang : S.settings.playLang), w),
+    tempo: () => S.settings.tempo,
+    timing: () => Object.assign({}, tempoMs()),
+    setTempo: (v) => {
+      S.settings.tempo = ['normal', 'up'].includes(v) ? v : 'normal';
+      saveSettings();
+      applyTempo();
+      renderHome(); renderSettings();
+      if (gameSheetOpen()) renderGameSheet();
+      return S.settings.tempo;
+    },
     openWord: (w) => { openWordSheet(w); return true; },
     wordSheetOpen: () => $('wordSheet').classList.contains('show'),
     openGameSettings: () => { openGameSheet(); return true; },
@@ -1850,7 +2052,7 @@
     best: (mode) => bestOf(mode || (S.game ? S.game.mode : 'endless')),
     lastWords: () => liveWords.map((w) => w.word),
     lineCount: () => document.querySelectorAll('#lines g.wordline').length,
-    resetRecords: () => { S.records = { best: {}, book: {} }; saveRecords(); return true; },
+    resetRecords: () => { S.records = { best: {}, book: {}, senses: {} }; saveRecords(); return true; },
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

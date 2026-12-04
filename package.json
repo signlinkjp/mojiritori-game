@@ -8,6 +8,7 @@
     "data": "node tools/make-data.mjs",
     "www": "node tools/make-www.mjs",
     "test": "node tests/run.mjs",
+    "sim": "node tools/sim-boards.mjs",
     "ios:sync": "node tools/make-www.mjs && npx cap sync ios",
     "ios:add": "npx cap add ios",
     "serve": "node tools/serve.mjs"
