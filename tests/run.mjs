@@ -477,6 +477,139 @@ group('A5. 複数の答え・曲がり連結（Build 109 #2）');
 }
 
 /* ============================================================
+   A6. 読みの向き（Build 110 #1）
+   ============================================================ */
+group('A6. 読みの向き（Build 110 #1）');
+{
+  const N = 6;
+  const w = 'あざらし';
+  const blank = () => new Array(36).fill('を');
+  const find = (b, reverse) => E.findWordsIn(b, 'ja', reverse, N);
+  {
+    const b = blank();
+    [...w].forEach((c, i) => { b[3 - i] = c; });   /* 右→左 at the top row */
+    ok('逆読みOFF: 右→左に読む言葉は消えない', !find(b, false).some((x) => x.word === w),
+      find(b, false).map((x) => x.word).join(','));
+    ok('逆読みOFF: 右→左は1手の答えにも数えない', !E.solutionsIn(b, 'ja', false, N).some((x) => x.word === w));
+    const on = find(b, true).find((x) => x.word === w);
+    ok('逆読みON: 右→左も消える', Boolean(on));
+    ok('逆読みON: 右→左は直線として読む（曲がり扱いにしない）', Boolean(on) && on.curve === false && on.rev === true);
+  }
+  {
+    const b = blank();
+    [...w].forEach((c, i) => { b[(3 - i) * N] = c; });  /* 下→上 in column 0 */
+    ok('逆読みOFF: 下→上に読む言葉は消えない', !find(b, false).some((x) => x.word === w),
+      find(b, false).map((x) => x.word).join(','));
+    ok('逆読みON: 下→上も消える', find(b, true).some((x) => x.word === w));
+  }
+  {
+    const b = blank();
+    [...w].forEach((c, i) => { b[i] = c; });          /* 左→右 */
+    ok('逆読みOFF: 左→右は今までどおり消える', find(b, false).some((x) => x.word === w && !x.curve));
+  }
+  {
+    /* トモアキさんの動画（Build 109、18:24）の盤面: あかつき を あ←か←つ と
+     * 上段で右から左へ読み、き で下がっていた。 */
+    const b = blank();
+    b[0 * 6 + 3] = 'つ'; b[0 * 6 + 4] = 'か'; b[0 * 6 + 5] = 'あ'; b[1 * 6 + 3] = 'き';
+    const found = find(b, false);
+    ok('動画の「あかつき」（右上から左へ）は逆読みOFFで消えない', !found.some((x) => x.word === 'あかつき'),
+      found.map((x) => x.word + (x.curve ? '(曲)' : '')).join(','));
+    ok('動画の「あかつき」はヒントにも出ない', !E.solutionsIn(b, 'ja', false, N).some((x) => x.word === 'あかつき'));
+  }
+  {
+    /* 始まりが左→右なら、途中で上や下へ折れる曲がりは残る */
+    const b = blank();
+    b[3 * 6 + 0] = 'あ'; b[3 * 6 + 1] = 'か'; b[2 * 6 + 1] = 'つ'; b[1 * 6 + 1] = 'き';
+    const hit = find(b, false).find((x) => x.word === 'あかつき');
+    ok('曲がりは上へ折れても読める（始まりは左→右）', Boolean(hit) && hit.curve === true, JSON.stringify(hit || {}));
+  }
+  {
+    let bad = 0;
+    for (let k = 0; k < 12; k++) {
+      const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+      for (const x of g.solutions()) {
+        const a = x.a, c = x.b;
+        const ax = a % 6, ay = (a / 6) | 0, cx = c % 6, cy = (c / 6) | 0;
+        if (x.curve) {
+          /* 曲がりは必ず左→右か上→下で始まる: 1マス目と2マス目で判定 */
+          const p0 = x.cells[0], p1 = x.cells[1];
+          const dx = (p1 % 6) - (p0 % 6), dy = ((p1 / 6) | 0) - ((p0 / 6) | 0);
+          if (!(dx === 1 || dy === 1)) bad++;
+        }
+        if (ax === cx && ay === cy) bad++;
+      }
+    }
+    ok('どの盤面の答えも左→右／上→下で始まる', bad === 0, 'bad ' + bad);
+  }
+}
+
+/* ============================================================
+   A7. 複数の移動箇所（Build 110 #2）
+   ============================================================ */
+group('A7. 複数の移動箇所（Build 110 #2）');
+{
+  let minFresh = 999, minFreshWords = 999, minAfter = 999, minAfterWords = 999;
+  const fresh = [], after = [];
+  const T = 20;
+  for (let k = 0; k < T; k++) {
+    const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+    let st = E.spotStats(g.board, 'ja', false, 6);
+    minFresh = Math.min(minFresh, st.nearSpots);
+    minFreshWords = Math.min(minFreshWords, st.nearWords);
+    fresh.push(st.nearSpots);
+    for (let s = 0; s < 4; s++) {
+      const h = g.hintInfo();
+      if (!h) break;
+      g.move(h.a, h.b);
+      g.confirm();
+      st = E.spotStats(g.board, 'ja', false, 6);
+      minAfter = Math.min(minAfter, st.nearSpots);
+      minAfterWords = Math.min(minAfterWords, st.nearWords);
+      after.push(st.nearSpots);
+    }
+  }
+  const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2);
+  ok('6×6: 初期盤面に「動かせる場所」がいつも3つ以上', minFresh >= 3, 'min ' + minFresh + ' / avg ' + avg(fresh));
+  ok('6×6: 初期盤面の答えは3種類以上の言葉', minFreshWords >= 3, 'min ' + minFreshWords);
+  ok('6×6: 単語を消したあとも「動かせる場所」が3つ以上', minAfter >= 3, 'min ' + minAfter + ' / avg ' + avg(after));
+  ok('6×6: 消したあとも答えは3種類以上', minAfterWords >= 3, 'min ' + minAfterWords);
+}
+{
+  let minFresh = 999, minAfter = 999;
+  for (let k = 0; k < 8; k++) {
+    const g = E.create({ lang: 'ja', mode: 'endless', size: 7 });
+    minFresh = Math.min(minFresh, E.spotStats(g.board, 'ja', false, 7).nearSpots);
+    for (let s = 0; s < 3; s++) {
+      const h = g.hintInfo();
+      if (!h) break;
+      g.move(h.a, h.b);
+      g.confirm();
+      minAfter = Math.min(minAfter, E.spotStats(g.board, 'ja', false, 7).nearSpots);
+    }
+  }
+  ok('7×7: 初期も消したあとも3箇所以上', minFresh >= 3 && minAfter >= 3, 'fresh ' + minFresh + ' after ' + minAfter);
+}
+{
+  /* しりとり: つぎの頭文字で始まる答えが3箇所以上 */
+  let minSpot = 999;
+  for (let k = 0; k < 10; k++) {
+    const g = E.create({ lang: 'ja', mode: 'shiritori', size: 6 });
+    g.last = 'あお';
+    g.beginTurn();
+    g.ensureSolvable();
+    minSpot = Math.min(minSpot, E.spotStats(g.board, 'ja', false, 6, 'お').nearSpots);
+  }
+  ok('しりとり: つぎ「お」で動かせる場所が3つ以上', minSpot >= 3, 'min ' + minSpot);
+}
+{
+  /* ヒントは「ほかに何通り」を返す（画面の「ほかに○通り」） */
+  const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
+  const h = g.hintInfo();
+  ok('ヒントに答えの数が入る', Boolean(h) && h.count >= 3 && h.spots >= 2, JSON.stringify({ count: h && h.count, spots: h && h.spots }));
+}
+
+/* ============================================================
    B. 12 UI languages
    ============================================================ */
 group('B. 12言語 UI');

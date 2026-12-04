@@ -1,14 +1,21 @@
-/* MojiRitori — board-size simulation for the "several answers, sometimes a
- * long one" design (Build 109).
+/* MojiRitori — board simulation for the "several answers at once" design
+ * (Build 110 #2) and the reading-direction rule (Build 110 #1).
  *
  *   node tools/sim-boards.mjs [boards]
  *
- * For the 6×6 and 7×7 boards it measures, with the real dictionary and engine:
- *   1. answers one free swap can make (all / 4+ letters / 6+ letters)
- *   2. how often a 6+ answer is available
- *   3. curved (L/N/V/W/Z) words a random move would finish by length, which is
- *      the number the 4-letter curve rule was chosen from
- *   4. the tap size of a tile on 390×844 at 標準 and 特大 text
+ * With the real dictionary and the real engine it measures, for 6×6 and 7×7:
+ *   1. the answers one free swap can make on a fresh board — every 4+ letter
+ *      word, and the ones whose two tiles sit within 2 cells of each other
+ *      ("near": the answers a player can see)
+ *   2. the same numbers after each of three real clears (hint → move →
+ *      確定), which is the state the player actually plays from
+ *   3. how many distinct swap spots those words sit on (two words made by one
+ *      swap are one place to move)
+ *   4. curved (L/N/V/W/Z) words a random move would finish, by length
+ *   5. the tap size of a tile on 390×844 at 標準 and 特大 text
+ *
+ * Answers are always read left→right / top→bottom; with 逆読み off nothing
+ * is read right→left or bottom→top, which check 6 confirms over all boards.
  */
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -18,49 +25,82 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = vm.createContext({ console, Math, Set, Map, Array, Object, JSON, Number, String, Boolean, Infinity });
 for (const f of ['data.js', 'engine.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
-vm.runInContext('globalThis.__E = MR_ENGINE; globalThis.__W = MR_WORDS;', ctx);
+vm.runInContext('globalThis.__E = MR_ENGINE;', ctx);
 const E = ctx.__E;
 
 const BOARDS = Number(process.argv[2]) || 120;
-const avg = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2);
+const avg = (a) => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(2) : '-');
+const min = (a) => (a.length ? Math.min(...a) : '-');
+const max = (a) => (a.length ? Math.max(...a) : '-');
+const sum = (o) => ({ min: min(o), avg: avg(o), max: max(o) });
 
-function stats(size, boards = BOARDS) {
-  const all = [], four = [], six = [];
-  let longBoards = 0, curvedOnFresh = 0, maxLen = 0;
+function stats(size, boards = BOARDS, lang = 'ja') {
+  const fresh = { all: [], four: [], fourNear: [], nearSpots: [], spots: [] };
+  const after = { all: [], four: [], fourNear: [], nearSpots: [], spots: [] };
+  const curved = [];
+  let longBoards = 0, badReads = 0;
   const lens = {};
-  const scored = [];
   for (let k = 0; k < boards; k++) {
-    const b = E.freshBoard('ja', false, size);
-    const sols = E.solutionsIn(b, 'ja', false, size);
-    all.push(sols.length);
-    four.push(sols.filter((s) => s.len >= 4).length);
-    const longs = sols.filter((s) => s.len >= 6);
-    six.push(longs.length);
-    if (longs.length) longBoards++;
-    for (const s of sols) { lens[s.len] = (lens[s.len] || 0) + 1; maxLen = Math.max(maxLen, s.len); }
-    curvedOnFresh += E.findWordsIn(b, 'ja', false, size).filter((m) => m.curve).length;
-    /* random swaps: what a single move would finish */
+    const g = E.create({ lang, mode: 'endless', size });
+    const push = (into) => {
+      const sols = E.solutionsIn(g.board, lang, false, size);
+      const st = E.spotStats(g.board, lang, false, size);
+      into.all.push(sols.length);
+      into.four.push(st.words);
+      into.fourNear.push(st.nearWords);
+      into.nearSpots.push(st.nearSpots);
+      into.spots.push(st.spots);
+      return sols;
+    };
+    const sols = push(fresh);
+    if (sols.some((x) => x.len >= 6)) longBoards++;
+    for (const s of sols) lens[s.len] = (lens[s.len] || 0) + 1;
+    /* Reading direction: a word never starts right→left or bottom→top. */
+    for (const w of E.findWordsIn(g.board, lang, false, size)) {
+      if (w.cells.length < 2) continue;
+      const p0 = w.cells[0], p1 = w.cells[1];
+      const dx = (p1 % size) - (p0 % size), dy = ((p1 / size) | 0) - ((p0 / size) | 0);
+      if (!(dx === 1 || dy === 1)) badReads++;
+    }
+    /* Random swaps: what a single move would finish (the curve-length rule). */
     for (let m = 0; m < 8; m++) {
-      const a = Math.floor(Math.random() * b.length);
-      let c = Math.floor(Math.random() * b.length);
-      const t = b[a]; b[a] = b[c]; b[c] = t;
-      const ws = E.curvedWordsIn(b, 'ja', false, size, 3);
-      for (const w of ws) scored.push(w.len);
+      const a = Math.floor(Math.random() * g.board.length);
+      const c = Math.floor(Math.random() * g.board.length);
+      const t = g.board[a]; g.board[a] = g.board[c]; g.board[c] = t;
+      for (const w of E.curvedWordsIn(g.board, lang, false, size, 3)) curved.push(w.len);
+      const t2 = g.board[a]; g.board[a] = g.board[c]; g.board[c] = t2;
+    }
+    /* Three real clears, exactly as the game plays them. */
+    for (let s = 0; s < 3; s++) {
+      const h = g.hintInfo();
+      if (!h) break;
+      g.move(h.a, h.b);
+      g.confirm();
+      push(after);
     }
   }
-  const curve3 = scored.filter((l) => l === 3).length;
-  const curve4 = scored.filter((l) => l >= 4).length;
+  const c3 = curved.filter((l) => l === 3).length;
+  const c4 = curved.filter((l) => l >= 4).length;
   return {
-    size,
-    boards,
-    answers: { avg: avg(all), min: Math.min(...all), max: Math.max(...all) },
-    answers4: { avg: avg(four), min: Math.min(...four), max: Math.max(...four) },
+    size, lang, boards,
+    fresh: {
+      answers: sum(fresh.all),
+      words4: sum(fresh.four),
+      words4Near: sum(fresh.fourNear),
+      moveSpots: sum(fresh.spots),
+      visibleSpots: sum(fresh.nearSpots),
+    },
+    afterClear: {
+      answers: sum(after.all),
+      words4: sum(after.four),
+      words4Near: sum(after.fourNear),
+      moveSpots: sum(after.spots),
+      visibleSpots: sum(after.nearSpots),
+    },
     boardsWith6: longBoards + '/' + boards,
-    answers6Avg: avg(six),
-    maxLen,
     lengths: lens,
-    curvedOnFresh,
-    perMove: { curve3: (curve3 / (boards * 8)).toFixed(2), curve4: (curve4 / (boards * 8)).toFixed(2) },
+    badReads,
+    perMove: { curve3: (c3 / (boards * 8)).toFixed(2), curve4: (c4 / (boards * 8)).toFixed(2) },
   };
 }
 
@@ -77,8 +117,8 @@ async function tileSizes() {
   });
   const out = {};
   try {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'ja-JP', hasTouch: true, isMobile: true });
-    const page = await ctx.newPage();
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'ja-JP', hasTouch: true, isMobile: true });
+    const page = await c.newPage();
     await page.goto(url + '/index.html', { waitUntil: 'load' });
     await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
     await page.click('#openStart');
@@ -104,12 +144,15 @@ async function tileSizes() {
   return out;
 }
 
-const report = { six: stats(6), seven: stats(7), taps: await tileSizes() };
+const report = { six: stats(6), seven: stats(7), sixEn: stats(6, Math.max(20, Math.round(BOARDS / 3)), 'en'), taps: await tileSizes() };
 console.log(JSON.stringify(report, null, 2));
 console.log('\n— summary —');
-for (const key of ['six', 'seven']) {
+for (const key of ['six', 'seven', 'sixEn']) {
   const r = report[key];
-  console.log(`${r.size}×${r.size}: answers avg ${r.answers.avg} (min ${r.answers.min}), 4+ avg ${r.answers4.avg} (min ${r.answers4.min}), ` +
-    `6+ on ${r.boardsWith6} boards, max length ${r.maxLen}, curved 3/move ${r.perMove.curve3}, curved 4+/move ${r.perMove.curve4}`);
+  const f = r.fresh, a = r.afterClear;
+  console.log(`${r.lang} ${r.size}×${r.size} (${r.boards} boards)`);
+  console.log(`  fresh: 4+ words min ${f.words4.min} avg ${f.words4.avg} | visible (near) min ${f.words4Near.min} avg ${f.words4Near.avg} | move spots min ${f.moveSpots.min} avg ${f.moveSpots.avg} | visible spots min ${f.visibleSpots.min} avg ${f.visibleSpots.avg}`);
+  console.log(`  after a clear: 4+ words min ${a.words4.min} avg ${a.words4.avg} | visible min ${a.words4Near.min} avg ${a.words4Near.avg} | visible spots min ${a.visibleSpots.min} avg ${a.visibleSpots.avg}`);
+  console.log(`  6+ answer on ${r.boardsWith6} boards | wrong-direction reads: ${r.badReads} | curved 3/move ${r.perMove.curve3}, 4+/move ${r.perMove.curve4}`);
 }
 if (report.taps) for (const k of Object.keys(report.taps)) console.log('tap', k, JSON.stringify(report.taps[k]));

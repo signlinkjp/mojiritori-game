@@ -4,6 +4,10 @@
  * read left→right / top→bottom (or backwards when 逆読み is on) vanish, the rest
  * falls and the board chains.
  *
+ * Reading direction (Build 110): every word — straight or curved — starts
+ * left→right or top→bottom and never steps back along that axis. 逆読み (reverse)
+ * is the only thing that opens right→left and bottom→top starts.
+ *
  * 💣 bombs: a tile that is not a letter. Making a word that ends in ん (Japanese),
  * is 5+ letters long, or uses a rare letter (Q X Z J K W) leaves a bomb on the
  * board. Tapping it (or swapping onto it) clears the 3×3 around it, then the
@@ -166,11 +170,22 @@ const MR_ENGINE = (() => {
   }
 
   /* Words that turn while they are read: L, N, V, W, Z and other orthogonal
-   * paths, no diagonal and no cell twice. A path keeps moving right (or down)
-   * overall, so it cannot wander backwards. Curved words start at 4 letters:
+   * paths, no diagonal and no cell twice. Curved words start at 4 letters:
    * measured on real boards, 3-letter curves fire about 7 times per random
-   * move (before the player means them), while 4+ fire under once. */
+   * move (before the player means them), while 4+ fire under once.
+   *
+   * The reading starts left→right (axis h) or top→bottom (axis v) and never
+   * steps back along that axis, so a curve cannot begin right→left or
+   * bottom→top (that was the Build 109 defect: a vertical-start walk was free
+   * to run leftwards, so 「あかつき」 read あ←か←つ across the top row cleared).
+   * Turning up/down inside a word is part of the curve. 逆読み is the only
+   * switch that opens the other two starts. */
   const CURVE_MIN = 4;
+  const SIGNS = (reverse) => (reverse ? [1, -1] : [1]);
+  function stepAlong(axis, sign, px, py, dx, dy) {
+    if (px < 0) return axis === 'h' ? (dy === 0 && dx === sign) : (dx === 0 && dy === sign);
+    return axis === 'h' ? sign * dx >= 0 : sign * dy >= 0;
+  }
   function curvedWordsIn(b, lang, reverse, size, minLen) {
     const N = size || DEFAULT_SIZE;
     const min = minLen || CURVE_MIN;
@@ -186,7 +201,7 @@ const MR_ENGINE = (() => {
       }
     };
     const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    const walk = (x, y, sx, sy, visited, s, cells, axis, turns, px, py) => {
+    const walk = (x, y, visited, s, cells, axis, sign, turns, px, py) => {
       if (s.length >= min && dict.has(s)) add(s, cells, turns);
       if (reverse && s.length >= min) {
         const r = chars(s).reverse().join('');
@@ -198,24 +213,24 @@ const MR_ENGINE = (() => {
         if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
         const ni = ny * N + nx;
         if (visited.has(ni)) continue;
-        if (axis === 'h' && nx < sx) continue;
-        if (axis === 'v' && ny < sy) continue;
+        if (!stepAlong(axis, sign, px, py, dx, dy)) continue;
         const ch = b[ni];
         if (ch == null || ch === BOMB) continue;
         const ns = s + ch;
         if (!pref.has(ns)) continue;
         const turn = (px < 0 || (dx !== px || dy !== py)) ? 1 : 0;
         visited.add(ni); cells.push(ni);
-        walk(nx, ny, sx, sy, visited, ns, cells, axis, turns + turn, dx, dy);
+        walk(nx, ny, visited, ns, cells, axis, sign, turns + turn, dx, dy);
         cells.pop(); visited.delete(ni);
       }
     };
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const ch = b[y * N + x];
       if (ch == null || ch === BOMB || !pref.has(ch)) continue;
-      const visited = new Set([y * N + x]);
-      walk(x, y, x, y, visited, ch, [y * N + x], 'h', 0, -1, -1);
-      walk(x, y, x, y, visited, ch, [y * N + x], 'v', 0, -1, -1);
+      for (const axis of ['h', 'v']) for (const sign of SIGNS(reverse)) {
+        const visited = new Set([y * N + x]);
+        walk(x, y, visited, ch, [y * N + x], axis, sign, 0, -1, -1);
+      }
     }
     return [...found.values()];
   }
@@ -297,6 +312,41 @@ const MR_ENGINE = (() => {
     return POOL_BY_LEN[key];
   }
 
+  /* The everyday end of the dictionary. data.js keeps the curated words first
+   * and the large list in order of how common each word is, so the head of the
+   * list is what a player recognizes at a glance — a second answer that is an
+   * everyday word is one they can actually choose. */
+  const COMMON_BY_LEN = {};
+  function commonWords(lang, len) {
+    const key = lang + ':' + len;
+    if (COMMON_BY_LEN[key]) return COMMON_BY_LEN[key];
+    const list = DICTS[lang].list;
+    const cut = Math.min(2600, Math.max(200, Math.round(list.length * 0.3)));
+    COMMON_BY_LEN[key] = list.slice(0, cut).filter((w) => chars(w).length === len);
+    return COMMON_BY_LEN[key];
+  }
+  function poolFor2(lang, len, common) {
+    if (!common) return wordsOfLength(lang, len);
+    const c = commonWords(lang, len);
+    return c.length >= 4 ? c : wordsOfLength(lang, len);
+  }
+
+  /* A planted word needs its missing letter in another cell. A move the player
+   * can see is a swap with a tile close to the gap, so the letter waits in a
+   * nearby free cell (distance 1–2) whenever there is one; only a crowded
+   * board sends it further away. */
+  function pickSource(free, target, N, near) {
+    if (!free.length) return null;
+    const lim = near == null ? 2 : near;
+    const tx = target % N, ty = (target / N) | 0;
+    const dist = (i) => Math.abs((i % N) - tx) + Math.abs(((i / N) | 0) - ty);
+    const close = free.filter((i) => dist(i) <= lim);
+    if (close.length) return pick(close);
+    let bd = Infinity;
+    for (const i of free) bd = Math.min(bd, dist(i));
+    return pick(free.filter((i) => dist(i) === bd));
+  }
+
   function plantWordInto(b, lang, reverse, size, len, opts) {
     const N = size || DEFAULT_SIZE;
     const o = opts || {};
@@ -304,7 +354,7 @@ const MR_ENGINE = (() => {
     const protect = o.protect || null;
     const used = o.used || new Set();
     const prefer = o.prefer || null;
-    const pool = wordsOfLength(lang, len);
+    const pool = poolFor2(lang, len, o.common);
     if (!pool.length) return null;
     const pref = prefer ? pool.filter((w) => w[0] === prefer) : null;
     if (prefer && o.allowOther === false && (!pref || !pref.length)) return null;
@@ -327,7 +377,8 @@ const MR_ENGINE = (() => {
           && cells.indexOf(i) < 0 && b[i] !== need) free.push(i);
       }
       if (!free.length) continue;
-      const src = pick(free);
+      const src = pickSource(free, cells[d], N, o.near);
+      if (src == null) continue;
       const backup = cells.map((c) => b[c]);
       const bsrc = b[src];
       for (let i = 0; i < len; i++) b[cells[i]] = arr[i];
@@ -336,7 +387,7 @@ const MR_ENGINE = (() => {
       if (!findWordsIn(b, lang, reverse, N).length) {
         cells.forEach((c) => used.add(c));
         used.add(src);
-        return { word: w, cells, src, len };
+        return { word: w, cells, src, len, swap: [src, cells[d]] };
       }
       for (let i = 0; i < len; i++) b[cells[i]] = backup[i];
       b[src] = bsrc;
@@ -353,7 +404,7 @@ const MR_ENGINE = (() => {
     const protect = o.protect || null;
     const used = o.used || new Set();
     const prefer = o.prefer || null;
-    const pool = wordsOfLength(lang, len);
+    const pool = poolFor2(lang, len, o.common);
     if (!pool.length) return null;
     const pref = prefer ? pool.filter((w) => w[0] === prefer) : null;
     const finalPool = (prefer && o.allowOther === false) ? (pref || []) : ((pref && pref.length >= 3) ? pref : pool);
@@ -365,18 +416,19 @@ const MR_ENGINE = (() => {
       const start = sy * N + sx;
       if (!allowed(start)) return null;
       const axis = Math.random() < 0.5 ? 'h' : 'v';
+      const sign = (reverse && Math.random() < 0.5) ? -1 : 1;
       const cells = [start], visited = new Set([start]);
       let px = -1, py = -1, turns = 0;
       while (cells.length < len) {
-        const x = cells[cells.length - 1] % N, y = (cells[cells.length - 1] / N) | 0;
+        const last = cells[cells.length - 1];
+        const x = last % N, y = (last / N) | 0;
         const step = [];
         for (const [dx, dy] of DIRS) {
           const nx = x + dx, ny = y + dy;
           if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
-          if (axis === 'h' && nx < sx) continue;
-          if (axis === 'v' && ny < sy) continue;
           const ni = ny * N + nx;
           if (visited.has(ni) || !allowed(ni)) continue;
+          if (!stepAlong(axis, sign, px, py, dx, dy)) continue;
           step.push([nx, ny, ni, dx, dy]);
         }
         if (!step.length) return null;
@@ -405,7 +457,8 @@ const MR_ENGINE = (() => {
         free.push(i);
       }
       if (!free.length) continue;
-      const src = pick(free);
+      const src = pickSource(free, cells[d], N, o.near);
+      if (src == null) continue;
       const backup = cells.map((c) => b[c]);
       const bsrc = b[src];
       for (let i = 0; i < len; i++) b[cells[i]] = arr[i];
@@ -414,7 +467,7 @@ const MR_ENGINE = (() => {
       if (!findWordsIn(b, lang, reverse, N).length) {
         cells.forEach((c) => used.add(c));
         used.add(src);
-        return { word: w, cells, src, len, curve: true };
+        return { word: w, cells, src, len, curve: true, swap: [src, cells[d]] };
       }
       for (let i = 0; i < len; i++) b[cells[i]] = backup[i];
       b[src] = bsrc;
@@ -422,37 +475,70 @@ const MR_ENGINE = (() => {
     return null;
   }
 
-  function craftBoard(lang, reverse, size) {
+  /* A board that offers several answers at once (Build 110 #2).
+   *
+   * Build 109 already planted words "one letter away", but each missing letter
+   * could sit anywhere on the board and the count of answers was never checked
+   * after the first two plants, so the board a player met was usually one
+   * obvious gap plus a scatter of words nobody would see: it played as
+   * "hunt for the single spot that breaks a block". Now three or four 4+
+   * letter words are planted in different corners of the board, each with its
+   * missing letter in a neighbouring cell (a swap the eye can find) and from
+   * the everyday end of the dictionary (a word the player can choose on
+   * purpose), and the finished board is checked for distinct swap spots.
+   */
+  function craftBoard(lang, reverse, size, prefer) {
     const N = size || DEFAULT_SIZE;
     const longChance = Math.random() < 0.45;
-    for (let attempt = 0; attempt < 14; attempt++) {
+    const want = 3 + (Math.random() < 0.5 ? 1 : 0);
+    const head = prefer || null;
+    const plantOpts = (used) => ({
+      used, near: 2, common: true, prefer: head, allowOther: !head,
+    });
+    let best = null, bestSpots = -1, backup = null;
+    for (let attempt = 0; attempt < 6; attempt++) {
       const b = freshLetters(lang, N, reverse);
       const used = new Set();
-      let good = 0, curved = false;
-      const lengths = [];
-      if (longChance) lengths.push(N >= 7 && Math.random() < 0.5 ? 7 : 6);
-      lengths.push(4, 4, 5, 3, 3);
+      let four = 0;
+      backup = b;
       /* One curved answer on most boards, planted while the board is free so
        * its turning path still fits. */
-      if (Math.random() < 0.85) {
+      if (Math.random() < 0.75) {
         const lens2 = longChance ? [6, 5, 4] : [4, 5, 6];
         for (const L of lens2) {
-          const p = plantCurvedInto(b, lang, reverse, N, L, { used });
-          if (p) { good++; curved = true; break; }
+          const p = plantCurvedInto(b, lang, reverse, N, L, plantOpts(used));
+          if (p) { if (p.len >= 4) four++; break; }
         }
       }
+      const lengths = [];
+      if (longChance) lengths.push(N >= 7 && Math.random() < 0.5 ? 7 : 6);
+      lengths.push(4, 5, 4, 3, 4, 3);
       for (const L of lengths) {
-        const p = plantWordInto(b, lang, reverse, N, L, { used });
-        if (p && p.len >= 4) good++;
-        if (good >= 3 && !longChance && curved) break;
+        if (four >= want) break;
+        const p = plantWordInto(b, lang, reverse, N, L, plantOpts(used));
+        if (p && p.len >= 4) four++;
       }
-      if (good >= 3) return b;
+      /* A board with fewer than three 4+ answers is not worth checking: the
+       * plants themselves are the answers. */
+      if (four >= 3) {
+        const st = spotStats(b, lang, reverse, N, head);
+        if (st.nearSpots > bestSpots) { best = b; bestSpots = st.nearSpots; }
+        if (st.nearSpots >= 3 && st.nearWords >= 3) return b;
+      } else if (!best) {
+        best = b; bestSpots = four;
+      }
     }
-    return freshLetters(lang, N, reverse);
+    /* しりとり keeps a head: if the head-initial plants did not work, a board
+     * with any answers beats an empty one. */
+    if (best && head) {
+      const loose = spotStats(best, lang, reverse, N);
+      if (loose.nearSpots >= 3) return best;
+    }
+    return best || backup || freshLetters(lang, N, reverse);
   }
 
-  function freshBoard(lang, reverse, size) {
-    return craftBoard(lang, reverse, size);
+  function freshBoard(lang, reverse, size, prefer) {
+    return craftBoard(lang, reverse, size, prefer);
   }
 
   /* Every different word one free swap can finish, with the pair to swap.
@@ -507,7 +593,7 @@ const MR_ENGINE = (() => {
       }
     };
     const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    const walk = (x, y, sx, sy, visited, s, cells, axis, turns, px, py) => {
+    const walk = (x, y, visited, s, cells, axis, sign, turns, px, py) => {
       if (s.length >= min) test(s, cells, turns);
       if (s.length >= maxLen) return;
       for (const [dx, dy] of DIRS) {
@@ -515,23 +601,23 @@ const MR_ENGINE = (() => {
         if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
         const ni = ny * N + nx;
         if (visited.has(ni)) continue;
-        if (axis === 'h' && nx < sx) continue;
-        if (axis === 'v' && ny < sy) continue;
+        if (!stepAlong(axis, sign, px, py, dx, dy)) continue;
         const ch = b[ni];
         if (ch == null || ch === BOMB) continue;
         const ns = s + ch;
         const turn = (px < 0 || dx !== px || dy !== py) ? 1 : 0;
         visited.add(ni); cells.push(ni);
-        walk(nx, ny, sx, sy, visited, ns, cells, axis, turns + turn, dx, dy);
+        walk(nx, ny, visited, ns, cells, axis, sign, turns + turn, dx, dy);
         cells.pop(); visited.delete(ni);
       }
     };
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const ch = b[y * N + x];
       if (ch == null || ch === BOMB || !pref.has(ch)) continue;
-      const visited = new Set([y * N + x]);
-      walk(x, y, x, y, visited, ch, [y * N + x], 'h', 0, -1, -1);
-      walk(x, y, x, y, visited, ch, [y * N + x], 'v', 0, -1, -1);
+      for (const axis of ['h', 'v']) for (const sign of SIGNS(reverse)) {
+        const visited = new Set([y * N + x]);
+        walk(x, y, visited, ch, [y * N + x], axis, sign, 0, -1, -1);
+      }
     }
     return [...found.values()];
   }
@@ -593,7 +679,34 @@ const MR_ENGINE = (() => {
     return [...found.values()];
   }
 
-  /* Plants more answers into the cells that are free (or newly fallen). */
+  /* How many answers a board offers right now: the 4+ letter words one swap
+   * can finish, counted as words and as distinct swap spots. Two words made by
+   * the same swap are one spot — the player has one place to move.
+   * `near` is the tighter, player-visible count: the spots whose two tiles sit
+   * within two cells of each other, which is a swap the eye finds. */
+  function spotStats(b, lang, reverse, size, prefer, near) {
+    const N = size || DEFAULT_SIZE;
+    const lim = near == null ? 2 : near;
+    const sols = solutionsIn(b, lang, reverse, size);
+    const spots = new Set(), words = new Set(), nearSpots = new Set(), nearWords = new Set();
+    for (const x of sols) {
+      if (x.len < 4) continue;
+      if (prefer && x.word[0] !== prefer) continue;
+      const key = Math.min(x.a, x.b) + ':' + Math.max(x.a, x.b);
+      words.add(x.word);
+      spots.add(key);
+      const d = Math.abs((x.a % N) - (x.b % N)) + Math.abs(((x.a / N) | 0) - ((x.b / N) | 0));
+      if (d <= lim) { nearWords.add(x.word); nearSpots.add(key); }
+    }
+    return {
+      spots: spots.size, words: words.size,
+      nearSpots: nearSpots.size, nearWords: nearWords.size,
+      solutions: sols.length,
+    };
+  }
+
+  /* Plants more answers into the cells that are free (or newly fallen).
+   * Returns the cells it wrote and the near-spot count it reached. */
   function topUpBoard(b, lang, reverse, size, opts) {
     const o = opts || {};
     const need = o.need == null ? 3 : o.need;
@@ -602,26 +715,47 @@ const MR_ENGINE = (() => {
     const changed = [];
     const sols = solutionsIn(b, lang, reverse, size);
     const useful = (x) => x.len >= 4 && (!prefer || x.word[0] === prefer);
-    let have = sols.filter(useful).length;
+    const spots = new Set(), words = new Set(), nearSpots = new Set(), nearWords = new Set();
+    const N = size || DEFAULT_SIZE;
+    for (const x of sols) {
+      if (!useful(x)) continue;
+      const key = Math.min(x.a, x.b) + ':' + Math.max(x.a, x.b);
+      words.add(x.word);
+      spots.add(key);
+      const d = Math.abs((x.a % N) - (x.b % N)) + Math.abs(((x.a / N) | 0) - ((x.b / N) | 0));
+      if (d <= 2) { nearWords.add(x.word); nearSpots.add(key); }
+    }
     const protect = new Set();
     for (const x of sols) {
       if (!useful(x)) continue;
+      const d = Math.abs((x.a % N) - (x.b % N)) + Math.abs(((x.a / N) | 0) - ((x.b / N) | 0));
+      /* Keep the answers the player can see; a word that needs a tile from
+       * across the board is fair game for a new planting. */
+      if (d > 2) continue;
       protect.add(x.a); protect.add(x.b);
       for (const c of x.cells) protect.add(c);
     }
     const used = new Set();
-    const lengths = [4, 5, 4, 6, 3, 3];
+    const lengths = [4, 5, 4, 6, 3, 4, 5, 3];
     for (const L of lengths) {
-      if (have >= need) break;
+      if (nearSpots.size >= need && nearWords.size >= need) break;
       const p = plantWordInto(b, lang, reverse, size, L, {
-        available: avail, protect, used, prefer, allowOther: false,
+        available: avail, protect, used, prefer, allowOther: false, near: 2, common: true,
       });
       if (!p) continue;
       for (const c of p.cells) changed.push(c);
       changed.push(p.src);
-      if (p.len >= 4 && (!prefer || p.word[0] === prefer)) have++;
+      if (p.len >= 4 && (!prefer || p.word[0] === prefer) && p.swap) {
+        const key = Math.min(p.swap[0], p.swap[1]) + ':' + Math.max(p.swap[0], p.swap[1]);
+        const d = Math.abs((p.swap[0] % N) - (p.swap[1] % N)) + Math.abs(((p.swap[0] / N) | 0) - ((p.swap[1] / N) | 0));
+        words.add(p.word); spots.add(key);
+        if (d <= 2) { nearWords.add(p.word); nearSpots.add(key); }
+      }
     }
-    return changed;
+    return {
+      cells: changed, spots: spots.size, words: words.size,
+      nearSpots: nearSpots.size, nearWords: nearWords.size,
+    };
   }
 
   /* One free move that makes a word anywhere on the board.
@@ -778,7 +912,7 @@ const MR_ENGINE = (() => {
       lengths.push(4, 4, 5, 3);
       for (const L of lengths) {
         if (planted >= 2) break;
-        if (!plantWordInto(board, lang, !!reverse, size, L, { available, used, prefer, allowOther: false })) continue;
+        if (!plantWordInto(board, lang, !!reverse, size, L, { available, used, prefer, allowOther: false, near: 2, common: true })) continue;
         planted++;
       }
       made += planted;
@@ -921,7 +1055,13 @@ const MR_ENGINE = (() => {
         if (withHead.length) sols = withHead;
       }
       if (!sols.length) return null;
-      sols.sort((x, y) => ((y.len >= 4) - (x.len >= 4)) || (y.len - x.len) || ((x.curve ? 1 : 0) - (y.curve ? 1 : 0)) || x.word.localeCompare(y.word));
+      const N2 = g.size;
+      const dist2 = (p, q) => Math.abs((p % N2) - (q % N2)) + Math.abs(((p / N2) | 0) - ((q / N2) | 0));
+      /* Among words of the same length, a hint points at one the player can
+       * see: its two tiles sit close together (Build 110). */
+      sols.sort((x, y) => ((y.len >= 4) - (x.len >= 4)) || (y.len - x.len)
+        || ((dist2(y.a, y.b) <= 2 ? 1 : 0) - (dist2(x.a, x.b) <= 2 ? 1 : 0))
+        || ((x.curve ? 1 : 0) - (y.curve ? 1 : 0)) || x.word.localeCompare(y.word));
       const total = sols.length;
       const start = (g.hintCursor || 0) % total;
       let chosen = sols[start], best = start;
@@ -937,9 +1077,20 @@ const MR_ENGINE = (() => {
         }
       }
       g.hintCursor = (best + 1) % total;
+      /* How many other answers the player can actually see: distinct 4+ letter
+       * words whose two tiles sit within two cells of each other, minus the
+       * spot this hint points at. */
+      const chosenKey = Math.min(chosen.a, chosen.b) + ':' + Math.max(chosen.a, chosen.b);
+      const otherSpots = new Set(), nearWords = new Set();
+      for (const x of sols) {
+        if (x.len < 4 || dist2(x.a, x.b) > 2) continue;
+        const key = Math.min(x.a, x.b) + ':' + Math.max(x.a, x.b);
+        nearWords.add(x.word);
+        if (key !== chosenKey) otherSpots.add(key);
+      }
       return {
         a: chosen.a, b: chosen.b, word: chosen.word, len: chosen.len, cells: chosen.cells.slice(), curve: !!chosen.curve,
-        count: sols.filter((x) => x.len >= 4).length,
+        count: nearWords.size, spots: otherSpots.size, near: dist2(chosen.a, chosen.b) <= 2,
       };
     };
     g.hint = () => {
@@ -989,18 +1140,36 @@ const MR_ENGINE = (() => {
 
     g.ensureSolvable = () => {
       const prefer = g.mode === 'shiritori' && g.last ? nextHead(g.last, g.lang) : null;
-      /* 4+ letter answers are the ones worth choosing between: keep three on
-       * the board, and top up the new cells when a chain has eaten them. */
-      const changed = topUpBoard(g.board, g.lang, g.reverse, g.size, { need: 3, prefer });
-      if (changed.length) return { kind: 'plant', cells: changed };
-      if (oneSwap(g.board, g.lang, g.reverse, g.size)) return null;
-      for (let k = 0; k < 40; k++) {
-        const cells = plant(g.board, g.lang, g.reverse, g.size, prefer);
-        if (cells && oneSwap(g.board, g.lang, g.reverse, g.size)) return { kind: 'plant', cells };
-        g.board = freshBoard(g.lang, g.reverse, g.size);
-        if (oneSwap(g.board, g.lang, g.reverse, g.size)) return { kind: 'reshuffle', cells: [] };
+      /* Build 110 #2: three different answers — three places the player can
+       * move — are the floor, not "at least one". 4+ letter words are the ones
+       * worth choosing between, and the ones counted here sit within two cells
+       * of their swap, so the player can see them. */
+      const NEED = 3;
+      const changed = [];
+      let st = spotStats(g.board, g.lang, g.reverse, g.size, prefer);
+      const done = () => st.nearSpots >= NEED && st.nearWords >= NEED;
+      if (!done()) {
+        for (let round = 0; round < 4 && !done(); round++) {
+          const top = topUpBoard(g.board, g.lang, g.reverse, g.size, { need: NEED, prefer });
+          for (const c of top.cells) changed.push(c);
+          /* The top-up's own count can be optimistic (a later planting may
+           * swallow an answer), so the board is measured again after it. */
+          st = spotStats(g.board, g.lang, g.reverse, g.size, prefer);
+        }
       }
-      return { kind: 'reshuffle', cells: [] };
+      if (done()) return changed.length ? { kind: 'plant', cells: changed } : null;
+
+      /* Nothing left to plant into: rebuild until a board carries three
+       * visible answers, which a crafted board almost always does. */
+      for (let t = 0; t < 4; t++) {
+        const fresh = freshBoard(g.lang, g.reverse, g.size, prefer);
+        const f2 = spotStats(fresh, g.lang, g.reverse, g.size, prefer);
+        if (f2.nearSpots >= NEED && f2.nearWords >= NEED) {
+          g.board = fresh;
+          return { kind: 'reshuffle', cells: [] };
+        }
+      }
+      return changed.length ? { kind: 'plant', cells: changed } : null;
     };
 
     g.forceChar = (ch) => {
@@ -1277,7 +1446,7 @@ const MR_ENGINE = (() => {
     SIZES, DEFAULT_SIZE, BOMB, LANGS, RARE,
     DICTS, GLOSSES, SENSES,
     create, findWordsIn, freshBoard, oneSwap, plant, chainCore, nextHead,
-    solutionsIn, curvedWordsIn, CURVE_MIN, topUpBoard, plantCurvedInto, plantWordInto,
+    solutionsIn, curvedWordsIn, CURVE_MIN, topUpBoard, plantCurvedInto, plantWordInto, spotStats,
     wordScore, randomChar, gravityOn, neighbours, windowsFor, chars, timeRecovery,
     dictSize: (lang) => DICTS[lang].list.length,
     allWords: (lang) => DICTS[lang].list.slice(),
