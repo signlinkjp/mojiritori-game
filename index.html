@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MojiRitori">
-<meta name="description" content="MojiRitori — もじりとり。ひらがなと English の ことばパズル。">
+<meta name="apple-mobile-web-app-title" content="SpellChain">
+<meta name="description" content="SpellChain — English と ひらがなの ことばパズル。">
 <meta name="format-detection" content="telephone=no">
-<title>MojiRitori</title>
+<title>SpellChain</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
@@ -22,13 +22,12 @@
 <section class="screen" id="screen-open" aria-hidden="false">
   <div class="open-wrap">
     <div class="logo" aria-hidden="true">
-      <span class="lt a">も</span><span class="lt b">じ</span>
-      <span class="lt c">R</span><span class="lt d">i</span>
-      <span class="beam"></span>
+      <span class="lt a">S</span><span class="lt b">P</span>
+      <span class="lt c">E</span><span class="lt d">L</span>
     </div>
-    <h1 class="brand">Moji<span>Ritori</span></h1>
-    <div class="brand-sub" id="openSub">もじりとり</div>
-    <p class="tagline" id="openTagline">ひらがなと English で ことばをつなごう</p>
+    <h1 class="brand">Spell<span>Chain</span></h1>
+    <div class="brand-sub" id="openSub">スペルチェイン</div>
+    <p class="tagline" id="openTagline">English と ひらがなで ことばをつなごう</p>
     <button class="tap-start" id="openStart">タップしてスタート</button>
     <div class="open-foot">
       <span class="pro-badge" id="openPro" hidden>PRO</span>
@@ -80,7 +79,7 @@
     <div class="opt-row">
       <span class="lbl" id="optMeanLabel">意味の訳語</span>
       <div class="seg mini" id="meanSeg">
-        <button data-mean="ja" id="meanJa">ひらがな</button>
+        <button data-mean="ja" id="meanJa">日本語</button>
         <button data-mean="en" class="on" id="meanEn">English</button>
         <button data-mean="self" id="meanSelf">補足</button>
         <button data-mean="off" id="meanOff">なし</button>
@@ -255,7 +254,7 @@
   </div>
 
   <div class="card">
-    <button class="row tappable" id="proRow"><span id="lblPro">MojiRitori PRO</span><em id="lblProState">無料</em></button>
+    <button class="row tappable" id="proRow"><span id="lblPro">SpellChain PRO</span><em id="lblProState">無料</em></button>
     <button class="row tappable" id="rulesBtn"><span id="lblRules">ルール・あそびかた</span><em>›</em></button>
     <button class="row tappable" id="privacyBtn"><span id="lblPrivacy">プライバシーポリシー</span><em>›</em></button>
     <button class="row tappable" id="resetBtn"><span id="lblReset">記録をリセット</span><em>›</em></button>
@@ -281,7 +280,7 @@
 <!-- ============ PRO ============ -->
 <section class="screen" id="screen-pro" aria-hidden="true">
   <header class="bar">
-    <div class="bar-title" id="proTitle">MojiRitori PRO</div>
+    <div class="bar-title" id="proTitle">SpellChain PRO</div>
     <button class="icon-btn" id="proClose" aria-label="とじる">×</button>
   </header>
   <div class="pro-hero">
@@ -289,7 +288,7 @@
     <p class="pro-lead" id="proLead">ことばの世界を もっと広く。</p>
   </div>
   <ul class="pro-list" id="proList"></ul>
-  <div class="pro-price" id="proPrice">¥300</div>
+  <div class="pro-price" id="proPrice">¥200</div>
   <button class="big-btn" id="proBuy">PRO を購入</button>
   <button class="ghost-btn" id="proRestore">購入を復元</button>
   <p class="pro-msg" id="proMsg"></p>

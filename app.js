@@ -1,4 +1,4 @@
-/* MojiRitori — screens and everything the player touches.
+/* SpellChain — screens and everything the player touches.
  *
  * The engine (engine.js) judges words; this file owns the DOM: the opening,
  * the mode screen, the board animation, the word book, the settings and the
@@ -8,7 +8,6 @@
 (() => {
   'use strict';
 
-  const N = 6, CELLS = 36;
   const NS = 'http://www.w3.org/2000/svg';
   const $ = (id) => document.getElementById(id);
   const qsa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -42,9 +41,12 @@
   /* ============================================================
      settings + records
      ============================================================ */
+  /* Build 114: English is the free language and 7×7 the standard board, so the
+   * free choice comes first. ひらがな and the other six languages, and the 5×5 /
+   * 6×6 boards, are PRO. */
   const PLAY_LANGS = [
-    { code: 'ja', label: 'ひらがな', free: true },
     { code: 'en', label: 'English', free: true },
+    { code: 'ja', label: 'ひらがな', free: false },
     { code: 'ko', label: '한국어', free: false },
     { code: 'es', label: 'Español', free: false },
     { code: 'fr', label: 'Français', free: false },
@@ -53,10 +55,12 @@
     { code: 'pt', label: 'Português', free: false },
   ];
   const SIZES = [
+    { size: 7, key: 'size.long', free: true },
+    { size: 6, key: 'size.normal', free: false },
     { size: 5, key: 'size.short', free: false },
-    { size: 6, key: 'size.normal', free: true },
-    { size: 7, key: 'size.long', free: false },
   ];
+  const FREE_LANG = 'en';
+  const FREE_SIZE = 7;
   const langFree = (code) => {
     const row = PLAY_LANGS.find((l) => l.code === code);
     return Boolean(row && row.free);
@@ -69,11 +73,13 @@
   const TEXT_STEPS = ['normal', 'large', 'xlarge'];
   const defaultSettings = () => ({
     uiLang: '',
-    playLang: 'ja',
-    mean: 'en',
+    /* Build 114: first launch plays English on the 7×7 board, with the meaning
+     * shown in Japanese. */
+    playLang: 'en',
+    mean: 'ja',
     reverse: false,
     mode: 'endless',
-    size: 6,
+    size: 7,
     text: 'normal',
     sound: true,
     bgm: true,
@@ -106,10 +112,10 @@
     const legacy = raw.size;
     const legacyText = TEXT_STEPS.includes(legacy) ? legacy : null;
     const board = Number(raw.size);
-    s.size = [5, 6, 7].includes(board) ? board : 6;
+    s.size = [5, 6, 7].includes(board) ? board : FREE_SIZE;
     s.text = TEXT_STEPS.includes(raw.text) ? raw.text : (legacyText || 'normal');
-    if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = 'ja';
-    if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = s.playLang === 'en' ? 'ja' : 'en';
+    if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = FREE_LANG;
+    if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = 'ja';
     if (!['endless', 'time'].includes(s.mode)) s.mode = 'endless';
     s.manualConfirm = raw.manualConfirm === true;
     if (!['normal', 'up'].includes(s.tempo)) s.tempo = 'normal';
@@ -163,15 +169,15 @@
    * left, the start button plays. */
   function fitSettings() {
     let changed = false;
-    if (![5, 6, 7].includes(Number(S.settings.size))) { S.settings.size = 6; changed = true; }
+    if (![5, 6, 7].includes(Number(S.settings.size))) { S.settings.size = FREE_SIZE; changed = true; }
     S.settings.size = Number(S.settings.size);
     if (!TEXT_STEPS.includes(S.settings.text)) { S.settings.text = 'normal'; changed = true; }
-    if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
+    if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) { S.settings.playLang = FREE_LANG; changed = true; }
     if (!['endless', 'time'].includes(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
     if (!['normal', 'up'].includes(S.settings.tempo)) { S.settings.tempo = 'normal'; changed = true; }
     if (!isPro()) {
-      if (!langFree(S.settings.playLang)) { S.settings.playLang = 'ja'; changed = true; }
-      if (!sizeFree(S.settings.size)) { S.settings.size = 6; changed = true; }
+      if (!langFree(S.settings.playLang)) { S.settings.playLang = FREE_LANG; changed = true; }
+      if (!sizeFree(S.settings.size)) { S.settings.size = FREE_SIZE; changed = true; }
     }
     if (changed) saveSettings();
     return changed;
@@ -551,7 +557,7 @@
     $('optTempoLabel').textContent = t('settings.tempo');
     $('tempoNormal').textContent = t('tempo.normal');
     $('tempoUp').textContent = t('tempo.up');
-    $('meanJa').textContent = t('lang.ja');
+    $('meanJa').textContent = t('mean.ja');
     $('meanEn').textContent = t('lang.en');
     $('meanSelf').textContent = t('opt.meanSelf');
     $('meanOff').textContent = t('opt.off');
@@ -577,9 +583,9 @@
      ============================================================ */
   function ensureTiles() {
     const el = $('board');
-    const count = S.game ? S.game.board.length : 36;
+    const count = S.game ? S.game.board.length : FREE_SIZE * FREE_SIZE;
     el.dataset.en = ['ja', 'ko'].includes(S.settings.playLang) ? '0' : '1';
-    el.style.setProperty('--n', String(S.game ? S.game.size : 6));
+    el.style.setProperty('--n', String(S.game ? S.game.size : FREE_SIZE));
     if (S.tiles.length !== count) {
       el.replaceChildren();
       S.tiles = Array.from({ length: count }, (_, i) => {
@@ -1272,7 +1278,7 @@
   function tileCellAt(cx, cy) {
     const board = $('board');
     const r = board.getBoundingClientRect();
-    const N = S.game ? S.game.size : 6;
+    const N = S.game ? S.game.size : 7;
     const t0 = S.tiles[0], t1 = S.tiles[1], t6 = S.tiles[N];
     const stepX = t1.offsetLeft - t0.offsetLeft;
     const stepY = t6.offsetTop - t0.offsetTop;
@@ -1614,7 +1620,7 @@
      ============================================================ */
   function applyLanguage() {
     document.documentElement.lang = S.settings.uiLang;
-    document.title = 'MojiRitori';
+    document.title = 'SpellChain';
     renderOpen();
     renderHome();
     renderSettings();

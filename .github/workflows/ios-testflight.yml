@@ -86,9 +86,9 @@ jobs:
           for f in index.html manifest.webmanifest privacy.html style.css data.js engine.js i18n.js pro.js app.js icon-192.png icon-512.png icon-180.png; do
             test -f "www/$f" || { echo "missing www/$f"; exit 1; }
           done
-          grep -q "<title>MojiRitori</title>" www/index.html
+          grep -q "<title>SpellChain</title>" www/index.html
           grep -q "jp.signlink.MojiRitori.pro" www/pro.js
-          grep -q "MojiRitori" www/privacy.html
+          grep -q "SpellChain" www/privacy.html
           ! grep -q "__JA__" www/index.html
           echo "www/ files: $(find www -type f | wc -l)"
           echo "www/ size: $(du -sh www | cut -f1)"

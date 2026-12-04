@@ -1,4 +1,4 @@
-/* MojiRitori — PRO purchase bridge (StoreKit 2 on iOS).
+/* SpellChain — PRO purchase bridge (StoreKit 2 on iOS).
  *
  *   store        the native StoreKit plugin answered; its answer is the truth
  *   unavailable  a native build without the plugin: PRO stays closed
@@ -17,7 +17,7 @@ const MojiPro = (() => {
   const state = {
     mode: 'preview',
     owned: false,
-    price: '¥300',
+    price: '¥200',
     status: 'idle',
     busy: false,
     note: '',
@@ -136,7 +136,7 @@ const MojiPro = (() => {
   }
 
   function priceLabel() {
-    return state.price || '¥300';
+    return state.price || '¥200';
   }
 
   function message() {

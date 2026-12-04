@@ -1,6 +1,6 @@
 {
   "appId": "jp.signlink.MojiRitori",
-  "appName": "MojiRitori",
+  "appName": "SpellChain",
   "webDir": "www",
   "ios": {
     "contentInset": "never",

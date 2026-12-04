@@ -31,4 +31,4 @@ const bytes = (p) =>
     ? fs.readdirSync(p).reduce((n, f) => n + bytes(path.join(p, f)), 0)
     : fs.statSync(p).size;
 
-console.log(`Built www/ for MojiRitori — ${count(www)} files, ${(bytes(www) / 1024).toFixed(0)} KB`);
+console.log(`Built www/ for SpellChain — ${count(www)} files, ${(bytes(www) / 1024).toFixed(0)} KB`);

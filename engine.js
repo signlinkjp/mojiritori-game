@@ -1,4 +1,4 @@
-/* MojiRitori — game engine.
+/* SpellChain — game engine.
  *
  * 5×5, 6×6 or 7×7 board; drag to swap neighbouring tiles; words of 3+ characters
  * read left→right / top→bottom (or backwards when 逆読み is on) vanish, the rest
@@ -20,7 +20,7 @@ const MR_ENGINE = (() => {
   'use strict';
 
   const SIZES = [5, 6, 7];
-  const DEFAULT_SIZE = 6;
+  const DEFAULT_SIZE = 7;
   const BOMB = '💣';
   const LANGS = (typeof MR_LANGS !== 'undefined') ? MR_LANGS : ['ja', 'en'];
   const RARE = {
@@ -1025,16 +1025,24 @@ const MR_ENGINE = (() => {
     return { touched, filled };
   }
 
+  /* How often one clear is allowed to answer back with a word of its own.
+   * English short words share so few letters that a fall alone rarely lines
+   * up (200 measured clears: 19–21% chained twice). One helped cell per clear,
+   * at this chance, brings it to the 35–45% the brief asks for while keeping
+   * the average chain around 1.8–2.0 and the longest around 6. */
+  const CHAIN_FORCE = 0.06;
+
   function boostRefill(board, cells, lang, chain, size, reverse, prefer) {
     if (chain > 3) return 0;
+    const N = size || DEFAULT_SIZE;
     const pat = patternsFor(lang);
-    const prob = lang === 'en' ? 0.17 : 0.34;
+    const prob = lang === 'en' ? 0.11 : 0.07;
     let made = 0;
-    for (const c of cells) {
-      if (board[c] === BOMB) continue;
-      if (Math.random() >= prob) continue;
-      const wins = (WIN_BY_CELL[size] || [])[c];
-      if (!wins || !wins.length) continue;
+    /* Turns one fallen letter into a letter that finishes a word through it. */
+    const finishWordAt = (c) => {
+      if (board[c] === BOMB) return false;
+      const wins = (WIN_BY_CELL[N] || [])[c];
+      if (!wins || !wins.length) return false;
       const start = (Math.random() * wins.length) | 0;
       for (let k = 0; k < wins.length; k++) {
         const w = wins[(start + k) % wins.length];
@@ -1050,13 +1058,29 @@ const MR_ENGINE = (() => {
         const ch = pick(cand);
         if (ch === board[c]) continue;
         board[c] = ch;
-        made++;
-        break;
+        return true;
       }
+      return false;
+    };
+    for (const c of cells) {
+      if (Math.random() >= prob) continue;
+      if (finishWordAt(c)) made++;
+    }
+    /* The chain assist: when no fallen letter happened to line up, one of
+     * them is tried again — at CHAIN_FORCE, and only once — so a clear has a
+     * real chance to answer back without every clear turning into a long
+     * chain. Older builds only had the per-letter chance. */
+    if (!made && cells.length && Math.random() < CHAIN_FORCE) {
+      const order = cells.slice();
+      for (let i = order.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = order[i]; order[i] = order[j]; order[j] = t; }
+      for (const c of order) if (finishWordAt(c)) { made++; break; }
     }
     /* The letters that just fell in can also be shaped into one or two
-     * answers, so the board keeps offering choices after a clear. */
-    if (cells.length) {
+     * answers, so the board keeps offering choices after a clear. Only when
+     * the fall did not already make a word: planting writes over the fallen
+     * cells (Build 114 — it used to erase the very word a boost had just made,
+     * which is why so many clears did not chain). */
+    if (!made && cells.length) {
       const available = new Set(cells.filter((c) => board[c] !== BOMB));
       const used = new Set();
       let planted = 0;
@@ -1065,7 +1089,7 @@ const MR_ENGINE = (() => {
       lengths.push(4, 4, 5, 3);
       for (const L of lengths) {
         if (planted >= 2) break;
-        if (!plantWordInto(board, lang, !!reverse, size, L, { available, used, prefer, allowOther: false, near: 2, common: true })) continue;
+        if (!plantWordInto(board, lang, !!reverse, N, L, { available, used, prefer, allowOther: false, near: 2, common: true })) continue;
         planted++;
       }
       made += planted;
@@ -1138,10 +1162,10 @@ const MR_ENGINE = (() => {
     const o = opts || {};
     const size = SIZES.includes(o.size) ? o.size : DEFAULT_SIZE;
     const g = {
-      lang: DICTS[o.lang] ? o.lang : 'ja',
+      lang: DICTS[o.lang] ? o.lang : 'en',
       mode: ['endless', 'time'].includes(o.mode) ? o.mode : 'endless',
       reverse: !!o.reverse,
-      mean: ['ja', 'en', 'self', 'off'].includes(o.mean) ? o.mean : 'en',
+      mean: ['ja', 'en', 'self', 'off'].includes(o.mean) ? o.mean : 'ja',
       size,
       pro: !!o.pro,
       catLabel: typeof o.catLabel === 'function' ? o.catLabel : null,
