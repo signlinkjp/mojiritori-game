@@ -55,6 +55,11 @@
 
   <button class="big-btn home-start" id="homeStart">あそぶ</button>
 
+  <button class="resume-btn" id="homeResume" hidden>
+    <b id="homeResumeLabel">つづきから</b>
+    <small id="homeResumeScore"></small>
+  </button>
+
   <div class="best-card">
     <small id="homeBestLabel">ベストスコア</small>
     <strong id="homeBestValue">0</strong>
@@ -150,16 +155,36 @@
     </div>
   </div>
 
-  <div class="result" id="resultBox" role="dialog" aria-modal="true">
+  <!-- 6手つかいきった／時間ぎれの けっか（Build 117） -->
+  <div class="result" id="resultBox" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="result-card">
       <h2 id="resTitle">けっか</h2>
       <small id="resScoreLabel">スコア</small>
       <div class="big" id="resScore">0</div>
       <p id="resDetail"></p>
+      <p class="res-note" id="resNote" hidden></p>
       <div class="best-flash" id="resBest" hidden>ベスト更新！</div>
       <div class="result-actions">
-        <button class="big-btn" id="resAgain">もういちど</button>
-        <button class="ghost-btn" id="resHome">ホームへ</button>
+        <button class="big-btn" id="resAgain">つづけてプレイ</button>
+        <div class="result-row">
+          <button class="ghost-btn" id="resRecord">スコア記録</button>
+          <button class="ghost-btn" id="resShare">シェア</button>
+        </div>
+        <button class="ghost-btn" id="resHome">ホームへ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 左上の ‹ : スコアを消さずに ひとやすみ（Build 117） -->
+  <div class="result" id="pauseBox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="result-card pause-card">
+      <h2 id="pauseTitle">ひとやすみ</h2>
+      <small id="pauseScoreLabel">スコア</small>
+      <div class="big" id="pauseScore">0</div>
+      <p id="pauseNote">スコアと 盤面は そのまま のこるよ</p>
+      <div class="result-actions">
+        <button class="big-btn" id="pauseResume">ゲームを続ける</button>
+        <button class="ghost-btn" id="pauseHome">ホームへ戻る</button>
       </div>
     </div>
   </div>
@@ -293,6 +318,17 @@
   <button class="ghost-btn" id="proRestore">購入を復元</button>
   <p class="pro-msg" id="proMsg"></p>
 </section>
+
+  <!-- スコア記録（けっか画面から開く・Build 117） -->
+  <div class="sheet" id="recordSheet" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-card record-card">
+      <div class="sheet-head">
+        <b id="recTitle">スコア記録</b>
+        <button class="icon-btn" id="recClose" aria-label="とじる">×</button>
+      </div>
+      <div class="sheet-body" id="recBody"></div>
+    </div>
+  </div>
 
   <!-- みつけた ことばの いみ -->
   <div class="sheet" id="wordSheet" role="dialog" aria-modal="true" aria-hidden="true">

@@ -1187,7 +1187,7 @@ if (!pw) {
     ok('60秒で語を消せる', (await page.evaluate(() => window.__MR__.state().score)) > 0);
 
 
-    // endless never ends by itself: many 確定 with no word still leave the game running
+    // endless never ends by itself: 確定 without spending the hand keeps the round going
     await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.start('endless'); });
     await page.waitForTimeout(250);
     for (let i = 0; i < 15; i++) {
@@ -1195,7 +1195,8 @@ if (!pw) {
       await page.evaluate(() => window.__MR__.confirm());
       await page.waitForTimeout(90);
     }
-    ok('エンドレスは何回確定してもゲームオーバーにならない（Build 112）', !(await page.isVisible('#resultBox'))
+    ok('Build 117: 手をつかわない確定では ラウンドは 終わらない（6手つかいきったときだけ）',
+      !(await page.isVisible('#resultBox'))
       && (await page.evaluate(() => window.__MR__.state().ended)) === false);
     await page.evaluate(() => window.__MR__.start('endless'));
     await page.waitForTimeout(200);
@@ -1375,6 +1376,9 @@ if (!pw) {
     fs.mkdirSync(SHOTS, { recursive: true });
     const SHOTS112 = path.join(ROOT, '..', '..', 'downloads', 'mojiritori-b112-preview');
     fs.mkdirSync(SHOTS112, { recursive: true });
+    /* Build 117: 6手つかいきりの結果カードと、左上の ‹ のひとやすみ。 */
+    const SHOTS117 = path.join(ROOT, '..', '..', 'downloads', 'mojiritori-b117-preview');
+    fs.mkdirSync(SHOTS117, { recursive: true });
 
     // ① 右上のHUDが「のこり手 6」
     await page.evaluate(() => {
@@ -1468,24 +1472,78 @@ if (!pw) {
       result: document.getElementById('resultBox').classList.contains('show'),
       hud: document.getElementById('gThird').textContent,
       pop: document.getElementById('pop').textContent,
-      toast: document.getElementById('toast').textContent,
       best: window.__MR__.best('endless'),
+      history: window.__MR__.history().length,
     }));
-    ok('Build 112 ④: のこり手0でスコアが0にリセット（ゲームオーバーにしない）',
-      reset.score === 0 && reset.result === false && reset.ended === false, JSON.stringify(reset));
-    ok('Build 112 ④: のこり手6でそのまま続く', reset.left === 6 && reset.hud === '6', JSON.stringify(reset));
+    ok('Build 117 ④: のこり手0で スコア0・のこり手6の きれいな状態に戻る（裏の進行状態）',
+      reset.score === 0 && reset.left === 6 && reset.hud === '6', JSON.stringify(reset));
+    ok('Build 117 ④: 今回のスコアは ベストと記録に 保存される',
+      reset.best === scored.score && reset.history >= 1, JSON.stringify({ best: reset.best, scored: scored.score, history: reset.history }));
     ok('Build 112 ④: 「のこり手 0！スコア リセット」を通知する',
-      (reset.pop + reset.toast).includes('スコア'), JSON.stringify({ pop: reset.pop, toast: reset.toast }));
-    ok('Build 112 ④: ベストスコアは残る', reset.best === scored.score, JSON.stringify({ best: reset.best, scored: scored.score }));
-    await page.screenshot({ path: path.join(SHOTS112, 'b112-4-score-reset.png') });
-    await setLine('すいか');
-    await page.evaluate(() => window.__MR__.cancelAuto());
-    await page.evaluate(() => window.__MR__.confirm());
-    await waitIdle();
-    const cont = await page.evaluate(() => ({ score: window.__MR__.state().score, left: window.__MR__.state().movesLeft }));
-    ok('Build 112 ④: リセット後もことばを消してプレイを続けられる', cont.score > 0 && cont.left === 6, JSON.stringify(cont));
+      reset.pop.includes('スコア'), reset.pop);
+    await page.waitForFunction(() => document.getElementById('resultBox').classList.contains('show'), null, { timeout: 8000 });
+    const card = await page.evaluate(() => ({
+      title: document.getElementById('resTitle').textContent,
+      score: document.getElementById('resScore').textContent,
+      note: document.getElementById('resNote').hidden ? '' : document.getElementById('resNote').textContent,
+      shown: ['resAgain', 'resRecord', 'resShare', 'resHome'].filter((id) => {
+        const b = document.getElementById(id);
+        const r = b.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && getComputedStyle(b).visibility !== 'hidden';
+      }),
+      labels: ['resAgain', 'resRecord', 'resShare', 'resHome'].map((id) => document.getElementById(id).textContent.trim()),
+    }));
+    ok('Build 117 ④: 「6手 つかいきった！」カードに 今回のスコア',
+      card.title.includes('6手') && card.score === scored.score.toLocaleString(), JSON.stringify({ title: card.title, score: card.score }));
+    ok('Build 117 ④: カードに4つの導線（つづけてプレイ / スコア記録 / シェア / ホームへ戻る）',
+      card.shown.length === 4 && card.labels.join('/') === 'つづけてプレイ/スコア記録/シェア/ホームへ戻る', JSON.stringify(card.labels));
+    await page.screenshot({ path: path.join(SHOTS117, 'b117-2-moves-out.png') });
 
-    /* ④' 初期設定の自動モード（動画と同じ状態）でも 0手でリセットして続く */
+    /* スコア記録 */
+    await page.click('#resRecord');
+    await page.waitForTimeout(250);
+    const rec = await page.evaluate(() => ({
+      open: document.getElementById('recordSheet').classList.contains('show'),
+      best: (document.querySelector('#recBody .rec-best strong') || {}).textContent || '',
+      thisScore: (document.querySelector('#recBody .rec-this b') || {}).textContent || '',
+      rows: document.querySelectorAll('#recBody .rec-row').length,
+    }));
+    ok('Build 117 ④: スコア記録に ベスト・今回・これまでのスコアが 出る',
+      rec.open && rec.thisScore === scored.score.toLocaleString() && rec.rows >= 1
+      && Number(String(rec.best).replace(/,/g, '')) >= scored.score, JSON.stringify(rec));
+    await page.screenshot({ path: path.join(SHOTS117, 'b117-3-record.png') });
+    await page.click('#recClose');
+    await page.waitForTimeout(150);
+
+    /* シェア（Web Share が無い環境では クリップボードにコピー） */
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: url }).catch(() => {});
+    const shareText = await page.evaluate(() => window.__MR__.shareText());
+    ok('Build 117 ④: シェア文に 今回のスコアと ことば数が 入る',
+      shareText.includes(scored.score.toLocaleString()) && shareText.length > 10, shareText);
+    await page.click('#resShare');
+    await page.waitForTimeout(350);
+    const copied = await page.evaluate(async () => {
+      try { return await navigator.clipboard.readText(); } catch (e) { return 'ERR:' + e.message; }
+    });
+    ok('Build 117 ④: シェアで スコアが コピーされる', copied === shareText, JSON.stringify({ copied, shareText }));
+
+    /* つづけてプレイ = スコア0・のこり手6の 新しい ラウンド */
+    await page.click('#resAgain');
+    await page.waitForTimeout(400);
+    const next = await page.evaluate(() => ({
+      result: document.getElementById('resultBox').classList.contains('show'),
+      score: window.__MR__.state().score,
+      left: window.__MR__.state().movesLeft,
+      ended: window.__MR__.state().ended,
+      found: window.__MR__.foundShown(),
+      hud: document.getElementById('gThird').textContent,
+    }));
+    ok('Build 117 ④: つづけてプレイで スコア0・のこり手6の 新しいラウンド',
+      next.score === 0 && next.left === 6 && next.hud === '6' && next.result === false && next.ended === false, JSON.stringify(next));
+    ok('Build 117 ④: 新しい ラウンドに 前の ことばは 残らない', next.found === 0, JSON.stringify(next));
+    await page.evaluate(() => window.__MR__.setManual(true));
+
+    /* ④' 初期設定の自動モード（動画と同じ状態）でも 6手つかいきりで ラウンド終了 */
     await page.evaluate(() => { window.__MR__.setManual(false); window.__MR__.setScreen('home'); window.__MR__.start('endless'); });
     await page.waitForTimeout(250);
     const pairAuto = await page.evaluate(() => window.__MR__.hint());
@@ -1502,15 +1560,123 @@ if (!pw) {
       await page.waitForTimeout(40);
     }
     await page.waitForFunction(() => window.__MR__.state().score === 0, null, { timeout: 20000 });
+    await page.waitForFunction(() => document.getElementById('resultBox').classList.contains('show'), null, { timeout: 8000 });
     const autoReset = await page.evaluate(() => ({
       score: window.__MR__.state().score, left: window.__MR__.state().movesLeft,
       result: document.getElementById('resultBox').classList.contains('show'),
-      status: document.getElementById('status').textContent,
+      title: document.getElementById('resTitle').textContent,
     }));
-    ok('Build 112 ④: 自動モードでものこり手0でスコアリセット・ゲームオーバーなし',
-      autoReset.score === 0 && autoReset.left === 6 && autoReset.result === false, JSON.stringify(autoReset));
-    ok('Build 112 ④: 自動モードのリセットが状態に残る', autoReset.status.includes('スコア'), autoReset.status);
+    ok('Build 117 ④: 自動モードでも 6手つかいきりで ラウンド終了カード・裏はスコア0・のこり手6',
+      autoReset.score === 0 && autoReset.left === 6 && autoReset.result === true, JSON.stringify(autoReset));
+    await page.click('#resHome');
+    await page.waitForTimeout(300);
+    ok('Build 117 ④: ホームへ戻るで ホームに戻る', await page.isVisible('#screen-home'));
+    ok('Build 117 ④: 終わった ラウンドは「つづきから」に 出ない',
+      !(await page.evaluate(() => window.__MR__.hasResume())));
     await page.evaluate(() => window.__MR__.setManual(true));
+
+    /* ============================================================
+       Build 117 ①: 左上の ‹ は ひとやすみ（スコア・盤面・のこり手が 消えない）
+       ============================================================ */
+    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.setManual(true); window.__MR__.setLang('ja'); window.__MR__.start('endless'); });
+    await page.waitForTimeout(280);
+    {
+      const h = await page.evaluate(() => window.__MR__.hint());
+      await page.evaluate((p) => window.__MR__.move(p[0], p[1]), h);
+      await page.evaluate(() => window.__MR__.cancelAuto());
+      await page.evaluate(() => window.__MR__.confirm());
+      await waitIdle();
+    }
+    const pausedFrom = await page.evaluate(() => ({
+      score: window.__MR__.state().score, left: window.__MR__.state().movesLeft,
+      board: window.__MR__.board().join(''), found: window.__MR__.foundShown(),
+    }));
+    ok('Build 117 ①: ひとやすみの前に スコアが 入っている', pausedFrom.score > 0, JSON.stringify(pausedFrom));
+    await page.click('#gBack');
+    await page.waitForTimeout(320);
+    const pauseCard = await page.evaluate(() => ({
+      open: window.__MR__.pauseOpen(),
+      result: window.__MR__.resultOpen(),
+      title: document.getElementById('pauseTitle').textContent.trim(),
+      note: document.getElementById('pauseNote').textContent.trim(),
+      score: document.getElementById('pauseScore').textContent,
+      labels: [document.getElementById('pauseResume').textContent.trim(), document.getElementById('pauseHome').textContent.trim()],
+      stateScore: window.__MR__.state().score,
+      buttonsFit: ['pauseResume', 'pauseHome'].every((id) => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
+      }),
+    }));
+    ok('Build 117 ①: ‹ で ひとやすみカード（ゲームは終わらず 結果画面も出ない）',
+      pauseCard.open && !pauseCard.result && pauseCard.title.length > 0, JSON.stringify(pauseCard));
+    ok('Build 117 ①: カードに 今のスコア と「ゲームを続ける」「ホームへ戻る」',
+      pauseCard.score === pausedFrom.score.toLocaleString() && pauseCard.labels[0].includes('続ける')
+      && pauseCard.labels[1].includes('ホーム') && pauseCard.buttonsFit, JSON.stringify(pauseCard));
+    ok('Build 117 ①: ひとやすみ中も スコアは そのまま（0にならない）',
+      pauseCard.stateScore === pausedFrom.score, String(pauseCard.stateScore));
+    await page.screenshot({ path: path.join(SHOTS117, 'b117-1-pause.png') });
+    await page.click('#pauseResume');
+    await page.waitForTimeout(250);
+    const afterContinue = await page.evaluate(() => ({
+      open: window.__MR__.pauseOpen(),
+      screen: window.__MR__.screen(),
+      score: window.__MR__.state().score,
+      left: window.__MR__.state().movesLeft,
+      board: window.__MR__.board().join(''),
+      found: window.__MR__.foundShown(),
+    }));
+    ok('Build 117 ①: 「ゲームを続ける」で スコア・盤面・のこり手・ことばが そのまま',
+      !afterContinue.open && afterContinue.screen === 'game' && afterContinue.score === pausedFrom.score
+      && afterContinue.left === pausedFrom.left && afterContinue.board === pausedFrom.board
+      && afterContinue.found === pausedFrom.found, JSON.stringify({ after: afterContinue, before: pausedFrom }));
+    const canMove = await page.evaluate(() => {
+      const b = window.__MR__.board();
+      for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) if (b[i] === b[j] && b[i] !== '💣') return window.__MR__.move(i, j);
+      return false;
+    });
+    ok('Build 117 ①: 続けたあとも 手を うごかせる', canMove === true);
+    await page.evaluate(() => { window.__MR__.undo(); window.__MR__.cancelAuto(); });
+    const beforeHome = await page.evaluate(() => ({
+      score: window.__MR__.state().score, left: window.__MR__.state().movesLeft, board: window.__MR__.board().join(''),
+    }));
+    await page.click('#gBack');
+    await page.waitForTimeout(250);
+    await page.click('#pauseHome');
+    await page.waitForTimeout(400);
+    const homeResume = await page.evaluate(() => ({
+      screen: window.__MR__.screen(),
+      shown: !document.getElementById('homeResume').hidden,
+      label: document.getElementById('homeResumeLabel').textContent, score: document.getElementById('homeResumeScore').textContent,
+    }));
+    ok('Build 117 ①: 「ホームへ戻る」で ホームに「つづきから」と スコアが 出る',
+      homeResume.screen === 'home' && homeResume.shown && homeResume.label.includes('つづき')
+      && homeResume.score.includes(beforeHome.score.toLocaleString()), JSON.stringify(homeResume));
+    await page.screenshot({ path: path.join(SHOTS117, 'b117-4-home-resume.png') });
+    await page.click('#homeResume');
+    await page.waitForTimeout(450);
+    const resumed = await page.evaluate(() => ({
+      screen: window.__MR__.screen(), score: window.__MR__.state().score,
+      left: window.__MR__.state().movesLeft, board: window.__MR__.board().join(''),
+    }));
+    ok('Build 117 ①: 「つづきから」で 同じ スコア・盤面・のこり手に 戻る',
+      resumed.screen === 'game' && resumed.score === beforeHome.score && resumed.left === beforeHome.left
+      && resumed.board === beforeHome.board, JSON.stringify({ resumed, before: beforeHome }));
+    await page.screenshot({ path: path.join(SHOTS117, 'b117-5-resumed.png') });
+
+    /* 60秒: ひとやすみ中は 時間が 止まる */
+    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.start('time'); });
+    await page.waitForTimeout(400);
+    await page.click('#gBack');
+    await page.waitForTimeout(200);
+    const tpA = await page.evaluate(() => window.__MR__.timeLeft());
+    await page.waitForTimeout(1300);
+    const tpB = await page.evaluate(() => window.__MR__.timeLeft());
+    ok('Build 117 ①: 60秒は ひとやすみ中 時間が 止まる', Math.abs(tpB - tpA) <= 1, JSON.stringify({ tpA, tpB }));
+    await page.click('#pauseResume');
+    await page.waitForTimeout(1100);
+    const tpC = await page.evaluate(() => window.__MR__.timeLeft());
+    ok('Build 117 ①: ゲームを続けると 60秒も そこから 進む', tpC < tpB && tpC >= tpB - 3, JSON.stringify({ tpB, tpC }));
+    await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.setManual(false); });
 
     // 2. 💣 は押せばいつでも確実に盤面が変わる（3回連続・演出中のタップも）
     await page.evaluate(() => { window.__MR__.setManual(false); window.__MR__.setLang('en'); window.__MR__.setScreen('home'); window.__MR__.start('endless'); });
@@ -1522,7 +1688,7 @@ if (!pw) {
       });
       await page.waitForFunction(() => window.__MR__.bombs().length > 0, null, { timeout: 20000 });
       const idx = await page.evaluate(() => window.__MR__.bombs()[0]);
-      const before = await page.evaluate(() => ({ board: window.__MR__.board().join(''), made: window.__MR__.state().bombsMade }));
+      const before = await page.evaluate(() => ({ board: window.__MR__.board().join(''), made: window.__MR__.state().bombsMade, bombs: window.__MR__.bombs().length }));
       const c = await page.evaluate((i) => {
         const t2 = document.querySelectorAll('#board .tile')[i];
         const r = t2.getBoundingClientRect();
@@ -1535,12 +1701,14 @@ if (!pw) {
       /* Build 116: the board here is all z (a rare letter) and the fall can
        * make a word that includes one, which leaves a new bomb by design. The
        * test is that the bomb clicked was consumed, so a bomb made during this
-       * clear is allowed; one that was already there is not. */
-      bombRuns.push({ k, idx, changed: after.board !== before.board, bombs: after.bombs, made: after.bombsMade - before.made, score: after.score });
+       * clear is allowed; one that was already there is not. A board can carry
+       * more than one bomb before the tap (a chain of rare-letter words drops
+       * one each), so the count after must be before − 1 + made. */
+      bombRuns.push({ k, idx, changed: after.board !== before.board, bombs: after.bombs, bombsBefore: before.bombs, made: after.bombsMade - before.made, score: after.score });
       if (k === 0) await page.screenshot({ path: path.join(SHOTS, 'b111-2-bomb.png') });
     }
     ok('Build 111: 💣は3回続けて押しても毎回盤面が変わる',
-      bombRuns.every((r) => r.changed && (r.bombs === 0 || r.made > 0)), JSON.stringify(bombRuns));
+      bombRuns.every((r) => r.changed && r.bombs === r.bombsBefore - 1 + r.made), JSON.stringify(bombRuns));
     ok('Build 111: 💣でスコアが入る', bombRuns.every((r) => r.score > 0), JSON.stringify(bombRuns.map((r) => r.score)));
 
     // 3. Build 113: しりとり（❤️・90秒）はもう無い
@@ -1581,8 +1749,9 @@ if (!pw) {
     await page.waitForTimeout(120);
     const rulesB111 = await page.textContent('#rulesList');
     await page.waitForTimeout(1950);   /* let the last toast fade before the shot */
-    ok('Build 112: ルールがのこり手の新しい仕様になっている',
-      rulesB111.includes('のこり手6手') && rulesB111.includes('スコアが0に リセット') && !rulesB111.includes('15ターン'), rulesB111.slice(0, 160));
+    ok('Build 117: ルールがのこり手とラウンド終了の仕様になっている',
+      rulesB111.includes('のこり手6手') && rulesB111.includes('ラウンドは おしまい')
+      && rulesB111.includes('スコア記録') && !rulesB111.includes('15ターン'), rulesB111.slice(0, 160));
     ok('Build 112: ルールにヒントが1手・残り1手で使えないことが書いてある',
       rulesB111.includes('ヒントは1回で のこり手を1手') && rulesB111.includes('のこり手が1手のときは つかえません'));
     ok('Build 113: ルールにしりとりの❤️−1は無い', !rulesB111.includes('❤️−1') && !rulesB111.includes('つながらない'));

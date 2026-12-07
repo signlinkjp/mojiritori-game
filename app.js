@@ -19,12 +19,12 @@
   const TEMPO = {
     normal: { confirm: 430, waitWord: 1200, waitMiss: 750, manualWait: 750, wrongHead: 1400,
       preClear: 220, burst: 300, popup: 360, vanish: 150, refill: 70, fall: 240,
-      popupHide: 470, popupClear: 780, note: 420,
+      popupHide: 470, popupClear: 780, note: 420, resetModal: 780,
       blastPre: 260, blastFall: 260, blastBurst: 280, blastPopup: 340,
       blastVanish: 140, blastRefill: 60, blastFall2: 220 },
     up: { confirm: 200, waitWord: 700, waitMiss: 480, manualWait: 480, wrongHead: 850,
       preClear: 110, burst: 170, popup: 210, vanish: 90, refill: 45, fall: 140,
-      popupHide: 280, popupClear: 470, note: 260,
+      popupHide: 280, popupClear: 470, note: 260, resetModal: 430,
       blastPre: 150, blastFall: 150, blastBurst: 160, blastPopup: 200,
       blastVanish: 80, blastRefill: 40, blastFall2: 130 },
   };
@@ -147,6 +147,11 @@
     pendingConfirm: 0,
     endedShown: false,
     sheetPausedAt: 0,
+    /* Build 117: a round left from the ‹ menu, kept so ホーム can offer
+     * つづきから with the same score and board. */
+    resume: null,
+    /* The last finished round, for the スコア記録 sheet and シェア. */
+    lastResult: null,
   };
 
   const esc = (s2) => String(s2 == null ? '' : s2).replace(/[&<>"']/g, (ch) => (
@@ -184,16 +189,43 @@
   }
 
   /* ---------- records ---------- */
-  function bestKey(mode) { return mode + '.' + S.settings.playLang; }
-  function bestOf(mode) {
-    const v = S.records.best[bestKey(mode)];
+  function bestKey(mode, lang) { return mode + '.' + (lang || S.settings.playLang); }
+  function bestValue(mode, lang) {
+    const v = S.records.best[bestKey(mode, lang)];
     return typeof v === 'number' ? v : 0;
   }
-  function recordBest(mode, score) {
-    if (score <= 0 || score <= bestOf(mode)) return false;
-    S.records.best[bestKey(mode)] = score;
+  function bestOf(mode) {
+    return bestValue(mode);
+  }
+  function recordBest(mode, score, lang) {
+    if (score <= 0 || score <= bestValue(mode, lang)) return false;
+    S.records.best[bestKey(mode, lang)] = score;
     saveRecords();
     return true;
+  }
+
+  /* Build 117: ラウンドがおわったときのスコアを残す（ベストだけでなく履歴も）。
+   * 6手つかいきり・時間ぎれ・あきらめた ラウンドの 3つがここに入る。 */
+  function addHistory(entry) {
+    if (!entry || !(entry.s > 0)) return;
+    const list = Array.isArray(S.records.history) ? S.records.history : [];
+    list.unshift(Object.assign({ t: Date.now() }, entry));
+    S.records.history = list.slice(0, 20);
+    saveRecords();
+  }
+  function historyOf(mode) {
+    const list = Array.isArray(S.records.history) ? S.records.history : [];
+    return list.filter((h) => h && typeof h.s === 'number' && (!mode || h.m === mode));
+  }
+
+  /* Throws away a paused round (a new game started instead of つづきから),
+   * keeping its score in the records. */
+  function dropResume(record) {
+    const r = S.resume;
+    S.resume = null;
+    if (!r || !record || !(r.snap.score > 0)) return;
+    recordBest(r.snap.mode, r.snap.score, r.snap.lang);
+    addHistory({ s: r.snap.score, w: r.snap.found.length, c: r.snap.bestChain, m: r.snap.mode, l: r.snap.lang, t: r.at });
   }
   function bookOf(lang) {
     const list = S.records.book[lang];
@@ -543,6 +575,8 @@
   function renderHome() {
     $('homeTitle').textContent = t('home.title');
     $('homeStart').textContent = t('home.start');
+    $('homeResumeLabel').textContent = t('home.resume');
+    syncResumeButton();
     $('bookBtnLabel').textContent = t('home.book');
     $('settingsBtnLabel').textContent = t('settings.title');
     $('homeBestLabel').textContent = t('home.best');
@@ -566,6 +600,19 @@
     buildLangGrid($('playLangGrid'), 'home');
     buildSizeRow($('sizeRow'));
     syncHomeOptions();
+  }
+
+  /* Build 117: 途中で ホームへ戻った ラウンドがあるときだけ「つづきから」。 */
+  function syncResumeButton() {
+    const btn = $('homeResume');
+    if (!btn) return;
+    const r = S.resume;
+    btn.hidden = !r;
+    if (!r) { $('homeResumeScore').textContent = ''; return; }
+    const s = r.snap;
+    $('homeResumeScore').textContent = s.score.toLocaleString() +
+      (s.mode === 'time' ? ' ／ ' + Math.max(0, Math.ceil(r.remaining)) + 's'
+        : ' ／ ' + t('game.movesTitle') + ' ' + s.movesLeft);
   }
 
   function syncHomeOptions() {
@@ -1005,6 +1052,9 @@
   function startGame(mode) {
     let m = mode || S.settings.mode || 'endless';
     if (!['endless', 'time'].includes(m)) m = 'endless';
+    /* A new round lets go of the one left on the home screen; its score goes
+     * into the records rather than vanishing. */
+    dropResume(true);
     /* はじめる always plays. Only a locked choice keeps its PRO sheet up, so a
      * locked language or board size left in the save file falls back to a free
      * one and the home screen shows what is now selected. */
@@ -1018,6 +1068,9 @@
     S.sheetPausedAt = 0;
     closeWordSheet();
     closeGameSheet();
+    closePause();
+    closeRecord();
+    queuedBomb = -1;
     S.deadline = m === 'time' ? performance.now() + 60000 : 0;
     closeResult();
     S.bestThisRound = false;
@@ -1057,34 +1110,278 @@
   }
   function stopTimer() { if (S.timer) { clearInterval(S.timer); S.timer = 0; } }
 
-  function endGame(reason) {
+  /* ============================================================
+     けっか・ひとやすみ（Build 117）
+     ============================================================
+     6手つかいきった／時間ぎれ／あきらめた ラウンドは、まずスコアを記録に
+     書き（ベスト＋履歴）、そのときのスコアをカードに出してから4つの導線を
+     見せる。カードの裏の進行状態はもう スコア0・残り6手のきれいな状態なので、
+     閉じても 再開しても 前回のスコアは残らない。 */
+  function finishRun(reason, run) {
     const g = S.game;
-    if (!g || S.endedShown) return;
+    const best = recordBest(g.mode, run.score, g.lang);
+    addHistory({ s: run.score, w: run.words, c: run.chain, m: g.mode, l: g.lang });
+    S.lastResult = {
+      reason, score: run.score, words: run.words, chain: run.chain,
+      best, mode: g.mode, lang: g.lang, at: Date.now(),
+    };
+    return S.lastResult;
+  }
+
+  function renderResult() {
+    const r = S.lastResult;
+    if (!r) return;
+    $('resTitle').textContent = r.reason === 'moves' ? t('result.outMoves')
+      : (r.reason === 'time' || r.reason === 'timeup') ? t('result.timeup') : t('result.quit');
+    $('resScoreLabel').textContent = t('result.score');
+    $('resScore').textContent = r.score.toLocaleString();
+    $('resDetail').textContent = t('result.words') + ' ' + r.words + ' ／ ' + t('result.chain') + ' ' + r.chain;
+    $('resNote').hidden = r.reason !== 'moves';
+    $('resNote').textContent = r.reason === 'moves' ? t('result.keptNote') : '';
+    $('resBest').hidden = !r.best;
+    $('resBest').textContent = t('result.best');
+    $('resAgain').textContent = t('result.continue');
+    $('resRecord').textContent = t('result.record');
+    $('resShare').textContent = t('result.share');
+    $('resHome').textContent = t('result.homeBack');
+  }
+
+  /* The score is written down the moment the round ends — before the card is
+   * on screen — so a round can never vanish unrecorded. */
+  function prepareResult(reason, run) {
+    const g = S.game;
+    if (!g) return null;
+    S.resume = null;
+    finishRun(reason, run);
+    return S.lastResult;
+  }
+
+  function showResult() {
+    if (!S.lastResult) return;
+    renderResult();
+    $('resultBox').classList.add('show');
+    $('resultBox').setAttribute('aria-hidden', 'false');
+    Audio2.play('win');
+    Native.haptic('success');
+  }
+
+  function openResult(reason, run) {
+    const g = S.game;
+    if (!g) return;
     S.endedShown = true;
     S.running = false;
     g.ended = true;
     stopTimer();
     clearTimeout(S.pendingConfirm);
+    queuedBomb = -1;
     closeWordSheet();
     closeGameSheet();
-    const best = recordBest(g.mode, g.score);
-    S.bestThisRound = best;
-    const title = reason === 'time' ? t('result.timeup') : t('result.quit');
-    $('resTitle').textContent = title;
-    $('resScoreLabel').textContent = t('result.score');
-    $('resScore').textContent = g.score.toLocaleString();
-    $('resDetail').innerHTML =
-      t('result.words') + ' ' + g.found.length + ' ／ ' + t('result.chain') + ' ' + g.bestChain;
-    $('resBest').hidden = !best;
-    $('resBest').textContent = t('result.best');
-    $('resAgain').textContent = t('result.again');
-    $('resHome').textContent = t('nav.home');
-    $('resultBox').classList.add('show');
-    Audio2.play('win');
-    Native.haptic('success');
+    closePause();
+    S.busy = false;
+    prepareResult(reason, run);
+    showResult();
   }
 
-  function closeResult() { $('resultBox').classList.remove('show'); }
+  function endGame(reason) {
+    const g = S.game;
+    if (!g || S.endedShown) return;
+    openResult(reason, { score: g.score, words: g.found.length, chain: g.bestChain });
+  }
+
+  function closeResult() {
+    $('resultBox').classList.remove('show');
+    $('resultBox').setAttribute('aria-hidden', 'true');
+  }
+
+  /* ---------- 左上の ‹ : ひとやすみ（Build 117） ----------
+   * The score and the board stay; the player picks ゲームを続ける or
+   * ホームへ戻る. A round left for home is kept and offered on the home screen
+   * as つづきから, so a wrong tap never costs the score. */
+  const pauseOpen = () => $('pauseBox').classList.contains('show');
+
+  function renderPause() {
+    const g = S.game;
+    $('pauseTitle').textContent = t('pause.title');
+    $('pauseScoreLabel').textContent = t('game.score');
+    $('pauseScore').textContent = g ? g.score.toLocaleString() : '0';
+    $('pauseNote').textContent = t('pause.note');
+    $('pauseResume').textContent = t('pause.resume');
+    $('pauseHome').textContent = t('pause.home');
+  }
+
+  function openPause() {
+    const g = S.game;
+    if (!g) { show('home'); renderHome(); return; }
+    if (S.busy || S.endedShown || $('resultBox').classList.contains('show') || pauseOpen()) return;
+    if (S.running && !S.paused) { S.paused = true; S.sheetPausedAt = performance.now(); }
+    clearTimeout(S.pendingConfirm);
+    renderPause();
+    $('pauseBox').classList.add('show');
+    $('pauseBox').setAttribute('aria-hidden', 'false');
+  }
+
+  function closePause() {
+    if (!pauseOpen()) return;
+    $('pauseBox').classList.remove('show');
+    $('pauseBox').setAttribute('aria-hidden', 'true');
+    if (S.paused && S.sheetPausedAt) {
+      S.deadline += performance.now() - S.sheetPausedAt;
+      S.paused = false;
+      S.sheetPausedAt = 0;
+    }
+  }
+
+  function pauseToHome() {
+    const g = S.game;
+    closePause();
+    if (g && g.score > 0) {
+      S.resume = {
+        snap: g.snapshot(),
+        turnStart: g.turnStart.slice(),
+        turnHistory: (g.turnHistory || []).map((p) => p.slice()),
+        hints: S.hintsLeft,
+        remaining: S.remaining,
+        at: Date.now(),
+      };
+    }
+    stopTimer();
+    S.running = false;
+    show('home');
+    renderHome();
+  }
+
+  /* Picks the round up exactly where it was left: same board, score, found
+   * words, hand and (in 60秒) seconds. The settings of the run are its own. */
+  function resumeRun() {
+    const r = S.resume;
+    if (!r) return;
+    const s = r.snap;
+    fitSettings();
+    /* Hints are per round: the count of the paused round comes back with it. */
+    S.hintsLeft = isPro() ? Infinity : (Number.isFinite(r.hints) ? r.hints : 3);
+    S.running = false;
+    S.paused = false;
+    S.sheetPausedAt = 0;
+    S.bestThisRound = false;
+    vanish = new Set(); fallSet = new Set(); popCells = new Set(); clearHint(); liveWords = []; burst = false;
+    S.sel = null; S.hover = null; S.dragFrom = null; S.endedShown = false;
+    clearTimeout(S.pendingConfirm);
+    queuedBomb = -1;
+    closeResult();
+    closeWordSheet();
+    closeGameSheet();
+    closePause();
+    S.game = MR_ENGINE.create({
+      lang: s.lang,
+      mode: s.mode,
+      reverse: s.reverse,
+      mean: s.mean,
+      size: s.size,
+      pro: isPro(),
+      catLabel: (cat) => t('cat.' + cat),
+      keepBoard: true,
+      board: s.board,
+    });
+    const g = S.game;
+    g.score = s.score;
+    g.bestChain = s.bestChain;
+    g.found = s.found.slice();
+    g.foundSet = new Set(s.found);
+    g.foundLog = s.foundLog.slice();
+    g.senseLog = s.senseLog.slice();
+    g.foundTotal = s.foundTotal;
+    g.bombsMade = s.bombsMade;
+    g.bombsBlown = s.bombsBlown;
+    g.movesLeft = s.movesLeft;
+    g.turnStart = r.turnStart.slice();
+    g.turnHistory = r.turnHistory.map((p) => p.slice());
+    S.resume = null;
+    S.remaining = Number.isFinite(r.remaining) ? r.remaining : 60;
+    S.deadline = s.mode === 'time' ? performance.now() + Math.max(0.5, S.remaining) * 1000 : 0;
+    S.running = s.mode === 'time';
+    show('game');
+    paint();
+    renderFoundStrip();
+    syncWords();
+    startTimer();
+    Audio2.unlock();
+    Audio2.sync();
+  }
+
+  /* ---------- スコア記録（けっか画面から） ---------- */
+  const recordOpen = () => $('recordSheet').classList.contains('show');
+
+  function renderRecord() {
+    const g = S.game;
+    const mode = (S.lastResult && S.lastResult.mode) || (g ? g.mode : (S.settings.mode || 'endless'));
+    const r = S.lastResult;
+    $('recTitle').textContent = t('record.title');
+    const langName = (code) => (PLAY_LANGS.find((l) => l.code === code) || {}).label || String(code || '');
+    const hist = historyOf(mode);
+    const best = bestValue(mode, (r && r.lang) || S.settings.playLang);
+    let html = '<div class="rec-best"><small>' + esc(t('record.best')) + '</small><strong>' +
+      best.toLocaleString() + '</strong></div>';
+    if (r) {
+      html += '<div class="rec-this"><small>' + esc(t('record.this')) + '</small><b>' + r.score.toLocaleString() + '</b>' +
+        '<em>' + esc(t('result.words')) + ' ' + r.words + ' ／ ' + esc(t('result.chain')) + ' ' + r.chain + '</em></div>';
+    }
+    html += '<div class="rec-head"><small>' + esc(t('record.recent')) + '</small><em>' + esc(t('record.note')) + '</em></div>';
+    html += hist.length
+      ? hist.slice(0, 10).map((h) => {
+        const d = new Date(h.t || 0);
+        const when = (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
+          String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        return '<div class="rec-row"><b>' + Number(h.s).toLocaleString() + '</b>' +
+          '<span>' + esc(t('result.words')) + ' ' + Number(h.w || 0) + '・' + esc(t('result.chain')) + ' ' + Number(h.c || 0) + '</span>' +
+          '<em>' + esc(h.m === 'time' ? t('mode.time') : t('mode.endless')) + '・' + esc(langName(h.l)) + '・' + esc(when) + '</em></div>';
+      }).join('')
+      : '<p class="rec-empty">' + esc(t('record.empty')) + '</p>';
+    $('recBody').innerHTML = html;
+  }
+
+  function openRecord() {
+    renderRecord();
+    $('recordSheet').classList.add('show');
+    $('recordSheet').setAttribute('aria-hidden', 'false');
+  }
+  function closeRecord() {
+    $('recordSheet').classList.remove('show');
+    $('recordSheet').setAttribute('aria-hidden', 'true');
+  }
+
+  /* ---------- シェア（Web Share / クリップボード） ---------- */
+  function shareText() {
+    const r = S.lastResult;
+    if (!r) return '';
+    return t('share.text')
+      .replace('{score}', r.score.toLocaleString())
+      .replace('{words}', String(r.words))
+      .replace('{chain}', String(r.chain));
+  }
+
+  async function shareResult() {
+    const r = S.lastResult;
+    if (!r) return false;
+    const text = shareText();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t('app.sub'), text });
+        return true;
+      } catch (e) {
+        /* A closed share sheet is not a failure. */
+        if (e && (e.name === 'AbortError' || /cancel|abort/i.test(String(e.message || '')))) return false;
+      }
+    }
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(text);
+      toast(t('share.copied'), 'ok');
+      return true;
+    } catch (e) {
+      toast(t('share.failed'), 'boom');
+      return false;
+    }
+  }
 
   /* ---------- one turn ---------- */
 
@@ -1117,6 +1414,9 @@
     S.sel = null; S.hover = null; S.dragFrom = null; clearHint();
     const t0 = performance.now();
     const tp = tempoMs();
+    /* Build 117: read the run before the engine's score reset clears it. */
+    const runFound = g.found.length;
+    const runChain = g.bestChain;
     const res = g.confirm();
     const finalBoard = g.board.slice();
     renderHud();
@@ -1137,17 +1437,25 @@
       }
       paint();
       if (res.didReset) {
-        /* ベストスコアは残す: record the score that is being reset before it goes. */
-        if (recordBest(g.mode, res.scoreReset)) S.bestThisRound = true;
+        /* Build 117: 6手つかいきりで ラウンド終了。engine はもう スコア0・
+         * のこり手6の きれいな 盤面に 戻している（res.scoreReset が 今回の
+         * スコア、found/bestChain も リセット前に 読んだもの）。まず 記録に
+         * 書き、カードを出して 4つの導線を 見せる。 */
+        renderHud();
+        renderFoundStrip();
         showNotice('<div class="main multi">' + esc(t('game.movesZero')) + '</div>' +
-          '<div class="gloss">' + esc(t('game.scoreReset')) + '</div>' +
-          '<div class="sub">' + esc(t('game.resetContinue')) + '</div>');
+          '<div class="gloss">' + esc(t('game.scoreReset')) + '</div>');
         setStatus('<span class="dim">' + esc(t('game.movesZero')) + ' ' + esc(t('game.scoreReset')) + '</span>', 'warn');
         Audio2.play('miss');
         Native.haptic('warning');
         settleClock();
         S.busy = false;
-        flushBomb();
+        /* The clean board behind waits for the card — no input until then. */
+        S.endedShown = true;
+        queuedBomb = -1;
+        const run = { score: res.scoreReset, words: runFound, chain: runChain };
+        prepareResult('moves', run);
+        setTimeout(showResult, tempoMs().resetModal);
         return;
       }
       setStatus('<span class="dim">' + t('game.noWord') + '</span>', 'warn');
@@ -1661,6 +1969,9 @@
     renderRules();
     if (S.game) { renderHud(); renderFoundStrip(); }
     if (gameSheetOpen()) renderGameSheet();
+    if (pauseOpen()) renderPause();
+    if ($('resultBox').classList.contains('show')) renderResult();
+    if (recordOpen()) renderRecord();
     if ($('screen-book').classList.contains('show')) renderBook();
   }
 
@@ -1769,11 +2080,27 @@
     $('settingsBtn').addEventListener('click', () => { Audio2.play('tap'); show('settings'); renderSettings(); });
     $('homeProBtn').addEventListener('click', () => openPro());
 
+    /* 左上の ‹ は ひとやすみ（Build 117）: 誤タップで スコアが 消えない。 */
     $('gBack').addEventListener('click', () => {
-      if (S.busy) return;
-      if (S.game && S.game.score > 0) endGame();
-      else { stopTimer(); show('home'); renderHome(); }
+      if (S.busy || S.endedShown) return;
+      Audio2.play('tap');
+      openPause();
     });
+    $('pauseResume').addEventListener('click', () => {
+      Audio2.play('tap');
+      closePause();
+      /* A word that was about to clear by itself goes on and clears. */
+      if (S.game && !S.endedShown && !S.settings.manualConfirm && liveWords.length) syncWords();
+      else if (S.game) renderHud();
+    });
+    $('pauseHome').addEventListener('click', () => { Audio2.play('tap'); pauseToHome(); });
+    $('pauseBox').addEventListener('click', (e) => {
+      /* カードの外（うすい幕）を押したら そのまま 続ける。 */
+      if (e.target === $('pauseBox')) closePause();
+    });
+    $('homeResume').addEventListener('click', () => { Audio2.play('tap'); resumeRun(); });
+    $('recClose').addEventListener('click', () => closeRecord());
+    $('recordSheet').addEventListener('click', (e) => { if (e.target === $('recordSheet')) closeRecord(); });
     /* 右上は設定: プレイ中に文字サイズ・音・BGM・バイブ・訳語・確定ボタンを
      * その場で変えられる（タイマーは設定を開いている間止まる）。 */
     $('gMenuBtn').addEventListener('click', () => {
@@ -1870,7 +2197,9 @@
       }
     });
     $('resAgain').addEventListener('click', () => { closeResult(); startGame(S.game ? S.game.mode : 'endless'); });
-    $('resHome').addEventListener('click', () => { closeResult(); show('home'); renderHome(); });
+    $('resHome').addEventListener('click', () => { closeResult(); stopTimer(); show('home'); renderHome(); });
+    $('resRecord').addEventListener('click', () => { Audio2.play('tap'); openRecord(); });
+    $('resShare').addEventListener('click', () => { Audio2.play('tap'); shareResult(); });
 
     $('bookBack').addEventListener('click', () => { show('home'); renderHome(); });
     $('bookTabs').addEventListener('click', (e) => {
@@ -2117,6 +2446,21 @@
     setText: (text) => { S.settings.text = TEXT_STEPS.includes(text) ? text : 'normal'; saveSettings(); applySize(); return effectiveSize(); },
     text: () => effectiveSize(),
     end: (reason) => endGame(reason),
+    /* Build 117: ひとやすみ・つづきから・スコア記録・シェア */
+    pause: () => { openPause(); return pauseOpen(); },
+    pauseOpen: () => pauseOpen(),
+    resumePause: () => { closePause(); return true; },
+    pauseHome: () => { pauseToHome(); return true; },
+    hasResume: () => Boolean(S.resume),
+    resume: () => { resumeRun(); return S.game ? S.game.snapshot() : null; },
+    resultOpen: () => $('resultBox').classList.contains('show'),
+    lastResult: () => (S.lastResult ? Object.assign({}, S.lastResult) : null),
+    history: () => historyOf(null).map((h) => Object.assign({}, h)),
+    openRecord: () => { openRecord(); return true; },
+    recordOpen: () => recordOpen(),
+    closeRecord: () => { closeRecord(); return true; },
+    shareText: () => shareText(),
+    share: () => shareResult(),
     timeLeft: () => Math.round(S.remaining),
     busy: () => S.busy,
     setLang: (code) => { S.settings.playLang = code; saveSettings(); renderHome(); renderSettings(); return code; },

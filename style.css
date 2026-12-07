@@ -314,6 +314,42 @@ button.chip { font: inherit; text-align: left; flex: 0 0 auto; max-width: 100%; 
 .result-actions { display: grid; gap: .4rem; margin-top: .6rem; }
 .result-actions .big-btn { font-size: .92rem; padding: .7rem; }
 
+/* Build 117: けっか画面の副次ボタン（スコア記録 / シェア を横に並べる） */
+.result-row { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.result-row .ghost-btn { width: 100%; }
+.result-card .res-note { font-size: .68rem; font-weight: 700; color: var(--muted); margin: .1rem 0 .3rem; }
+.result-card .res-note[hidden] { display: none; }
+.pause-card .big { font-size: 2rem; }
+
+/* ホームの「つづきから」（Build 117）: 途中で ホームへ戻った ゲームを 再開する */
+.resume-btn { display: flex; align-items: baseline; justify-content: center; gap: .5rem; flex: none;
+  padding: .6rem .8rem; border-radius: .95rem; font-weight: 900; color: #7a4900;
+  background: linear-gradient(180deg, #fff6dc, #ffefc4); border: 1px solid #eec24f;
+  box-shadow: var(--card-shadow); font-size: .9rem; }
+.resume-btn[hidden] { display: none; }
+.resume-btn small { font-size: .7rem; font-weight: 800; color: #8a5300; font-variant-numeric: tabular-nums; }
+
+/* スコア記録シート（Build 117） */
+.record-card { max-width: 22rem; }
+.rec-best { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem;
+  padding: .55rem .7rem; border-radius: .75rem; background: #fff6dc; border: 1px solid #eec24f; }
+.rec-best small { font-size: .66rem; font-weight: 800; color: #8a5300; letter-spacing: .06em; }
+.rec-best strong { font-size: 1.5rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+.rec-this { display: grid; grid-template-columns: 1fr auto; gap: .1rem .5rem; align-items: baseline;
+  padding: .5rem .7rem; border-radius: .75rem; background: var(--panel); border: 1px solid var(--line); }
+.rec-this small { font-size: .66rem; font-weight: 800; color: var(--muted); letter-spacing: .06em; }
+.rec-this b { font-size: 1.1rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rec-this em { grid-column: 1 / -1; font-size: .66rem; font-style: normal; font-weight: 700; color: var(--muted); }
+.rec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .5rem; padding: .35rem .1rem .1rem; }
+.rec-head small { font-size: .64rem; font-weight: 900; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.rec-head em { font-size: .6rem; font-style: normal; font-weight: 700; color: var(--muted); }
+.rec-row { display: grid; grid-template-columns: auto 1fr; gap: .05rem .55rem; align-items: baseline;
+  padding: .38rem .6rem; border-radius: .6rem; background: rgba(29, 43, 69, .04); border: 1px solid var(--line); }
+.rec-row b { font-size: .92rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rec-row span { font-size: .68rem; font-weight: 700; color: var(--ink-2); }
+.rec-row em { grid-column: 2; font-size: .6rem; font-style: normal; font-weight: 700; color: var(--muted); }
+.rec-empty { margin: 0; padding: 1rem; text-align: center; font-size: .74rem; font-weight: 700; color: var(--muted); }
+
 /* ---------- word book ---------- */
 .book-tabs { flex: none; }
 .book-head { display: flex; align-items: center; gap: .5rem; font-size: .7rem; font-weight: 800; color: var(--muted); flex: none; }

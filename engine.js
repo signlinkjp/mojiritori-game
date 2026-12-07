@@ -1534,6 +1534,11 @@ const MR_ENGINE = (() => {
         if (!steps.length && keptMoves <= 0) {
           scoreReset = g.score;
           g.score = 0;
+          /* Build 117: そのラウンドは おしまい — スコアも みつけた ことばも
+           * カードに 引き継ぎ、盤面の後ろは 新しい ラウンドの きれいな 状態に
+           * しておく（カードを閉じても 前のスコア・ことばは 残らない）。 */
+          g.found = []; g.foundSet = new Set(); g.foundLog = []; g.senseLog = []; g.foundTotal = 0;
+          g.bestChain = 0;
           didReset = true;
           g.board = g.turnStart.slice();
           resetFix = g.ensureSolvable();
