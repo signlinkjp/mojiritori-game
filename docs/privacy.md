@@ -36,7 +36,7 @@ Last updated: 5 December 2026 ／ v1.0.0
 ## 7. お問い合わせ
 
 提供者: Sign Link（個人開発）
-連絡先: ts19831106@gmail.com
+連絡先: t.maks.ts@gmail.com
 
 ---
 
@@ -75,6 +75,6 @@ If this policy changes, this page is updated and the app’s release notes menti
 ## 7. Contact
 
 Provider: Sign Link (individual developer)
-Contact: ts19831106@gmail.com
+Contact: t.maks.ts@gmail.com
 
 © 2026 Sign Link. イングリッシュパズル / English Puzzle
