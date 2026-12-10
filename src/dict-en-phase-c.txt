@@ -1,0 +1,48 @@
+# EJDict CC0 source spelling and Japanese sense checked; English gloss authored. Age suitability pending.
+abaci|そろばん（複数形）|plural of abacus|thing
+abaft|船尾の方へ|toward the rear of a ship|other
+abash|恥ずかしがらせる|make someone feel embarrassed|feeling
+abeam|船の真横に|at right angles to a ship's direction|place
+abiding|長く続く|lasting for a long time|other
+ablaut|母音交替|a vowel change in related word forms|skill
+abloom|花が咲いている|covered with open flowers|plant
+about|およそ・について|approximately or concerning a topic|other
+abrade|こすってすり減らす|wear away by rubbing|action
+abridge|短縮する|make a text shorter|action
+abyssal|深海の|relating to the deep ocean|nature
+academe|学界|the academic community|skill
+access|利用・接近する手段|a way to enter or use something|other
+ace|エース・第一人者|a highly skilled person or a playing card|person
+achene|痩果|a dry one-seeded fruit|plant
+achoo|ハクション|sound of a sneeze|other
+acid|酸|a substance that can donate protons|nature
+acidify|酸性にする|make or become acidic|action
+actinic|化学作用を起こす光の|relating to light that produces chemical effects|nature
+action|行動・作用|an act or the process of doing something|action
+actuate|作動させる|put a mechanism into operation|action
+acute|鋭い・急性の|sharp, intense, or sudden in onset|other
+addend|加数|a number added to another number|skill
+addenda|追補（複数形）|plural of addendum|skill
+adduce|例証として挙げる|cite as evidence|action
+adenine|アデニン|a base found in DNA and RNA|nature
+adjoin|隣接する|be next to or share a boundary with|action
+adjudge|判定する|make a formal judgment|action
+adjure|強く要請する|urge someone solemnly|action
+admix|混ぜ合わせる|mix one thing with another|action
+adorer|崇拝者・愛好者|someone who greatly admires another|person
+adoring|愛情に満ちた|showing great affection|feeling
+adsorb|吸着する|hold molecules on a surface|action
+adulate|過度に称賛する|praise excessively|action
+adviser|助言者|someone who gives advice|person
+advisor|助言者|someone who gives advice|person
+aeon|非常に長い年月|an extremely long period of time|time
+eon|非常に長い年月|an extremely long period of time|time
+aerator|通気装置|a device that introduces air|thing
+aerie|高所にある鳥の巣|a bird of prey's nest in a high place|animal
+aerobe|好気性生物|an organism that requires oxygen|nature
+affair|事柄・出来事|a matter or event|other
+affect|影響を与える|have an effect on something|action
+against|反対して・接して|in opposition to or in contact with|other
+aged|年を取った・熟成した|old or matured over time|other
+aging|老化・熟成|the process of growing older|other
+agleam|輝いている|shining with light|other
