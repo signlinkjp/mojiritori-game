@@ -1,0 +1,135 @@
+{
+  "registered": 26712,
+  "boardRegistered": 14359,
+  "morphologyRows": 3495,
+  "wordnetRows": 7251,
+  "uniqueCandidates": 10745,
+  "boardCandidates": 4084,
+  "queues": {
+    "hold": 60,
+    "dictionary-review": 6631,
+    "board-review": 3961,
+    "editor-draft": 93
+  },
+  "flags": {
+    "risk": 60,
+    "reverseExisting": 19,
+    "reverseCandidate": 0,
+    "crossSource": 1,
+    "missingBase": 0,
+    "invalid": 0,
+    "known": 0
+  },
+  "draftRows": 93,
+  "experimentalRows": 93,
+  "experimentalRegistered": 26805,
+  "experimentalBoard": 14452,
+  "experimentalMissing": 0,
+  "baseline": {
+    "attempts": 200,
+    "clears": 200,
+    "misses": 0,
+    "noHint": 0,
+    "chain2": 91,
+    "chain3": 41,
+    "words": 471,
+    "max": 14,
+    "distribution": {
+      "1": 109,
+      "2": 50,
+      "3": 20,
+      "4": 9,
+      "5": 4,
+      "6": 3,
+      "9": 2,
+      "10": 1,
+      "12": 1,
+      "14": 1
+    },
+    "seeds": [
+      {
+        "seed": 1717,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 19,
+        "chain3": 9
+      },
+      {
+        "seed": 2828,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 31,
+        "chain3": 18
+      },
+      {
+        "seed": 3939,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 19,
+        "chain3": 7
+      },
+      {
+        "seed": 4545,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 22,
+        "chain3": 7
+      }
+    ]
+  },
+  "experimental": {
+    "attempts": 200,
+    "clears": 200,
+    "misses": 0,
+    "noHint": 0,
+    "chain2": 94,
+    "chain3": 45,
+    "words": 452,
+    "max": 12,
+    "distribution": {
+      "1": 106,
+      "2": 49,
+      "3": 20,
+      "4": 15,
+      "5": 2,
+      "6": 3,
+      "7": 3,
+      "8": 1,
+      "12": 1
+    },
+    "seeds": [
+      {
+        "seed": 1717,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 19,
+        "chain3": 11
+      },
+      {
+        "seed": 2828,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 25,
+        "chain3": 13
+      },
+      {
+        "seed": 3939,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 23,
+        "chain3": 9
+      },
+      {
+        "seed": 4545,
+        "attempts": 50,
+        "clears": 50,
+        "chain2": 27,
+        "chain3": 12
+      }
+    ]
+  },
+  "runtimeIntegrated": 0,
+  "independentReview": false,
+  "fullRegression": false,
+  "nativeTest": false
+}
