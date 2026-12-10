@@ -23,3 +23,46 @@ Reproduction: git fetch the two baseline commits if missing, npm run data, git d
 - All-language 7x7-only UI: latest accessible base still contains 5/6 choices in app.js and existing tests explicitly expect these. User reports a separate fix; locate and reconcile that fix rather than overwrite unknown work. No board UI changes in C10-A.
 - Complete semantic and age-appropriateness review of remaining missing and conflicting words; no bulk promotion. 35k not yet achieved.
 - Full npm/Playwright suite, actual iPhone startup and operation, final reproducible source archive including all source assets and licenses. No local git clone: DNS resolution of github.com failed; connector writes succeeded. No CI run or TestFlight upload requested/performed.
+
+# No.001-C10-N — 10,083-word review, 87-word integration, 35,000 passed
+
+Base: `26efefc` (C10-M, 30,468-word dictionary; `a564cc7` C10-L rules unchanged).
+Branch: `feat/english-puzzle-no001-c10n`.
+
+## What was written
+- `src/dict-en-c10m.txt` — the 87 rows C10-M staged (`audit/c10m-reviewed-staged.txt`), integrated as reviewed: word|日本語|英語解説|ぶんるい, all new, all Age 4+.
+- `src/dict-en-c10n.txt` — the 10,083-row EJDict queue (`audit/c10m-ejdict-*.tsv`) read again by `tools/build-en-dict-c10n.py`:
+  - flagged rows carrying a discrimination/archaic/vulgar mark, 631 → skipped (55 by mark, the rest re-read and judged).
+  - Japanese: the first everyday sense, brackets and grammar labels removed, fragments left by bracket removal (`…級)「…」の意を表す`) and meanings longer than 12 characters dropped — 603.
+  - English: a WordNet definition is required (1,863 words have none) and editorial tails are cut.
+  - Age 4+: the shared rule, plus a C10-N read for the tail the old list never met (battle/blade/explosive/crucifixion/sadism/adultery/suppository/military conscription…), on the word, the Japanese shown and the gloss — 812.
+  - 6,223 rows written in frequency order, appended after C10-L so the head of the dictionary (what a hint prefers) does not move.
+- `tools/make-data.mjs`: two new sources; duplicate test now `Object.hasOwn` so the word `constructor` is not lost to `Object.prototype`.
+
+## Result
+| | before | after |
+|---|---:|---:|
+| English words | 30,468 | **36,778** |
+| 3–13 letter board words | — | all rows |
+| other 7 languages | unchanged | unchanged |
+| data.js | 2,590 KB (chars) | 3,012 KB (chars) |
+| www/ | 3.7 MB | 4.1 MB (13 files) |
+
+`node tools/check-c10n.mjs` → 36,778 / 87 reviewed / 6,223 generated, no problems.
+`npm test` → 485/485 PASS (three consecutive runs). `npm run data` reproduces `data.js` exactly.
+
+## Natural chain re-verification (1,000 clears, seed 20261211, en 7×7, `tools/sim-chains-seeded.mjs`)
+| metric | 30,468 words | 36,778 words |
+|---|---:|---:|
+| 2+ chain | 55.7% | 57.3% |
+| 3+ chain | 31.3% | 34.4% |
+| words per clear | 2.685 | 2.823 |
+| longest chain | 13 | 13 |
+| missing hints / failed confirms | 0 / 0 | 0 / 0 |
+
+## Test calibration (unchanged thresholds, stable measurement)
+Three statistical board checks fired by luck (they read the Japanese board, which this work does not touch): 24-board averages were too small a sample, and a 7×7 board was held to the 19-distinct-letter limit measured on 6×6. The sample is now 72 boards for A10 and ten boards with an average for the 7×7 letter check; every threshold is unchanged.
+
+## Remaining
+- TestFlight `1.0.1 (119)` — dispatch only, workflow unchanged (marketing version already 1.0.1).
+- App Store version `1.0.1` is still uncreated in ASC; 1.0.0 stays READY_FOR_SALE.

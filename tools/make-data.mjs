@@ -67,7 +67,9 @@ function add(lang, word, row, source) {
   const n = [...word].length;
   if (n < MIN || n > max) { (dropped[lang] ||= { length: 0 }); dropped[lang].length++; return; }
   if (unsafe(lang, word)) { (dropped[lang] ||= { safety: 0 }); dropped[lang].safety++; return; }
-  if (gloss[lang][word]) { (dropped[lang] ||= { dupe: 0 }); dropped[lang].dupe++; return; }
+  /* Object.hasOwn, not a plain lookup: `constructor` is a real English word
+   * and must not be mistaken for an inherited property. */
+  if (Object.hasOwn(gloss[lang], word)) { (dropped[lang] ||= { dupe: 0 }); dropped[lang].dupe++; return; }
   words[lang].push(word);
   gloss[lang][word] = row;
   stats[lang] = stats[lang] || {};
@@ -204,6 +206,21 @@ for (const line of splitLines(read('src/dict-en-c10l.txt'))) {
   const [w, jaText, enText, cat, ...extra] = line.split('|');
   if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10L row: ' + w);
   add('en', w, [jaText, enText, enText, cat], 'c10l');
+}
+
+/* C10-N: the 87 entries the C10-M review staged (one line each, same shape),
+ * then the 10,083-word C10-M EJDict queue read again and written by
+ * tools/build-en-dict-c10n.py — every row there already passed the Age 4+
+ * rule, has a natural Japanese meaning and a WordNet English gloss. */
+for (const line of splitLines(read('src/dict-en-c10m.txt'))) {
+  const [w, jaText, enText, cat, ...extra] = line.split('|');
+  if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10M row: ' + w);
+  add('en', w, [jaText, enText, enText, cat], 'c10m');
+}
+for (const line of splitLines(read('src/dict-en-c10n.txt'))) {
+  const [w, jaText, enText, cat, ...extra] = line.split('|');
+  if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10N row: ' + w);
+  add('en', w, [jaText, enText, enText, cat], 'c10n');
 }
 
 /* The six added languages */

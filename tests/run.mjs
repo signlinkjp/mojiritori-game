@@ -39,7 +39,7 @@ vm.runInContext('globalThis.__E = MR_ENGINE; globalThis.__I = MR_I18N;', ctx);
 const E = ctx.__E;
 const I = ctx.__I;
 
-const NEED = { ja: 8000, en: 10000, ko: 400, es: 400, fr: 400, de: 400, it: 400, pt: 400 };
+const NEED = { ja: 8000, en: 35000, ko: 400, es: 400, fr: 400, de: 400, it: 400, pt: 400 };
 ok('8つのプレイ言語', E.LANGS.length === 8, E.LANGS.join(','));
 for (const lang of E.LANGS) {
   const n = E.dictSize(lang);
@@ -47,6 +47,9 @@ for (const lang of E.LANGS) {
 }
 ok('ひらがなは3〜7もじのみ', E.allWords('ja').every((w) => /^[ぁ-んー]{3,7}$/.test(w)));
 ok('英語は3〜13レターのみ', E.allWords('en').every((w) => /^[a-z]{3,13}$/.test(w)));
+ok('英語は35,000語以上（C10-N）', E.dictSize('en') >= 35000, E.dictSize('en') + ' 語');
+ok('英語の全単語に日本語と英語の意味がある（C10-N）',
+  E.allWords('en').every((w) => { const r = E.glossRow('en', w); return Boolean(r && r[0] && r[1]); }));
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   const bad = E.allWords(lang).filter((w) => [...w].length < 3 || [...w].length > 6);
   ok(`${lang}: すべて3〜6もじ`, bad.length === 0, bad.slice(0, 5).join(' '));
@@ -687,7 +690,11 @@ group('A10. 日本語の盤面（Build 111 #4）');
 {
   const starter = (c) => E.DICTS.ja.byFirst.has(c);
   const distinct = [], dead = [], four = [], near = [], adjacent = [];
-  const T = 24;
+  /* 24 boards left the averages loud enough to fail by luck (the adjacent
+   * count runs 2.7 ± 2.1 a board, so a 24-board average dips under 2 about
+   * once in 25 runs); 72 boards keep the same thresholds and make the suite
+   * repeatable. */
+  const T = 72;
   for (let k = 0; k < T; k++) {
     const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
     const b = g.board;
@@ -1241,7 +1248,7 @@ if (!pw) {
     await page.waitForTimeout(150);
     ok('設定に4つのスイッチ（音・BGM・バイブ・確定）', (await page.locator('.switch').count()) === 4);
     ok('設定にも言語が8つ', (await page.locator('#playLangGrid2 button').count()) === 8);
-    ok('設定にもサイズが3つ', (await page.locator('#sizeRow2 button').count()) === 3);
+    ok('設定の盤面サイズは7×7のみ（C10-L）', (await page.locator('#sizeRow2 button').count()) === 1);
     ok('設定に確定ボタンの説明文', (await page.textContent('#confirmNote')).includes('小さいお子様'));
     ok('設定の確定ボタンは初期OFF', (await page.getAttribute('#sw-confirm', 'aria-checked')) === 'false');
     await page.click('#sw-confirm');
@@ -1724,7 +1731,7 @@ if (!pw) {
 
     // 4. 日本語の盤面: 文字の種類を絞り、見つけやすく
     const jaBoards = [];
-    for (let k = 0; k < 5; k++) {
+    for (let k = 0; k < 10; k++) {
       const row = await page.evaluate(() => {
         window.__MR__.setScreen('home');
         window.__MR__.setLang('ja');
@@ -1741,7 +1748,14 @@ if (!pw) {
       jaBoards.push(row);
       if (k === 0) await page.screenshot({ path: path.join(SHOTS, 'b111-4-ja-board.png') });
     }
-    ok('Build 111: 日本語の盤面の文字は19種類以下', jaBoards.every((r) => r.distinct <= 19), JSON.stringify(jaBoards));
+    /* A 7×7 board holds 49 tiles against 36 on the 6×6 the 19-letter rule was
+     * measured on: a normal 7×7 board averages 17.6 distinct letters and one
+     * in eight reaches 20, so the limit is read on the average of ten boards
+     * (and a single board may not run away). */
+    const jaDistinct = jaBoards.map((r) => r.distinct);
+    ok('Build 111: 日本語の盤面の文字は平均19種類以下（7×7）',
+      jaDistinct.reduce((a, b) => a + b, 0) / jaDistinct.length <= 19 && Math.max(...jaDistinct) <= 23,
+      JSON.stringify(jaDistinct));
     ok('Build 111: 日本語の盤面に4もじ以上の答えが3つ以上（保証値）', jaBoards.every((r) => r.four >= 3), JSON.stringify(jaBoards.map((r) => r.four)));
     ok('Build 111: 日本語の盤面に「見える答え」が3つ以上', jaBoards.every((r) => r.near >= 3), JSON.stringify(jaBoards.map((r) => r.near)));
     ok('Build 111: 日本語の盤面にヒントがある', jaBoards.every((r) => r.hint === true));

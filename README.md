@@ -6,7 +6,7 @@
 - Bundle ID: `jp.signlink.MojiRitori`（互換のため変更しない） ／ アプリ内表示名: **イングリッシュパズル**（英語 **English Puzzle**）
 - ストア表記: **イングリッシュパズル** / **English Puzzle**
 - PRO（買い切り）: `jp.signlink.MojiRitori.pro` ¥300 — StoreKit 2 の非消耗型
-- バージョン: 1.0.0 ／ Capacitor 8 ／ iOS 15 以上
+- バージョン: 1.0.1 ／ Capacitor 8 ／ iOS 15 以上
 
 ## 遊びかた
 
@@ -66,7 +66,7 @@
 ```
 index.html            画面の骨格（すべてのスクリーン）
 style.css             見た目（セーフエリア・文字サイズ・4色タイル）
-data.js               辞書と訳語（ひらがな 10,134語 / English 960語、全語に意味）
+data.js               辞書と訳語（ひらがな 10,134語 / English 36,778語、全語に意味）
 engine.js             ゲームエンジン（DOM なし・テストから直接使える）
 i18n.js               12言語の UI テキスト
 pro.js                PRO 購入ブリッジ（StoreKit 2 / プレビュー時はローカル解放）
@@ -116,12 +116,12 @@ GitHub の Actions →「MojiRitori iOS TestFlight」→ Run workflow。
 
 ## 辞書と訳語
 
-- ひらがな **10,134語**（3〜7もじ・日常名詞／カタカナ語をひらがな表記で／図鑑・広辞苑クラスの一般名詞）。うち **1,800語** は意味を2〜3つ持ち、プレイ中に順番に出ます／ English **17,589語**／ 한국어 **406語**／ Español **443語**／ Français **421語**／ Deutsch **425語**／ Italiano **405語**／ Português **425語**
+- ひらがな **10,134語**（3〜7もじ・日常名詞／カタカナ語をひらがな表記で／図鑑・広辞苑クラスの一般名詞）。うち **1,800語** は意味を2〜3つ持ち、プレイ中に順番に出ます／ English **36,778語**／ 한국어 **406語**／ Español **443語**／ Français **421語**／ Deutsch **425語**／ Italiano **405語**／ Português **425語**
 - ひらがな辞書は [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html)（© Electronic Dictionary Research and Development Group, **CC BY-SA 4.0**）の一般語から、3〜7もじの読み・漢字・英語訳を抽出して作成（`src/dict-ja-large.txt`）。対訳のない語も、かな読みだけで認識・消去できます（例: **さぷり**）。
 - 歴史上の人物・神話・昔話の名前（存命人物・著作権キャラは含めない）を各言語に20語以上
 - 訳語は全語に 日本語・English・補足 を用意（ひらがな語は漢字、英語語はやさしい英語、他言語はカテゴリ名）
 - **ぶんるい** は全語・全意味に付与（動物・食べ物・植物・自然・人物・動作・気持ち・場所・もの・からだ・時間・ことば／スキル・その他）。`tools/classify-ja.py` が漢字の接尾辞・英訳・品詞・WordNet の分類を組み合わせて付け、手作業の例外表で日常語を補正します
-- English は `tools/build-en-dict.py` が ejdict-hand（パブリックドメイン）・WordNet 3.0・日本語 WordNet（OMW）・FrequencyWords から、3〜10文字の日常語 **17,589語** を生成（3〜7文字の **10,280語** が盤面で作れる）。すべてに日本語訳・やさしい英語・ぶんるい付き、Age 4+ の不適切語は除外
+- English は `tools/build-en-dict.py`（Build 115・118）と `tools/build-en-dict-c10n.py`（Build 119 / C10-N）が、ejdict-hand（パブリックドメイン／CC0）・WordNet 3.0・日本語 WordNet（OMW）・FrequencyWords から **36,778語** を生成（3〜13文字。7×7盤面では曲がり1回で最長13文字まで読める）。すべてに日本語訳・やさしい英語・ぶんるい付き、Age 4+ の不適切語は除外
 - 補充タイルは辞書の文字出現頻度で重み付け。English は母音（A・E・I・O・U）の重みを **1.5倍**にして、補充・初期盤面の母音を少し多めにしている（Build 116。補充の母音比率 20.8% → **28.1%**）。連鎖アシストは English では止めたまま、`CHAIN.en.calm = 0.15` で偶発連鎖をときどき崩し、実測 **2連鎖以上 44.8〜46.7%**（7×7・1,200クリア×2）
 - 1スワップで作れる言葉が無い盤面は、自動で作れる形に調整（詰み防止）
 
