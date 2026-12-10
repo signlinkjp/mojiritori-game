@@ -56,8 +56,6 @@
   ];
   const SIZES = [
     { size: 7, key: 'size.long', free: true },
-    { size: 6, key: 'size.normal', free: false },
-    { size: 5, key: 'size.short', free: false },
   ];
   const FREE_LANG = 'en';
   const FREE_SIZE = 7;
@@ -112,7 +110,7 @@
     const legacy = raw.size;
     const legacyText = TEXT_STEPS.includes(legacy) ? legacy : null;
     const board = Number(raw.size);
-    s.size = [5, 6, 7].includes(board) ? board : FREE_SIZE;
+    s.size = FREE_SIZE;
     s.text = TEXT_STEPS.includes(raw.text) ? raw.text : (legacyText || 'normal');
     if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = FREE_LANG;
     if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = 'ja';
@@ -174,7 +172,7 @@
    * left, the start button plays. */
   function fitSettings() {
     let changed = false;
-    if (![5, 6, 7].includes(Number(S.settings.size))) { S.settings.size = FREE_SIZE; changed = true; }
+    if (Number(S.settings.size) !== FREE_SIZE) { S.settings.size = FREE_SIZE; changed = true; }
     S.settings.size = Number(S.settings.size);
     if (!TEXT_STEPS.includes(S.settings.text)) { S.settings.text = 'normal'; changed = true; }
     if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) { S.settings.playLang = FREE_LANG; changed = true; }
@@ -1256,6 +1254,7 @@
     const r = S.resume;
     if (!r) return;
     const s = r.snap;
+    if (s.size !== FREE_SIZE || s.board.length !== FREE_SIZE * FREE_SIZE) { S.resume = null; renderHome(); return; }
     fitSettings();
     /* Hints are per round: the count of the paused round comes back with it. */
     S.hintsLeft = isPro() ? Infinity : (Number.isFinite(r.hints) ? r.hints : 3);
@@ -1942,7 +1941,7 @@
     /* PRO の特典は、実際に開くものだけを並べる（Build 113: しりとりモードの
      * 解放はなくなった）。f2=追加6言語 / f3=5×5・7×7 盤面 / f4=図鑑の全語と
      * ヒント無制限 / f5=買い切り。 */
-    $('proList').innerHTML = ['pro.f2', 'pro.f3', 'pro.f4', 'pro.f5'].map((k) => '<li>' + t(k) + '</li>').join('');
+    $('proList').innerHTML = ['pro.f2', 'pro.f4', 'pro.f5'].map((k) => '<li>' + t(k) + '</li>').join('');
     $('proBuy').textContent = isPro() ? t('pro.thanks') : t('pro.buy');
     $('proBuy').disabled = isPro();
     $('proRestore').textContent = t('pro.restore');
@@ -2007,7 +2006,7 @@
     };
     const chooseSize = (size) => {
       const n = Number(size);
-      if (![5, 6, 7].includes(n) || n === S.settings.size) return false;
+      if (n !== FREE_SIZE || n === S.settings.size) return false;
       if (!sizeFree(n) && !isPro()) { openPro('size'); return false; }
       S.settings.size = n;
       saveSettings();
@@ -2464,7 +2463,7 @@
     timeLeft: () => Math.round(S.remaining),
     busy: () => S.busy,
     setLang: (code) => { S.settings.playLang = code; saveSettings(); renderHome(); renderSettings(); return code; },
-    setSize: (n) => { S.settings.size = Number(n); saveSettings(); applySize(); renderHome(); renderSettings(); return S.settings.size; },
+    setSize: (n) => { S.settings.size = FREE_SIZE; saveSettings(); applySize(); renderHome(); renderSettings(); return S.settings.size; },
     bombs: () => (S.game ? S.game.bombCells() : []),
     bombsMade: () => (S.game ? S.game.bombsMade : 0),
     explode: async (i) => { await blast(i); return true; },
