@@ -1,0 +1,68 @@
+[
+  {
+    "path": "entries/00500/00629_hikouki.json",
+    "sha": "c3fea363f6d0108e93de6066aac8694770791b0e",
+    "headword": "{飛行機|ひこうき}",
+    "gloss": "airplane"
+  },
+  {
+    "path": "entries/00500/00782_kaidan.json",
+    "sha": "ce6b8058008967006ddd97aa2d1b1305ae23bb7a",
+    "headword": "{階段|かいだん}",
+    "gloss": "stairs, staircase"
+  },
+  {
+    "path": "entries/01000/01452_sofu.json",
+    "sha": "3845d36ff2d67cb4f8f4b842e3799be6375b129e",
+    "headword": "{祖父|そふ}",
+    "gloss": "grandfather"
+  },
+  {
+    "path": "entries/01500/01536_terebi.json",
+    "sha": "50da1a28971a8f7b09b5e3ca23e551fe9af17495",
+    "headword": "テレビ",
+    "gloss": "television"
+  },
+  {
+    "path": "entries/03000/03348_jouhou.json",
+    "sha": "eb110e7fc08df34634dc464b7c5e0e65c391eb0f",
+    "headword": "{情報|じょうほう}",
+    "gloss": "information, news, intelligence"
+  },
+  {
+    "path": "entries/03500/03799_ryou.json",
+    "sha": "2765b869d2b2b87ade5085f189e2b02b5b53a34a",
+    "headword": "{量|りょう}",
+    "gloss": "quantity, amount"
+  },
+  {
+    "path": "entries/05000/05005_rouka.json",
+    "sha": "38e93b128f6b426c0e977e2bb70e07897a56f614",
+    "headword": "{廊下|ろうか}",
+    "gloss": "hallway"
+  },
+  {
+    "path": "entries/05000/05323_renshuu.json",
+    "sha": "05c13755deb20af5dae2429f5527752869d8322b",
+    "headword": "{練習|れんしゅう}",
+    "gloss": "practice; training; drill"
+  },
+  {
+    "path": "entries/06000/06131_toiawase.json",
+    "sha": "327d1301883d784bb1b0c4908b7985a1c4151f7a",
+    "headword": "{問|と}い{合|あ}わせ",
+    "gloss": "inquiry; contact"
+  },
+  {
+    "path": "entries/07500/07682_yuugure.json",
+    "sha": "5acd778a065f9b4cb0d8046d2911c8acef3bd14c",
+    "headword": "{夕暮|ゆうぐ}れ",
+    "gloss": "dusk; twilight; evening"
+  },
+  {
+    "path": "entries/15500/15772_omutsu.json",
+    "sha": "9a1f192641c2b55aeef03d08c8b42fd85dc12ee2",
+    "headword": "おむつ",
+    "gloss": "diaper; nappy"
+  }
+]

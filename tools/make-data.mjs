@@ -231,6 +231,13 @@ for (const line of splitLines(read('src/gloss-en-c10o.txt'))) {
   gloss.en[w] = [jaText, enText, enText, row[3]];
 }
 
+/* C10-P: reviewed Japanese glosses, no membership change. */
+for (const line of splitLines(read('src/gloss-en-c10p.txt'))) {
+  const [w, jaText, enText, ...extra] = line.split('|');
+  if (!Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || extra.length) throw new Error('Invalid C10P gloss: ' + w);
+  const row = gloss.en[w];
+  gloss.en[w] = [jaText, enText, enText, row[3]];
+}
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {

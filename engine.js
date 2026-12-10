@@ -83,6 +83,13 @@ const MR_ENGINE = (() => {
     }
     DICTS[lang] = { set, list: [...set], byFirst };
     GLOSSES[lang] = (typeof MR_GLOSS !== 'undefined' && MR_GLOSS[lang]) ? MR_GLOSS[lang] : {};
+    // C10-P gloss overlay, kept identical to src/gloss-en-c10p.txt. Data generation also applies it.
+    if (lang === 'en') {
+      const reviewed = {"anyway":"とにかく・いずれにせよ","doc":"医師（口語）","info":"情報（口語）","dorm":"学生寮・寄宿舎","weirdo":"変わり者（口語）","telly":"テレビ（英・口語）","practise":"練習する・実践する（英式）","eyewitness":"目撃者","grandad":"おじいさん・祖父（口語）","sundown":"日没","awaken":"目を覚ます・目覚めさせる","aeroplane":"飛行機（英式）","stairway":"階段","duff":"小麦粉を使った蒸しプディング","cayman":"カイマン（ワニの仲間）","speciality":"専門・得意分野・名物（英式）","hunchback":"背中が曲がった人・脊柱後弯","enquire":"尋ねる・問い合わせる（英式）","hooligan":"乱暴者・ならず者","nappy":"おむつ（英式）","ageing":"老化・熟成（英式）","necktie":"ネクタイ","puma":"ピューマ（大型のネコ科動物）","soph":"大学などの2年生（口語）","pram":"乳母車（英式）","artiste":"芸能人・舞台芸術家","fresher":"大学の新入生（英式）","windscreen":"自動車のフロントガラス（英式）","genitalia":"生殖器・外性器","nightie":"寝間着・ナイトガウン","envision":"思い描く・想像する","mantel":"暖炉の上の棚・暖炉飾り","trove":"貴重な発見物・宝の山","petrol":"ガソリン（英式）","hallway":"廊下・玄関ホール","comfy":"快適な・心地よい（口語）","chimp":"チンパンジー（口語）","vial":"小瓶・薬品用の小瓶","enquiry":"問い合わせ・質問（英式）","hippo":"カバ（口語）","mono":"伝染性単核球症（口語）","barman":"バーテンダー（英式）","downwards":"下方へ（英式）","upwards":"上方へ（英式）","backwards":"後方へ・逆向きに","onwards":"先へ・前方へ","tying":"結ぶこと・縛ること（tieの現在分詞）","dying":"死にかけている・消えつつある（dieの現在分詞）","were":"～だった・～にいた（beの過去形）","slur":"不明瞭に発音する・中傷・音を滑らかにつなぐ"};
+      for (const [word, ja] of Object.entries(reviewed)) {
+        if (Object.hasOwn(GLOSSES[lang], word)) GLOSSES[lang][word] = [ja, ...GLOSSES[lang][word].slice(1)];
+      }
+    }
     const src = (typeof MR_SENSES !== 'undefined' && MR_SENSES[lang]) ? MR_SENSES[lang] : null;
     const map = {};
     if (src) {

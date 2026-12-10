@@ -1,0 +1,141 @@
+{
+  "id": "00629_hikouki",
+  "headword": "{飛行機|ひこうき}",
+  "reading": "ひこうき",
+  "part_of_speech": "noun",
+  "gloss": "airplane",
+  "definitions": [
+    {
+      "sense_number": 1,
+      "gloss": "airplane, aircraft",
+      "explanation": "A powered flying vehicle with fixed wings."
+    }
+  ],
+  "examples": [
+    {
+      "id": "00629_hikouki_ex1",
+      "japanese": "{飛行機|ひこうき}⟦で→で：00502_de⟧⟦{日本|にほん}→日本：03876_nihon⟧⟦に→に：00314_ni⟧⟦{行|い}きます→行く：00119_iku⟧。",
+      "english": "I'll go to Japan by airplane.",
+      "notes": null,
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "00629_hikouki_ex2",
+      "japanese": "{飛行機|ひこうき}⟦が→が：00051_ga⟧⟦{飛|と}んでいます→飛ぶ：00759_tobu⟧。",
+      "english": "An airplane is flying.",
+      "notes": null,
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "00629_hikouki_ex3",
+      "japanese": "{飛行機|ひこうき}⟦の→の：09472_no⟧⟦{切符|きっぷ}→切符：00643_kippu⟧⟦を→を：00422_wo⟧⟦{買|か}いました→買う：00489_kau⟧。",
+      "english": "I bought an airplane ticket.",
+      "notes": null,
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "00629_hikouki_ex4",
+      "japanese": "{飛行機|ひこうき}⟦は→は：00079_ha⟧⟦{電車|でんしゃ}→電車：00522_densha⟧⟦より→より：09476_yori⟧⟦{速|はや}い→速い：00514_hayai⟧⟦です→です：09485_desu⟧⟦が→が：00051_ga⟧、⟦{高|たか}い→高い：00500_takai⟧⟦です→です：09485_desu⟧。",
+      "english": "Airplanes are faster than trains, but more expensive.",
+      "notes": null,
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "00629_hikouki_ex5",
+      "japanese": "⟦{空港|くうこう}→空港：00648_kuukou⟧⟦に→に：00314_ni⟧⟦{着|つ}いたら→着く：00680_tsuku⟧、{飛行機|ひこうき}⟦は→は：00079_ha⟧⟦もう→もう：00602_mou⟧⟦{出|で}ていました→出る：00513_deru⟧。⟦{遅|おく}れて→遅れる：00741_okureru⟧⟦しまいました→てしまう：03102_teshimau⟧。",
+      "english": "When I got to the airport, the airplane had already left. I was too late.",
+      "notes": null,
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    }
+  ],
+  "notes": "{飛行機|ひこうき} is the general word for airplane or aircraft.\n\nFORMS:\n⟦{飛行|ひこう}→飛行：03578_hikou⟧ (flight) + ⟦{機|き}→機：09843_ki⟧ (machine)\n\nCOMMON EXPRESSIONS:\n- {飛行機|ひこうき}⟦に→に：00314_ni⟧⟦{乗|の}る→乗る：00511_noru⟧: to board/ride an airplane\n- {飛行機|ひこうき}⟦で→で：00502_de⟧⟦{行|い}く→行く：00119_iku⟧: to go by plane\n- {飛行機|ひこうき}⟦が→が：00051_ga⟧⟦{飛|と}ぶ→飛ぶ：00759_tobu⟧: airplane flies\n- {飛行機|ひこうき}⟦が→が：00051_ga⟧⟦{遅|おく}れる→遅れる：00741_okureru⟧: airplane is delayed\n\nRELATED WORDS:\n- ⟦{空港|くうこう}→空港：00648_kuukou⟧: airport\n- ⟦{飛行場|ひこうじょう}→飛行場：01709_hikoujou⟧: airfield\n- ⟦{航空券|こうくうけん}→航空券：19426_koukuuken⟧: airline ticket (formal)\n- ⟦{搭乗券|とうじょうけん}→搭乗券：17977_toujouken⟧: boarding pass\n- ⟦{国内線|こくないせん}→国内線：27501_kokunaisen⟧: domestic flight\n- ⟦{国際線|こくさいせん}→国際線：27502_kokusaisen⟧: international flight\n\nNote: The casual term for airplane ticket is {飛行機|ひこうき}⟦の→の：09472_no⟧⟦{切符|きっぷ}→切符：00643_kippu⟧ or ⟦チケット→チケット：11014_chiketto⟧, while ⟦{航空券|こうくうけん}→航空券：19426_koukuuken⟧ is used formally.",
+  "cross_references": [
+    {
+      "type": "synonym",
+      "target_id": "14008_koukuuki",
+      "reading": "こうくうき",
+      "headword": "{航空機|こうくうき}",
+      "label": "formal, includes all aircraft"
+    },
+    {
+      "type": "related",
+      "target_id": "03947_jettoki",
+      "reading": "じぇっとき",
+      "headword": "ジェット{機|き}",
+      "label": "jet plane"
+    },
+    {
+      "type": "related",
+      "target_id": "00648_kuukou",
+      "reading": "くうこう",
+      "headword": "{空港|くうこう}",
+      "label": "airport"
+    },
+    {
+      "type": "related",
+      "target_id": "01709_hikoujou",
+      "reading": "ひこうじょう",
+      "headword": "{飛行場|ひこうじょう}",
+      "label": "airfield"
+    },
+    {
+      "type": "related",
+      "target_id": "19426_koukuuken",
+      "reading": "こうくうけん",
+      "headword": "{航空券|こうくうけん}",
+      "label": "airline ticket"
+    },
+    {
+      "type": "related",
+      "target_id": "17977_toujouken",
+      "reading": "とうじょうけん",
+      "headword": "{搭乗券|とうじょうけん}",
+      "label": "boarding pass"
+    },
+    {
+      "type": "related",
+      "target_id": "27501_kokunaisen",
+      "reading": "こくないせん",
+      "headword": "{国内線|こくないせん}",
+      "label": "domestic flight"
+    },
+    {
+      "type": "related",
+      "target_id": "27502_kokusaisen",
+      "reading": "こくさいせん",
+      "headword": "{国際線|こくさいせん}",
+      "label": "international flight"
+    }
+  ],
+  "metadata": {
+    "created": "2026-01-07T12:35:52Z",
+    "modified": "2026-11-28T01:51:24Z",
+    "ai_model": "claude-opus-4-5",
+    "vocabulary_tier": "basic",
+    "tags": {
+      "pos": [
+        "noun"
+      ],
+      "formality": "neutral",
+      "politeness": "plain",
+      "semantic": [
+        "transportation"
+      ]
+    }
+  }
+}

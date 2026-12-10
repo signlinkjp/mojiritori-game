@@ -1,0 +1,214 @@
+{
+  "id": "06131_toiawase",
+  "headword": "{問|と}い{合|あ}わせ",
+  "reading": "といあわせ",
+  "part_of_speech": "noun, suru verb",
+  "gloss": "inquiry; contact",
+  "conjugation": {
+    "type": "suru",
+    "forms": [
+      {
+        "label": "Present",
+        "affirmative": "{問|と}い{合|あ}わせする",
+        "negative": "{問|と}い{合|あ}わせしない"
+      },
+      {
+        "label": "Present polite",
+        "affirmative": "{問|と}い{合|あ}わせします",
+        "negative": "{問|と}い{合|あ}わせしません"
+      },
+      {
+        "label": "Past",
+        "affirmative": "{問|と}い{合|あ}わせした",
+        "negative": "{問|と}い{合|あ}わせしなかった"
+      },
+      {
+        "label": "Past polite",
+        "affirmative": "{問|と}い{合|あ}わせしました",
+        "negative": "{問|と}い{合|あ}わせしませんでした"
+      },
+      {
+        "label": "て form",
+        "affirmative": "{問|と}い{合|あ}わせして",
+        "negative": "{問|と}い{合|あ}わせしなくて"
+      },
+      {
+        "label": "ている present",
+        "affirmative": "{問|と}い{合|あ}わせしている",
+        "negative": "{問|と}い{合|あ}わせしていない"
+      },
+      {
+        "label": "ている polite",
+        "affirmative": "{問|と}い{合|あ}わせしています",
+        "negative": "{問|と}い{合|あ}わせしていません"
+      },
+      {
+        "label": "ている past",
+        "affirmative": "{問|と}い{合|あ}わせしていた",
+        "negative": "{問|と}い{合|あ}わせしていなかった"
+      },
+      {
+        "label": "ている past polite",
+        "affirmative": "{問|と}い{合|あ}わせしていました",
+        "negative": "{問|と}い{合|あ}わせしていませんでした"
+      },
+      {
+        "label": "Conditional ば",
+        "affirmative": "{問|と}い{合|あ}わせすれば",
+        "negative": "{問|と}い{合|あ}わせしなければ"
+      },
+      {
+        "label": "Conditional たら",
+        "affirmative": "{問|と}い{合|あ}わせしたら",
+        "negative": "{問|と}い{合|あ}わせしなかったら"
+      },
+      {
+        "label": "Volitional",
+        "affirmative": "{問|と}い{合|あ}わせしよう",
+        "negative": null
+      },
+      {
+        "label": "Volitional polite",
+        "affirmative": "{問|と}い{合|あ}わせしましょう",
+        "negative": null
+      },
+      {
+        "label": "Potential",
+        "affirmative": "{問|と}い{合|あ}わせできる",
+        "negative": "{問|と}い{合|あ}わせできない"
+      },
+      {
+        "label": "Passive",
+        "affirmative": "{問|と}い{合|あ}わせされる",
+        "negative": "{問|と}い{合|あ}わせされない"
+      },
+      {
+        "label": "Causative",
+        "affirmative": "{問|と}い{合|あ}わせさせる",
+        "negative": "{問|と}い{合|あ}わせさせない"
+      },
+      {
+        "label": "Imperative",
+        "affirmative": "{問|と}い{合|あ}わせしろ",
+        "negative": "{問|と}い{合|あ}わせするな"
+      }
+    ]
+  },
+  "definitions": [
+    {
+      "sense_number": 1,
+      "gloss": "inquiry; question; query",
+      "explanation": "A request for information, typically addressed to a company, organization, or authority."
+    },
+    {
+      "sense_number": 2,
+      "gloss": "contacting; reaching out",
+      "explanation": "The act of getting in touch with someone for information or assistance."
+    }
+  ],
+  "examples": [
+    {
+      "id": "06131_toiawase_ex1",
+      "japanese": "⟦{電話|でんわ}→電話：01471_denwa⟧⟦で→で：00502_de⟧⟦{問|と}い{合|あ}わせる→問い合わせる：17737_toiawaseru⟧。",
+      "english": "To inquire by phone.",
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "06131_toiawase_ex2",
+      "japanese": "⟦{在庫|ざいこ}→在庫：04701_zaiko⟧⟦について→について：03103_nitsuite⟧⟦{問|と}い{合|あ}わせた→問い合わせる：17737_toiawaseru⟧。",
+      "english": "I inquired about the stock availability.",
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "06131_toiawase_ex3",
+      "japanese": "ご⟦{不明|ふめい}→不明：11352_fumei⟧⟦な→な：09497_na⟧⟦{点|てん}→点：01553_ten⟧⟦が→が：00051_ga⟧⟦ございましたら→ございます：01300_gozaimasu⟧お{問|と}い{合|あ}わせ⟦ください→ください：02899_kudasai⟧。",
+      "english": "Please contact us if you have any questions.",
+      "has_audio": true,
+      "sense_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "06131_toiawase_ex4",
+      "japanese": "お{問|と}い{合|あ}わせ⟦{先|さき}→先：02883_saki⟧⟦は→は：00079_ha⟧⟦こちら→こちら：00960_kochira⟧⟦です→です：09485_desu⟧。",
+      "english": "Here is the contact information.",
+      "has_audio": true,
+      "sense_numbers": [
+        2
+      ]
+    },
+    {
+      "id": "06131_toiawase_ex5",
+      "japanese": "お{問|と}い{合|あ}わせ⟦フォーム→フォーム：29244_foomu⟧⟦から→から：00504_kara⟧⟦{送信|そうしん}して→送信：17692_soushin⟧⟦ください→ください：02899_kudasai⟧。",
+      "english": "Please submit through the contact form.",
+      "has_audio": true,
+      "sense_numbers": [
+        2
+      ]
+    },
+    {
+      "id": "06131_toiawase_ex6",
+      "japanese": "⟦{毎日|まいにち}→毎日：00729_mainichi⟧⟦たくさん→たくさん：00597_takusan⟧⟦の→の：09472_no⟧{問|と}い{合|あ}わせ⟦が→が：00051_ga⟧⟦{届|とど}く→届く：00899_todoku⟧⟦ので→ので：09501_node⟧、⟦{返信|へんしん}→返信：14350_henshin⟧⟦に→に：00314_ni⟧⟦{時間|じかん}→時間：00468_jikan⟧⟦が→が：00051_ga⟧⟦{掛|か}かる→掛かる：00711_kakaru⟧⟦こと→こと：01164_koto⟧⟦が→が：00051_ga⟧⟦ある→ある：00006_aru⟧。",
+      "english": "Many inquiries come in every day, so replies can sometimes take time.",
+      "has_audio": true,
+      "sense_numbers": [
+        1
+      ]
+    }
+  ],
+  "notes": "USAGE:\nUsed as a noun or with ⟦する→する：00392_suru⟧ to form a verb.\n- ⟦{問|と}い{合|あ}わせる→問い合わせる：17737_toiawaseru⟧: to inquire, to contact\n- {問|と}い{合|あ}わせ⟦を→を：00422_wo⟧⟦する→する：00392_suru⟧: to make an inquiry\n- Websites often have an 「お{問|と}い{合|あ}わせ」 page for customer inquiries\n- Customer service departments handle {問|と}い{合|あ}わせ⟦{対応|たいおう}→対応：02510_taiou⟧\n\nCOMMON EXPRESSIONS:\n- お{問|と}い{合|あ}わせ: inquiry (polite, often seen in business contexts)\n- お{問|と}い{合|あ}わせ⟦{先|さき}→先：02883_saki⟧: contact information\n- お{問|と}い{合|あ}わせ⟦{窓口|まどぐち}→窓口：03154_madoguchi⟧: inquiry counter/desk\n- お{問|と}い{合|あ}わせ⟦フォーム→フォーム：29244_foomu⟧: contact form\n\nREGISTER:\nThe お prefix is almost always used in business and formal contexts.",
+  "metadata": {
+    "created": "2026-01-17T03:49:05Z",
+    "modified": "2026-12-05T03:11:44Z",
+    "ai_model": "claude-opus-4-5",
+    "vocabulary_tier": "general",
+    "tags": {
+      "pos": [
+        "noun",
+        "verb-suru"
+      ],
+      "formality": "neutral",
+      "domain": [
+        "business"
+      ],
+      "politeness": "plain",
+      "semantic": [
+        "communication",
+        "business"
+      ],
+      "verb_class": "suru",
+      "transitivity": "transitive"
+    }
+  },
+  "cross_references": [
+    {
+      "type": "related",
+      "target_id": "02698_keiyaku",
+      "reading": "けいやく",
+      "headword": "{契約|けいやく}",
+      "label": "contract"
+    },
+    {
+      "type": "related",
+      "target_id": "08876_efueekyuu",
+      "reading": "えふえーきゅー",
+      "headword": "FAQ",
+      "label": "FAQ, frequently asked questions"
+    }
+  ],
+  "prominent_see_also": [
+    {
+      "target_id": "17737_toiawaseru",
+      "reading": "といあわせる",
+      "headword": "{問|と}い{合|あ}わせる",
+      "note": "verb form"
+    }
+  ]
+}
