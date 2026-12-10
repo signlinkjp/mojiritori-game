@@ -2931,6 +2931,62 @@ const MR_I18N = (() => {
     for (const key of REMOVED) delete TABLE[code][key];
   }
 
+  // C10-O: final visible rules supersede prior undo / four-action descriptions.
+  const C10O_RULES = {
+  "ja": [
+    "④ エンドレスは6手。1手以上使って単語を消すと6手に回復します。6手使っても単語ができなければスコアは0にリセットされ、続けるかホームへ戻るかを選びます。終了スコアは記録に残ります。",
+    "⑥ ヒントは1回1手。残り2手以上のときだけ使えます（60秒モードは手数消費なし）。もどす・手数リセットはできません。"
+  ],
+  "en": [
+    "④ Endless starts with 6 moves. Clear a word after moving to refill all 6. If no word is made by the final move, the score resets to zero; choose Keep playing or Back to home. The final score is recorded.",
+    "⑥ Each hint costs one move and is available only with at least two moves left (no move cost in the 60-second mode). Moves cannot be undone or reset."
+  ],
+  "zh-Hans": [
+    "④ 无尽模式开始有6手。移动后消除单词可恢复到6手。最后一手仍未成词时分数归零，选择继续玩或返回首页，结束分数会保存。",
+    "⑥ 每次提示消耗1手，仅剩余至少2手时可用（60秒模式不消耗手数）。不能撤销或重置手数。"
+  ],
+  "zh-Hant": [
+    "④ 無限模式開始有6手。移動後消除單字可恢復到6手。最後一手仍未成詞時分數歸零，選擇繼續玩或返回首頁，結束分數會儲存。",
+    "⑥ 每次提示消耗1手，僅剩餘至少2手時可用（60秒模式不消耗手數）。不能復原或重設手數。"
+  ],
+  "ko": [
+    "④ 엔드리스는 6수로 시작합니다. 이동 후 단어를 지우면 6수로 회복됩니다. 마지막 수에도 단어가 없으면 점수가 0으로 초기화되며 계속 플레이 또는 홈으로 이동을 선택합니다. 종료 점수는 저장됩니다.",
+    "⑥ 힌트는 1수를 사용하며 2수 이상 남았을 때만 사용할 수 있습니다(60초 모드는 수 소모 없음). 이동 취소나 수 초기화는 불가능합니다."
+  ],
+  "es": [
+    "④ Endless empieza con 6 jugadas. Eliminar una palabra tras mover recupera las 6. Si la última jugada no forma una palabra, la puntuación vuelve a cero; elige seguir jugando o volver al inicio. Se guarda la puntuación final.",
+    "⑥ Cada pista cuesta una jugada y solo se puede usar si quedan al menos dos (sin coste de jugadas en el modo de 60 segundos). No se pueden deshacer ni reiniciar las jugadas."
+  ],
+  "fr": [
+    "④ Endless commence avec 6 coups. Effacer un mot après un déplacement rend les 6 coups. Si le dernier coup ne forme aucun mot, le score revient à zéro : continuer ou revenir à l’accueil. Le score final est enregistré.",
+    "⑥ Chaque indice coûte un coup et exige au moins deux coups restants (aucun coût en mode 60 secondes). Impossible d’annuler ou de réinitialiser les coups."
+  ],
+  "de": [
+    "④ Endlos beginnt mit 6 Zügen. Ein Wort nach einem Zug stellt alle 6 wieder her. Entsteht beim letzten Zug kein Wort, wird der Punktestand auf null gesetzt. Weiterspielen oder zum Start zurückkehren. Das Ergebnis wird gespeichert.",
+    "⑥ Jeder Tipp kostet einen Zug und ist nur mit mindestens zwei verbleibenden Zügen verfügbar (im 60-Sekunden-Modus ohne Zugkosten). Züge können nicht rückgängig gemacht oder zurückgesetzt werden."
+  ],
+  "pt": [
+    "④ Endless começa com 6 jogadas. Eliminar uma palavra após mover recupera as 6. Se a última jogada não formar palavra, a pontuação volta a zero; escolha continuar ou voltar ao início. A pontuação final é guardada.",
+    "⑥ Cada dica custa uma jogada e exige pelo menos duas restantes (sem custo de jogadas no modo de 60 segundos). Não é possível desfazer nem reiniciar as jogadas."
+  ],
+  "ru": [
+    "④ В бесконечном режиме 6 ходов. Слово после хода восстанавливает все 6. Если последний ход не образует слово, счёт обнуляется. Выберите продолжение игры или возврат на главную. Итоговый счёт сохраняется.",
+    "⑥ Подсказка стоит один ход и доступна, только если осталось не менее двух (в режиме 60 секунд ходы не расходуются). Отменять или сбрасывать ходы нельзя."
+  ],
+  "th": [
+    "④ โหมดไม่สิ้นสุดเริ่มด้วย 6 ตา ลบคำหลังเดินแล้วจะได้ 6 ตาคืน หากตาสุดท้ายไม่มีคำ คะแนนจะเป็น 0 ให้เลือกเล่นต่อหรือกลับหน้าแรก คะแนนสุดท้ายจะถูกบันทึก",
+    "⑥ คำใบ้ใช้ 1 ตาและใช้ได้เมื่อเหลืออย่างน้อย 2 ตา (โหมด 60 วินาทีไม่เสียตา) ย้อนกลับหรือรีเซ็ตตาไม่ได้"
+  ],
+  "vi": [
+    "④ Endless bắt đầu với 6 lượt. Xóa từ sau khi di chuyển sẽ hồi đủ 6 lượt. Nếu lượt cuối không tạo được từ, điểm về 0; chọn chơi tiếp hoặc về trang chủ. Điểm cuối được lưu.",
+    "⑥ Mỗi gợi ý tốn 1 lượt và chỉ dùng khi còn ít nhất 2 lượt (chế độ 60 giây không tốn lượt). Không thể hoàn tác hoặc đặt lại lượt."
+  ]
+};
+  for (const [code, rules] of Object.entries(C10O_RULES)) {
+    TABLE[code]['rules.r4'] = rules[0];
+    TABLE[code]['rules.r6'] = rules[1];
+  }
+
   function normalize(code) {
     if (!code) return 'ja';
     const raw = String(code).replace('_', '-');
