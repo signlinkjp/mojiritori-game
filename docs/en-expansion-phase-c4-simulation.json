@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    20261210,
+    314159,
+    271828,
+    1618033
+  ],
+  "attemptsPerSeed": 50,
+  "method": "seeded hint-play, 7x7 English endless; 4 configurations, no native timing; exploratory only",
+  "stats": [
+    {
+      "name": "C3",
+      "attempts": 200,
+      "clears": 200,
+      "chain2": 99,
+      "chain3": 51,
+      "words": 466,
+      "score": 378200,
+      "miss": 0,
+      "noHint": 0,
+      "max": 10,
+      "reshuffle": 0
+    },
+    {
+      "name": "C4-default",
+      "attempts": 200,
+      "clears": 200,
+      "chain2": 114,
+      "chain3": 63,
+      "words": 526,
+      "score": 487800,
+      "miss": 0,
+      "noHint": 0,
+      "max": 14,
+      "reshuffle": 0
+    },
+    {
+      "name": "C4-calm20",
+      "attempts": 200,
+      "clears": 200,
+      "chain2": 94,
+      "chain3": 44,
+      "words": 445,
+      "score": 352400,
+      "miss": 0,
+      "noHint": 0,
+      "max": 10,
+      "reshuffle": 0
+    },
+    {
+      "name": "C4-calm10",
+      "attempts": 200,
+      "clears": 200,
+      "chain2": 100,
+      "chain3": 56,
+      "words": 478,
+      "score": 418400,
+      "miss": 0,
+      "noHint": 0,
+      "max": 9,
+      "reshuffle": 0
+    }
+  ]
+}
