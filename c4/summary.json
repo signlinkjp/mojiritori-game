@@ -1,0 +1,23 @@
+{
+  "candidateCount": 97801,
+  "counts": {
+    "no-exact-wordnet-lemma": 78258,
+    "missing-bilingual-sense": 4349,
+    "development-bilingual-match": 3359,
+    "alternate-sense-risk": 1378,
+    "cmu-multiple-senses": 611,
+    "source-risk": 2089,
+    "length-or-format": 5399,
+    "ejdict-sense-ambiguous-or-unmatched": 2358
+  },
+  "accepted": 3359,
+  "short": 1395,
+  "sourceBlobs": {
+    "japanese": "06b9636bc8c3d54002dbc256b20aa67a1274aa73",
+    "noun": "4575737e5b3b832f52c18842ff5e195d83deeb54",
+    "verb": "2044482198d66167ae5654d87c9b6ed9c00fb280",
+    "adj": "62eafc5a643ffb2446cc8b2884cc3134d486fbee",
+    "adv": "e6a33a77471f6f4107e95393d4c18cb6c102adb8"
+  },
+  "status": "automated screen; independent review pending"
+}
