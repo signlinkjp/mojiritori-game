@@ -13,7 +13,7 @@ fs.mkdirSync(www, { recursive: true });
 const FILES = [
   'index.html', 'manifest.webmanifest', 'style.css',
   'data.js', 'engine.js', 'i18n.js', 'pro.js', 'app.js',
-  'privacy.html',
+  'privacy.html', 'english-lexicon-notices.txt',
   'icon-192.png', 'icon-512.png', 'icon-180.png', 'icon-1024.png',
 ];
 for (const file of FILES) {
