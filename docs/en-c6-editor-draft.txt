@@ -1,0 +1,94 @@
+# C6 draft; not imported by the generator. Alternate-sense and license review pending.
+abides|とどまる・従う（abideの三単現）|stays or follows a rule|action
+abler|より有能な（ableの比較級）|more capable|other
+ablest|最も有能な（ableの最上級）|most capable|other
+adores|大好きである（adoreの三単現）|likes or loves very much|feeling
+alcoves|壁のくぼみ・小さな空間（複数形）|small recessed spaces in rooms|place
+amperes|アンペア（複数形）|units of electric current|skill
+anglers|釣り人（複数形）|people who fish with a rod and line|person
+aphids|アブラムシ（複数形）|small insects that feed on plant sap|animal
+arcades|アーケード・屋根付き通路（複数形）|covered passages or places with games|place
+assumes|仮定する（assumeの三単現）|takes something to be true|action
+avatars|アバター・分身（複数形）|representations of people or characters|thing
+bankers|銀行家（複数形）|people who work in or manage banks|person
+berets|ベレー帽（複数形）|soft round caps|thing
+biggest|最も大きい（bigの最上級）|largest in size|other
+biked|自転車に乗った（bikeの過去形・過去分詞）|rode a bicycle|action
+blazers|ブレザー（複数形）|tailored jackets|thing
+blushed|顔を赤らめた（blushの過去形・過去分詞）|became red in the face|action
+bobcats|ボブキャット（複数形）|North American wild cats|animal
+boilers|ボイラー（複数形）|devices that heat water or produce steam|thing
+bolder|より大胆な（boldの比較級）|more courageous or noticeable|other
+boldest|最も大胆な（boldの最上級）|most courageous or noticeable|other
+bounced|はずんだ（bounceの過去形・過去分詞）|rebounded after hitting a surface|action
+bounces|はずむ（bounceの三単現）・はずみ（複数形）|rebounds; also instances of rebounding|action
+busier|より忙しい（busyの比較級）|more occupied with activities|other
+busiest|最も忙しい（busyの最上級）|most occupied with activities|other
+buyers|買い手（複数形）|people who purchase things|person
+bytes|バイト（複数形）|units of digital information, typically eight bits each|skill
+cameras|カメラ（複数形）|devices for taking pictures|thing
+campers|キャンプをする人・キャンピングカー（複数形）|people who camp or vehicles used for camping|person
+cars|自動車（複数形）|motor vehicles|thing
+dairies|酪農場・乳製品の店（複数形）|farms or businesses dealing in milk products|place
+dangled|ぶら下がった（dangleの過去形・過去分詞）|hung loosely|action
+darker|より暗い（darkの比較級）|having less light|other
+darkest|最も暗い（darkの最上級）|having the least light|other
+debates|討論する（debateの三単現）・討論（複数形）|discusses different views; also formal discussions|action
+decides|決める（decideの三単現）|makes a choice|action
+deeper|より深い（deepの比較級）|extending farther down|other
+deepest|最も深い（deepの最上級）|extending the farthest down|other
+denser|より密度の高い（denseの比較級）|more closely packed|other
+densest|最も密度の高い（denseの最上級）|most closely packed|other
+diodes|ダイオード（複数形）|electronic components that mainly conduct in one direction|thing
+dollars|ドル（複数形）|units of currency called dollars|other
+dolls|人形（複数形）|toy figures representing people|thing
+donates|寄付する（donateの三単現）|gives to a good cause|action
+dozed|うたた寝した（dozeの過去形・過去分詞）|slept lightly for a short time|action
+dragons|ドラゴン・竜（複数形）|imaginary creatures called dragons|animal
+drivers|運転手（複数形）|people who drive vehicles|person
+drummed|太鼓をたたいた（drumの過去形・過去分詞）|played a drum or tapped rhythmically|action
+editors|編集者（複数形）|people who prepare material for publication|person
+emits|放出する（emitの三単現）|gives out light, sound or other material|action
+emptied|空にした（emptyの過去形・過去分詞）|removed the contents of something|action
+endings|結末・終わり（複数形）|final parts of things|other
+equated|同等とみなした（equateの過去形・過去分詞）|treated things as equal|action
+excels|優れている（excelの三単現）|does something especially well|skill
+exited|退出した（exitの過去形・過去分詞）|went out of a place|action
+experts|専門家（複数形）|people with special knowledge or skill|person
+extras|追加のもの・予備（複数形）|additional things or people|other
+eyelids|まぶた（複数形）|folds of skin that cover the eyes|body
+farmers|農家・農業従事者（複数形）|people who work on farms|person
+faucets|蛇口（複数形）|fixtures that control the flow of water|thing
+ferries|渡し船で運ぶ（ferryの三単現）・渡し船（複数形）|transports across water; also boats providing such transport|action
+finals|決勝・期末試験（複数形）|last rounds or examinations|other
+fished|釣りをした（fishの過去形・過去分詞）|tried to catch fish|action
+fishers|漁をする人（複数形）|people who catch fish|person
+floats|浮かぶ（floatの三単現）・浮き（複数形）|stays on the surface; also floating objects|action
+flows|流れる（flowの三単現）・流れ（複数形）|moves steadily; also streams or movements|action
+flutes|フルート（複数形）|musical wind instruments|thing
+focuses|集中する（focusの三単現）・焦点（複数形）|concentrates attention; also focal points|action
+folders|フォルダー・書類入れ（複数形）|containers for documents or digital files|thing
+fonder|より好きな（fondの比較級）|having greater affection|feeling
+fondest|最も好きな（fondの最上級）|having the greatest affection|feeling
+forgets|忘れる（forgetの三単現）|fails to remember|action
+forgot|忘れた（forgetの過去形）|failed to remember|action
+fullest|最も満ちた（fullの最上級）|most completely filled|other
+funnier|よりおもしろい（funnyの比較級）|more amusing|feeling
+fuzzier|よりふわふわした・ぼやけた（fuzzyの比較級）|more fluffy or less clear|other
+gadgets|小型の便利な道具（複数形）|small useful devices|thing
+gallons|ガロン（複数形）|units of liquid volume|skill
+gave|与えた（giveの過去形）|handed or provided something|action
+giants|巨人・巨大なもの（複数形）|very large people or things|other
+giggled|くすくす笑った（giggleの過去形・過去分詞）|laughed quietly in short bursts|action
+gives|与える（giveの三単現）|hands or provides something|action
+glanced|ちらっと見た（glanceの過去形・過去分詞）|looked briefly|action
+glances|ちらっと見る（glanceの三単現）・一瞥（複数形）|looks briefly; also brief looks|action
+gleamed|きらめいた（gleamの過去形・過去分詞）|shone brightly|nature
+gliders|グライダー（複数形）|aircraft designed to glide|thing
+glowed|ほのかに光った（glowの過去形・過去分詞）|gave off a steady soft light|nature
+glows|ほのかに光る（glowの三単現）・輝き（複数形）|gives off soft light; also instances of glowing|nature
+glues|接着する（glueの三単現）・接着剤（複数形）|sticks things together; also adhesives|action
+golfers|ゴルフをする人（複数形）|people who play golf|person
+gourds|ヒョウタン類（複数形）|fruits of plants in the gourd family|plant
+growers|栽培者（複数形）|people who grow plants or crops|person
+guessed|推測した（guessの過去形・過去分詞）|made an estimate without certainty|action
