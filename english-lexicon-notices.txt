@@ -456,3 +456,6 @@ distribution of the software and/or database.  Title to copyright in
 this software, database and any associated documentation shall at all
 times remain with National Institute of Information and Communications
 Technology and LICENSEE agrees to preserve same.
+
+
+No.001-C5 draft morphology batch: candidate selection cross-checked with UniMorph English (https://github.com/unimorph/eng, blob 8eae5ed242e87e50f6bd182133277f50fe93cef3), CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). New Japanese and English glosses authored for the game; C5 derived lexical rows are distributed under CC BY-SA 3.0. Changes: filtered forms and added explanatory glosses. Independent POS, alternate-sense, age-suitability and distribution review required before release.

@@ -1,0 +1,51 @@
+# C5 editor-authored glossary draft; candidates cross-checked with UniMorph eng CC BY-SA 3.0. See english-lexicon-notices.txt. Not independently reviewed.
+admires|感心する・称賛する（admireの三単現）|third-person singular of admire: respect or appreciate|feeling
+alleys|路地（複数形）|narrow passages between buildings|place
+amazes|驚かせる（amazeの三単現）|third-person singular of amaze: surprise greatly|feeling
+angrier|より怒っている（angryの比較級）|more angry|feeling
+animals|動物（複数形）|more than one animal|animal
+arisen|生じた・起こった（ariseの過去分詞）|past participle of arise: come into being|action
+arose|生じた・起こった（ariseの過去形）|past tense of arise: come into being|action
+artists|芸術家（複数形）|people who create art|person
+aspired|志した（aspireの過去形・過去分詞）|past tense and past participle of aspire: aim for something|action
+aspires|志す（aspireの三単現）|third-person singular of aspire: aim for something|action
+attics|屋根裏部屋（複数形）|rooms or spaces just under roofs|place
+aunts|おば（複数形）|more than one aunt|person
+avenues|大通り（複数形）|wide streets or roads|place
+awaited|待っていた（awaitの過去形・過去分詞）|past tense and past participle of await: wait for|action
+awoke|目を覚ました（awakeの過去形）|past tense of awake: wake up|action
+axles|車軸（複数形）|shafts around which wheels turn|thing
+bakers|パン職人（複数形）|people who bake bread or other foods|person
+climbs|登る（climbの三単現）・登ること（複数形）|goes upward; also instances of climbing|action
+dancers|踊り手（複数形）|people who dance|person
+dances|踊る（danceの三単現）・踊り（複数形）|moves rhythmically to music; also more than one dance|action
+greets|あいさつする（greetの三単現）|third-person singular of greet: say hello|action
+grows|成長する・育つ（growの三単現）|third-person singular of grow: become larger|action
+hobbies|趣味（複数形）|activities enjoyed in free time|skill
+hoped|望んだ（hopeの過去形・過去分詞）|past tense and past participle of hope: wish for something|feeling
+hopes|望む（hopeの三単現）・希望（複数形）|wishes for something; also wishes or expectations|feeling
+jollier|より陽気な（jollyの比較級）|more cheerful|feeling
+kinder|より親切な（kindの比較級）|more kind or helpful|feeling
+kindest|最も親切な（kindの最上級）|most kind or helpful|feeling
+kinds|種類（複数形）|types or sorts of things|other
+merrier|より楽しげな（merryの比較級）|more cheerful or joyful|feeling
+nicer|より感じのよい（niceの比較級）|more pleasant or friendly|feeling
+nicest|最も感じのよい（niceの最上級）|most pleasant or friendly|feeling
+olives|オリーブの実（複数形）|fruits of olive trees|food
+otters|カワウソ（複数形）|more than one otter|animal
+pears|洋ナシ（複数形）|more than one pear|food
+piloted|操縦した（pilotの過去形・過去分詞）|past tense and past participle of pilot: guide or fly a vehicle|action
+poems|詩（複数形）|pieces of writing in verse|skill
+quieted|静かにした・静まった（quietの過去形・過去分詞）|past tense and past participle of quiet: become or make quiet|action
+shines|輝く（shineの三単現）|third-person singular of shine: give off light|nature
+shone|輝いた（shineの過去形・過去分詞）|past tense and past participle of shine: give off light|nature
+shopped|買い物をした（shopの過去形・過去分詞）|past tense and past participle of shop: buy things|action
+softer|より柔らかい（softの比較級）|less hard or firm|other
+softest|最も柔らかい（softの最上級）|least hard or firm|other
+sung|歌った（singの過去分詞）|past participle of sing: make musical sounds with the voice|action
+tastier|よりおいしい（tastyの比較級）|more pleasant in taste|food
+taught|教えた（teachの過去形・過去分詞）|past tense and past participle of teach: help someone learn|skill
+tuned|調律した（tuneの過去形・過去分詞）|past tense and past participle of tune: adjust musical pitch|skill
+tunes|曲・旋律（複数形）・調律する（tuneの三単現）|melodies; also adjusts musical pitch|skill
+warmest|最も暖かい（warmの最上級）|having the most warmth|other
+wrote|書いた（writeの過去形）|past tense of write: form words or compose text|action
