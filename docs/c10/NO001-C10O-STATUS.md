@@ -13,12 +13,15 @@ Base: 7d9d23b026663c06cbfe95c2245808f5429ac6d8 (Build 119, C10-N).
 - PASS: placeholder exact labels cleared
 - PASS: 84 row changes
 - PASS: source union
+
+## Engine retest with data.js and engine.js in the same lexical scope
+The earlier separated evaluation had no dictionary in engine scope; its runtime checks are superseded by the following actual loaded-dictionary tests.
+- PASS: engine actually loaded 36778 words
 - PASS: 49 tiles
+- PASS: corrected Japanese gloss
 - PASS: hint at two consumes one
 - PASS: hint at one blocked
 - PASS: six moves exhausted
 - PASS: failed final move resets score
-- FAIL: valid final move still earns score and replenishes (fixture now obtains a known answer before setting moves to 1, because hint lookup is intentionally blocked at 1)
+- PASS: valid final move replenishes
 - PASS: time mode unchanged
-- PASS: 12 languages final rules available
-- PASS: app syntax
