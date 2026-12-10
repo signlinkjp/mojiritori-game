@@ -1,0 +1,3207 @@
+# C10-M EJDict CC0 source-derived candidates; NOT shipped; all require review
+# Source https://github.com/kujirahand/EJDict ; CC0 https://creativecommons.org/publicdomain/zero/1.0/
+# {"base":"a564cc74118fb34d49e74ca54cadc8a14ad56d57","existing":30468,"raw":14205,"duplicateOccurrences":7453,"candidates":3203,"review":2943,"flagged":260,"manifest":[{"path":"src/a.txt","sha":"3b0ff3b25ec32bab813fd2d459422604c3d6dc75","rows":2738},{"path":"src/b.txt","sha":"59d8ca1f89807d836633248916e2fba3a1841d8d","rows":2734},{"path":"src/c.txt","sha":"7e5f763b55f3db08fea8ae550ceaaf94d4bebdfe","rows":4515},{"path":"src/d.txt","sha":"71cf14c8fc9d9fb2c68a9611dde0a4d935c0c6cd","rows":2527},{"path":"src/e.txt","sha":"54d1419d2fbb0c8e52cabc6436b92e9a47de2f72","rows":1691}]}
+word	japanese_original	status	source_path
+abaci	《C》abacus(そろばん)の複数形	review	src/a.txt
+abandonment	《名》見捨てること,遺棄 / 《U》自暴自棄	review	src/a.txt
+abatis	《名》さかもぎ(敵の侵入を防ぐためのとがった柵)	review	src/a.txt
+abattoir	《C》畜殺場	flagged	src/a.txt
+abbacy	《名》大修道院長の職(任期)	review	src/a.txt
+abbreviation	《U》《C》省略 / 《C》省略された語,略語,略字	review	src/a.txt
+abecedarian	《C》初心者,初学者	review	src/a.txt
+abjection	《U》卑しさ,卑劣,下劣	review	src/a.txt
+ablaut	《名》母音交替(sit,sat,seatのように語幹母音が変化すること)	review	src/a.txt
+abnormality	《U》異常,変則 / 《U》異常なもの(事件)	review	src/a.txt
+abo	《C》《差別表現》《オーストラリア英語》《俗》原住民(aborigine)	flagged	src/a.txt
+abolitionary	《形》廃止の,(特に,米国の)奴隷制度廃止の	review	src/a.txt
+abolitionism	《U》(特に米国の)奴隷制度廃止論	review	src/a.txt
+abolitionist	《C》廃止論者,(特に)奴隷制度廃止論者	review	src/a.txt
+abomination	《U》嫌悪,憎悪 / 《C》嫌悪するもの,いまわしいこと	review	src/a.txt
+abominator	《C》嫌悪(憎悪)する人	review	src/a.txt
+aborning	《形》生まれつつある	review	src/a.txt
+abortional	《形》中絶の / 《形》流産の / 《形》挫折した	review	src/a.txt
+abortionist	《C》(違法に)堕胎を行う人 / 《C》堕胎医(特に違法な手段で堕胎する者)	review	src/a.txt
+abracadabra	《名》呪文 / 《名》たわごと	review	src/a.txt
+abridgement	《U》短縮(縮約)すること / 《C》縮約本,抄本	review	src/a.txt
+abridgment	《U》短縮(縮約)すること / 《C》縮約本,抄本	review	src/a.txt
+abscission	《U》切除,切断;分離,離脱	review	src/a.txt
+absenteeism	《U》(仕事・学校などの)常習的欠席,欠勤;長期欠席	review	src/a.txt
+absentminded	《形》放心した,ぼんやりしている / 《形》忘れっぽい	review	src/a.txt
+abstinent	《形》節酒する;禁欲的な	flagged	src/a.txt
+abstraction	《U》抽象[作用] / 《C》抽象的概念 / 《U》(化学的な)抽出[作用] / 《U》放心[状態] / 《C》抽象美術の作品	review	src/a.txt
+abusive	《形》悪用された,乱用の / 《形》虐待する / 《形》ののしる,口ぎたない	review	src/a.txt
+academical	=academic / 《C》《複数形で》大学の式服	review	src/a.txt
+academician	《C》学士院会員,芸術院会員 / 《C》伝統主義者	review	src/a.txt
+academicism	《U》(美術・文学などの)伝統主義,アカデミー主義,(思想・態度の)学問主義,知識中心主義,理論偏重	review	src/a.txt
+accelerando	《形》《副》(音楽の指示で)しだいに速く(速い)	review	src/a.txt
+acceleration	《名》加速 / 《名》加速度	review	src/a.txt
+accelerator	《C》加速装置;(自動車の)アクセル / 《名》(化学反応の)促進剤 / 《C》(またatom smasher)粒子加速機	review	src/a.txt
+accelerometer	《C》(航空機などの)加速度計	review	src/a.txt
+accentuation	《名》アクセントをおくこと,アクセントのおき方 / 《U》強調	review	src/a.txt
+acceptability	《U》受け入れられること,受容性	review	src/a.txt
+acceptation	《C》(語句の)特定の意味,一般に受け入れられた意味	review	src/a.txt
+accepter	《C》受取人,受諾者 / 《C》手形引受人	review	src/a.txt
+acceptor	《C》受取人,受諾者 / 《C》手形引受人	review	src/a.txt
+accessary	《C》《法》従犯者,犯人隠匿者	review	src/a.txt
+accessibility	《U》近づきやすさ,到達可能性 / 《U》(高齢者・障害者に対する)利用しやすさ,アクセシビリティ / 《U》(まれに)影響を受けやすいこと,感受性	review	src/a.txt
+accidentally	《副》偶然に,思いがけなく	review	src/a.txt
+acclamation	《C》《複数形で》歓呼の声 / 《U》(賛成を表す)拍手,かっさい	review	src/a.txt
+acclimation	《U》新しい環境(風土)に慣れること,順応;順化	review	src/a.txt
+acclivity	《C》《まれ》上り坂	flagged	src/a.txt
+accommodate	《他》(人などを)宿泊させる,収容する,適応させる,調停する	review	src/a.txt
+accommodating	《形》人の世話をよくする,親切な / 《形》すぐ順応する,融通のきく	review	src/a.txt
+accompaniment	《名》伴うもの,付属する物 / 《U》《C》伴奏	review	src/a.txt
+accompanist	《C》伴奏者	review	src/a.txt
+accomplished	《形》成し遂げられた,既成の / 《形》教養(技術など)が備わった,熟達した(skilled)	review	src/a.txt
+accomplisher	《C》達成する人,成し遂げる人	review	src/a.txt
+accordingly	《副》『従って』,それだから,それゆえ(therefore) / 《副》『それに応じて』,適宜に	review	src/a.txt
+accordionist	《C》アコーディオン演奏者	review	src/a.txt
+accountable	《形》説明責任のある,責任を問える	review	src/a.txt
+accountancy	《U》会計係(計理士)の職務(業務)	review	src/a.txt
+accouter	《他》(人に)特別な装備(服装)をさせる	review	src/a.txt
+accouterments	《名》《複数形》(兵士の)装備(武器と軍服以外の装具)	flagged	src/a.txt
+accoutre	《他》(人に)特別な装備(服装)をさせる	review	src/a.txt
+accoutrements	《名》《複数形》(兵士の)装備(武器と軍服以外の装具)	flagged	src/a.txt
+acculturation	《名》文化変容・(異文化との接触による)固有の文化の変容	review	src/a.txt
+accumulation	《U》蓄積すること,ためること / 《C》蓄積したもの	review	src/a.txt
+accumulative	《形》蓄積する,蓄財する,ためこみを重んじる	review	src/a.txt
+accumulator	《C》蓄積器;蓄電池;(コンピュータの)累算器	review	src/a.txt
+accursed	《形》のろわれた / 《形》憎むべき,いまわしい	review	src/a.txt
+accurst	《形》のろわれた / 《形》憎むべき,いまわしい	review	src/a.txt
+acerb	《形》《まれ》(味が)すっぱい,苦い,渋い / 《形》(ことば・態度が)厳しい,しんらつな	flagged	src/a.txt
+acerbate	《他》…をすっぱく(苦く)する / 《他》…を怒らせる	review	src/a.txt
+acerbity	《U》渋味,にがさ / 《U》《C》辛らつさ	review	src/a.txt
+acetanilide	《U》アセトアニリド(解熱・鎮痛剤)	review	src/a.txt
+acetonic	《形》アセトンの	review	src/a.txt
+acetylcholine	《U》アセチルコリン(神経を刺激し筋肉運動を起こす化合物)	review	src/a.txt
+achievement	《U》(…の)『成就』(じょうじゅ),達成《+『of』+『名』》 / 《U》『業績』,功績,達成されたこと	review	src/a.txt
+achoo	《間》《米》《擬音語》くしゃみの音(=atchoo)	review	src/a.txt
+acidhead	《C》《米》《俗》LSDの常用者(俗語で侮蔑的なニュアンスを含む)	flagged	src/a.txt
+ackack	《名》《まれ》《通例複数形で》高射砲;対空砲火	flagged	src/a.txt
+acknowledge	《他》〈人が〉…を『認める』,承認する / 《他》〈手紙・贈物など〉を受け取ったことを知らせる / 《他》〈親切など〉に礼を言う,感謝する	review	src/a.txt
+acknowledger	《C》承認(認知)する人	review	src/a.txt
+acquaintance	《C》(それほど親密ではない)『知り合い』,知人 / 《U》(またacquaintanceship)《時にa~》( …を)『知っていること』,(…の)知識《+『with』+『名』》	review	src/a.txt
+acquiescence	《U》黙認,甘んじて受け入れること	review	src/a.txt
+acquiescent	《形》黙認の,甘受する	review	src/a.txt
+acquirement	《U》(不断の努力・習慣などによって)(…を)取得(習得)すること《+『of』+『名』》 / 《C》《しばしば複数形で》(身につけた)学識,技能	review	src/a.txt
+acquisition	《U》(…を)取得(習得)すること《+『of』+『名』》 / 《C》取得したもの;(…に)加わったもの(人)《+『to』+『名』》	review	src/a.txt
+acquisitive	《形》欲ばりの;(…を)ほしがる,得たがる《+『of』+『名』》	review	src/a.txt
+acrimonious	《形》(言葉・態度・気質が)厳しい,しんらつな	review	src/a.txt
+actomyosin	《U》アクトミオシン(筋収縮を起こす複合体蛋白質)	review	src/a.txt
+acupuncture	《U》(特に中国の)針療法,鍼(しん)術	review	src/a.txt
+adaptability	《U》適応性,順応性	review	src/a.txt
+addenda	《C》addendumの複数形	review	src/a.txt
+additionally	《副》その上,さらに	review	src/a.txt
+addnl	《略》additional	review	src/a.txt
+adenoids	《U》《複数形》アデノイド,腺(せん)様増殖症(扁桃腺の病気)	review	src/a.txt
+adjournment	《C》《U》延期,休会;延期(休会)期間	review	src/a.txt
+adjudication	《名》裁定,判決;(破産などの)宣告	review	src/a.txt
+adlib	《他》〈楽譜にないもの〉を即興的に歌う(演奏する),〈台本にないせりふ〉を即興的にしゃべる / 《自》即興的に歌う(演奏する,しゃべる) / 《形》《名詞の前にのみ用いて》即興の,アドリブの / 《副》アドリブで,即興で / 《名》アドリブ,即興的な演奏(演技,せりふ)	review	src/a.txt
+admass	《U》(社会悪となっている)マスコミ広告;(その影響下の)マスコミ社会	review	src/a.txt
+administrator	《C》為政者,行政官 / 《C》(遺産としての不動産の)管理者	review	src/a.txt
+admissibility	《U》《しばしばthe ~》許容,容認;許容できること	review	src/a.txt
+admix	《他》(…と)…を混合する《+『名』+『with』+『名』》 / 《自》混合する / 《自》まざる(mix)	review	src/a.txt
+adolescence	《U》青春期,思春期	review	src/a.txt
+adrenalin	《U》アドレナリン(副腎髄質ホルモン) / 《名》《Adrenalin》アドレナリン剤	review	src/a.txt
+adulator	《C》へつらう人,おべっか使い	review	src/a.txt
+adulatory	《形》こびへつらう,おもねる	review	src/a.txt
+adulterant	《名》(品質を落とす)混ぜ物	review	src/a.txt
+adulteration	《U》混ぜ物をすること / 《C》粗悪(不良)品	review	src/a.txt
+adumbration	《C》《U》(漠然とした)予示,前兆 / 《名》大体の輪郭	review	src/a.txt
+advancement	《U》《C》進歩,発達(advance) / 《U》(…の)促進,振興《+『of』+『名』》 / 《U》(…への)昇進,進級《+『to』+『名』》	review	src/a.txt
+advancer	《C》前進する人(もの)	review	src/a.txt
+advantageous	《形》『有利な』,好都合な	review	src/a.txt
+adventitious	《形》侵入的な,よそ者の,外来の	review	src/a.txt
+adventuresome	《形》大胆な,勇敢な	review	src/a.txt
+adventuress	《C》女性冒険家 / 《C》女やま師	review	src/a.txt
+adventurous	《形》冒険好きな,大胆な / 《形》冒険的な,危険な	review	src/a.txt
+adversative	《形》反対の意味の,対照を表す	review	src/a.txt
+advertent	《形》《まれ》注意深い,用心深い	flagged	src/a.txt
+advertisement	《C》(印刷物・放送などによる)(…の)『広告』,宣伝《+『for』+『名』》(《略》ad.,adv.,advt.;また《英》《話》『advert』)	review	src/a.txt
+advertising	《名》《集合的に》広告;広告業 / 《形》広告の	review	src/a.txt
+advisability	《U》(物事の)適否;得策	review	src/a.txt
+aerodynamic	《形》空気力学の,航空力学の	review	src/a.txt
+aerodynamics	《U》《単数扱い》空気力学,航空力学 / 《名》《複数扱い》航空力学的特性	review	src/a.txt
+aerogram	《C》航空書簡 / 《C》航空郵便で送られる手紙	review	src/a.txt
+aerogramme	《C》航空書簡 / 《C》航空郵便で送られる手紙	review	src/a.txt
+aeronautic	《形》航空学の,飛行術の	review	src/a.txt
+aeronautical	《形》航空学の,飛行術の	review	src/a.txt
+aeronautics	《U》航空学,飛行術	review	src/a.txt
+aertex	《U》《英》エアテックス(シャツ・下着用の織り目の粗い生地;商標名)	review	src/a.txt
+aetiology	《U》《英》病因学,原因論,原因の研究 / =etiology 《米》	review	src/a.txt
+affectation	《C》《U》(…の)見せかけ,ふりをすること《+『of』+『名』》 / 《U》《C》気どり,てらい / 《C》きざな言動	review	src/a.txt
+affectionate	《形》愛情のこもった,優しい	review	src/a.txt
+afferent	《形》(神経・血管などが)求心性の(末梢(まっしょう)から中枢に向かうこと)	flagged	src/a.txt
+affiance	《他》(…と)〈人〉を婚約させる《+『名』+『to』+『名』》	review	src/a.txt
+affiliation	《名》加入,加盟 / 《U》《C》同盟,合同,提携	review	src/a.txt
+affirmation	《U》《C》断言;承認	review	src/a.txt
+affirmative	《形》肯定的な / 《U》《C》肯定,是認 / 《C》肯定語 / 《C》《the ~》(討論会での)賛成者側	review	src/a.txt
+afflatus	《U》《文》霊感;啓示	review	src/a.txt
+afforestation	《U》造林,植林	review	src/a.txt
+aforethought	《形》《法》(殺意などが)計画的な,故意の	flagged	src/a.txt
+afterburner	《C》(ジェットエンジンの)再燃焼装置	review	src/a.txt
+aftereffect	《名》(事件などの)余波,なごり / 《名》(薬などの)後(あと)作用	review	src/a.txt
+afterlife	《名》死後の命,来世;余生	flagged	src/a.txt
+afterthought	《C》後から思いついた考え,付け足しの考え,補足	review	src/a.txt
+agglomerate	《他》…を固まりにする / 《自》固まりになる / 《形》固まった,塊状の / 《C》固まり,球塊 / 《U》《C》(溶岩が冷えて固まった)集塊岩	review	src/a.txt
+agglomeration	《C》《U》(寄り集まってできた)固まり,集塊	review	src/a.txt
+agglutinate	《他》…を膠着(こうちゃく)させる / 《自》膠着する	review	src/a.txt
+agglutination	《U》膠着[状態];接着[作用]	review	src/a.txt
+agglutinative	《形》膠着性の	review	src/a.txt
+agglutinin	《名》凝集素(赤血球などの凝集反応を起こす抗体)	flagged	src/a.txt
+aggrandise	《他》《英》(しばしば悪い意味で)(権力・富・地位などを)大きくする,増大させる	review	src/a.txt
+aggrandizer	《C》(権力・富・地位などを)強化拡大する人	review	src/a.txt
+aggravating	《形》いらいらさせる,怒らせる,悪化させる	review	src/a.txt
+aggravation	《U》悪化,深刻化 / 《C》《話》腹立ちの原因	review	src/a.txt
+aggregation	《U》集合 / 《C》集合体,集団	review	src/a.txt
+aggrieved	《形》侮辱(虐待)された / 《形》(法律上の)権利を奪われた(犯された)	review	src/a.txt
+agnosticism	《U》不可知論(人間には神や死後の世界のことについては知ることができないという説)	flagged	src/a.txt
+agonise	《自》苦しみもだえる,苦悶(くもん)する / 《自》必死に努力する / 《他》…をもだえさせる,苦悶させる(torture)	flagged	src/a.txt
+agonize	《自》苦しみもだえる,苦悶(くもん)する / 《自》必死に努力する / 《他》…をもだえさせる,苦悶させる(torture)	flagged	src/a.txt
+agonized	《形》苦しんでいる,苦悶の,もだえた	review	src/a.txt
+agonizing	《形》苦悶の;悲痛な	review	src/a.txt
+agoraphobia	《U》広場(空間)恐怖症(広い場所にいることをこわがる神経症)	review	src/a.txt
+agoraphobic	《形》広場(空間)恐怖症にかかった	review	src/a.txt
+agribusiness	《名》農業関連産業(企業)	review	src/a.txt
+agricultural	《形》『農業の』,農耕の;農学[上]の	review	src/a.txt
+agriculture	《U》『農業』,農学	review	src/a.txt
+ahchoo	=achoo (くしゃみの音)	review	src/a.txt
+ailment	《C》(通例重くない慢性的な)病気,不快	review	src/a.txt
+airbase	《C》空軍基地	review	src/a.txt
+aircraftman	《C》《英》航空兵;航空機整備員	review	src/a.txt
+aircushion	《C》空気座ぶとん / 《U》空気ばね;(hovercraftを浮上させる)噴射気流	review	src/a.txt
+airhostess	《C》スチュワーデス	review	src/a.txt
+airmobile	《形》(ヘリコプターを装備した)空挺部隊の	review	src/a.txt
+airsick	《形》航空病にかかった,飛行機に酔った	review	src/a.txt
+airsickness	《U》飛行機酔い,航空病	review	src/a.txt
+airwoman	《C》女流飛行家	review	src/a.txt
+aitch	《C》H,hの字(音)	review	src/a.txt
+aitchbone	《名》《英》(牛の)しり骨,しり肉	review	src/a.txt
+alack	《間》(悲しみの叫びで)ああ	review	src/a.txt
+alamode	《形》《副》現代流行の(して) / 《形》《副》(デザートなど)アイスクリームをのせた(て)	review	src/a.txt
+alcohol	《名》『アルコール』,酒精 / 《U》《C》『アルコール飲料』,酒	flagged	src/a.txt
+alcoholic	《形》アルコールの,アルコール性の / 《形》アルコールのはいった;アルコール漬けの / 《形》アルコール中毒の / 《C》アルコール中毒[患]者	review	src/a.txt
+alcoholism	《U》アルコール中毒 / 《U》アルコール中毒症	review	src/a.txt
+ale	《U》《C》エール(色が薄いビールの一種;米国では普通のビールより苦くアルコール含有量の多いものをいう)	review	src/a.txt
+alewife	《C》エールワイフ(北アメリカ東海岸に生息するニシン科の回遊魚) / 《C》中世〜近世のイギリスなどで自家製エール(ビール)を醸造・販売していた女性	review	src/a.txt
+alienist	《C》《古》精神病医(特に法廷での証言を専門とする)	flagged	src/a.txt
+alinement	《U》《C》整列 / 《名》提携,連合	review	src/a.txt
+alit	《自》alightの過去・過去分詞	review	src/a.txt
+all	《形》《単数形,または数えられない名詞につけて》(ある一つのものについて,その)『全体の』,全…,…じゅう,…全体 / 《形》《複数形につけて》(個々を一つにまとめて)『全部の』,すべての / 《形》《複数形,または数えられない名詞につけて》(ある全体の中の)いずれの,およそどの,あらゆる / 《形》《数えられない名詞につけて》できる限りの,最大の / 《代》《単数扱い》(物事について)『全部』,全体,すべて / 《代》《複数扱い》『全員』,みんな / 《U》いっさいの所有物,いっさいがっさい / 《副》『すっかり』,『全く』,もっぱら / 《副》《all the+比較級の形で》かえって,いっそう / 《代》どちらも,双方とも	review	src/a.txt
+alleger	《C》申立て人,陳述者	review	src/a.txt
+allegorical	《形》寓意の,たとえ話の	review	src/a.txt
+alleviation	《U》《C》(苦痛・苦悩などの)軽減,緩和《+『of』+『名』》 / 《C》緩和するもの	review	src/a.txt
+alliteration	《U》《C》頭韻,頭声[法](韻律で,Care killed the cat.のように同じ音,まれに同じ文字で始まる語を2回以上繰り返すこと)	review	src/a.txt
+alliterative	《形》頭韻の,頭韻体の	review	src/a.txt
+allopathy	《U》逆症療法(治療中の症状とは異なる症状を起こす薬剤を用いる治療法)	review	src/a.txt
+alluring	《形》誘惑する;魅惑的な(attractive)	review	src/a.txt
+almanack	《C》暦;年鑑(単なる暦ではなく日の出・日の入り,年間予想天気などが書かれたもの)	review	src/a.txt
+almshouse	《C》《おもに英》救貧院,養老院	review	src/a.txt
+alphabetical	《形》アルファベット順の,ABC順の	review	src/a.txt
+alphabetize	《他》…をアルファベット順に並べる / 《他》…をアルファベットで表す	review	src/a.txt
+alphanumeric	《形》(電算機の記号が)文字・数字両用の	review	src/a.txt
+altercation	《C》口論,激論	review	src/a.txt
+alternately	《副》かわるがわる,交互に	review	src/a.txt
+alternating	《形》交互の	review	src/a.txt
+alternation	《名》互い違い,交互,交替	review	src/a.txt
+alternative	《形》(二つのうち)『どちらかを選ぶべき』,二者択一の / 《形》代わりの / 《形》反体制的な,現在の社会と違った価値体系を持った / 《名》二つのものの一つを選ぶこと,二者択一 / 《C》(二者のうち)選ぶべき一方 / 《C》代わりのもの;他にとりうる方法	review	src/a.txt
+aluminise	《他》…をアルミニウムで処理する	review	src/a.txt
+aluminize	《他》…をアルミニウムで処理する	review	src/a.txt
+alumnae	《名》alumnaの複数形	review	src/a.txt
+amalgamation	《名》水銀との合金化 / 《名》(会社などの)合同,合併;(思想・種族などの)混和,融合	review	src/a.txt
+amaranthine	《形》ハゲイトウの[ような] / 《形》赤紫色の	review	src/a.txt
+amative	《形》多情な,好色の	review	src/a.txt
+amatory	《形》恋愛の;好色な	review	src/a.txt
+ambassadorial	《形》大使の;使節の,特使の	review	src/a.txt
+ambassadress	《C》女性大使	review	src/a.txt
+ambidexterity	《U》両手きき / 《U》二枚舌	review	src/a.txt
+ambidextrous	《形》両利きの,両手が同じように使える / 《形》二枚舌の,二重の	review	src/a.txt
+ambitiously	《副》野心的に	review	src/a.txt
+ambivalence	《U》心の不安定 / 《U》反対感情両立(同一対象に対して二つの相反する感情を持つ心理状態)	review	src/a.txt
+ambulant	《形》巡回する,動き回る / 《形》(患者が)歩行可能な,外来の	review	src/a.txt
+ameba	《C》アメーバ(単細胞動物) / =ameba	review	src/a.txt
+amebic	《形》アメーバ[性]の / =amebic	review	src/a.txt
+amelioration	《U》《C》改善,改良	review	src/a.txt
+amen	《間》アーメン(ヘブライ語でcertainly(たしかに)の意.ギリシア語,ラテン語を通して英語にはいってきたもので,「そうなってください」(So be it!またはMay it be so!)という意味.キリスト教徒はお祈りや賛美歌のあとにとなえる)	review	src/a.txt
+americium	《U》アメリシウム(人工放射性元素;化学記号Am)	review	src/a.txt
+amicability	《U》友好,親善	review	src/a.txt
+amniocentesis	《U》《C》羊水採取(胎児の性別・染色体異常診断のために羊水を調べる方法)	review	src/a.txt
+amoeba	《C》アメーバ(単細胞動物) / =ameba	review	src/a.txt
+amoral	《形》道徳に関係のない(nonmoral) / 《形》道徳意識(道徳的な判断力)を持たない	review	src/a.txt
+amortise	《他》〈抵当・負債など〉を清算する;(特に減債基金で)…を償却する	review	src/a.txt
+amour	《名》(特に人目をはばかる)恋愛,情事	review	src/a.txt
+amphetamine	《名》アンフェタミン(中枢神経刺激剤)	review	src/a.txt
+amphitheater	《C》(古代ローマの)円形劇場(中央に設けた闘技場(arena)のまわりにひな壇式の観覧席があった) / 《C》階段席のある部屋;(半円形の)階段教室(lecture theater);(階段教室に似た病院の)手術室(operating theater)	review	src/a.txt
+amphitheatre	《C》(古代ローマの)円形劇場(中央に設けた闘技場(arena)のまわりにひな壇式の観覧席があった) / 《C》階段席のある部屋;(半円形の)階段教室(lecture theater);(階段教室に似た病院の)手術室(operating theater)	review	src/a.txt
+amplification	《名》拡大,拡張,増大 / 《U》(電気の)増幅;(レンズの)倍率	review	src/a.txt
+amuck	《名》アモク 《急に興奮して殺人を犯す精神障害; 元来マレー人特有のものとされた》 / 《形》《副》殺気立って[た]; 怒り狂って[た]	flagged	src/a.txt
+anachronism	《U》《C》時代錯誤 / 《C》時代おくれの人(物)	review	src/a.txt
+anachronistic	《形》年代を取り違えた,時代錯誤の / 《形》時代おくれの	review	src/a.txt
+anaemia	《名》貧血,貧血症	flagged	src/a.txt
+anaemic	《形》貧血の,貧血症の	flagged	src/a.txt
+anaesthesia	《名》麻酔 / 《名》感覚まひ[症状],無感覚症	review	src/a.txt
+anaesthetic	《形》麻酔の;感覚がまひした / 《名》麻酔薬(剤)	review	src/a.txt
+anaesthetise	《他》…に麻酔をかける	review	src/a.txt
+anaesthetist	《C》麻酔専門医;(手術の)麻酔担当看護婦	review	src/a.txt
+anal	《形》肛門(こうもん)(anus)の	review	src/a.txt
+analogize	《自》類推する / 《自》(…と)類似している《+『with』(『to』)+『名』》 / 《他》…を類推する	review	src/a.txt
+analysand	《C》精神分析を受けている患者	review	src/a.txt
+anapaest	《C》(英詩の韻律で)弱弱強格(弱音節二つのあとに強音節一つがくる)	review	src/a.txt
+anapest	《C》(英詩の韻律で)弱弱強格(弱音節二つのあとに強音節一つがくる)	review	src/a.txt
+anarchic	《形》無政府の;無政府主義的な,無政府状態の	review	src/a.txt
+anarchical	《形》無政府の;無政府主義的な,無政府状態の	review	src/a.txt
+anarchistic	《形》無政府主義[者]の;《軽べつして》破壊主義[者]の	review	src/a.txt
+anastomosis	《名》(血管・神経の)吻合(ふんごう),接合 / 《名》(葉脈の)網状連絡	flagged	src/a.txt
+anathematise	《他》〈人・物〉を呪う / 《他》(教会で)…に破門を申し渡す	review	src/a.txt
+anathematize	《他》〈人・物〉を呪う / 《他》(教会で)…に破門を申し渡す	review	src/a.txt
+anchoress	《C》女性隠者	review	src/a.txt
+and	《接》《語・句・節を対等に結んで》…『と』…,…や…,および / 《接》《数詞を結合して》…『足す』…,…に加えて / 《接》…『しかも』…,…して,同時に… / 《接》《時間的に》『そして』,それから,すると(and then) / 《接》《当然の帰結として》…『ので』,…だから(and so) / 《接》《おもに話》《命令文などの後で》『そうすれば』,そうしたら / 《接》《追加・強調して》それに,しかも / 《接》《対照的な内容を導いて》ところが,しかし(but) / 《接》《譲歩的に》それなのに,それでいながら / 《接》《A and Bで一体の関係を表して》《単数扱い》 / 《接》《同一語を反復して多数・継続などを表して》 / 《接》《同一の複数名詞を結合して変化・種類などを表して》 / 《接》《話》《「形容詞+and+形容詞」の形で前の形容詞が後に副詞的に働く》 / 《接》《話》《「動詞come, goなど+and+動詞」の形でandとその後の動詞が不定詞の働きをして》 / 《接》《「動詞+and+動詞」の形で後の動詞が現在分詞の意を表して》 / 《間》《話》《文頭において前の質問・意見などに同意を示して》そうとも,そして(Yes! and) / 《間》《話》《文頭に置いて驚き・疑念・非難などを表して》ほんとうに;…なのに	review	src/a.txt
+andantino	《形》《副》(音楽の演奏の指示で)アンダンティーノ(アンダンテ(andante)よりやや速い) / 《C》アンダンティーノの楽章(楽曲)	review	src/a.txt
+androgen	《名》アンドロゲン(男性ホルモン)	review	src/a.txt
+androgenic	《形》アンドロゲンの	review	src/a.txt
+androgynous	《形》(植物が)雌雄両花のある / 《形》雌雄両性の	review	src/a.txt
+androgyny	《U》雌雄同性(同体)	review	src/a.txt
+anemia	《名》貧血,貧血症	flagged	src/a.txt
+anemic	《形》貧血の,貧血症の	flagged	src/a.txt
+anent	《前》…について,に関して	review	src/a.txt
+anesthetist	《C》麻酔専門医;(手術の)麻酔担当看護婦	review	src/a.txt
+anesthetize	《他》…に麻酔をかける	review	src/a.txt
+angelic	《形》天使の;天使のような	review	src/a.txt
+angelical	《形》天使の;天使のような	review	src/a.txt
+angleworm	《C》(釣りのえさにする)ミミズ(earthworm)	review	src/a.txt
+anguished	《形》苦悩に満ちた	review	src/a.txt
+anile	《形》老婆の[ような];もうろくした	review	src/a.txt
+anilin	《U》アニリン(染料・合成樹脂の原料)	review	src/a.txt
+animadversion	《名》(…についての)悪意のある批評,酷評,非難《+『on』(『upon』)+『名』》	review	src/a.txt
+animadvert	《自》(…について)悪意のある批評をする,酷評する,非難する《+『on』(『upon』)+『名』》	review	src/a.txt
+anis	《U》アニス酒(aniseedで味をつける)	flagged	src/a.txt
+ankh	《C》(エジプト美術で)輪つき十字形(生殖・長寿の象徴)	review	src/a.txt
+annihilation	《U》全滅,絶滅	review	src/a.txt
+anniversary	《C》(年ごとの)『記念日』,記念祭 / 《形》記念日の	review	src/a.txt
+announcement	《名》『発表』,公表;披露(ひろう);布告,告示	review	src/a.txt
+annunciation	《固》《the ~》受胎告知(天使Gabrielが聖母マリアにキリストの受胎を告げたこと) / 《名》お告げの祭り(3月25日)	review	src/a.txt
+annunciator	《C》《米》呼び出し表示器(ブザーが鳴ってどの部屋が呼んでいるかを示す;ホテルなどで用いる)	review	src/a.txt
+anomy	《U》(社会の価値体系が崩壊した)無秩序状態	review	src/a.txt
+anopheles	《C》ハマダラカ(マラリアを媒介する蚊の一種)	review	src/a.txt
+antagonistic	《形》敵対する,反目する;(…に)敵対している《+『to』+『名』》	review	src/a.txt
+ante	《名》アンティ(ポーカーで新しい札を引く前に出すかけ金) / 《名》《俗》分け前	flagged	src/a.txt
+antebellum	《形》戦前の;《米》南北戦争前の	flagged	src/a.txt
+antecedence	《U》(時間・順序が)先であること;上位,優先[権]	review	src/a.txt
+antechoir	《C》(教会の)聖歌合唱団席前の手すりで囲んだ空間	review	src/a.txt
+antediluvian	《形》ノア(Noah)の大洪水以前の / 《形》古くさい,時代おくれの / 《C》ノアの大洪水以前の人 / 《C》高齢な人;時代遅れの人	review	src/a.txt
+antemeridiem	《U》(ラテン語)午前(《略》a.m.,A.M.)	review	src/a.txt
+antepenult	《C》語尾から第3番目の音節(例えばantepenultのte)	review	src/a.txt
+anthologist	《C》文学作品を集めた選集を編纂する人	review	src/a.txt
+anthrax	《U》炭疽(たんそ)熱(家畜の伝染病であるが人にもうつる)	review	src/a.txt
+anthropology	《U》人類学	review	src/a.txt
+anthropophagy	《U》(人間が)人肉を食べること;人食いの風習(cannibalism)	review	src/a.txt
+antiaircraft	《形》対空の,防空の	review	src/a.txt
+anticipation	《U》《C》(…の)予想,期待《+『of』+『名』》,(…という)予想《+『that節』》	review	src/a.txt
+anticipatory	《形》予想の,予測の / 《形》見越しての / 《形》(文法)先行の	review	src/a.txt
+anticlerical	《形》(公的活動における)教権反対の,聖職者の権力に反対の	review	src/a.txt
+anticlimactic	《形》急降法(anticlimax)の,急降的な	review	src/a.txt
+anticoagulant	《名》(特に血液の)凝固防止剤(物質) / 《形》血液の凝固を防止する	flagged	src/a.txt
+anticyclone	《C》高気圧	review	src/a.txt
+antigravity	《U》反重力(陽の質量の物体が陰の質量の物体と反発する力)	review	src/a.txt
+antihistamine	《名》抗ヒスタミン剤(各種のアレルギー症・風邪の治療に用いる)	review	src/a.txt
+antiknock	《名》制爆剤(エンジンの異常爆発を防ぐための物質)	review	src/a.txt
+antilogarithm	《C》逆対数,真数	review	src/a.txt
+antimacassar	《C》いすの背の飾りおおい	review	src/a.txt
+antimagnetic	《形》抗磁力性の;(時計などが)耐磁性の	review	src/a.txt
+antimissile	《形》ミサイル迎撃用の	review	src/a.txt
+antineutrino	《C》反中性微子	review	src/a.txt
+antineutron	《C》反中性子	review	src/a.txt
+antinomian	《C》道徳律超越(廃棄)論者(キリスト教徒は福音書の中の神の恩寵によって道徳律に束縛されないと主張する人)	review	src/a.txt
+antinucleon	《C》反核子(反陽子(antiproton)と反中性子(antineutron))	review	src/a.txt
+antioxidant	《名》酸化防止剤;(ゴム・ガソリン・石けんの)劣化防止剤	review	src/a.txt
+antiparticle	《C》反粒子	review	src/a.txt
+antipathetic	《形》性が合わない;(…に)反感(嫌悪)を抱いている《+『to』+『名』》 / 《形》性質(性格)が反対の	review	src/a.txt
+antipersonnel	《形》(爆弾が敵の装備などを破壊するより)兵員を殺傷する,対人の	flagged	src/a.txt
+antiphon	《C》応答詩歌;(教会で)交唱(2組の聖歌隊が交互に歌う詩篇・賛美歌)	review	src/a.txt
+antiphony	《名》(2組に分かれた聖歌隊による)交唱,応答(交互)歌唱	review	src/a.txt
+antipope	《C》対立教皇(教会法に基づいて選挙された教皇に対立して教皇であると主張する人)	review	src/a.txt
+antipoverty	《形》貧困救済(絶滅)を目指す	review	src/a.txt
+antipyretic	《形》熱さましの,解熱の / 《名》解熱剤	review	src/a.txt
+antiquarian	《C》古物研究(収集)家,古物商 / 《形》古物研究[家]の,骨董(こっとう)趣味の	review	src/a.txt
+antiquated	《形》古めかしい,時代遅れの(old-fashioned)	review	src/a.txt
+antisepsis	《U》殺菌による防腐[法](消毒[法])	flagged	src/a.txt
+antiseptic	《形》殺菌の,消毒の;殺菌した,消毒した / 《名》防腐剤	flagged	src/a.txt
+antiserum	《名》抗血清(抗毒(免疫)素・凝集素のような抗体を含む血清)	flagged	src/a.txt
+antithetic	《形》対照の / 《形》正反対の	review	src/a.txt
+antithetical	《形》対照の / 《形》正反対の	review	src/a.txt
+antitrades	《名》反対貿易風	review	src/a.txt
+antivenin	《名》抗蛇毒(だどく)素を含む血清	flagged	src/a.txt
+anus	《C》肛門(こうもん)	review	src/a.txt
+any	《形》《疑問文・条件節で》『いくらかの』,何か,だれか;《否定文で》『少しも』,何も,だれも / 《形》《肯定文で,単数名詞につけて》『どんな…でも』 / 《代》《否定文で》『少し[も],だれも』;《疑問文・条件節で》(…の)『どれか』,いくらか,だれか《+『of』+『名』》 / 《代》《肯定文で》『どれでも,だれでも』,少しでも;(…の)どれでも,だれでも《+『of』+『名』》 / 《副》《比較級とともに用いて》『少しでも』,いくらかでも / 《副》《米》《動詞を修飾して》少しは,少しでも	review	src/a.txt
+anywise	《副》どうしても,なんとしても	review	src/a.txt
+apeak	《形》(いかり・オールなど)ほぼ垂直な / 《副》ほぼ垂直に[立てて]	review	src/a.txt
+apercu	《C》一べつ / 《名》洞察 / 《C》概要	review	src/a.txt
+aperient	《名》《まれ》[緩]下剤 / 《形》通じをつける,緩下作用のある	flagged	src/a.txt
+aperitif	《名》食前酒,アペリチフ(食欲増進のため食前に飲むベルモットやシェリー酒など)	flagged	src/a.txt
+aphrodisiac	《名》催淫(さいいん)剤,媚薬(びやく) / 《形》性欲を起こさせる,催淫の	review	src/a.txt
+apices	《C》apexの複数形	review	src/a.txt
+apocalyptic	《形》終末の, 終焉の, 災厄の	review	src/a.txt
+apologetics	《U》(キリスト教を弁護する神学上の)護教論,弁証論 / 《U》擁護論(術,学)	review	src/a.txt
+apostatise	《自》信仰(主義)を捨てる,背教者となる;(…から)変節する《+『from』+『名』》	review	src/a.txt
+apostrophize	《他》…に省略符をつける;(省略符をつけて)…を省略する	review	src/a.txt
+appal	=appall / 《他》《しばしば受動態で》…をぞっとさせる,の肝をつぶす	review	src/a.txt
+appall	=appall / 《他》《しばしば受動態で》…をぞっとさせる,の肝をつぶす	review	src/a.txt
+appanage	《名》《文》(生まれ・身分・地位に付随する)財産,特権,役得 / 《名》《文》特性,属性 / 《C》《古》(王子・王女に与えられる)領地,扶持(ふち)	flagged	src/a.txt
+apparat	《名》旧ソ連の政治機構	review	src/a.txt
+appeasement	《U》鎮静;(欲望などの)満足 / 《C》外交上の融和政策	review	src/a.txt
+appellation	《C》《文》名称,称号(title)	review	src/a.txt
+appellee	《C》被上訴(控訴)人	review	src/a.txt
+appendectomy	《C》虫垂切除[手術]	review	src/a.txt
+appendices	《C》appendixの複数形	review	src/a.txt
+appendicitis	《U》虫垂炎	review	src/a.txt
+appetency	《U》《C》強い欲望 / 《U》《C》本能的(先天的)傾向	review	src/a.txt
+application	《U》(…の…への)『適用』,応用《+『of』+『名』+『to』+『名』》 / 《U》《C》『申し込み』,志願 / 《C》願書 / 《U》(薬などを)塗ること,はること / 《C》外用薬,化粧品 / 《U》(…に)心を傾けること,専心すること《+『to』+『名』》	review	src/a.txt
+appointment	《C》(時・場所を決めて会う)(…との)『約束』《+『with』+『名』》 / 《U》『任命』;(…を…として)任命すること《+『of』+『名』+『as』+『名』》 / 《C》(任命された)官職,地位 / 《C》《複数形で》(特に家庭の)設備,装備	review	src/a.txt
+apportionment	《名》配分,配当 / 《名》《米》(下院議員数の)各州への割当て	review	src/a.txt
+appreciable	《形》評価できる / 《形》感知されるほどの,かなりの	review	src/a.txt
+appreciably	《副》いくぶんか,評価されるほどに	review	src/a.txt
+appreciative	《形》鑑賞眼のある,評価する力のある	review	src/a.txt
+apprehension	《名》《しばしば複数形で》《単数扱い》『気づかい』,不安 / 《U》《文》理解[力](understanding) / 《C》逮捕,拘引(arrest)	review	src/a.txt
+apprehensive	《形》『心配した』,気づかった	review	src/a.txt
+approachable	《形》(場所が)近づくことができる,接近できる / 《形》《話》(人が)親しみやすい,近づきやすい	review	src/a.txt
+approbation	《U》賞賛 / 《名》(公式な)承認,認可,裁可	review	src/a.txt
+approbatory	《形》賞賛の,ほめそやす / 《形》認可の,承認の	review	src/a.txt
+appropriate	《他》…を『勝手に使う』,独り占めにする / 《他》(ある目的に)…を『あてる』,充当する《+『名』+『for』+『名』》 / 《形》『適当な』,適切な	review	src/a.txt
+appropriately	《副》適当に,適切に,ふさわしく	review	src/a.txt
+appropriation	《U》(…の)専有,独占;(…の)盗用,横領《+『of』+『名』》 / 《U》《C》(…に)充当すること《+『for』+『名』》 / 《C》充当物(金)	review	src/a.txt
+appropriator	《C》専有する人,盗用(横領)する人 / 《C》《英》教会禄(ろく)の設定を受けた宗教法人	review	src/a.txt
+approvingly	《副》賛成して,満足そうに	review	src/a.txt
+approximate	《形》(数量の点で)『近似の』,おおよその / 《形》《『approximate to』+『名』》(…に)『近い』,ほぼ等しい / 《他》(ある状態・量・額などの点で)…に『近づく』,接近する / 《他》(…の額に)…を概算する,見積もる《+『名』+『at』+『名』》	review	src/a.txt
+approximately	《副》おおよそ,だいたい(nearly)	review	src/a.txt
+approximation	《U》《C》接近,近似 / 《名》概算 / 《C》近似値	review	src/a.txt
+appurtenance	《C》付属物 / 《C》従物(法律上財産に付属している権利)	review	src/a.txt
+appurtenant	《形》付属の,従属する;(…に)付属した《+『to』+『名』》	review	src/a.txt
+aptness	《U》(…の)適性,才能《+『for』+『名』》 / 《U》(…する)傾向,性向《+『to』 do》	review	src/a.txt
+aquaculture	《U》養殖,養魚	review	src/a.txt
+aquaplane	《名》水上スキー / 《自》水上スキーに乗る	review	src/a.txt
+aquaregia	《U》王水(金・白金を溶解させる混合液)	review	src/a.txt
+aquavitae	《U》(ウイスキー・ブランデーのような)強い酒	flagged	src/a.txt
+aquiculture	《U》水耕法 / =aquaculture	review	src/a.txt
+arbalist	《C》(中世の)強力な大弓	review	src/a.txt
+arbitrament	《名》仲裁,調停;裁決;裁決権	review	src/a.txt
+arbitrarily	《副》随意に,気ままに	review	src/a.txt
+arbitration	《名》仲裁,裁定;仲裁裁判	review	src/a.txt
+archaeologist	《C》考古学者 / =archaeologist	review	src/a.txt
+archaeology	《U》考古学	review	src/a.txt
+archaeopteryx	《C》始祖鳥(絶滅した鳥類の祖先)	review	src/a.txt
+archaism	《名》古語,古風な表現 / 《U》古文体,擬古体	review	src/a.txt
+archbishopric	《C》archbishopの職(地位,任期,教区,管轄権)	review	src/a.txt
+archdeaconry	《C》archdeaconの職(地位,任期,住所)	review	src/a.txt
+archdiocese	《C》archbishopの管区	review	src/a.txt
+archenemy	《C》大敵	review	src/a.txt
+archeological	《形》考古学の,考古学的な / =archaeological	review	src/a.txt
+archeologist	《C》考古学者 / =archaeologist	review	src/a.txt
+archeopteryx	《C》始祖鳥(絶滅した鳥類の祖先)	review	src/a.txt
+archfiend	《C》大悪魔,悪魔の頭目 / 《C》魔王	review	src/a.txt
+archimandrite	《C》修道院長 / 《U》独身のすぐれた聖職者に贈られる称号	review	src/a.txt
+archipelago	《C》群島 / 《名》群島のある海 / 《固》《the Archipelago》(ギリシアと小アジアの間の)多島海,エーゲ海(the Aegean Sea)	review	src/a.txt
+architectural	《形》建築術(学)の;建築の	review	src/a.txt
+archon	《C》アルコン(古代Athensの最高執政官)	review	src/a.txt
+arcked	《自》arcの過去・過去分詞	review	src/a.txt
+arcking	《自》arcの現在分詞形	review	src/a.txt
+are	《自》…『である』,…です(beの二人称の単数とすべての人称の複数の直説法現在形) / 《C》アール(メートル法の面積単位;100平方メートル)	review	src/a.txt
+areaway	《C》地下勝手口(採光・通行のために設けた地下室前の空間)(《英》area) / 《C》建物の間の通路	review	src/a.txt
+argillaceous	《形》粘土の,粘土質の	review	src/a.txt
+argumentation	《U》議論,討論 / 《U》立論,論証	review	src/a.txt
+argumentative	《形》議論好きの,理屈っぽい	review	src/a.txt
+arisen	《自》ariseの過去分詞	review	src/a.txt
+aristocracy	《U》貴族政治;貴族政治の国,貴族による政府 / 《名》《the~》《集合的に》『貴族』,貴族階級(社会) / 《C》(富・知性・教養などで)第一流の人々	review	src/a.txt
+aristocratic	《形》『貴族の』,貴族らしい / 《形》貴族政治の,貴族階級の;貴族主義の	review	src/a.txt
+arith	《略》arithmetic / 《略》arithmetical	review	src/a.txt
+arithmetical	《形》算術[上]の	review	src/a.txt
+arithmetician	《C》算術家,計算のうまい人	review	src/a.txt
+armament	《C》《通例複数形で》軍事力,軍備 / 《C》《通例複数形で》(特に戦闘機・戦車・戦艦などに装備する兵器) / 《C》(一国の)軍隊;(特に)海軍 / 《U》(国が)軍備を整えること,戦争の準備	flagged	src/a.txt
+armorer	《C》(昔の)武具師;(今の)兵器工 / 《C》兵器係,武器管理係	flagged	src/a.txt
+armourer	《C》(昔の)武具師;(今の)兵器工 / 《C》兵器係,武器管理係	flagged	src/a.txt
+armyworm	《C》ヨトウムシ(夜盗蛾の幼虫;農作物害虫)	review	src/a.txt
+arquebus	《C》火縄銃	flagged	src/a.txt
+arrack	《U》アラック酒(東インド諸島などの強い蒸留酒)	flagged	src/a.txt
+arraignment	《名》罪状認否(被告を法廷に呼び出して起訴事実に対する答弁を求める手続) / 《U》非難,糾弾	review	src/a.txt
+arrangement	《U》(…の)『整理』,『配置』,配列《+『of』+『名』》 / 《C》整理(配列)した物 / 《C》整理(配置,配列)の仕方 / 《名》《複数形で》(…の)手はず,準備《+『for』+『名』(do『ing』)》 / 《C》《U》協定,取り決め;和解,合意 / 《U》(音楽の)編曲 / 《C》編曲した曲	review	src/a.txt
+arrivederci	《間》さようなら	review	src/a.txt
+arrogate	《他》(自分の物に)〈権力・特権など〉を不当に帰する(占める)《+『to』 one『self』+『名』》 / 《他》(自分に)…があると理由もなく言う《+『to』one『self』+『名』》	review	src/a.txt
+arteriole	《C》小動脈	review	src/a.txt
+articulation	《U》調音(分節して発音された音) / 《U》有節発音;発音の明りょう度 / 《C》関節,(植物の)節	review	src/a.txt
+artificiality	《U》人為的であること,不自然さ,わざとらしさ / 《C》人工物,模造品	review	src/a.txt
+artilleryman	《C》砲兵,砲手	review	src/a.txt
+artistically	《副》芸術的に	review	src/a.txt
+ascendent	《形》上昇する / 《形》優勢な / 《U》優勢,優位	review	src/a.txt
+ascertainable	《形》確かめられる	review	src/a.txt
+ascription	《名》(…の原因などを…に)帰すること,(…を…の)せいにすること《+『of』+『名』+『to』+『名』》	review	src/a.txt
+asepsis	《U》無菌状態	review	src/a.txt
+aseptic	《形》(傷が)病原(腐敗)菌がついていない,無菌の;(包帯・ガーゼなどが)防腐処置をした	review	src/a.txt
+asexual	《形》(生物が)無性の,性器のない / 《形》性とは無関係の	flagged	src/a.txt
+ashtray	《C》(たばこの)灰ざら	flagged	src/a.txt
+asperity	《U》(気質・態度・語調などの)とげとげしさ,荒々しさ / 《U》(気候・生活などの)厳しさ,辛さ,困難	review	src/a.txt
+asphyxiation	《U》窒息	review	src/a.txt
+ass	《C》ロバ / 《C》ばか者 / 《C》《米》《俗》しり,けつ(《英》《俗》arse)	flagged	src/a.txt
+assassin	《C》暗殺者,刺客(金で雇われたり,狂信的な理由で殺人をする者)	flagged	src/a.txt
+assassinate	《他》〈人〉を暗殺する	flagged	src/a.txt
+assassination	《C》暗殺[行為]	flagged	src/a.txt
+assault	《名》(暴力で,時に比喩(ひゆ)的な意で)(…を)『襲うこと』,強襲,攻撃《+『against』(『on』)+『名』》 / 《C》《法》暴行 / 《他》〈場所〉を襲撃する;〈人〉に暴行を加える / 《他》〈人・物〉を非難する	review	src/a.txt
+assemblyman	《C》《米》州議会議員,(特に)州議会の下院議員	review	src/a.txt
+asseverate	《他》(厳粛に・断固として)…を言明する,主張する	review	src/a.txt
+asseveration	《名》断言,主張	review	src/a.txt
+assignation	《名》割当て;指定 / 《C》恋人との密会	review	src/a.txt
+assimilation	《U》(知識・食物の)同化,吸収《+『of』+『名』》 / 《U》(民族・国家・文明などの)同化,融合《+『of』+『名』》 / 《名》(音声の)同化(近接の音に影響されて類似または同一の音となること)	review	src/a.txt
+association	《U》(…との)『交際』,付き合い《+『with』+『名』》 / 《U》(…との)『連合』,『共同』,関連《+『with』+『名』》 / 《C》組合,協会,会社 / 《U》連想 / 《C》《しばしば複数形で》連想されるもの	review	src/a.txt
+associative	《形》連合の;連想の	review	src/a.txt
+astigmatism	《名》乱視	review	src/a.txt
+astonishing	《形》『驚くべき』,びっくりするような	review	src/a.txt
+astonishment	《U》『驚き』,びっくり / 《名》『驚くべきこと』	review	src/a.txt
+astringency	《U》収れん性(皮膚をひきしめる性質) / 《U》きびしさ,厳格	review	src/a.txt
+astrobiology	《U》宇宙生物学(exobiology)	review	src/a.txt
+astrodynamics	《U》天体力学	review	src/a.txt
+astrogate	《自》宇宙飛行をする / 《他》〈宇宙船〉を宇宙飛行させる	review	src/a.txt
+astrological	《形》星占いの,占星の,占星学の	review	src/a.txt
+astronautic	《形》宇宙飛行の;宇宙飛行士の	review	src/a.txt
+astronautical	《形》宇宙飛行の;宇宙飛行士の	review	src/a.txt
+astronautics	《U》宇宙航法,宇宙飛行学	review	src/a.txt
+astronomic	《形》天文学の	review	src/a.txt
+astronomical	《形》天文学の	review	src/a.txt
+astrophysical	《形》天体物理学の	review	src/a.txt
+astrophysics	《U》天体物理学	review	src/a.txt
+asymmetrical	《形》非対称的な,不均整の	review	src/a.txt
+atchoo	《間》ハクション(くしゃみの擬声語)	review	src/a.txt
+atheistical	《形》無神論[者]の;不信心の	review	src/a.txt
+athirst	《形》(…を)渇望して(eager)《+『for』+『名』》 / 《形》《おもに詩》のどがかわいて(thirsty)	review	src/a.txt
+athletically	《副》競技的に,運動家らしく	review	src/a.txt
+atilt	《形》《補語にのみ用いて》傾いた,傾斜した / 《副》傾斜して / 《副》槍を構えて	review	src/a.txt
+atishoo	=achoo (くしゃみの音) / =atchoo (くしゃみの音)	review	src/a.txt
+atmospheric	《形》大気の;大気中の,大気によって起こる	review	src/a.txt
+atmospherical	《形》大気の;大気中の,大気によって起こる	review	src/a.txt
+atmospherics	《名》空電(大気中の電磁波の妨害により受信器に混じる雑音)	review	src/a.txt
+atomise	《他》〈固体〉をみじんに砕く;〈液体〉を霧に吹く / 《他》〈場所〉を原爆攻撃する	review	src/a.txt
+atomism	《U》原子論(すべての物質の窮極的な構成要素はそれ以上不可分な微粒子であるという哲学上の説)	review	src/a.txt
+attenuation	《U》細くすること,薄めること / 《U》減少	review	src/a.txt
+attestation	《U》《C》証明,証拠,保証	review	src/a.txt
+attested	《形》無病(無菌)であることを証明された / 《英》=certified	review	src/a.txt
+attitudinise	《自》《軽べつして》(人目を引くために)気取る,かっこうをつける	review	src/a.txt
+attitudinize	《自》《軽べつして》(人目を引くために)気取る,かっこうをつける	review	src/a.txt
+attributable	《形》(原因などが)(…の)せいにできる,(…に)起因する;(…に)備わった;(…の)作と考えられる《+『to』+『名』》	review	src/a.txt
+attribution	《U》(…に物事の)原因(特質,起源)があるとすること;(…が…に)備わっていること;(…は…の)作とされること《+『of』+『名』+『to』+『名』》 / 《C》=attribute《名》1	review	src/a.txt
+attributive	《形》(形容詞が)限定的な(通例名詞の前にきて直接に名詞を修飾すること;日本語の連体形,連体詞にあたる) / 《C》限定詞(名詞の前で形容詞として働く語)	review	src/a.txt
+audiovisual	《形》視聴覚の / 《名》視聴覚教材《略》『A/V』	review	src/a.txt
+augmentation	《名》増大,増加 / 《C》増加した物,付加物	review	src/a.txt
+auscultate	《他》…を聴診する / 《自》聴診する	review	src/a.txt
+auscultation	《U》《C》聴診	review	src/a.txt
+autarchy	《U》独裁(専制)政治 / 《C》独裁(専制)国家 / =autarky 2	review	src/a.txt
+autarky	《U》(国家の)経済的自給自足 / 《C》(また『autarchy』)経済的自給自足国家	review	src/a.txt
+authentically	《副》確かに,ほんとうに	review	src/a.txt
+authenticate	《他》〈物〉を〈本物〉であると証明する	review	src/a.txt
+authenticity	《U》確実性;本物であること	review	src/a.txt
+authoritarian	《形》権威主義の / 《C》権威主義者	review	src/a.txt
+authoritative	《形》信頼すべき,権威ある / 《形》権力をもった,当局の,その筋の / 《形》権威をふりかざした,命令的な	review	src/a.txt
+authorization	《U》《C》権限を与えること,委任;許可すること	review	src/a.txt
+autobiography	《C》自叙伝,自伝	review	src/a.txt
+autochthonous	《形》(植物などが)土地原産の,土着の	review	src/a.txt
+autocratic	《形》独裁の,専制の / 《形》横暴な,暴君の	review	src/a.txt
+autocratical	《形》独裁の,専制の / 《形》横暴な,暴君の	review	src/a.txt
+autoeroticism	《U》自己発情(自慰などをすること)	review	src/a.txt
+autographic	《形》自筆の	review	src/a.txt
+autographical	《形》自筆の	review	src/a.txt
+autogyro	《C》オートジャイロ(上昇用の水平回転翼と前進飛行のプロペラを持つ航空機)	review	src/a.txt
+autohypnosis	《名》自己催眠[状態]	review	src/a.txt
+automata	《C》automatonの複数形	review	src/a.txt
+automatically	《副》自動的に / 《副》無意識に,機械的に	review	src/a.txt
+autopsy	《C》検死,死体解剖	flagged	src/a.txt
+availability	《U》利用できること,有用性,利用価値	review	src/a.txt
+availably	《副》有効に	review	src/a.txt
+avast	《間》(海事用語で)やめ,待て	review	src/a.txt
+avaunt	《間》《古》去れ、失せろ	flagged	src/a.txt
+ave	《間》ばんざい;ようこそ / 《間》ごきげんよう	review	src/a.txt
+avidity	《U》どん欲;渇望,熱望	review	src/a.txt
+avitaminosis	《名》ビタミン欠乏症	review	src/a.txt
+avoirdupois	=avoirdupois weight(《略》『avdp』)	review	src/a.txt
+awkwardness	《U》無器用,ぶざま,きまりわるさ	review	src/a.txt
+axiomatic	《形》公理の[ような];自明の	review	src/a.txt
+axiomatical	《形》公理の[ような];自明の	review	src/a.txt
+axone	《C》(脊椎動物の神経細胞の)軸索	review	src/a.txt
+aye	《間》はい,そのとおり(yes) / 《C》《U》賛成,賛成投票;《複数形で》賛成者,賛成投票者 / 《副》常に,絶えず	review	src/a.txt
+baboo	《C》(インド英語)事務官,書記,役人 / 《名》(インド英語)敬称 / 《C》(インド英語)おじさん,おじいさん	review	src/b.txt
+babu	《C》(インド英語)事務官,書記,役人 / 《名》(インド英語)敬称 / 《C》(インド英語)おじさん,おじいさん	review	src/b.txt
+baccalaureate	《名》学士(bachelor)の学位	review	src/b.txt
+baccarat	《U》バカラ(カード賭博(とばく)の一種)	flagged	src/b.txt
+bacchanal	《C》酒神バッカスの信徒 / 《名》(酒宴での)男女入り乱れたどんちゃん騒ぎ / 《形》酒神バッカスの / 《形》どんちゃん騒ぎの	flagged	src/b.txt
+bacchanalian	《形》バッカス祭の / 《形》どんちゃん騒ぎの	review	src/b.txt
+baccy	《U》《俗》たばこ	flagged	src/b.txt
+backbreaking	《形》骨の折れる	review	src/b.txt
+backdate	《他》(…にまで)…の日付をさかのぼる《+『名』+『to』+『名』》	review	src/b.txt
+backslapping	《U》背たたき(親しさや温情などを大げさに示すこと)	review	src/b.txt
+backstab	《他》(人)を陥れる、害を加える、陰で中傷する	review	src/b.txt
+backstabbing	《U》陰で中傷する行為	review	src/b.txt
+backstreet	《C》裏通り	review	src/b.txt
+backstretch	《名》バックストレッチ(競技場のゴールと反対側の直線走路)	review	src/b.txt
+backswept	《形》後方へ傾斜した,後ろになびいた	review	src/b.txt
+backwoodsman	《C》(米国・カナダなどの)辺境の未開拓地の住人;奥地の人	review	src/b.txt
+bacteriology	《U》細菌学	review	src/b.txt
+bacteriophage	《C》バクテリオファージ(細菌に寄生するウィルス)	review	src/b.txt
+baddy	《C》《話》(小説・映画の)悪役	review	src/b.txt
+bade	《動》bidの過去形	review	src/b.txt
+badman	《C》(特に西部開拓初期の)無法者,ならず者	review	src/b.txt
+baffler	《C》挫折(ざせつ)させる人(もの);困らせる人(もの)	review	src/b.txt
+baffling	《形》当惑させる	review	src/b.txt
+bagginess	《U》かさばること,だぶだぶ	review	src/b.txt
+bah	《間》ふふん(嫌悪・軽べつの声)	review	src/b.txt
+bailable	《形》保釈を許される	review	src/b.txt
+bailout	《C》《U》(飛行機事故や経済危機からの)緊急脱出	review	src/b.txt
+bailsman	《C》保釈保証人	review	src/b.txt
+balbriggan	《U》バルブリガン(特に下着に用いる無地のメリヤス布地)	review	src/b.txt
+bald	《形》(頭が)『はげた』,(人が)『はげ頭の』 / 《形》(山に樹木がなくて)裸の,(木に)葉のない / 《形》(文体など)単調な,飾りのない / 《形》あからさまな,露骨な;隠し立てのない	review	src/b.txt
+baldheaded	《形》頭のはげた	review	src/b.txt
+balding	《形》(頭が)はげかかった	review	src/b.txt
+baldpate	《C》はげ頭の人	review	src/b.txt
+baldric	《C》(昔の)飾り帯(剣・角笛などをつるすために肩から腰へ掛ける皮帯)	review	src/b.txt
+balletomane	《C》バレエに夢中な人,バレエ狂	review	src/b.txt
+ballute	《C》ロケットの降下間の減速用に気球と落下さんを組み合せた装置	review	src/b.txt
+baluster	《C》手すり子(手すり・らんかんの小柱;通例屋外で石造のもの) / 《複数形》で=balustrade	review	src/b.txt
+banderol	《C》(マストややりの先などにつける)小旗・吹流し	review	src/b.txt
+banderole	《C》(マストややりの先などにつける)小旗・吹流し	review	src/b.txt
+bandsman	《C》(楽団の)楽手,バンドマン	review	src/b.txt
+baneful	《形》有害な,有毒な	review	src/b.txt
+bankcard	《C》銀行で発行するクレジットカード	review	src/b.txt
+banquette	《C》壁に造りつけの長いす / 《C》(胸壁内側に沿った)射撃用足場 / 《C》(車道より高くなった)歩道	review	src/b.txt
+banshee	《C》バンシー(アイルランド民話の中の妖精(ようせい);その泣き声は家人の死を予告するといわれる)	flagged	src/b.txt
+bantamweight	《C》(ボクシング・レスリングの)バンタム級選手(flyweight の上;112‐118ポンド,51‐53.5キロ)	review	src/b.txt
+banteringly	《副》冗談に,からかって	review	src/b.txt
+bantling	《C》子供	review	src/b.txt
+baptise	《他》…に洗礼を施す / 《他》…に(…と)洗礼名をつける,命名する《+『名』〈目〉+『名』〈補〉》	review	src/b.txt
+baptize	《他》…に洗礼を施す / 《他》…に(…と)洗礼名をつける,命名する《+『名』〈目〉+『名』〈補〉》	review	src/b.txt
+barbarise	《他》…を野蛮化する	review	src/b.txt
+barbarize	《他》…を野蛮化する	review	src/b.txt
+barbiturate	《名》バルビツール酸塩(睡眠薬・鎮痛剤用)	review	src/b.txt
+bareback	《副》くらなしで,裸馬に(乗って) / 《形》くらなしの,裸馬の	review	src/b.txt
+barelegged	《形》素足の,はだしの / 《副》素足で	review	src/b.txt
+barfly	《C》酒場の常連	flagged	src/b.txt
+bargepole	《C》はしけの押し棒(さお)	review	src/b.txt
+barkentine	《C》バーケンティン(3本または4本マストの帆船)	review	src/b.txt
+barmaid	《C》酒場(バー)の女給	flagged	src/b.txt
+barnacled	《形》フジツボ・エボシガイなどのくっついた / 《形》しつこくくっついた	review	src/b.txt
+barnstormer	《C》地方を遊説する人 / 《C》どさ回り,旅役者	review	src/b.txt
+barograph	《C》自動記録気圧計	review	src/b.txt
+barometric	《形》気圧上の,気圧計の	review	src/b.txt
+barometrical	《形》気圧上の,気圧計の	review	src/b.txt
+barqentine	《C》バーケンティン(3本または4本マストの帆船)	review	src/b.txt
+barroom	《C》《米》(ホテル・レストラン・クラブなどの)バー,酒場室	flagged	src/b.txt
+barstool	《C》固くて座席が丸い酒場の腰掛	flagged	src/b.txt
+baseborn	《形》身分の低い(卑しい)生まれの	review	src/b.txt
+baseman	《C》(野球の)…塁手	review	src/b.txt
+bastard	《C》私生児,庶子 / 《C》《俗》きらわれ者,いやな野郎	flagged	src/b.txt
+bastardise	《他》〈品質・状態・価値〉を落とす,悪くする	review	src/b.txt
+bastardize	《他》〈品質・状態・価値〉を落とす,悪くする	review	src/b.txt
+bateau	《C》両頭の平底のこぎ舟	review	src/b.txt
+bathmat	《C》浴室用マット	review	src/b.txt
+bathyscaphe	《C》バチスカーフ(深海生物調査用の潜水艇)	review	src/b.txt
+bathysphere	《C》潜水球(深海生物調査用)	review	src/b.txt
+batrachian	《C》無尾両生類の動物(カエルなど)	review	src/b.txt
+battlefield	《C》戦場	review	src/b.txt
+battlefront	《C》戦線	review	src/b.txt
+battlement	《C》《しばしば複数形で》(塔・城壁の頂上の)銃眼つき胸壁	flagged	src/b.txt
+battlewagon	《C》戦艦	review	src/b.txt
+bawd	《C》売春宿のおかみ / 《C》売春婦	review	src/b.txt
+bawdy	《形》みだらな,わいせつな,品のない	flagged	src/b.txt
+bayonet	《C》銃剣 / 《他》…を銃剣で突く	flagged	src/b.txt
+bazooka	《C》バズーカ砲(携行用対戦車ロケット砲)	review	src/b.txt
+bbl	《略》barrel	review	src/b.txt
+beachcomber	《C》(南太平洋諸島などで)波止場の白人浮浪者 / 《C》浜の漂流物を拾って暮らしている人 / 《名》(外海から打ち寄せる)大波	review	src/b.txt
+beanery	《C》安い二流のレストラン	review	src/b.txt
+beatifically	《副》幸福に輝いて,喜ばしそうに	review	src/b.txt
+beatification	《U》授福(至福を与えること) / 《U》受福(至福を与えられること) / 《名》(ローマカトリック教会で)列福(祝福される者(the blessed)の列に死者を加えること)	flagged	src/b.txt
+beatify	《他》…をこの上なく幸福にする / 《他》(ローマカトリック教会で)〈人〉を列福する(死者を祝福される者の列に加わったと教皇が宣言すること)	flagged	src/b.txt
+beaugeste	《名》(しばしばうわべだけの)優雅なしぐさ	review	src/b.txt
+beautifully	《副》美しく / 《副》みごとに	review	src/b.txt
+beaux	《C》beauの複数形	review	src/b.txt
+beaverboard	《名》ビーバーボード(間仕切りや天井板に用いる軽い代用板)	review	src/b.txt
+bedaub	《他》(泥などで)…を塗りたてる《+『名』+『with』+『名』》	review	src/b.txt
+bedew	《他》(露・水滴・涙などで)…をぬらす《+『名』+『with』+『名』》	review	src/b.txt
+bedfast	《形》床につきっきりの,寝たきりの	review	src/b.txt
+bedim	《他》(…で)〈目・心など〉を曇らせる,かすませる《+『with』(『by』)+『名』》	review	src/b.txt
+bedizen	《他》(…で)…をごてごて飾りたてる《+『名』+『with』+『名』》	review	src/b.txt
+bedpan	《C》(病人用)便器,おまる	review	src/b.txt
+bedraggled	《形》泥まみれになった;ぬれて汚れた	review	src/b.txt
+beebread	《U》はちパン(みつばちが作る幼虫のための花粉と蜜の混合)	review	src/b.txt
+beer	《U》『ビール』 / 《C》コップ1杯(びん1本)のビール / 《C》発酵性飲料(アルコール分の有無に関係ない)	review	src/b.txt
+beerhouse	《C》ビアホール(ビール・エールなどアルコール分の少ない麦芽酒だけを飲ませる酒場)	flagged	src/b.txt
+beery	《形》ビールの[ような] / 《形》ビールに酔った	review	src/b.txt
+beetling	=beetle 《形》	review	src/b.txt
+beeves	《C》beefの複数形	review	src/b.txt
+befitting	《形》適している,ふさわしい	review	src/b.txt
+befog	《他》…を霧(雲)で包む / 《他》(…で)〈問題・論点など〉をぼかす,あいまいにする《+『名』+『with』+『名』》	review	src/b.txt
+befoul	《他》(…で)…を汚す,汚くする《+『名』+『with』+『名』》	review	src/b.txt
+begone	《自》立ち去る,消えうせる	review	src/b.txt
+begot	《他》begetの過去形	review	src/b.txt
+begotten	《他》begetの過去分詞形	review	src/b.txt
+begrime	《他》(あか・すすなどで)…を汚す,汚くする《+『with』+『名』》	review	src/b.txt
+begrimed	《形》(どろ・すすなどで)汚された,しみをつけられた《+『with』+『名』》	review	src/b.txt
+behavioral	《形》行動の	review	src/b.txt
+behaviorism	《U》行動主義(人間・動物の行動に現れた客観的事実を取り出して心理学研究の対象とする)	review	src/b.txt
+behavioural	《形》行動の	review	src/b.txt
+behaviourism	《U》行動主義(人間・動物の行動に現れた客観的事実を取り出して心理学研究の対象とする)	review	src/b.txt
+beheld	《他》beholdの過去・過去分詞形	review	src/b.txt
+behindhand	《形》(時刻・時勢・進歩などに)遅れた《+『in』+『名』(do『ing』),+『with』+『名』》 / 《副》遅れて;ひけをとって / 《形》借金して	review	src/b.txt
+beholden	《形》(…の)恩義を受けて《+『to』+『名』》	review	src/b.txt
+behoof	《U》《古》利益,必要	flagged	src/b.txt
+behove	《英》=behoove	review	src/b.txt
+bejewel	《他》(宝石で)…を飾る	review	src/b.txt
+beldam	《C》醜くて性悪な老婆	review	src/b.txt
+beldame	《C》醜くて性悪な老婆	review	src/b.txt
+beleaguer	《他》…を包囲する / 《他》(何回にもわたるおどし・要求などで)〈人〉をしつこく悩ませる	review	src/b.txt
+bellbottom	《形》(ズボンの)すそが広く開いた,らっぱ型の	review	src/b.txt
+bellbottomed	《形》(ズボンの)すそが広く開いた,らっぱ型の	review	src/b.txt
+bellbottoms	《名》らっぱズボン	review	src/b.txt
+belligerence	《U》好戦的であること / 《名》戦闘,交戦	review	src/b.txt
+belligerent	《形》好戦的な,けんか好きの,けんか腰の / 《形》戦争中の,交戦中の / 《C》交戦国,交戦国の兵隊	flagged	src/b.txt
+bellybutton	《C》《俗》おなかのボタン,へそ	flagged	src/b.txt
+belted	《形》(コートなどが)ベルトのついた / 《形》(伯爵などが)礼帯をつけた;礼帯をつける身分の	review	src/b.txt
+bema	《C》聖堂内陣 / 《C》ユダヤ教の会堂内にある壇	review	src/b.txt
+bemire	《他》…を泥まみれにする / 《他》…を泥にはまらせる	review	src/b.txt
+bemuse	《他》(ぼんやりするほど)…の心を奪う	review	src/b.txt
+bemused	《形》混乱した / 《形》心を奪われた	review	src/b.txt
+bencher	《C》(英国で)法曹学院(Inn of Court)評議員	review	src/b.txt
+bended	《形》曲がった	review	src/b.txt
+benedictine	《U》ベネディクティン酒(ベネディクト修道士が作り始めたリキュール酒)	flagged	src/b.txt
+benediction	《U》《C》祝福 / 《名》礼拝式の最後の祈り	review	src/b.txt
+benefaction	《U》慈善,寄進,寄金 / 《C》寄付金[額]	review	src/b.txt
+benefactress	《C》benefactorの女性形	review	src/b.txt
+beneficence	《U》善行,慈善,親切 / 《C》施し物,寄付	review	src/b.txt
+beneficiary	《C》利益(恩恵)を受ける人 / 《C》年金(保険金などの)受取人	review	src/b.txt
+benevolence	《U》善意,慈悲心,親切心 / 《C》《単数形で》親切な行為	review	src/b.txt
+benighted	《形》(旅人が)目的地に着かないように日が暮れた / 《形》未開の;無知な	review	src/b.txt
+benignant	《形》(特に目下の人に)優しい,親切な / 《形》ためになる,有益な	review	src/b.txt
+benignity	《U》仁慈,優しさ,親切な行為,恩恵,慈悲,温暖,親切温情	review	src/b.txt
+benthos	《U》《集合的に》水底に群生する生物(植物)	review	src/b.txt
+benumb	《他》…の感覚を失わせる,を麻痺させる	review	src/b.txt
+benumbed	《形》(寒さなどで)感覚のなくなった	review	src/b.txt
+benzoic	《形》ベンゾイン樹脂の,安息香[酸]に関する	review	src/b.txt
+benzol	《U》ベンゾール(benzene)	review	src/b.txt
+bereave	《他》(物・希望などを)〈人〉から奪う,失わせる《+『名』〈人〉+『of』+『名』》 / 《他》〈病気・事故などが〉(肉親などを)〈人〉から奪い去る《+『名』〈人〉+『of』+『名』》	review	src/b.txt
+bereavement	《名》喜び(望みなど)を奪われること;肉親(親しい人)に先立たれること	review	src/b.txt
+bereft	《他》bereaveの過去・過去分詞	review	src/b.txt
+berkelium	《U》バーケリウム(超ウラン元素;化学記号はBk)	review	src/b.txt
+beseeching	《形》嘆願するような	review	src/b.txt
+beseem	《他》《文》〈人〉に似合う,ふさわしい	review	src/b.txt
+besetting	《形》(誘惑などが)絶えずつきまとう(襲いかかる)	review	src/b.txt
+besotted	《形》(酒・恋などに)酔った,ぼうっとした《+『with』+『名』》	flagged	src/b.txt
+besought	《他》beseechの過去・過去分詞	review	src/b.txt
+bespangle	《他》(…で)…をぴかぴか輝かせる《+『名』+『with』+『名』》	review	src/b.txt
+bespatter	《他》(泥水などを)…にはねかける《+『名』+『with』+『名』》	review	src/b.txt
+bespattered	《形》泥水のはねた;(泥水などを)はねてよごされた《+『with』+『名』》	review	src/b.txt
+bespectacled	《形》《文》めがねをかけた	review	src/b.txt
+bespoke	《他》bespeakの過去・過去分詞 / 《形》(服装について)注文で作る	review	src/b.txt
+bespread	《他》(…を)…に一面に広げる《『名』+『with』+『名』》	review	src/b.txt
+besprinkle	《他》(水・粉などを)…に(一面に)まき散らす,注ぐ《+『名』+『with』+『名』》	review	src/b.txt
+bestial	《形》(人・行為が)卑劣極まる,獣欲的な / 《形》(一般に)実に残酷な	review	src/b.txt
+bestialise	《他》…を獣のようにする,獣同然にする	review	src/b.txt
+bestialize	《他》…を獣のようにする,獣同然にする	review	src/b.txt
+bestowal	《U》贈与 / 《C》贈物	review	src/b.txt
+bestrew	《他》(物を)…にまき散らす《+『名』+『with』+『名』》 / 《自》〈物が〉…に散らばっている	review	src/b.txt
+bestselling	《形》最もよく売れている	review	src/b.txt
+bet	《C》『かけ』,(…との)かけ《+『with』+『名』》 / 《名》かけた物(金) / 《C》かけの対象 / 《他》〈金・物〉を『かける』 / 《他》(かけ事・ゲームなどで)〈人〉と『かけをする』《+『名』〈人〉+『on』+『名』》 / 《自》(…に)『かける』《+『on』(『against』)+『名』(one's do『ing』)》	review	src/b.txt
+betake	《他》(…に)〈自分〉を行かせる《+one『self to』+『名』》	review	src/b.txt
+bethought	《他》bethink の過去・過去分詞形	review	src/b.txt
+betook	《他》betake の過去形	review	src/b.txt
+bettor	《形》(『good』 の比較級;最上級は 『best』)『いっそうよい』,もっとすぐれた / 《形》(『well』の比較級;最上級は『best』)《補語にのみ用いて》(健康が)『いっそうよい』,(病気が)前よりよい,快方に向かって / 《形》(量・距離・時間などが)『もっと多い』 / 《副》(…より)『いっそうよく』 / 《副》(程度・時間・距離などが)『もっと多く』;(…より)いっそう多く《+『than』…》 / 《C》いっそうよい人(物,事) / 《C》《複数形で》一段とすぐれた人々;目上の人,先輩 / 《他》…を改善(改良)する,向上させる / 《他》…をしのぐ,負かす / 《C》かけをする人,賭博(とばく)者	flagged	src/b.txt
+bewigged	《形》かつらをつけた	review	src/b.txt
+bewildering	《形》当惑させる,うろたえさせる	review	src/b.txt
+bewilderment	《U》当惑,うろたえ	review	src/b.txt
+bewitching	《形》人を魅するような,魅力のある(charming)	review	src/b.txt
+bhang	《U》インド大麻 / 《U》(インド大麻から作る)麻薬,麻酔剤	flagged	src/b.txt
+biathlon	《名》バイアスロン(射撃とスキーを組み合わせた競技)	review	src/b.txt
+bibelot	《C》(装飾用)小形のこっとう品(美術品)	review	src/b.txt
+bibl	《略》biblical / 《略》bibliographical	review	src/b.txt
+bibliographer	《C》書誌学者	review	src/b.txt
+bibliographic	《形》書誌学の;図書目録の	review	src/b.txt
+bibliography	《U》《C》書誌学(書物の歴史・分類などを研究する)	review	src/b.txt
+bibliophile	《C》愛書家	review	src/b.txt
+bibulous	《形》《おどけて》酒好きの,大酒飲みの	flagged	src/b.txt
+bicarb	《名》(吐き気を静める)重炭酸ソーダ,重曹(じゅうそう)	review	src/b.txt
+bicarbonate	《名》重炭酸塩	review	src/b.txt
+bicentennial	《形》200年に1度の,200年目ごとの / 《C》200年祭	review	src/b.txt
+bichloride	《名》二塩化物	review	src/b.txt
+biconcave	《形》(レンズなどが)両凹(おう)の	review	src/b.txt
+biconvex	《形》(レンズなどが)両凸(とつ)の	review	src/b.txt
+bicorporal	《形》双体の,2つの体を持った	review	src/b.txt
+biculturalism	《U》(同一国内に)二文化の共存	review	src/b.txt
+bidden	《動》bidの過去分詞	review	src/b.txt
+biennial	《形》(行事など)2年ごとの / 《形》(事態など)2年間続く;(植物が)2年生の / 《C》2年生植物(ムギ・エンドウなど) / 《C》2年ごとの行事,ビエンナーレ	review	src/b.txt
+biennium	《名》2年間	review	src/b.txt
+bifocal	《形》焦点が2つある;(遠視・近視の)2焦点のある / 《名》(遠視,近視の)2焦点レンズ;《複数形で》(遠視,近視両用の)2焦点めがね	review	src/b.txt
+bifurcation	《U》分岐,二また状 / 《C》分岐点	review	src/b.txt
+biggie	《C》重要人物 / 《C》《話》重大なこと / =big shot	review	src/b.txt
+bigmouth	《C》おしゃべり屋	review	src/b.txt
+bikeway	《C》自転車専用道路,サイクリングコース	review	src/b.txt
+bilabial	《名》両唇(しん)音([b],[m],[p]など両唇で発音されるもの) / 《形》両唇で発音される	review	src/b.txt
+bilker	《C》(借金などを)踏み倒す人,ごまかす人,詐欺師	review	src/b.txt
+billhead	《C》(頭書付き)勘定書,請求書 / 《C》(勘定書などの)頭書	review	src/b.txt
+billingsgate	《固》ビリングズゲート(ロンドンの旧魚市場の地名) / 《U》《俗》悪口,汚い言葉,ののしり言葉	flagged	src/b.txt
+billionaire	《C》億万長者	review	src/b.txt
+billposter	《C》(広告用の)ビラ張り人	review	src/b.txt
+billposting	《U》ビラ張り	review	src/b.txt
+billyo	《副》like billy-oh 猛烈に(降る・闘う)	review	src/b.txt
+bimah	《C》ビーマー(ユダヤ教の会堂内にある朗唱壇)	review	src/b.txt
+bimetallic	《形》2種の金属から成る / 《形》(金・銀)複本位制の	review	src/b.txt
+bimetallism	《U》(金・銀両方を本位貨幣とする)複本位制	review	src/b.txt
+bindery	《C》製本所	review	src/b.txt
+biochemical	《形》生化学の	review	src/b.txt
+biochemistry	《U》生化学	review	src/b.txt
+biocide	《名》(特に)植物の生命を破壊する化学物質	review	src/b.txt
+bioclean	《形》有害な細菌が[ほとんど]ない	review	src/b.txt
+biodegradable	《形》(紙や台所くずのように)腐敗還元できる	review	src/b.txt
+biog	《略》biographical / 《略》biography / 《略》biographer	review	src/b.txt
+biogeography	《U》生物地理学(生物分布の研究)	review	src/b.txt
+biographic	《形》伝記の;伝記体の	review	src/b.txt
+biographical	《形》伝記の;伝記体の	review	src/b.txt
+biomedicine	《U》生体臨床医学(生体の化学と機能の関係を扱う)	review	src/b.txt
+biosatellite	《C》生物衛星(人や動植物を乗せる人工衛星)	review	src/b.txt
+biotechnology	《C》《米》生物工学	review	src/b.txt
+biotelemetry	《U》宇宙船内の生体機能遠隔測定	review	src/b.txt
+biotin	《U》ビオチン(ビタミンB複合体の一つ)	review	src/b.txt
+biparental	《形》ふた親の,ふた親の特徴を合わせ持った	review	src/b.txt
+bipartite	《形》2部[2通]から成る; 2者の;(葉が)二深裂の	review	src/b.txt
+biphasic	《形》二相性の(睡眠が1日2回に分かれる型などにいう)	review	src/b.txt
+biracialism	《U》二人種(民族)主義	review	src/b.txt
+birddog	《C》鳥猟犬	review	src/b.txt
+birthstone	《C》誕生石(生まれ月の星座にちなんだ宝石)	review	src/b.txt
+bisect	《他》…を2分する,2等分する	review	src/b.txt
+bisector	《C》2等分線(面)	review	src/b.txt
+bisexual	《形》雌雄両性の;雌雄同体の / 《形》両性愛の / 《C》両性具有者(男女いずれにも性的反応を示す人)	review	src/b.txt
+bistro	《C》(特にフランスの)居酒屋,小レストラン	flagged	src/b.txt
+bitch	《C》(犬・オオカミ・キツネなどの)雌 / 《C》《俗》性悪(しょうわる)女,あばずれ・嫌な女、意地悪な女、あばずれ、くそばばあ、よく文句を言う女、あま、淫乱な女、尻軽女・嫌なもの、難しいもの、難しいこと、大変なこと・ (反語的に)すごく良いもの、すごく楽しいこと / 《自》(…について)不平を言う《+『about』+『名』》	flagged	src/b.txt
+bittersweet	《形》ほろ苦い / 《U》ほろ苦さ	review	src/b.txt
+bivalent	《形》二価の(二つの原子価を持つ)	review	src/b.txt
+biyearly	《形》《副》2年に1回[の](biennial[ly]) / 《形》《副》《非標準》毎年2回[の](biannual[ly])	review	src/b.txt
+blabbermouth	《C》口の軽い人	review	src/b.txt
+blackcap	《C》黒帽(もと死刑宣告時に裁判官が着用した)	flagged	src/b.txt
+blackcurrant	《U》《C》クロスグリ(花は黄色で青黒い実をつける木)	review	src/b.txt
+blackguardly	《形》《副》《軽べつして》ならずものの,ならずもの風の(に)	review	src/b.txt
+blacklead	《他》〈炉の金具など〉に黒鉛を塗る;…を黒鉛でみがく	review	src/b.txt
+blackmailer	《C》ゆすりを働く者	review	src/b.txt
+blaeberry	《スコットランド》=bilberry	review	src/b.txt
+blamer	《C》非難する人,責める人,責任をとがめる人	review	src/b.txt
+blameworthy	《形》非難すべき,とがめるべき	review	src/b.txt
+blandishment	《C》《U》ごきげん取り;甘言	review	src/b.txt
+blase	《形》(楽しいことの見過ぎ・し過ぎで)飽きた,退屈した	review	src/b.txt
+blasphemous	《形》(神・神聖なものに対して)不敬な,冒瀆的な	review	src/b.txt
+blatancy	《U》厚かましさ;あくどいこと	review	src/b.txt
+blatherskite	《C》くだらないことをぺらぺらしゃべる人,おしゃべり	review	src/b.txt
+blazonry	《U》紋章描画[法] / 《名》《時にa blazonry》(色などの)鮮やかな表示;美装,美観	review	src/b.txt
+blear	《形》(涙などで)目がかすんだ,曇った(blurred) / 《他》(涙などで)〈目・視力〉をかすませる(blur)	review	src/b.txt
+bleeder	《C》多量に出血しやすい人.(特に)血友病患者,出血素因者	flagged	src/b.txt
+blent	《動》blendの過去・過去分詞	review	src/b.txt
+blepharitis	《U》眼瞼(けん)炎(まぶたの炎症)	review	src/b.txt
+blest	《他》《古》《詩》blessの過去・過去分詞	flagged	src/b.txt
+blimey	《間》(驚いて)おや,まあ,しまった	review	src/b.txt
+blinkered	《形》(馬が)目隠し革をつけた / 《形》(意見などが)分別のない,見識に欠けた	review	src/b.txt
+blithering	《形》ばかげたことを言う	review	src/b.txt
+blithesome	《形》楽しそうな,陽気な	review	src/b.txt
+blockbuster	《C》大型爆弾 / 《C》《話》すごい効果(影響)を与える物(人)	review	src/b.txt
+blood	《名》『血』,『血液』 / 《U》流血(bloodshed);殺人 / 《U》気質,気性,血気,血潮 / 《名》『血統』,血縁(kinship);生まれ,家柄;《the~》王家の血統 / 《U》(人種・出身国の)系 / 《他》〈人〉に初めての経験をさせる / 《他》〈猟犬〉に初めて獲物を血を味わわせる	flagged	src/b.txt
+bloodbath	《C》大量殺人	flagged	src/b.txt
+bloodcurdling	《形》血も凍るような,ぞっとするような	flagged	src/b.txt
+blooded	《形》純血の,純種の / 《形》《複合語を作って》「…の血(性質)を持った」の意を表す	flagged	src/b.txt
+bloodily	《副》血まみれになって,血に染まって / 《副》《英》《俗》ひどく,べらぼうに	flagged	src/b.txt
+bloodiness	《U》血まみれ,血なまぐさいこと,残虐さ / 《U》《英》《俗》いまいましいこと,べらぼうなこと	flagged	src/b.txt
+bloodless	《形》血の気がない,青ざめた / 《形》血を流さない,無血の / 《形》元気(生気)のない,情熱のない / 《形》冷酷な	flagged	src/b.txt
+bloodletting	《名》瀉血(しゃけつ)(静脈を切って血を流す高血圧などの治療法) / 《U》流血	flagged	src/b.txt
+bloodline	《C》《U》(特に動物の)直系血統(pedigree)	flagged	src/b.txt
+bloodlust	《U》殺意,殺害心	flagged	src/b.txt
+bloodmobile	《C》移動採血車	flagged	src/b.txt
+bloodroot	《C》《U》根の赤い北米原産のケシ科の多年草	review	src/b.txt
+bloodshed	《U》流血,殺害	flagged	src/b.txt
+bloodshot	《形》(目が)充血した,血ばしった	flagged	src/b.txt
+bloodstain	《C》血痕(こん)	flagged	src/b.txt
+bloodstained	《形》血痕のついた	flagged	src/b.txt
+bloodstock	《名》(競走馬としての)サラブレッド	review	src/b.txt
+bloodstone	《名》血玉髄,血石(玉髄に赤い斑点のある石)	flagged	src/b.txt
+bloodstream	《名》(体内の)血流	flagged	src/b.txt
+bloodsucker	《C》吸血動物,ヒル(leech) / 《C》搾取者,高利貸し	flagged	src/b.txt
+bloodthirsty	《形》血に飢えた,残忍な	flagged	src/b.txt
+bloody	《形》『出血している』(bleeding) / 《形》『血まみれの』,血でよごれた / 《形》血なまぐさい,残酷な / 《形》《英》《俗》ひどい,忌まわしい(damned) / 《副》ひどく(damned) / 《他》…を血まみれにする	flagged	src/b.txt
+blouson	《C》ウエストを締め上部をゆったりさせた婦人用上着	review	src/b.txt
+blowlamp	《C》ブローランプ(溶接用ガスバーナー)	review	src/b.txt
+blowsy	=blowzy / 《形》(通例女性が)だらしのない / 《形》うすぎたない,見苦しい / 《形》赤ら顔の	review	src/b.txt
+blowzy	=blowzy / 《形》(通例女性が)だらしのない / 《形》うすぎたない,見苦しい / 《形》赤ら顔の	review	src/b.txt
+bludgeon	《C》(先に重みをつけた)こん棒 / 《他》…をこん棒でなぐる / 《他》…をおどかす;…に無理やりさせる	review	src/b.txt
+blueblood	《U》貴族の生まれ,名門の出 / 《C》《話》貴族	review	src/b.txt
+bluebook	《C》青書(《英》では議会または政府報告書;《米》では職員録または紳士録をいう) / 《名》《米》大学の試験の答案用紙(一般に)試験	review	src/b.txt
+blueing	= bluing / 《U》青色染料、漂白補助剤(洗濯用) / 《U》青焼け、青色化(鉄・鋼などの表面処理)	review	src/b.txt
+blueish	= bluish / 《形》青みがかった	review	src/b.txt
+bluestocking	《C》《軽べつして》文学かぶれの女性,学才を誇る女	review	src/b.txt
+bluet	《名》青い花の咲く植物の総称;ヤグルマソウなど	review	src/b.txt
+bluing	= bluing / 《U》青色染料、漂白補助剤(洗濯用) / 《U》青焼け、青色化(鉄・鋼などの表面処理)	review	src/b.txt
+bluish	= bluish / 《形》青みがかった	review	src/b.txt
+blunderbuss	《C》らっぱ銃(17‐18世紀ごろに用いられた筒先の太い短銃)	flagged	src/b.txt
+boardinghouse	《C》(まかない付きの)下宿屋,寄宿舎	review	src/b.txt
+boatel	《C》ボーテル(自家用船で旅行する人のための波止場にあるホテル)	review	src/b.txt
+boathook	《C》ボートを引き寄せるかぎざお	review	src/b.txt
+bobbysoxer	《C》十代の娘	review	src/b.txt
+bobwhite	《C》コリンウズラ(北米産のウズラの一種)	review	src/b.txt
+bocce	《U》ボッチ(芝生で行うイタリアのボウリングの一種)	review	src/b.txt
+bocci	《U》ボッチ(芝生で行うイタリアのボウリングの一種)	review	src/b.txt
+bogy	《C》おばけ,幽霊 / 《C》人の悩ますもの,人につきまとうもの	review	src/b.txt
+boilable	《形》煮ることのできる	review	src/b.txt
+boilermaker	《C》ボイラー製造(修理)人 / 《U》《C》ボイラーメーカー(ビール割りウイスキー)	review	src/b.txt
+boldfaced	《形》(人・行動が)厚かましい,ずうずうしい,つらの皮が厚い / 《形》肉太活字の	review	src/b.txt
+boloney	《C》=bologna / 《U》《C》《俗》たわごと,おろかさ	flagged	src/b.txt
+bomb	《C》『爆弾』;《the bomb》原子爆弾 / 《C》《米》《話》大失敗 / 《他》…を『爆撃する』;…に爆弾を投下する	review	src/b.txt
+bombard	《他》…を砲撃する,爆撃する / 《他》(質問などで)〈人〉を攻めたてる《+『名』+『with』+『名』》	review	src/b.txt
+bombardment	《U》《C》砲撃,爆撃	review	src/b.txt
+bombast	《U》大げさな言葉,大言壮語	review	src/b.txt
+bombastically	《副》大げさに,誇張して	review	src/b.txt
+bombproof	《形》防弾の,爆弾の通らない	review	src/b.txt
+bombshell	《C》爆弾,砲弾 / 《C》《話》爆発的な事を起こす人(物)	review	src/b.txt
+bombsight	《C》(軍用機の)爆撃照準器	review	src/b.txt
+bombsite	《C》(空爆による)都市の被爆地	review	src/b.txt
+bondholder	《C》債券所有者	review	src/b.txt
+boneblack	《U》骨炭(黒色顔料・脱色剤などに用いる)	review	src/b.txt
+boned	《形》(魚など)骨を取り除いた / 《形》(衣服が)(コルセットなどで)骨で張りをつけた[ような]	review	src/b.txt
+bonjour	《間》こんにちは(good morning, good afternoon)	review	src/b.txt
+bonnie	《形》見て気持ちがいい,かわいい / 《形》(人が)健康で美しい	review	src/b.txt
+bonny	《形》見て気持ちがいい,かわいい / 《形》(人が)健康で美しい	review	src/b.txt
+bonsoir	《間》こんばんは(good evening)	review	src/b.txt
+booboo	《C》《俗》ばかげたあやまち,どじ,へま	flagged	src/b.txt
+boobs	《C》(女性の)乳房,おっぱい	review	src/b.txt
+boohoo	《自》泣きわめく / 《名》泣きわめく声 / 《間》ワーワー	review	src/b.txt
+bookable	《形》(座席や切符などが)予約できる	review	src/b.txt
+bookbindery	《U》製本術 / 《C》製本所	review	src/b.txt
+bookbinding	《名》製本[術],製本業	review	src/b.txt
+bookkeeping	《U》簿記	review	src/b.txt
+bookplate	《C》蔵書票(本の所有者名のはいった小片)	review	src/b.txt
+bookrack	《C》書架;書見台	review	src/b.txt
+bookstand	《C》本の売り場(売台) / =bookrack	review	src/b.txt
+bookwork	《名》(実験・実習に対して)書物による研究,教科書学習	review	src/b.txt
+boomtown	《C》《米》新興都市	review	src/b.txt
+boondoggler	《C》《話》忙しそうに見せるためにむだな仕事をする人	review	src/b.txt
+bootery	《C》靴屋	review	src/b.txt
+bootjack	《C》(長ぐつ用)くつ脱ぎ器(かかとを押えるV字型の器具)	review	src/b.txt
+bootlegger	《C》酒類の密造者,密売者〈組織〉	flagged	src/b.txt
+bootlick	《自》におべっかを使う,追従(ついしょう)する / 《自》おべっかを使う,追従する	review	src/b.txt
+bootstraps	《C》(編上靴の)つまみ革 / 《U》《話》独力,自力	review	src/b.txt
+booze	《自》大酒を飲む / 《U》《俗》(一般に)アルコール飲料	flagged	src/b.txt
+boozer	《C》大酒飲み	flagged	src/b.txt
+boozy	《形》《話》酔っぱらった,大酒飲み	flagged	src/b.txt
+bordello	《C》売春宿	review	src/b.txt
+borderer	《C》国境近くに住む人 / 《C》《英》イングランドの境界地方に住む人	review	src/b.txt
+bort	《U》(工業用の低質の)ダイヤモンドくず	review	src/b.txt
+bossiness	《U》親分風を吹かすこと,横柄	review	src/b.txt
+bossism	《U》《米》親分制度,ボス的支配;(政党の)幹部専制	review	src/b.txt
+botanic	《形》植物[学]の	review	src/b.txt
+botanical	《形》植物[学]の	review	src/b.txt
+botanically	《副》植物学上,植物学的に	review	src/b.txt
+botanise	《他》(研究のため)〈植物〉を採集する / 《他》…を植物学に研究する / 《自》植物採集をする	review	src/b.txt
+botanize	《他》(研究のため)〈植物〉を採集する / 《他》…を植物学に研究する / 《自》植物採集をする	review	src/b.txt
+botheration	《U》うるささ(bother)	review	src/b.txt
+boucle	《U》ループのある輪奈(わな)糸 / 《名》輪奈糸で織った織物	review	src/b.txt
+bougainvillea	《名》ブーゲンビリア(南米原産のオシロイバナ科のつる植物)	review	src/b.txt
+bouillabaisse	《名》ブイヤベース(魚・エビ・トマト・サフランなどをオリーブ油でいため,水を加えて煮たフランス風寄せなべ)	review	src/b.txt
+bourbon	《名》バーボンウイスキー(米国産のトウモロコシ・ライ麦製)	review	src/b.txt
+bourgeoisie	《名》中産階級,資本家階級,ブルジョア階級	review	src/b.txt
+boutonniere	《C》ブートニエール(上着のえりの折返しのボタンホールにさす花または小さな花束)	review	src/b.txt
+bowdlerise	《他》(戯曲・小説などで)〈みだらな箇所〉を削除訂正する	review	src/b.txt
+bowdlerize	《他》(戯曲・小説などで)〈みだらな箇所〉を削除訂正する	review	src/b.txt
+bowknot	《C》ちょう結び,ちょう形リボン(ネクタイ)	review	src/b.txt
+bowleg	《C》わに足,O脚,がにまた	review	src/b.txt
+bowlful	《C》(…の)どんぶり(はち・わん)1杯[の量]《+『of』+『名』》	review	src/b.txt
+bowser	《C》バウザー(空港で飛行機にガソリンを運ぶ特別な運搬車)	review	src/b.txt
+bowshot	《名》《おもに文》弓の射程,矢の届く距離	review	src/b.txt
+bowwow	《間》ワンワン / 《U》犬の鳴き声 / 《間》《小児語》わんわん	review	src/b.txt
+boxlike	《形》箱型の,箱に似た	review	src/b.txt
+boysenberry	《C》《U》ボイセンベリー(木イチゴの一種)	review	src/b.txt
+bract	《C》(植物の)ほう(苞)	review	src/b.txt
+bradawl	《C》小錐(こぎり)	review	src/b.txt
+braggadocio	《U》から自慢,大ぼら / 《C》自慢屋,ほらふき	review	src/b.txt
+brainily	《副》聡明にも	review	src/b.txt
+braininess	《U》頭のいいこと,聡明	review	src/b.txt
+brainstorming	《U》《米》ブレーンストーミング(各人が自由にアイデアを出し合う会議法)	review	src/b.txt
+brainteaser	《C》むずかしい問題(パズル)	review	src/b.txt
+brainwashing	《U》洗脳(拷問・麻薬・心理的圧力などによって思想を改めさせること)	flagged	src/b.txt
+brakeage	《U》制動作用	review	src/b.txt
+brakeless	《形》ブレーキのない,制動装置が取り付けてない	review	src/b.txt
+brambly	《形》イバラの多い;イバラのような,木イチゴのような	review	src/b.txt
+brander	《C》焼き印を押す人(道具)	review	src/b.txt
+brandy	《U》ブランデー(ぶどう酒から造る強い酒) / 《C》ブランデー1杯 / 《他》…をブランデーに漬ける	flagged	src/b.txt
+brant	《C》黒ガン(北極産の黒い渡り鳥)	review	src/b.txt
+brasier	《C》真ちゅう細工師 / 《C》火ばち	review	src/b.txt
+brawniness	《U》筋骨たくましいこと,強さ,強壮	review	src/b.txt
+brazier	《C》真ちゅう細工師 / 《C》火ばち	review	src/b.txt
+breadbasket	《名》《話》穀倉地帯 / 《C》《俗》胃袋	flagged	src/b.txt
+breaded	《形》(特に肉・魚が)パン粉をつけて料理された	review	src/b.txt
+breadstuff	《名》パンの原料(小麦粉や穀類など);(各種の)パン	review	src/b.txt
+breadthways	《形》横の,横に広がる / 《副》横に,横に広がって	review	src/b.txt
+breadwinner	《C》一家のかせぎ手	review	src/b.txt
+breakeven	《形》収支とんとんの	review	src/b.txt
+breakfront	《形》(飾りだんす・本箱などが)前面の中央部がせり出している / 《C》前面中央部がせり出した飾りだんす(本箱)	review	src/b.txt
+breakthrough	《名》敵陣突破[作戦];(ある事態・線の)突破 / 《名》(科学などの)新機軸,新発見,成功,大躍進	review	src/b.txt
+breastplate	《C》(よろいの)胸当て	review	src/b.txt
+breaststroke	《名》平泳ぎ	review	src/b.txt
+breastwork	《名》胸壁(胸の高さまで築き上げた防壁)	review	src/b.txt
+breathalyse	《他》《英》《話》〈運転手〉を飲酒検知器で検査する	flagged	src/b.txt
+breathalyser	《C》《英》飲酒運転検知器	flagged	src/b.txt
+breathtaking	《形》かたずをのませるような,あっといわせるような	review	src/b.txt
+breathy	《形》(声に)気息音が混じる,気息音の	review	src/b.txt
+breech	《C》銃尾 / 《C》尻(しり)	flagged	src/b.txt
+breechcloth	《C》ふんどし,下帯,腰巻	review	src/b.txt
+breezeway	《C》(屋根と柱だけの)渡り廊下,回廊	review	src/b.txt
+breeziness	《U》風通しがいいこと,さわやかさ	review	src/b.txt
+brewer	《C》ビール醸造者,ビール職人 / 《C》《古》何かを計画・企てる人	flagged	src/b.txt
+brewery	《C》ビール醸造所,ビール工場	review	src/b.txt
+brickfield	《英》= brickyard	review	src/b.txt
+bricklaying	《U》れんが積み[の仕事]	review	src/b.txt
+brigandage	《U》山賊行為,略奪	review	src/b.txt
+brigantine	《C》ブリガンチン(2本マストの帆船)	review	src/b.txt
+brilliantine	《U》ブリリアンティーン(頭髪につけるポマードの類)	review	src/b.txt
+brilliantly	《副》きらきらと;鮮やかに;みごとに	review	src/b.txt
+brimful	《形》(…が)縁までいっぱいの,あふれるほどの《+『of』(『with』)+『名』》	review	src/b.txt
+brimfull	《形》(…が)縁までいっぱいの,あふれるほどの《+『of』(『with』)+『名』》	review	src/b.txt
+brindled	《形》とらぶちの(灰色・黄褐色の地に濃い縞・斑点のある)	review	src/b.txt
+brinkmanship	《U》瀬戸際政策(特に外交政策で決裂寸前まで交渉を進めて事態を最も有利に展開しようとする政策)	review	src/b.txt
+brisling	《C》小イワシ(イワシに似たニシン類の魚)	review	src/b.txt
+broadcaster	《C》放送者;放送組織,放送局,放送網	review	src/b.txt
+broadcasting	《U》(ラジオ・テレビの)放送	review	src/b.txt
+broadminded	《形》(心が)寛大な,偏見のない,心の広い(liberal)	review	src/b.txt
+broadtail	《名》カラクル(小アジア産の尾のない羊) / 《C》カラクル羊の子(毛皮)	review	src/b.txt
+broadways	《副》横に,横向きに	review	src/b.txt
+brocaded	《形》紋織りの,にしきの	review	src/b.txt
+broguish	《形》アイルランドなまりが強い	review	src/b.txt
+broider	《古》=embroider	flagged	src/b.txt
+brokenhearted	《形》失意の,悲嘆にくれた;失恋の	review	src/b.txt
+bronchi	《C》bronchusの複数形	review	src/b.txt
+bronchitic	《形》気管支炎の,気管支炎にかかった	review	src/b.txt
+brontosaur	《C》ブロントサウルス,雷竜(北米ジュラ紀の地層に発見された恐竜)	review	src/b.txt
+brooklet	《C》小川,細流	review	src/b.txt
+brotherhood	《U》兄弟の間がら,兄弟愛;(兄弟のような)親しい間がら / 《C》組合,協会;《集合的に》同業者	review	src/b.txt
+brotherliness	《U》兄弟らしさ,兄弟のような愛情の深さ	review	src/b.txt
+brownbag	《他》〈通例褐色の紙袋に入った弁当〉を職場へ持っていく	review	src/b.txt
+brutalisation	《U》野蛮化,非人間的になること	review	src/b.txt
+brutalization	《U》野蛮化,非人間的になること	review	src/b.txt
+bubblegum	《名》風船ガム(チューインガムの一種)	review	src/b.txt
+bubbletop	《C》(車などにつける)プラスチック製透明天蓋(てんがい)	review	src/b.txt
+bucked	《自》(馬などが)後ろ足で跳ねる,暴れる / 《自》(困難などに)立ち向かう,抵抗する(比喩的) / 《他》《話》元気づける,励ます	review	src/b.txt
+buckhound	《C》バックハウンド(シカ狩り用の猟犬)	review	src/b.txt
+buckish	《形》性急な,がむしゃらな,威勢のよい	review	src/b.txt
+bucksaw	《C》(両手で扱う)縦枠付きのこぎり	review	src/b.txt
+buckshee	《形》無料の / 《副》無料で	review	src/b.txt
+budgeter	《C》予算を立てる人,予算計上者	review	src/b.txt
+bugbear	《C》恐怖のもと,こわいもの	review	src/b.txt
+buggered	《形》ひどく疲れた	review	src/b.txt
+bughouse	《C》精神病院	review	src/b.txt
+bugrake	《C》くし	review	src/b.txt
+bullet	《C》『弾丸』,銃弾,小銃弾	flagged	src/b.txt
+bulletproof	《形》弾丸の通らない,防弾の / 《他》…を防弾にする	review	src/b.txt
+bullfighter	《C》闘牛士	review	src/b.txt
+bullfighting	《U》闘牛	review	src/b.txt
+bullnecked	《形》首の太い	review	src/b.txt
+bullshit	《U》《俗》たわこと,うそ / 《形》ばかな,うそだ / 《U》くだらない話、でたらめ、でっち上げ、ナンセンス《略》B.S. / bs / 《形》でたらめな / 《他》でたらめ[たわごと・心にもないこと]を言う、とぼける、ごまかす、でっち上げる、だます、(ずる賢い)うそをつく	flagged	src/b.txt
+bullterrier	《C》ブルテリア(英国産の犬でbulldogとterrierの交配種)	review	src/b.txt
+bulrush	《C》《U》《米》フトイ,《英》ガマ(水辺・沼にはえる植物)	review	src/b.txt
+bumbling	《形》無能力な,効果の上がらない	review	src/b.txt
+bumf	《名》おもしろくない読み物(書類)	review	src/b.txt
+bumph	《名》おもしろくない読み物(書類)	review	src/b.txt
+buncombe	=bunkum / 《U》人気取り演説,場当りの話,たわごと	review	src/b.txt
+bundler	《C》包み(束)を作る人,荷物をまとめる人	review	src/b.txt
+bunkhouse	《C》(鉱夫・労務者などの)小屋,飯場	review	src/b.txt
+bureaucracy	《U》《C》官僚政治,官僚制度 / 《名》《the ~》《集合的に》官吏,官僚 / 《U》お役所式の繁雑な手続	review	src/b.txt
+bureaucratic	《形》《軽べつして》官僚の;官僚的な;官僚制の	review	src/b.txt
+bureaucratise	《他》…を官僚的にする / 《自》官僚的になる,官僚化する	review	src/b.txt
+bureaucratize	《他》…を官僚的にする / 《自》官僚的になる,官僚化する	review	src/b.txt
+bureaux	《名》bureauの複数形	review	src/b.txt
+buret	《C》ビュレット(精密な目盛のついた分析用ガラス管)	review	src/b.txt
+burette	《C》ビュレット(精密な目盛のついた分析用ガラス管)	review	src/b.txt
+burglarproof	《形》盗難予防の	review	src/b.txt
+burgomaster	《C》(オランダ・フランドル地方・ドイツ・オーストリアの)市長	review	src/b.txt
+burlesk	《C》(芸術作品を茶化した)滑稽(こっけい)劇 / 《C》《もと米》寄席やストリップなどのショー / 《他》…を滑稽にまねる,茶化す / 《自》滑稽にまねる	review	src/b.txt
+burley	《U》バーレー種の葉タバコ(特に米国Kentucky州とOhio州南部で栽培される)	review	src/b.txt
+burnoose	《C》バーヌース(アラビア人などの着るフード付きマント)	review	src/b.txt
+burnous	《C》バーヌース(アラビア人などの着るフード付きマント)	review	src/b.txt
+burnout	《名》(過熱による電気装置の)焼切れ / 《名》(ロケットの)燃えつき	review	src/b.txt
+burton	《C》バートン 《block が 1, 2 個の小型巻上げ滑車装置》	review	src/b.txt
+bushed	《形》《話》疲れ果てた,消耗した	review	src/b.txt
+bushmaster	《C》熱帯アメリカ産の大形の毒ヘビ	review	src/b.txt
+businesslike	《形》実務的な,能率的な,てきぱきした	review	src/b.txt
+businessman	《C》『実業家』;『実務家』	review	src/b.txt
+businesswoman	《C》女実業家	review	src/b.txt
+busing	《U》(白人と黒人の児童の差別の廃止を目的とした)強制バス通学制度	review	src/b.txt
+buskin	《C》(一種の)編み上げ半長靴 / 《C》(古典悲劇役者がはく)半長靴 / 《U》《the~》悲劇(tragedy)	review	src/b.txt
+busses	《C》busの複数形	review	src/b.txt
+bustard	《C》野ガン	review	src/b.txt
+bustling	《形》忙しそうな;混雑している,ざわめいた	review	src/b.txt
+but	《接》《先に述べたことに反対・対照する内容の語・句・節を導いて》『しかし』,だが,けれども / 《接》《前にある否定語と対応して》(…でなく)『て』 / 《接》《間投詞などの後でほとんど意味を持たずに》 / 《前》『…を除いて』,以外に(except) / 《接》《しばしばthatを伴って》『…でなければ』,『でないと』(unless) / 《接》《文》《否定文に続いて》…しないでは(…ない),(…すれば)必ず…する / 《副》《文》《否定の主節に続いて,so, suchと相関的に》…しないほど / 《接》《文》《否定文・疑問文に用いられてdeny, doubt, questionなどの後で,名詞節を導いて》…ということ(that) / 《接》《文》《否定文・疑問文に用いられたbe sure, believe, can tell, know, think, it is impossibleなどの後に,名詞節を導いて》…でないということを(that … not) / 《副》『ほんの』,ただ(only) / 《前》『…を除いて』,…のほかは(except) / 《代》…しない(もの)(that … not)	review	src/b.txt
+butch	《形》(特に女性が)男っぽい / 《C》《英》《俗》(女性の同性愛の)男役の女性 / 《C》短い角刈りに似た髪型	flagged	src/b.txt
+butchery	《U》虐殺;虐殺 / 《C》虐殺場;肉屋	flagged	src/b.txt
+butt	《他》…を頭(角)で突く(押す) / 《自》頭(角)で突く(押す) / 《名》頭(角)で突くこと(押すこと),頭突き / 《C》あざけり(批評などの)的;笑いもの / 《C》(武器・道具の)太いほうの端 / 《C》残片 / 《C》(ぶどう酒などの)大だる,一たる	flagged	src/b.txt
+butterfingers	《C》よく物を手から落とす人,下手な野球選手 / 《C》無器用な人	review	src/b.txt
+butterscotch	《名》バター入り糖菓,バターボール	review	src/b.txt
+buttonwood	《名》アメリカスズカケノキ(北米産)	review	src/b.txt
+bwana	《C》(アフリカ人がヨーロッパ人などに対して)親方,かしら,ボス	review	src/b.txt
+byline	《C》(新聞・雑誌の論文の初めで)筆者名のある行	review	src/b.txt
+bypath	《C》わき道,間道,私道	review	src/b.txt
+byplay	《U》(特に舞台で本筋の進行中に行われる)わき演技	review	src/b.txt
+byroad	《C》脇道 / 《C》《英》裏道 / =back road《米》	review	src/b.txt
+bystreet	《C》横町,裏通り	review	src/b.txt
+byways	《U》《the ~》(特に研究などの)まだ知られていない分野	review	src/b.txt
+caballero	《C》スペインの紳士(騎士) / 《C》(米南西部で)乗馬者,騎手 / 《C》(米南西部で)婦人の供をする人;婦人の崇拝者	review	src/c.txt
+cabbie	《C》タクシーの運転手,つじ馬車の御者	review	src/c.txt
+cabinetmaker	《C》木工家具職人,指物(さしもの)師	review	src/c.txt
+cabinetmaking	《U》家具の製作 / 《U》家具製作業(技術)	review	src/c.txt
+cabinetwork	《U》高級家具 / 《U》家具製作	review	src/c.txt
+cacciatore	《形》カチャトーレの(トマトやきのこを煮こんだ料理)	review	src/c.txt
+cachepot	《C》飾り植木鉢	review	src/c.txt
+cackler	《C》おしゃべり	review	src/c.txt
+cacophonous	《形》不協和音の;(音調が悪くて)耳ざわりな	review	src/c.txt
+cadaver	《C》死体(特に解剖・研究用の人間の死体)	flagged	src/c.txt
+cadaverous	《形》死体(死人)のような,青ざめてやせこけた	flagged	src/c.txt
+caddish	《形》下品な,卑劣な,紳士らしくない(特に女性に対して失礼な男性の態度)	review	src/c.txt
+cadger	《C》こじき,たかりや	review	src/c.txt
+cadi	《C》(イスラム教国の)裁判官	review	src/c.txt
+caffein	《U》カフェイン(コーヒー・茶に含まれている刺激性物質)	review	src/c.txt
+cageling	《C》かごの鳥	review	src/c.txt
+cagey	《形》用心深い,打ち解けない	review	src/c.txt
+cagily	《副》用心深く,抜け目なく	review	src/c.txt
+caginess	《U》用心深さ,慎重さ,抜け目のなさ	review	src/c.txt
+cagy	《形》用心深い,打ち解けない	review	src/c.txt
+caique	《C》地中海東部で用いる小舟	review	src/c.txt
+caitiff	《C》《古》卑劣な人,卑怯者	flagged	src/c.txt
+calaboose	《C》刑務所	review	src/c.txt
+caladium	《C》カラジウム,ハニシキ(熱帯アメリカ産の観賞植物)	review	src/c.txt
+calcic	《形》カルシウム(石灰)の,カルシウムを含んだ	review	src/c.txt
+calciferous	《形》石灰を含む,石灰質の	review	src/c.txt
+calcification	《名》石灰化 / 《名》(生物の組織内などの)石灰沈着;石灰沈着物	review	src/c.txt
+calcimine	《U》カルシミン(天井・壁に塗る水性の白色塗料)	review	src/c.txt
+calcination	《U》か焼(かしょう)(石灰を焼いて生石灰にすること)	review	src/c.txt
+calcine	《他》…を焼いて生石灰にするか焼(かしょう)する / 《自》焼いて生石灰になる / 《U》生石灰	review	src/c.txt
+calculably	《副》計算できるように,予測可能に	review	src/c.txt
+calculating	《形》計算用 / 《形》打算的な	review	src/c.txt
+calculation	《名》見積もり,算定 / 《名》予想,推定 / 《名》意図,熟慮	review	src/c.txt
+calculative	《形》計算の / 《形》打算的な;慎重な,抜け目のない	review	src/c.txt
+calculous	《形》(腎臓内などにできる)結石の	review	src/c.txt
+calends	《名》(古代ローマ暦の)月の第1日目	review	src/c.txt
+calibration	《U》《C》目盛り修正 / 《U》《C》口径測定	review	src/c.txt
+californium	《U》カリフォルニウム(人工放射性金属元素;化学記号は『Cf』)	review	src/c.txt
+calipers	《名》カリバー(円筒の直径・内径などを測る器具)	review	src/c.txt
+calisthenic	《形》美容体操の	review	src/c.txt
+calisthenics	《名》《複数扱い》美容体操,柔軟体操 / 《U》《単数扱い》美容体操をすること	review	src/c.txt
+calk	=caulk / 《C》(蹄鉄の)すべり止め突起 / 《C》(くつのつま先やかかとの裏の)すべり止めのびょう / 《他》…にすべり止めのびょうをつける	review	src/c.txt
+callboard	《C》楽屋掲示板(劇場でリハーサルの日程などを示す)	review	src/c.txt
+callbox	《C》公衆電話ボックス	review	src/c.txt
+callboy	《C》(俳優の出番を告げる)呼び出し係	review	src/c.txt
+calligraphy	《U》能筆,能書 / 《U》筆跡,運筆 / 《U》書道	review	src/c.txt
+callosity	《名》皮膚硬結,たこ	review	src/c.txt
+calorgas	《固》ブタンガスの商標名	review	src/c.txt
+calorimeter	《C》熱量計	review	src/c.txt
+calumniation	《名》中傷	review	src/c.txt
+calvities	《名》はげ,はげ頭	review	src/c.txt
+calyces	《名》calyxの複数形	review	src/c.txt
+camaraderie	《U》(特に同じ仕事,軍隊などでの)仲間意識,友情	review	src/c.txt
+cambium	《名》形成層(植物の幹や根の木部と樹皮部の間にある柔らかな組織層)	review	src/c.txt
+camelback	《C》らくだの背,ボイラーの上に機関手室のある蒸気機関車,キャメルバック(タイヤ用の加硫しない再生ゴム)	review	src/c.txt
+campanologist	《C》鋳鐘師;鐘の研究家	review	src/c.txt
+campanology	《U》鋳鐘術,鳴鐘法;鐘学	review	src/c.txt
+campanula	《C》ホタルブクロ(つり鐘状の花をつける植物)	review	src/c.txt
+camphorate	《他》…に樟脳を入れる,を樟脳で処理する	review	src/c.txt
+camporee	《C》キャンポリー(ボーイスカウトの地方集会)	review	src/c.txt
+campstool	《C》携帯用折りたたみいす	review	src/c.txt
+canaille	《名》下層民,烏合(うごう)の衆,愚民	review	src/c.txt
+canalisation	《U》運河化,運河建設,導水路整備(川や土地に運河や水路を造ること) / 《U》(解剖学)導管化,管状構造への変化 / 《U》(心理学)行動の定型化、習慣化	review	src/c.txt
+canalise	《他》〈ある場所〉に運河を開く,〈川〉を運河にする	review	src/c.txt
+canalization	《U》運河化,運河建設,導水路整備(川や土地に運河や水路を造ること) / 《U》(解剖学)導管化,管状構造への変化 / 《U》(心理学)行動の定型化、習慣化	review	src/c.txt
+canalize	《他》〈ある場所〉に運河を開く,〈川〉を運河にする	review	src/c.txt
+cancellation	《U》(…の)まっ殺,取り消し,削除《+『of』+『名』》 / 《C》消印	flagged	src/c.txt
+cancerology	《U》がん腫学	review	src/c.txt
+candescent	《形》(特に熱のため)輝いている,白熱の(する)	review	src/c.txt
+candied	《形》砂糖づけの,砂糖煮の / 《形》口先のうまい	review	src/c.txt
+candlelight	《U》ろうそくのあかり,灯火 / 《U》火ともしごろ,夕暮れ時	review	src/c.txt
+candlepin	《C》(tenpinsのゲームに用いる円筒形の)ボウリング用ピン	review	src/c.txt
+candlepower	《U》燭光(しょっこう)(candelaで測る)	review	src/c.txt
+candlestick	《C》ろうそく立て,燭台(しょくだい)	review	src/c.txt
+candytuft	《名》マガリバナ(白・ピンク・紫の花が咲く観賞用植物)	review	src/c.txt
+canker	《U》(特に口中の)潰瘍(かいよう) / 《U》(樹木の)がん腫病 / 《C》(人・社会に)害毒になるもの,病根,弊害 / 《自》〈樹木が〉がん腫病になる	review	src/c.txt
+cankerworm	《C》シャクトリムシ(シャクトリガ類の幼虫)	review	src/c.txt
+cannabis	《U》インド大麻,マリファナ	review	src/c.txt
+cannibalism	《U》人食いの風習;共食い	review	src/c.txt
+cannibalistic	《形》人食いの;共食いの	review	src/c.txt
+cannibalize	《他》(別の機械の修理などのために)〈廃品となった機械など〉から部分(部品)を取りはずす	review	src/c.txt
+cannily	《副》慎重で抜け目なく	review	src/c.txt
+canniness	《U》慎重さ,用心深いこと	review	src/c.txt
+cannon	《C》(昔の砲台に取りつけた)大砲 / 《C》(戦闘機などの)機関砲 / 《自》砲撃する / 《自》激しく衝突する,ぶつかってはね返る	review	src/c.txt
+cannonade	《C》《U》連続砲撃	review	src/c.txt
+cannoneer	《C》砲手,砲兵(gunner)	review	src/c.txt
+canoeist	《C》カヌーのこぎ手;カヌーこぎの名手	review	src/c.txt
+canonisation	《名》聖者の列に加えること;正典と認めること	review	src/c.txt
+canonise	《他》〈死者〉を聖者の列に加える / 《他》…を正典と認める	flagged	src/c.txt
+canonization	《名》聖者の列に加えること;正典と認めること	review	src/c.txt
+canonize	《他》〈死者〉を聖者の列に加える / 《他》…を正典と認める	flagged	src/c.txt
+canst	《助》《古》canの二人称単数現在形	flagged	src/c.txt
+cantaloup	《C》カンタループメロン(マスクメロンmuskmelonの一種)	review	src/c.txt
+cantankerous	《形》つむじ曲がりの,けんか腰の	review	src/c.txt
+cantharides	《名》cantharisの複数形	review	src/c.txt
+cantle	《C》(乗馬用の)くらの後弓	review	src/c.txt
+canvasback	《C》オオホシハジロ(北米産の野生ガモ)	review	src/c.txt
+canvasser	《C》(選挙などの)運動員,(販売などの)勧誘員	review	src/c.txt
+caoutchouc	《U》天然ゴム,生ゴム	review	src/c.txt
+capacitance	《U》(導体の)静電容量	review	src/c.txt
+capacitate	《他》…を可能にする;〈人〉に能力(資格)を与える	review	src/c.txt
+caparison	《C》美しい馬衣 / 《名》(騎士の)盛装 / 《他》〈馬〉を盛装させる,飾りたてる	review	src/c.txt
+capeskin	《U》ケイプスキン(特に手袋に用いる丈夫な子羊や羊の皮)	review	src/c.txt
+capful	《C》帽子1杯[の量]	review	src/c.txt
+capillarity	《U》毛細管現象 / 《形》毛状,毛管状	review	src/c.txt
+capitalistic	《形》資本主義的;資本家の	review	src/c.txt
+capitally	《副》死刑に値するほどに / 《副》すばらしく《やや古》	flagged	src/c.txt
+capitals	《U》大文字で組む(書く)こと(様式)	review	src/c.txt
+capitulation	《U》(…への)条件つきの降伏(開城)《+『to』+『名』》 / 《C》降伏文書 / 《C》(ある問題についての)要項,概要 / 《C》《複数形で》外国人居留者に治外法権を認める協定	review	src/c.txt
+capriole	《C》カプリオール(前脚を引いて飛び上がり,後脚をけり上げる馬の跳躍)	review	src/c.txt
+capsulate	《形》さやに包まれた / 《形》カプセルに入れられた	review	src/c.txt
+captainship	《名》captainの資格(職責);統率能力	review	src/c.txt
+captious	《形》あら捜しの,あげ足とりの;理屈っぽい	review	src/c.txt
+captivating	《形》魅惑的な	review	src/c.txt
+captivation	《U》魅惑	review	src/c.txt
+caracole	《名》(馬術で)半回転 / 《C》らせん階段	review	src/c.txt
+caracul	《名》カラクル毛皮(中央アジア産のカラクル羊の子羊の皮)	review	src/c.txt
+carafe	《C》カラフ(水やぶどう酒を入れる,装飾のある食卓用のガラスびん)	flagged	src/c.txt
+caramelise	《他》…をカラメル状にする / 《自》カラメル状になる	review	src/c.txt
+caramelize	《他》…をカラメル状にする / 《自》カラメル状になる	review	src/c.txt
+caravanning	《U》(特に休暇中の)トレーラー旅行	review	src/c.txt
+caravansary	《C》隊商宿(特に中近東の大きな中庭のある宿) / 《C》大旅館,大ホテル	review	src/c.txt
+caravanserai	《C》隊商宿(特に中近東の大きな中庭のある宿) / 《C》大旅館,大ホテル	review	src/c.txt
+caravel	《C》(16世紀ごろのスペイン・ポルトガルの)三本マストの軽帆船	review	src/c.txt
+carbine	《C》騎兵銃,カービン銃	flagged	src/c.txt
+carbineer	《C》(昔の)騎銃兵,カービン兵	flagged	src/c.txt
+carbohydrate	《名》炭水化物,含水炭素	review	src/c.txt
+carbolated	《形》石炭酸を含む	review	src/c.txt
+carbolic	《形》石炭酸の	review	src/c.txt
+carbonaceous	《形》炭素質の;炭素を含む	review	src/c.txt
+carbonated	《形》炭酸ガスを含む	review	src/c.txt
+carbonation	《U》(特に飲料の)炭酸ガス飽和	review	src/c.txt
+carbonise	《他》…を炭化する,炭にする / 《他》…に炭素を含ませる	review	src/c.txt
+carbonize	《他》…を炭化する,炭にする / 《他》…に炭素を含ませる	review	src/c.txt
+carborundum	《U》炭化ケイ素(炭素から作る硬い物質で,研磨剤;商標名)	review	src/c.txt
+carboy	《C》耐酸びん(硫酸などを入れる大型のガラスびん)	review	src/c.txt
+carburettor	《C》(ガソリン機関などの)気化器,キャブレター	review	src/c.txt
+carburise	《他》…を炭素と結合させる	review	src/c.txt
+carburize	《他》…を炭素と結合させる	review	src/c.txt
+carcass	《C》(けものの)死体;(殺したけものの)胴体 / 《C》《話》《軽べつして》(人の)死体;人体 / 《C》《話》《軽べつして》(焼け残った家屋・船などの)骨組み;(一般に)残骸	flagged	src/c.txt
+cardinalate	《名》《集合的に》枢機卿 / 《U》枢機卿の職(権威,地位)	review	src/c.txt
+cardiograph	《C》心電計	review	src/c.txt
+cardpunch	《C》(電子計算機に入れる情報の)カード穿孔機	review	src/c.txt
+carefulness	《U》注意深いこと	review	src/c.txt
+carelessness	《U》不注意,軽率,うかつ	review	src/c.txt
+caricaturist	《C》[風刺]漫画家	review	src/c.txt
+caries	《U》カリエス(骨・歯などの組織の崩れ)	review	src/c.txt
+carillonneur	《C》教会の鐘の奏者	review	src/c.txt
+carious	《形》カリエス(caries)性の,カリエスにかかった	review	src/c.txt
+carminative	《形》胃腸内のガスを排出する / 《名》駆風剤	review	src/c.txt
+carnage	《U》(戦争などによる)殺りく,大虐殺(slaughter)	flagged	src/c.txt
+carnivorous	《形》肉食[性]の;食肉類の	review	src/c.txt
+carny	《C》旅芸人 / =carnival	review	src/c.txt
+caroler	《C》祝歌を歌う人	review	src/c.txt
+caroller	《C》祝歌を歌う人	review	src/c.txt
+carousal	《名》にぎやかな宴会,大酒盛り	flagged	src/c.txt
+carousel	《米》=merry-go-round / 《C》《おもに米》(旅客機からおろした荷物を乗客が受け取るための)回転荷台 / =carousel	review	src/c.txt
+carpetbagger	《C》渡り者の山師;(南北戦争後北部から南部に来た)渡り者の政治屋	flagged	src/c.txt
+carriageway	《C》車道	review	src/c.txt
+carrion	《U》死体の腐肉,死肉	flagged	src/c.txt
+carrom	《C》キャロム(玉突きで手玉が続けて2つの的玉に当たること)(《英》cannon) / 《U》(ボールなどが)ぶつかってはね返ること / 《自》(…に)ぶつかってはね返る《+『off』(『against』)+『名』》(また《英》cannon)	review	src/c.txt
+carroty	《形》(特に毛髪が)ニンジン色の,赤毛の	review	src/c.txt
+carrousel	《米》=merry-go-round / 《C》《おもに米》(旅客機からおろした荷物を乗客が受け取るための)回転荷台 / =carousel	review	src/c.txt
+carryon	《形》(手荷物が)機内に持ち込める / 《C》機内持込み手荷物	review	src/c.txt
+carryout	《名》(食堂で)お持ち帰り料理 / 《形》(料理が)お持ち帰り用の	review	src/c.txt
+carryover	《名》後まで持ち越したもの,なごり / 《名》(簿記で,次ページ・次期への)繰越し[額]	review	src/c.txt
+cartilaginous	《形》軟骨の	review	src/c.txt
+cartographer	《C》地図製作者	review	src/c.txt
+cartography	《U》地図製作[法]	review	src/c.txt
+carwash	《C》洗車場	review	src/c.txt
+caryatid	《C》(ギリシア建築の)女像柱	review	src/c.txt
+caseharden	《他》《鉄・はがねなど》の表面に焼きを入れる	review	src/c.txt
+caseload	《名》(裁判所や社会事業家などの)取扱い件数	review	src/c.txt
+cashbook	《C》現金出納簿	review	src/c.txt
+casino	《C》カジノ(とばく・ダンス・演芸などの娯楽場)	review	src/c.txt
+cassiterite	《U》スズ石	review	src/c.txt
+castanet	《C》カスタネット	review	src/c.txt
+castellan	《C》城主,城代,城守	review	src/c.txt
+castellated	《形》(銃眼つき胸壁のある)城造りの,城構えの	flagged	src/c.txt
+castigation	《名》厳しい非難 / 《U》難色	review	src/c.txt
+castoff	《形》脱き捨てた / 《形》見捨てられた / 《名》見捨てられた人(物),(特に)不要の衣料品	review	src/c.txt
+casuist	《C》詭弁家 / 《C》道徳問題の理論家	review	src/c.txt
+casuistic	《形》詭弁的な / 《形》詭弁を弄する / 《形》枝葉末節にこだわる	review	src/c.txt
+casuistry	《名》決疑論(特定の行為を道徳的原理に照らしてその是非を解決しようとすること) / 《C》詭弁(ぎべん)	review	src/c.txt
+catabolism	《U》(動植物の)異化作用	review	src/c.txt
+cataclysmic	《形》地殻が激変する(くらいの) / 《形》大変動の,激変の	review	src/c.txt
+cataloger	《C》目録(カタログ)作製者	review	src/c.txt
+catalysis	《U》(化学反応の)触媒現象,触媒作用	review	src/c.txt
+catarrhal	《形》カタル性の	review	src/c.txt
+catastrophe	《C》(突然の)大変動,大災害 / 《名》悲劇的結末,破局	review	src/c.txt
+catastrophic	《形》悲劇的な,大異変の,破滅的な	review	src/c.txt
+catatonia	《U》緊張[型分裂]病(筋肉硬直や精神混迷を伴う)	review	src/c.txt
+catboat	《C》1本マストで1枚帆の帆船	review	src/c.txt
+catchpenny	《形》際物の,安っぽい	review	src/c.txt
+catchphrase	《C》標語,キャッチフレーズ	review	src/c.txt
+catechise	《他》…に(特にキリスト教の)教義を問答式に教える / 《他》〈人〉に細かく問いただす	review	src/c.txt
+catechize	《他》…に(特にキリスト教の)教義を問答式に教える / 《他》〈人〉に細かく問いただす	review	src/c.txt
+categorical	《形》無条件の,絶対的な(absolute),明確な / 《形》(論理学で)範疇(はんちゅう)の	review	src/c.txt
+catenary	《C》垂曲線,懸垂線	review	src/c.txt
+catercorner	《形》対角線上の(diagonal) / 《副》対角線上に,斜めに(diagonally)	review	src/c.txt
+catercornered	《形》対角線上の(diagonal) / 《副》対角線上に,斜めに(diagonally)	review	src/c.txt
+caterpillar	《C》ケムシ,イモムシ(チョウやガなどの幼虫) / 《C》無限軌道式トラクター;(戦車などの)キャタピラー	review	src/c.txt
+catholicity	《U》(趣味・見解・関心などの)広いこと,包容性;普遍性 / 《Catholicity》=Catholicism	review	src/c.txt
+catlike	《形》猫のような / 《形》ゆだんのない;足音を忍ばせた	review	src/c.txt
+cattail	《C》ガマ(沼地に生える背の高いアシに似た植物)	review	src/c.txt
+cattily	《副》猫のように / 《副》ずるく	review	src/c.txt
+cauliflower	《名》カリフラワー,花キャベツ	review	src/c.txt
+causerie	《名》閑談,雑談 / 《C》短い随筆(随想),文芸閑話	review	src/c.txt
+caustically	《副》痛烈に,しんらつに	review	src/c.txt
+cautiousness	《U》用心深さ	review	src/c.txt
+caviler	《C》あら探しをする人 / 《C》つまらないことに文句をつける人	review	src/c.txt
+cavitation	《U》空洞化 / 《名》キャビテーション(液体中の気泡現象)	review	src/c.txt
+ccw	《略》《副》反時計回り(counterclockwise),=anticlockwise 《英》	review	src/c.txt
+ceasefire	《C》《U》休戦,休戦命令	review	src/c.txt
+cecropiamoth	《C》北米産の大きなカイコガの一種	review	src/c.txt
+cedilla	《C》セディラ(のように,フランス語などでcが[s]音になる符号.çの下部の符号)	review	src/c.txt
+celebration	《名》『祝賀』,祝典(儀式)の挙行 / 《C》祝典,祭典,祝賀会	review	src/c.txt
+cellarage	《U》地下室の面積(収容力) / 《U》地下室使用料	review	src/c.txt
+cellaret	《C》ぶどう酒だな	flagged	src/c.txt
+cellarette	《C》ぶどう酒だな	flagged	src/c.txt
+cellblock	《C》(刑務所の)独房棟	review	src/c.txt
+cembalo	《C》チェンバロ(harpsichord)	review	src/c.txt
+cementum	《U》(歯の)セメント質	review	src/c.txt
+censorial	《形》検閲[官]の	review	src/c.txt
+censurable	《形》非難すべき,とがめられるべき	review	src/c.txt
+centenarian	《C》100歳[以上]の人	review	src/c.txt
+centerboard	《C》センターボード(船底に取り付けた安定板)	review	src/c.txt
+centerfield	《名》(野球で)センター,中堅	review	src/c.txt
+centerfielder	《C》(野球で)センター,中堅手	review	src/c.txt
+centerforward	《C》(フットボールの)センターフォワード	review	src/c.txt
+centerpiece	《C》テーブルの中央飾り(銀器・ガラス器・レース・花など)	review	src/c.txt
+centesimal	《形》100分の1の / 《形》100分法の,100進法の	review	src/c.txt
+centiare	《C》1平方メートル	review	src/c.txt
+centigram	《C》センチグラム(1/100グラム;《略》cg.)	review	src/c.txt
+centigramme	《C》センチグラム(1/100グラム;《略》cg.)	review	src/c.txt
+centiliter	《C》センチリットル(1/100リットル;《略》cl.)	review	src/c.txt
+centilitre	《C》センチリットル(1/100リットル;《略》cl.)	review	src/c.txt
+centreboard	《C》センターボード(船底に取り付けた安定板)	review	src/c.txt
+centreforward	《C》(フットボールの)センターフォワード	review	src/c.txt
+centrepiece	《C》テーブルの中央飾り(銀器・ガラス器・レース・花など)	review	src/c.txt
+centripetal	《形》中心に向かう,求心性の,求心力による	review	src/c.txt
+cerebrate	《自》(生理学的に)脳が働く,脳を使う / 《他》…を脳を使って考える	review	src/c.txt
+cerebration	《U》[大]脳作用;思考	review	src/c.txt
+cerecloth	《名》(もと死体を包んだ)ろう引き布	flagged	src/c.txt
+cerement	《名》経かたびら(死体に着せる衣服)	flagged	src/c.txt
+ceremonially	《副》礼式にかなって,儀礼的に,形式的に	review	src/c.txt
+cereus	《C》ハシラサボテン(熱帯アメリカ及び米国西部産) / 《形》サクランボ色の,淡紅色の	review	src/c.txt
+certifiable	《形》認証可能な,保証可能な	review	src/c.txt
+certificate	《C》『証明書』,証書,証券 / 《C》『免許証』,認許状,(学位を伴わない)修業証書	review	src/c.txt
+certificated	《形》証明された,資格を与えられた	review	src/c.txt
+certification	《U》証明,保証,認可,検定;証明書の交付 / 《C》証明書(certificate)	review	src/c.txt
+cess	《U》運	review	src/c.txt
+cgs	《略》centimeter-gram-second	review	src/c.txt
+chaconne	《C》シャコンヌ(静かで穏やかな感じのスペインのダンス);その曲	review	src/c.txt
+chafer	《C》コガネムシ	review	src/c.txt
+chaffer	《名》値切り,掛け合い / 《自》値切る,値を掛け合う	review	src/c.txt
+chairmanship	《名》chairmanの職(地位)	review	src/c.txt
+chairperson	《C》議長	review	src/c.txt
+chalcopyrite	《U》黄銅鉱(銅の原鉱)	review	src/c.txt
+chalkiness	《U》白亜質,チョークのように白いこと	review	src/c.txt
+challenging	《形》挑戦的な / 《形》興味をそそる,魅力的な	review	src/c.txt
+chamberlain	《C》侍従,執事 / 《C》(市町村の)徴収係,会計係	review	src/c.txt
+chambermaid	《C》(ホテル・モーテルの)部屋係メイド	review	src/c.txt
+chamfer	《他》〈板〉のかどをそぐ;〈板〉にみぞをつける / 《C》(板・角材の)そがれたかど;板につけたみぞ	review	src/c.txt
+champagne	《U》《C》(また《俗》『bubbly』)シャンペン(パーティーなどに使われる白ぶどう酒) / 《名》シャンペン色(あわい黄色または黄緑色)	flagged	src/c.txt
+championship	《C》優勝者の地位(名誉) / 《名》《しばしば複数形で》《単数扱い》選手権試合 / 《U》(自由・権利などの)擁護	review	src/c.txt
+chancellery	《名》chancellorの地位(事務局) / 《C》大使館(領事館)事務局	review	src/c.txt
+changeably	《副》変わりやすく,気まぐれに	review	src/c.txt
+changeful	《形》変化に富む,変わりやすい	review	src/c.txt
+chanson	《C》シャンソン,歌	review	src/c.txt
+chanterelle	《C》アンズタケ(黄色の食用キノコ)	review	src/c.txt
+chanticleer	《C》おんどり	review	src/c.txt
+chaotically	《副》混とんとして,無秩序に	review	src/c.txt
+chapbook	《C》呼び売り本(昔,行商人が売った通俗読み物の小冊子)	review	src/c.txt
+chapelgoer	《C》(英国の)非国教徒(Nonconformist)	review	src/c.txt
+chapfallen	《形》がっかりした,意気消沈した	review	src/c.txt
+characterise	《他》…の特性を示す,を特色づける,の特徴をなす / 《他》(…であると)〈人など〉の特徴を述べる《+『名』+『as』+『形』》	review	src/c.txt
+characterize	《他》…の特性を示す,を特色づける,の特徴をなす / 《他》(…であると)〈人など〉の特徴を述べる《+『名』+『as』+『形』》	review	src/c.txt
+characterless	《形》特徴のない,平凡な	review	src/c.txt
+charactery	《名》文字,記号	review	src/c.txt
+charbroil	《他》〈食物〉を炭火で焼く / 《自》炭火で焼く	review	src/c.txt
+charily	《副》用心深く / 《副》惜しそうに	review	src/c.txt
+charismatic	《形》人を引きつける非凡な能力(影響力)のある,教祖的力のある	review	src/c.txt
+chary	《形》用心深い,細心な;(…に)用心深い《+『of』+『名』(do『ing』)》 / 《形》遠慮がちな,つつましい / 《形》《補語にのみ用いて》(…を)出し惜しむ,しぶしぶ(…)する《+『of』(『in』)+『名』(do『ing』)》	review	src/c.txt
+chastisement	《U》《C》せっかん,懲罰	review	src/c.txt
+chateau	《C》(フランスの)城;(特にフランスの)大邸宅	review	src/c.txt
+chauvinistic	《形》熱狂的[狂信的・盲目的]愛国主義の、熱狂的[狂信的・盲目的]愛国心の、熱狂的忠誠の、熱狂的性差別主義の	review	src/c.txt
+cheapjack	《形》安っぽい / 《形》安物売りの	review	src/c.txt
+checkerboard	《C》チェッカー盤(チェッカーを遊ぶ盤)(《英》draughtboard)	review	src/c.txt
+checkered	《形》格子じまの / 《形》変化に富んだ	review	src/c.txt
+checkrein	《C》(馬の頭を下げさせない)止め手綱 / 《C》2頭の馬を結ぶ手綱	review	src/c.txt
+cheeriness	《U》明るさ,元気,快活	review	src/c.txt
+cheerleader	《C》応援団員,(特に)応援団長	review	src/c.txt
+cheeseburger	《C》チーズをのせたハンバーガー	review	src/c.txt
+cheesecloth	《U》チーズを作るときに用いる目のあらい綿布	review	src/c.txt
+cheeseparing	《形》しみったれた,けちけちした	review	src/c.txt
+chemotherapy	《名》化学療法	review	src/c.txt
+chemurgy	《U》農産化学(農産物の工業的利用に関する化学)	review	src/c.txt
+cheroot	《C》両切り葉巻きたばこ	flagged	src/c.txt
+cherrystone	《C》マルスダレガイ科の二枚貝の一種	review	src/c.txt
+cherubically	《副》ケルビムのように,天使のように	review	src/c.txt
+cherubim	《C》cherub1,2の複数形	review	src/c.txt
+chesterfield	《C》ベルベットのえりつき男子コート / 《C》長いすの一種	review	src/c.txt
+cheviot	《U》シェビオット織り(粗いあや織りの毛織物)	review	src/c.txt
+chiaroscuro	《U》(絵画における)明暗の配分;明暗法 / 《C》(単色の)濃淡画	review	src/c.txt
+chickenfeed	《U》はした金	review	src/c.txt
+chicle	《U》チクル(ゴム質の乳状液;チューインガムの原料)	review	src/c.txt
+chieftainship	《U》指導者・首領(chieftain)の地位(任期,役目,統治,権威)	review	src/c.txt
+chiffonier	《C》西洋だんす(たけが高く上に鏡があるもの) / 《C》戸棚のついた移動サイドテーブル	review	src/c.txt
+chifforobe	《C》引出しつき洋服だんす	review	src/c.txt
+chigoe	《C》スナノミ(皮膚に食い入る熱帯産のノミ)	review	src/c.txt
+chilblain	《名》しもやけ,凍傷(frostbite)	review	src/c.txt
+childbearing	《U》出産 / 《U》妊娠・出産すること	review	src/c.txt
+chile	《U》《C》チリとうがらし / 《C》チリとうがらしを入れた料理(例: chili con carne)	review	src/c.txt
+chilli	《U》《C》チリとうがらし / 《C》チリとうがらしを入れた料理(例: chili con carne)	review	src/c.txt
+chimer	《C》鐘を鳴らす人	review	src/c.txt
+chimeric	《形》空想的な,妄想の	review	src/c.txt
+chimerical	《形》空想的な,妄想の	review	src/c.txt
+chimneybreast	《C》炉胸(暖炉の部屋に突き出た部分)	review	src/c.txt
+chimneypot	《C》煙突の先につけた通風管	review	src/c.txt
+chimneystack	《C》合わせ煙突(chimney potを数本まとめた煙出し);(工場などの)大煙突	review	src/c.txt
+chimneysweep	《C》煙突そうじ夫	review	src/c.txt
+chinstrap	《C》(帽子・ヘルメットなどの)あごひも	review	src/c.txt
+chinwag	《名》気楽な会話,おしゃべり	review	src/c.txt
+chippy	《C》《米》《話》売春婦 / 《C》《英》《俗》そうざい屋(煮魚・ポテトチップスなどを売る)	flagged	src/c.txt
+chirography	《U》書法,筆法	review	src/c.txt
+chiropodist	《C》足治療の専門医	review	src/c.txt
+chiropractic	《U》脊柱(せきちゅう)指圧療法,脊柱調整療法	review	src/c.txt
+chiropractor	《C》脊柱指圧師	review	src/c.txt
+chiseled	《形》彫刻を施した / 《形》彫りの深い,よく整った	review	src/c.txt
+chiselled	《形》彫刻を施した / 《形》彫りの深い,よく整った	review	src/c.txt
+chitterling	《名》豚の小腸	review	src/c.txt
+chivy	《他》〈人〉にがみがみ言う	review	src/c.txt
+chloral	《U》クロラール(鎮静剤)	review	src/c.txt
+chlorinate	《他》(特に殺菌のために)…を塩素で処理する	flagged	src/c.txt
+chlorination	《U》塩素処理;塩素殺菌	flagged	src/c.txt
+chlorite	《名》緑泥石	review	src/c.txt
+chloromycetin	《U》クロロマイセチン(抗生物質の一種;商標名)	review	src/c.txt
+chlorophyl	《U》葉緑素	review	src/c.txt
+chlorophyll	《U》葉緑素	review	src/c.txt
+chm	《略》chairman	review	src/c.txt
+chockablock	《形》(…で)ぎっしり詰まった《+『with』+『名』》	review	src/c.txt
+chockfull	《形》ぎっしり詰まった;(…が)ぎっしりの《+『of』+『名』》	review	src/c.txt
+choirmaster	《C》聖歌隊の指揮者	review	src/c.txt
+choky	《C》《英》《俗》刑務所 / 《形》むせるような / 《形》息苦しい	flagged	src/c.txt
+cholesterol	《U》コレステロール(胆汁・血液・神経組織などの脂肪性成分)	flagged	src/c.txt
+choosey	《形》えり好みする	review	src/c.txt
+choosy	《形》えり好みする	review	src/c.txt
+choppiness	《U》波立ち / 《U》不安定さ / 《U》途切れやすさ	review	src/c.txt
+chorea	《U》舞踏病(顔面筋および四肢のけいれんを起こす神経系の病気)	review	src/c.txt
+choreograph	《他》…をバレーに振付けする	review	src/c.txt
+choreographer	《C》(バレエ・ダンスなどの)振付け師	review	src/c.txt
+choreography	《名》(バレエ・ダンスの)振付け,舞踏法	review	src/c.txt
+chowmein	《U》チャーメン(米国の中国風焼きそば)	review	src/c.txt
+christening	《C》洗礼式,命名式	review	src/c.txt
+chromate	《名》クロム酸塩	review	src/c.txt
+chromatically	《副》彩色を施して,彩色的に / 《副》半音階に	review	src/c.txt
+chromaticity	《U》色度(光の色を数量的に表したもの)	review	src/c.txt
+chromic	《形》クロムの,クロム(特に3価のクロム)を含む	review	src/c.txt
+chromo	《C》カラー印刷物 / 《C》《話》《古》多色刷りの版画	flagged	src/c.txt
+chromosphere	《名》彩層(太陽の周辺を取り巻いている白熱ガスの層) / 《名》恒星を取り巻くガス層	review	src/c.txt
+chronically	《副》慢性的に / 《副》常習で絶えず	review	src/c.txt
+chronograph	《C》クロノグラフ(時間を図表として記録する装置)	review	src/c.txt
+chronological	《形》年代順の,年代順に配列した	review	src/c.txt
+chronometer	《C》クロノメーター(科学的実験・航海・天文観測などに用いる精密な時計)	review	src/c.txt
+chrysanthemum	《C》菊 / 《C》菊の花	review	src/c.txt
+chrysolite	《C》カンラン石 / 《名》《古》ペリドット(宝石の一種,緑がかった黄色の宝)	flagged	src/c.txt
+chuckhole	《C》(道路の)くぼみ,穴	review	src/c.txt
+chucklehead	《C》ばか,のろま	review	src/c.txt
+churchless	《形》教会のない / 《形》教会に属さない(出ない)	review	src/c.txt
+churchwarden	《C》教区委員(英国国教会及び監督教会で教区の会計事務などを行う信徒)	review	src/c.txt
+churchwoman	《C》教会の女性信者	review	src/c.txt
+churr	《C》《U》チリッチリッ,キリッキリッ(コオロギ・キリギリスの鳴き声) / 《自》チリッチリッ(キリッキリッ)と鳴く / =chirr	review	src/c.txt
+chutzpa	《U》厚かましさ	review	src/c.txt
+cicatrix	《C》瘢痕(はんこん)(傷を修復して再生した新しい組織)	review	src/c.txt
+cigar	《C》『葉巻きたばこ』,シガー	flagged	src/c.txt
+cigaret	《C》『紙巻きたばこ』	flagged	src/c.txt
+cigarette	《C》『紙巻きたばこ』	flagged	src/c.txt
+cigarillo	《C》細い葉巻	review	src/c.txt
+cilia	《名》まつげ(eyelashes) / 《名》繊毛	review	src/c.txt
+ciliary	《形》(目の)毛様体の / 《形》まつげの	review	src/c.txt
+ciliate	《C》繊毛虫(ゾウリムシなど,繊毛のある微生物)	review	src/c.txt
+cilium	《C》『cilia』の単数形	review	src/c.txt
+cincture	《C》(礼拝式中に)司祭服につける帯 / 《C》(一般に)ベルト	review	src/c.txt
+cinderblock	《C》シンダーブロック(石炭がらとセメントで作る軽量コンクリートブロック)	review	src/c.txt
+cinematheque	《C》実験映画を見せる映画館	review	src/c.txt
+cinemaverite	《U》ドキュメンタリー式映画技法	review	src/c.txt
+cinerarium	《C》納骨堂(火葬した遺骨を安置する所)	review	src/c.txt
+cinquefoil	《C》《U》キジムシロ(バラ科の植物;ある種は五弁の葉を持つ)	review	src/c.txt
+circa	《副》(とくに近似の年代を示すのに用いて)およそ(about)(《略》『c.,ca,ca.,cir.,circ.』)	review	src/c.txt
+circularise	《他》〈グループ〉に広告(案内状)を送る	review	src/c.txt
+circularize	《他》〈グループ〉に広告(案内状)を送る	review	src/c.txt
+circulation	《U》『血液の循環』,血行 / 《U》(貨幣の)流通;(情報・うわさなどの)流布伝達;(新聞・雑誌など,印刷物の)配布 / 《C》(新聞・雑誌などの)発行部数	flagged	src/c.txt
+circulator	《C》循環器 / 《C》流布(伝達)する人 / 《C》循環小数	review	src/c.txt
+circulatory	《形》循環の / 《形》循環系の	review	src/c.txt
+circumcision	《名》割礼(ユダヤ教などで宗教的儀式として男性の陰茎包皮を切り取ること) / 《C》(カトリックで)キリスト割礼の祝日,(聖公会で)受割礼日(1月1日)	review	src/c.txt
+circumlunar	《形》月の回りを回る,月を巡る	review	src/c.txt
+circumpolar	《形》北極(南極)周辺の / 《形》(星が)天極の回りを円を描いて回る	review	src/c.txt
+circumscribe	《他》…の回りに線を引く;…を取り巻く,囲む / 《他》《文》…を制限する / 《他》(別の図形に)〈ある図形〉を外接させる;〈図形〉を外接して囲む	review	src/c.txt
+circumspect	《形》慎重な,用心深い;用意周到な	review	src/c.txt
+circumstance	《C》《複数形で》(人や行動に影響を及ぼす)『状況』,『環境』,周囲の事情;条件 / 《C》(特定の)事情,(事の)次第,でき事 / 《C》《複数形で》『経済状態』,暮らし向き,境遇 / 《U》ものものしさ,仰々しさ / 《U》(特に一部始終を)詳細に述べること	review	src/c.txt
+circumvention	《U》裏をかくこと / 《名》迂回;回避	review	src/c.txt
+cirrocumulus	《名》まだら雲、巻積雲(けんせきうん)、絹積雲(けんせきうん)	review	src/c.txt
+cirrostratus	《名》絹層雲(白いベール状の雲)	review	src/c.txt
+cislunar	《形》地球と月(軌道)の間の	review	src/c.txt
+citify	《他》…を都会風にする	review	src/c.txt
+citizenship	《U》市民権,公民権	review	src/c.txt
+citronella	《U》シトロネラ(芳香植物;南アジア産の植物;石けんなどの香料となる) / 《U》シトロネラ油	review	src/c.txt
+civilization	《U》《C》(物質的・社会的・科学的・政治的に高度な)『文明』;(特定の地域・国民・時代に発達した)『文明』[様式] / 《名》《集合的に》文明世界;文明人 / 《U》(…の)文明化,開化《+『of』+『名』》	review	src/c.txt
+clabber	《U》濃くてすっぱい牛乳・(凝固した)牛乳・酸敗凝固した牛乳 / 《自》〈牛乳が〉濃く固まる・凝固する、酸っぱくなる、酸敗して固まる / 《他》固まらせる	review	src/c.txt
+clairvoyance	《U》千里眼,透視力	review	src/c.txt
+clairvoyant	《形》千里眼の,透視力のある / 《C》透視力(千里眼)を持つ人	review	src/c.txt
+clandestine	《形》(特に悪だくみなどで)内密の,内々の,陰での	review	src/c.txt
+clangor	《名》(金属性の)カーンカーン(ガランガラン)という音	review	src/c.txt
+clangorous	《形》カーン(ガーン,ガチン)と鳴る	review	src/c.txt
+clangour	《名》(金属性の)カーンカーン(ガランガラン)という音	review	src/c.txt
+clanswoman	《C》(女性の)氏族の一員	review	src/c.txt
+clapperboard	《C》かちんこ(映画の撮影で一つの場面の撮影ごとにカメラの前で開始の指示をする板)	review	src/c.txt
+clarification	《名》浄化,純粋化 / 《U》《C》明解にすること	review	src/c.txt
+clarinetist	《C》クラリネット奏者	review	src/c.txt
+clarinettist	《C》クラリネット奏者	review	src/c.txt
+clarts	《U》ぬれた泥	review	src/c.txt
+clastic	《形》(地質が)砕屑(さいせつ)性の	review	src/c.txt
+clave	《C》クラーベ(打楽器) / 《名》拍子リズムパターン / 《動》《文》cleave の過去形	review	src/c.txt
+cleanliness	《U》きれい好き;清潔	review	src/c.txt
+clearheaded	《形》頭の切れる,明敏な	review	src/c.txt
+clearinghouse	《C》手形交換所 / 《C》《比喩(ひゆ)的に》物事のけりをつけてくれる所	review	src/c.txt
+clepsydra	《C》水時計	review	src/c.txt
+clerestory	《C》採光窓、高窓層(教会堂などで採光用の高窓が並んだ側壁) / 《C》《米》高窓;(電車の天井両側にある)通風窓	review	src/c.txt
+clergywoman	《C》(婦人の)牧師	review	src/c.txt
+clericalism	《U》聖職者に関連するもの;聖職者に関連する制度や慣習	review	src/c.txt
+clerihew	《C》人物四行詩(有名人についてユーモラスに描く詩)	review	src/c.txt
+cliched	《形》陳腐な,紋切型の	review	src/c.txt
+cliffhanger	《C》(映画・テレビなどの)連続冒険物 / 《名》未決着ではらはらさせる問題	review	src/c.txt
+climacteric	《名》肉体の転換期;厄(やく)年 / 《名》更年期	review	src/c.txt
+climatically	《副》気候上;風土的に	review	src/c.txt
+climatology	《U》気候学	review	src/c.txt
+cline	《C》(生物の)連続変異(変差)	review	src/c.txt
+clinometer	《C》測斜器,傾斜計	review	src/c.txt
+clippie	《C》(バスの)女車掌	review	src/c.txt
+clipsheet	《C》切り抜き台紙 / 《名》クリップシート(資料整理用)	review	src/c.txt
+cliquish	《形》排他的な,徒党を組む	review	src/c.txt
+clitoris	《名》クリトリス(女性器の陰核)	flagged	src/c.txt
+clockwatching	《U》(仕事・勉強などがいやで)終業時刻ばかり気にすること	review	src/c.txt
+cloddish	《形》土くれのような / 《形》ぼんくらの,愚鈍な	review	src/c.txt
+clogdancer	《C》床を踏み鳴らし木靴ダンスをする人	review	src/c.txt
+cloggy	《形》詰まりやすい,べたつく	review	src/c.txt
+closefisted	《形》しみったれた,けちな	review	src/c.txt
+closefitting	《形》体にぴったり合う	review	src/c.txt
+clothesbasket	《C》洗濯物入れ	review	src/c.txt
+clotheshorse	《C》干し物掛け,衣桁(いこう) / 《C》《米》《話》いつも流行の服を着ている人	review	src/c.txt
+clothesline	《C》物干し綱	review	src/c.txt
+clothespress	《C》洋服だんす	review	src/c.txt
+cloudbank	《C》下層雲の厚いかたまり	review	src/c.txt
+cloudily	《副》曇って,暗く	review	src/c.txt
+cloudlet	《C》小さな雲	review	src/c.txt
+cloven	《動》cleaveの過去分詞	review	src/c.txt
+clubbable	《形》会員になれる,会員として気に入られる	review	src/c.txt
+clubfooted	《形》内反足の,えび足の	review	src/c.txt
+coachbuilder	《C》バスやトレーラーのデザイン・製造を行う専門家	review	src/c.txt
+coachwork	《U》自動車の外側車体	review	src/c.txt
+coadjutor	《C》補佐司教,補助司教 / 《C》助手,補佐役	review	src/c.txt
+coagulation	《U》凝固,凝結	review	src/c.txt
+coalbunker	《C》(船内またはエンジン脇などの)小貯炭所	review	src/c.txt
+coaler	《C》石炭船;石炭輸送車 / 《C》石炭商 / 《C》《英》(船に)石炭を積み込む人	review	src/c.txt
+coalescence	《U》合同,合体,合併	review	src/c.txt
+coarsen	《自》あらくなる,粗雑になる / 《他》…をあらくする,粗雑にする	review	src/c.txt
+coastwise	《形》《副》沿岸の,海岸に沿って	review	src/c.txt
+coaxingly	《副》なだめすかして	review	src/c.txt
+cobblestone	《名》(道路舗装用の)丸石,玉石	review	src/c.txt
+cocain	《U》コカイン(麻酔剤の一種)	review	src/c.txt
+cocaine	《U》コカイン(麻酔剤の一種)	review	src/c.txt
+cocainism	《U》コカイン中毒	review	src/c.txt
+coccus	《C》球菌	review	src/c.txt
+cock	《C》『おんどり』(《米》rooster) / 《C》(ガス・水道・たるなどの)『せん』,コック / 《名》《複合語を作って》「(にわとり以外の鳥の)雄,雄鳥」の意を表す / 《C》(おんどり形の)風見(かざみ)(weathercock) / 《C》(おんどりのように威張っている)親分,大将 / 《C》(銃の)撃鉄,打ち金(がね);撃銃を引いた状態 / 《名》(気どって帽子のへりなどを)上にそらすこと;上目使い / 《間》《英》《話》(男どうしの会話で)おい君 / 《C》《禁句》陰茎 / 《他》(気どって意味ありげに)〈人が〉〈帽子・頭・麦など〉を上に向ける;〈馬・犬などが〉〈耳〉をぴんと立てる《+『up』+『名』,+『名』+『up』》 / 《他》〈銃〉の撃鉄を引く,打ち起こす / 《C》(干し草などの)円すい形の山 / 《他》…を円すい形に積み上げる	flagged	src/c.txt
+cockaleekie	《U》スコットランドの鶏肉とにらのスープ	review	src/c.txt
+cockatrice	《C》コカトリス(伝説上の怪物;頭・足・翼は鶏,胴と尾は蛇)	review	src/c.txt
+cockeye	《名》斜視,やぶにらみ	review	src/c.txt
+cockily	《副》生意気に,うぬぼれて,気どって	review	src/c.txt
+cockleshell	《C》アサリの殻 / 《C》貝殻のようなもの / 《C》小さな舟	review	src/c.txt
+codification	《U》《C》法典化,法典編さん;集大成	review	src/c.txt
+codling	《C》未熟な小さいりんご,料理用りんご / 《C》タラの幼魚	review	src/c.txt
+coed	《C》(男女共学の大学の)女子学生[coeducational studentの略] / 《形》男女共学[制]の	review	src/c.txt
+coeducation	《U》男女共学	review	src/c.txt
+coeducational	《形》男女共学[制]の	review	src/c.txt
+coefficient	《C》(数学で)係数,(物理で)係数,率	review	src/c.txt
+coelenterate	《C》腔腸(こうちょう)動物	review	src/c.txt
+coequal	《C》(地位・能力・権力などが)同等の人 / 《形》同等の,同格の;(…と)同等の《+『with』+『名』》	review	src/c.txt
+coeternal	《形》(特に聖書で)共に永遠の;(…と)永遠に共存する《+『with』+『名』》	review	src/c.txt
+coeval	《形》同年齢の,同年代の	review	src/c.txt
+coexistence	《U》共存,併立	review	src/c.txt
+coexistent	《形》共存の	review	src/c.txt
+coextensive	《形》(空間的・時間的に)同一の広がりを持つ	review	src/c.txt
+cofeature	《C》(主要作品に対して)併映作品	review	src/c.txt
+coffeehouse	《C》コーヒー店,喫茶店(欧州や昔の英国で,コーヒーなどの飲物や軽食を出し内輪の会合などを開くことのできた店)	review	src/c.txt
+cogency	《U》(理由・議論などの)説得力,なるほどと思わせること	review	src/c.txt
+cognac	《U》コニャック(フランス産ブランデーの一種)	review	src/c.txt
+cognizable	《形》認識できる / 《形》裁判所の管轄内の	review	src/c.txt
+cognoscenti	《名》(ファッション・芸術・食物などの)通,通じている人	review	src/c.txt
+cohabitation	《U》(結婚してない男女の)同棲	review	src/c.txt
+coheir	《C》共同法定相続人	review	src/c.txt
+coiffeuse	《C》女性の美容師	review	src/c.txt
+coincidence	《U》(事件などの)同時発生《+『of』+『名』》 / 《U》偶然の一致,符合 / 《C》一致(符合)したもの(事)	review	src/c.txt
+coincidental	《形》符合する,偶然に一致して;同時に	review	src/c.txt
+coital	《形》性交の,交接の	flagged	src/c.txt
+coitus	《U》性交(sexual intercourse)	flagged	src/c.txt
+coldhearted	《形》冷淡な,無情な	review	src/c.txt
+coleus	《C》サヤバナ(はなやかな色の葉と青い花の観賞用植物)	review	src/c.txt
+collaborate	《自》(…と…について)共同して働く,共同研究する《+『with』+『名』+『in(on)』+『名』(do『ing』)》 / 《自》(占領軍・敵などに)協力する,内通する《+『with』+『名』》	review	src/c.txt
+collaborator	《C》(特に芸術・学問での)協力者;合作者,共同研究者 / 《C》(敵国・占領軍などへの)内通者	review	src/c.txt
+collapsible	《形》(いす.テーブルなどが)折り畳める,組み立て式の	review	src/c.txt
+collectively	《副》集合的に;集団的に / 《副》(文法で,名詞が)集合的に	review	src/c.txt
+collectivise	《他》〈国民・産業・経済など〉を集産主義によって組織する	review	src/c.txt
+collectivism	《U》集産主義(生産および経済活動のすべてを国家が社会主義的に統制する制度)	review	src/c.txt
+collectivize	《他》〈国民・産業・経済など〉を集産主義によって組織する	review	src/c.txt
+collegian	《C》大学生(college student)	review	src/c.txt
+collegium	《C》(各員が平等の地位と権力を持つ)支配者集団,(特にかつての)旧ソ連人民委員会	review	src/c.txt
+collinear	《形》同一直線上にある	review	src/c.txt
+collocate	《他》…をいっしょに置く,一まとめにする;…を配列する / 《自》〈語が〉(他の語と)連語をなす《+『with』+『名』》	review	src/c.txt
+collocation	《C》《U》配置,配列 / 《U》語の配置,連語法 / 《C》連語(ある語の他の語との結びつき方)	review	src/c.txt
+collodion	《U》コロジオン(皮膚の保護剤,写真湿版の感光膜用)	review	src/c.txt
+colloquialism	《U》《C》口語体,会話体,口語語法 / 《C》口語(会話)的表現	review	src/c.txt
+collywobbles	《U》(恐怖・不安による)軽い胃の痛み	review	src/c.txt
+colonialism	《U》植民地[獲得]政策,植民地主義	review	src/c.txt
+colonialist	《C》植民地政策支持者,植民地主義者	review	src/c.txt
+coloniser	《C》植民地開拓者,植民者	review	src/c.txt
+colonization	《U》植民,植民地開拓	review	src/c.txt
+colonizer	《C》植民地開拓者,植民者	review	src/c.txt
+colophon	《C》出版社の標識マーク / 《C》奥付	review	src/c.txt
+colorant	《名》顔料,染料	review	src/c.txt
+colorcast	《U》映像の色調が偏っている状態(技術用語)	review	src/c.txt
+colorfast	《形》色のさめない,変色しない	review	src/c.txt
+colorless	《形》無色の,色のない / 《形》(物が)色彩に乏しい;(空などが)どんよりした;(人・顔が)血の気のうせた / 《形》(人・話などが)特色のない,生彩のない	flagged	src/c.txt
+colosseum	《固》《the Colosseum》(また『the Coliseum』)コロシウム(ローマの円形大競技場) / =coliseum 1	review	src/c.txt
+colostomy	《C》結腸人工肛門造設術	review	src/c.txt
+colouration	《名》着色法;彩色,配色	review	src/c.txt
+colourcast	《U》映像の色調が偏っている状態(技術用語)	review	src/c.txt
+colourfast	《形》色のさめない,変色しない	review	src/c.txt
+colourless	《形》無色の,色のない / 《形》(物が)色彩に乏しい;(空などが)どんよりした;(人・顔が)血の気のうせた / 《形》(人・話などが)特色のない,生彩のない	flagged	src/c.txt
+colporteur	《C》宗教書の行商人	review	src/c.txt
+columbium	《U》コロンビウム(金属元素;Niobiumの旧称)	review	src/c.txt
+columned	《形》円柱のある	review	src/c.txt
+combat	《C》《U》『戦い』,戦闘;格闘 / 《他》〈敵・悪など〉と『戦う』,闘争する / 《自》(…のために…と)『戦う』《+『with』(『against』)+『名』+『for』+『名』》	review	src/c.txt
+combination	《U》(…の)『結合』,組み合わせ / 《C》(…の)組み合わされたもの,結合体《+『of』+『名』》 / 《U》(…との)『連合』,団結,共同,提携 / 《C》連合体,共同体,組合《+『with』+『名』》 / 《C》=combination lock / 《C》《複数形で》(また《話》coms)コンビネーション(上下続きの肌着)	review	src/c.txt
+combinatorial	《形》(確率などの計算で)組み合わせの	review	src/c.txt
+combings	《U》(くし・ブラシでとかした時の)抜け毛	review	src/c.txt
+combustible	《形》(物が)燃えやすい,可燃性の / 《形》(人・性質・状況などが)激しやすい,興奮しやすい / 《名》可燃物	review	src/c.txt
+comedo	《C》にきび	review	src/c.txt
+comeuppance	《名》当然の報い	review	src/c.txt
+comfortable	《形》『気持ちのよい』,快適な,安楽な,気楽な / 《形》(人・状況などが)慰めとなる,安らぎを与える / 《形》《話》(収入などが)十分な,不自由のない	review	src/c.txt
+comfortably	《副》『ここちよく』,気楽に,なに不自由なく	review	src/c.txt
+comfortless	《形》慰安のない,わびしい / 《形》慰められない,悲しみを抱いたままの	review	src/c.txt
+commandment	《C》神の命令,おきて,戒律	review	src/c.txt
+commemorate	《他》(祝典・儀式などで)…を祝う,記念する / 《自》…の記念となる	review	src/c.txt
+commemoration	《U》(…を)記念すること《+『of』+『名』》 / 《C》記念式(祭),記念祝典	review	src/c.txt
+commemorative	《形》記念の;(…を)記念した《+『of』+『名』》	review	src/c.txt
+commencement	《U》開始 / 《C》《米》卒業式(学位授与式)	review	src/c.txt
+commendable	《形》推薦できる;りっぱな,感心な	review	src/c.txt
+commendably	《副》りっぱに,感心にも	review	src/c.txt
+commendation	《U》《C》推薦 / 《C》(…の)賞;表彰状,感状《+『of』+『名』》	review	src/c.txt
+commendatory	《形》称賛の / 《形》推薦の / 《形》表彰するための	review	src/c.txt
+commensurable	=commensurate / 《形》同一規準で比べられる;(…と)同じ規準の《+『with』(『to』)+『名』》	review	src/c.txt
+commensurably	《副》釣り合いがとれて	review	src/c.txt
+commensurate	《形》同じ大きさ(量,長さ)の;(…と)同量の,同積の《+『with』(『to』)+『名』》 / 《形》適切な,適した;(…と)相応の,釣り合いのとれた《+『with』(『to』)+『名』》	review	src/c.txt
+commentator	《C》注釈者 / 《C》(ラジオ・テレビの)解説者,実況放送者	review	src/c.txt
+commercialise	《他》…を商業化する,営利化する,商品化する;…を市場に出す	review	src/c.txt
+commercialism	《U》商業主義 / 《U》営利主義,金もうけ主義 / 《名》商慣習	review	src/c.txt
+commercialize	《他》…を商業化する,営利化する,商品化する;…を市場に出す	review	src/c.txt
+commercially	《副》商業上,商業的見地から見て;通商上,貿易上	review	src/c.txt
+commiserate	《自》(…に)同情する,(…を)哀れむ《+『with』+『名』》	review	src/c.txt
+commiseration	《U》哀れみ,同情 / 《C》《複数形で》同情の言葉	review	src/c.txt
+commissioner	《C》(政府が任命する)『委員』,理事 / 《C》(中央官庁・地方自治体の)『長官』,局長;弁務官 / 《C》《米》(プロスポーツの)コミッショナー(運営の最高責任者で制裁権を持つ)	review	src/c.txt
+committeeman	《C》(委員会の)委員	review	src/c.txt
+commode	《C》整理だんす,置き戸だな / 《C》(便器・洗面器付き)洗面台 / 《C》室内用便器	review	src/c.txt
+commonage	《名》共同放牧権	review	src/c.txt
+commonalty	《名》一般民衆,庶民,民衆団体	review	src/c.txt
+commonness	《U》普通[であること],平凡さ	review	src/c.txt
+commonplace	《形》『普通の』,ありふれた,平凡な / 《C》ありふれた事(物) / 《名》平凡な文句,ありふれた言い方	review	src/c.txt
+commonsense	《U》『常識』,良識,分別 / 《形》常識(分別)のある;常識で分かる	review	src/c.txt
+commonweal	《U》公共の福利(福祉)	review	src/c.txt
+commonwealth	《名》『国民』,国家 / 《C》『共和国』,民主国家 / 《C》(共通の目的・利益によって結ばれた)団体,連邦;(プエルトリコなどのような)自治領 / 《名》《米》州(公式にはMassachusetts,Pennsylvania,Virginia,Kentuckyの4州に限る) / 《固》(また『the British Commonwealth』[『of Nations』])《the Commonwealth》英連邦(英国・カナダ・オーストラリア・ニュージーランドなどから成る連合体)	review	src/c.txt
+communalism	《U》共同体主義, 集団主義	review	src/c.txt
+communard	《C》コミューンの住人 / 《C》パリ・コミューンの参加者《史》	review	src/c.txt
+communicable	《形》(心・思想などが)伝達できる	review	src/c.txt
+communicably	《副》伝達できるように	review	src/c.txt
+communicant	《C》聖餐(せいさん)を受ける人,聖体拝受者 / 《C》(情報などを)伝達する人	review	src/c.txt
+communicate	《他》〈知識・情報・思想など〉を『伝える』,伝達する / 《他》《文》(…に)〈病気・熱・動きなど〉を伝染させる《+『名』+『to』+『名』》 / 《他》…に聖餐(せいさん)を与える / 《自》(…と)『通信する』,連絡する《+『with』+『名』》 / 《自》《文》〈場所・部屋などが〉(…に)通じている,連絡する《+『with』+『名』》	review	src/c.txt
+communicative	《形》話好きな,おしゃべりの / 《形》通信の,伝達の	review	src/c.txt
+communistic	《形》共産主義[者]の,共産主義的な	review	src/c.txt
+commutable	《形》交換できる,取り替えられる	review	src/c.txt
+commutation	《U》交換,代替 / 《U》(支払い方法の)振替 / 《C》《U》減刑 / 《U》(電気の)整流 / 《U》《米》(主として定期券による)長距離通勤	review	src/c.txt
+commutative	《形》(数式で,数が)置換できる	review	src/c.txt
+commutator	《C》電流転換器,整流子	review	src/c.txt
+compacted	《形》ぎっしり詰まった,密集した	review	src/c.txt
+companionable	《形》人好きのする,つき合っておもしろい	review	src/c.txt
+companionship	《U》交際,交わり;友情	review	src/c.txt
+companionway	《C》(船の)甲板昇降口の階段	review	src/c.txt
+compar	《略》comparative	review	src/c.txt
+comparative	《形》『比較の』,比較による / 《形》比較的,かなりの / 《形》比較級の / 《名》比較級	review	src/c.txt
+comparatively	《副》『かなり』,割合 / 《副》『比較上』,比較してみて	review	src/c.txt
+compartment	《C》区画,仕切り / 《C》(客車の)個室;(船の)隔室	review	src/c.txt
+compassionate	《形》あわれみ深い,情け深い	review	src/c.txt
+compatibility	《U》一致性,適合性,両立性	review	src/c.txt
+compellingly	《副》強制的に,やむにやまれず	review	src/c.txt
+compendious	《形》簡潔な,簡明な	review	src/c.txt
+compensation	《U》《C》(…の)『償い』,代償,埋め合わせ《+『for』+『名』》 / 《C》《U》(…の)『賠償金』,補償金《+『for』+『名』》 / 《U》《米》報酬,給与	review	src/c.txt
+compensatory	《形》賠償の,償いの	review	src/c.txt
+competition	《U》《C》(…との…の)『競争』《+『with』+『名』+『for』+『名』》 / 《C》試合	review	src/c.txt
+competitive	《形》競争の,競争による	review	src/c.txt
+compilation	《U》《C》編集 / 《C》編集した物	review	src/c.txt
+complacency	《U》自己満足,安心	review	src/c.txt
+complaisance	《U》人を喜ばそうとする気持ち;愛想のよさ	review	src/c.txt
+complaisant	《形》愛想のよい,いんぎんな	review	src/c.txt
+complementary	《形》補足的な,補充する	review	src/c.txt
+completeness	《U》完全,十分	review	src/c.txt
+complexioned	《形》「顔色(肌の色)が…の」の意を表す	review	src/c.txt
+complicated	《形》『複雑な』,込み入った(complex)	review	src/c.txt
+complication	《U》《C》複雑[な状態],紛糾[状態] / 《U》(…を)複雑にすること《+『of』+『名』》 / 《C》複雑な(やっかいな)事を引き起こすもの / 《C》合併症, 併発症, 併発, 余病	review	src/c.txt
+complimentary	《形》あいさつの,お祝いの;賞賛の;おせじの / 《形》招待の,無料の	review	src/c.txt
+complin	《名》(特にカトリック教会で,夜の)終祷(しゅうとう)	review	src/c.txt
+compline	《名》(特にカトリック教会で,夜の)終祷(しゅうとう)	review	src/c.txt
+comportment	《U》《文》ふるまい,態度	review	src/c.txt
+composition	《U》(文学・美術・音楽作品などの)『創作』,制作[法];『作文』,『作曲』,《C》作品,楽曲 / 《U》(混合物などの)『成分』《+『of』+『名』》 / 《C》《U》(人の)気質,性質,性分(constitution) / 《U》(文学作品・音楽作品などの)構成,構想,(絵画などの)構図《+『of』+『名』》 / 《C》(またcompo)混合物,合成物 / 《U》(活字の)植字,組み	review	src/c.txt
+comprehensive	《形》理解力のある,分かりのいい / 《形》包括的な,範囲の広い / 《C》総合制中等学校(11歳より入学,普通科・商業科・工業科がある)	review	src/c.txt
+compressible	《形》圧縮性の,圧搾できる	review	src/c.txt
+compression	《U》《C》圧搾,圧縮;要約	review	src/c.txt
+comprize	《他》…を包含する,包む(include) / 《自》〈…の部分〉から成る(consist of…) / 《他》〈各部分が〉〈全体〉を構成する	review	src/c.txt
+comptometer	《C》計算機	review	src/c.txt
+compulsorily	《副》強制的に,義務的に	review	src/c.txt
+compunction	《U》良心のかしゃく,悔恨	review	src/c.txt
+computation	《U》《C》計算 / 《C》(その結果出た)算定額	review	src/c.txt
+computerise	《他》…を電子計算機で処理する / 《他》…を電子計算化する / 《自》電子計算化される	review	src/c.txt
+computerize	《他》…を電子計算機で処理する / 《他》…を電子計算化する / 《自》電子計算化される	review	src/c.txt
+comradeship	《U》僚友関係,同志の交わり;友情,同志愛	review	src/c.txt
+coms	《話》=combination4	review	src/c.txt
+comsat	《C》コムサット(大陸間の通信衛星;communications satelliteの略)	review	src/c.txt
+concatenate	《他》…を連結する,鎖状につなぐ	review	src/c.txt
+concatenation	《U》連結すること / 《U》連結された状態 / 《C》(…の)一連の物事(事件)《+『of』+『名』》	review	src/c.txt
+concealment	《U》隠すこと,隠れること / 《C》隠れ場所	review	src/c.txt
+conceivable	《形》考えられる,想像できる;考えられる限りの	review	src/c.txt
+conceivably	《副》考えられるところでは	review	src/c.txt
+concelebrate	《自》ミサの共同執行に加わる	review	src/c.txt
+concentrate	《他》(…に)〈光線・注意など〉を『集中する』《+『on』+『名』》 / 《他》〈液体など〉を濃縮する / 《自》《副詞[句]を伴って》(…に)『集中する』 / 《自》専念する《+『on』+『名』》 / 《名》濃縮したもの,濃縮液	review	src/c.txt
+concentrated	《形》集中した / 《形》濃縮した	review	src/c.txt
+conceptualise	《他》…を概念化する / 《自》概念化する	review	src/c.txt
+conceptualize	《他》…を概念化する / 《自》概念化する	review	src/c.txt
+concernedly	《副》心配して	review	src/c.txt
+concerted	《形》協定した,申し合わせた,一致した,共同の / 《形》(合唱)用に編曲した	review	src/c.txt
+concertgoer	《C》よく音楽会へ行く人,演奏会の常連	review	src/c.txt
+concertmaster	《C》コンサートマスター(オーケストラの主席奏者;通例主席第一バイオリニスト)	review	src/c.txt
+concessive	《形》譲歩的な / 《形》(文法で)譲歩の	review	src/c.txt
+conchology	《U》貝類学	review	src/c.txt
+conciliation	《名》なだめること,懐柔;和解,調停	review	src/c.txt
+conciliatory	《形》なだめるような,融和的な	review	src/c.txt
+concluder	《C》結論(決定)を下す人	review	src/c.txt
+concomitant	《形》付随する,同時に起こる;(…に)伴う《+『with』(『to』)+『名』》 / 《名》(…に)付随する物,(…の)つきもの;《複数形で》(…に)付随する事情《+『of』(『to』)+『名』》	review	src/c.txt
+concordance	《U》《文》一致,和合 / 《C》(作家・著書の)用語索引	review	src/c.txt
+concordant	《形》一致して,調和した;(…と)一致する《+『with』+『名』》	review	src/c.txt
+concrescence	《U》(部分・細胞などの)合生(がっせい),癒合(ゆごう)	review	src/c.txt
+concubinage	《U》同棲,内縁関係	review	src/c.txt
+concupiscence	《U》好色,肉欲	review	src/c.txt
+concupiscent	《形》好色な,肉欲にふける	review	src/c.txt
+concurrence	《U》(意見などの)一致,合意,同意 / 《C》(…であるという)一致した意見《+『that節』》 / 《C》《U》(事情・原因などの)同時発生(作用)	review	src/c.txt
+concuss	《他》(打撃などで)〈脳〉に傷害を与える	review	src/c.txt
+condemnable	《形》非難すべき,とがめるべき	review	src/c.txt
+condemnation	《名》非難;非難の理由 / 《C》《U》有罪の宣告;宣告の理由 / 《名》(土地などの)没収	review	src/c.txt
+condensation	《U》(気体から液体・固体への)凝縮,凝結,(液体の)濃縮 / 《C》凝縮(濃縮)されたもの / 《U》《C》(思想・表現・物語などの)縮約;縮約されたもの	review	src/c.txt
+condensed	《形》凝縮(濃縮,圧縮)された	review	src/c.txt
+condescending	《形》謙そんな,いばらない / 《形》恩着せがましい	review	src/c.txt
+condescension	《U》(身分の高い人の)謙そん,愛想のよさ / 《U》(優越感から)もったいぶること,恩着せがましさ	review	src/c.txt
+conditional	《形》条件つきの,暫定的な / 《形》(文法で)条件を表す / 《C》(文法で)条件文(節)	review	src/c.txt
+conditioned	《形》条件つきの / 《形》(体など)調子を整えた	review	src/c.txt
+condole	《自》(人に)悔やみをいう,(人を)慰める《+『with』+『名』〈人〉》	review	src/c.txt
+condom	《C》コンドーム(ゴム製の避妊具・性病予防具)	review	src/c.txt
+condominium	《U》《C》共同管理[地] / 《C》(また《話》『condo』)《米》分譲アパート(マンション)	review	src/c.txt
+conduce	《自》(ある結果に)導く,貢献する《+『to』(『toward』)+『名』》	review	src/c.txt
+conductance	《U》(熱・電気などの)伝導度	review	src/c.txt
+conductivity	《U》(熱・電気などの)伝導性,伝導度	review	src/c.txt
+confabulate	《自》(…と)くつろいで話し合う《+『with』+『名』》	review	src/c.txt
+confabulation	《U》《C》おしゃべり,談笑	review	src/c.txt
+confectioner	《C》菓子製造(販売)人,菓子屋	review	src/c.txt
+confectionery	《U》《集合的に》(キャンデー・砂糖づけなどの)菓子類 / 《C》菓子店 / 《U》菓子製造業	review	src/c.txt
+confederacy	《C》(人・団体・国家などの)連合,連盟,同盟 / 《the Confederacy》=the Confederate States of America	review	src/c.txt
+confederate	《形》(人・団体・国家など)連合した,同盟の / 《形》《Confederate》(南北戦争当時の)南部連盟の / 《C》(策謀・犯罪などの)共謀者,共犯者 / 《C》連盟参加者,同盟国 / 《C》《Confederate》(南北戦争当時の)南部連盟支持者 / 《自》〈人・団体・国家などが〉(…と)連合する,手を組む《+『with』+『名』》 / 《他》(…と)〈人・団体・国家など〉を連合させる,組ませる《+『名』+『with』+『名』》	flagged	src/c.txt
+confederation	《U》連合(同盟)すること / 《C》連合,同盟 / 《固》《the Confederation》アメリカ植民地同盟(18世紀末Articles of Confederationによって結成された13州の同盟)	review	src/c.txt
+confessedly	《副》自白によると,本人の認めるように	review	src/c.txt
+confessional	《C》(カトリック教会で司祭が信者のざんげを聞く)告白聴聞室(席) / 《形》告白の,告白に基づく	review	src/c.txt
+confidential	《形》(文書・行為などが)秘密の,内々の(secret) / 《形》信用のできる,腹心の	review	src/c.txt
+confidently	《副》自信をもって;大胆に	review	src/c.txt
+confiding	《形》人を信じやすい	review	src/c.txt
+confinement	《U》(…への)制限;(…への)閉じ込め,監禁;病臥(びょうが)《+『to』+『名』》 / 《C》《U》(また『lying-in』)お産のために床につくこと	review	src/c.txt
+confirmation	《U》《C》(陳述・所信などの)『確認』;(情報などの)確証;(条約などの)承認《+『of』+『名』》;(…であるという)確証,確認《+『that節』》 / 《名》堅信礼(幼年時代に洗礼を受けた人が成人してその信仰を堅めるために告白をして教会員となる儀式)	review	src/c.txt
+confiscation	《U》《C》没収,押収,差し押さえ	review	src/c.txt
+confiscatory	《形》没収の,押収の / 《形》(税などが)過重な	review	src/c.txt
+conflagration	《C》大火,大火災	review	src/c.txt
+conflicting	《形》矛盾する,相入れない	review	src/c.txt
+conflictive	《形》矛盾する,相反する	review	src/c.txt
+confocal	《形》(数学で,図形が)焦点を共有する,共焦点の	review	src/c.txt
+conformable	《形》一致した,適合した;(慣例・規範などに)準拠した《+『to』+『名』》 / 《形》従順な;(…に)よく従う《+『to』+『名』》	review	src/c.txt
+conformation	《C》形態,構造;調和のとれた配置(配列) / 《U》(型・性格などへの)一致,適合,適応《+『to』+『名』》	review	src/c.txt
+confounded	《形》混乱した,まごついた / 《形》《名詞の前にのみ用いて》《遠回しに》ひどい,いまいましい	review	src/c.txt
+confraternity	《C》宗教奉仕団体,信者会	review	src/c.txt
+confrere	《C》(特に男性の仕事)仲間,同僚	review	src/c.txt
+confrontation	《C》《U》(…との)対決,対面,直面《+『with』+『名』》	review	src/c.txt
+confutation	《名》論駁, 論破,やりこめること	review	src/c.txt
+confute	《他》〈人・議論など〉を論破する,やりこめる	review	src/c.txt
+conge	《名》(公式の)退去 / 《名》(突然の)免職,解任	review	src/c.txt
+congener	《C》同種類の人(物) / 《C》同属の動(植)物	review	src/c.txt
+congeniality	《U》(趣味・性格などの)一致,相性 / 《U》適合性	review	src/c.txt
+congeries	《C》《U》(物・思考の)集まり,集積	review	src/c.txt
+congest	《他》(…で)〈道路・乗り物など〉を混雑させる,いっぱいにする《+『名』+『with』+『名』》 / 《他》…をうっ血(充血)させる / 《自》混雑する,いっぱいになる;うっ血(充血)する	flagged	src/c.txt
+congested	《形》(場所などが)込み合った,混雑した / 《形》うっ血(充血)した	flagged	src/c.txt
+congestive	《形》うっ血(充血)の,うっ血(充血)性の	flagged	src/c.txt
+conglomerate	《形》固まりになった;密集した / 《形》礫岩(れきがん)の / 《形》複合企業の / 《C》(いろいろな物の)集合体;丸いかたまり / 《U》《C》礫岩(径2mm以上の礫から成る岩石) / 《C》複合企業 / 《他》…を集めて丸く固める / 《自》丸く固まる	review	src/c.txt
+congratulate	《他》(…に対して)〈人〉に『お祝いを言う』,喜びを述べる《+『名』+『on』(『upon』)+『名』(do『ing』)》	review	src/c.txt
+congregation	《U》《C》(人・物の)集まり,集合;集まった人々 / 《C》《集合的に》(礼拝に集まる)会衆	review	src/c.txt
+congressional	《形》会議の / 《形》《米》国会の	review	src/c.txt
+congressman	《C》国会議員,下院議員	review	src/c.txt
+congresswoman	《C》婦人国会(下院)議員	review	src/c.txt
+congruence	《U》一致,適合,調和 / 《U》(数学で,図形などの)合同	review	src/c.txt
+conjectural	《形》推測による,憶測の / 《形》推測好きな	review	src/c.txt
+conjoint	《形》結合した / 《形》共同の,連帯の	review	src/c.txt
+conjugation	《C》(動詞の)活用,[語形]変化 / 《U》結合,連結 / 《U》(単細胞生物の)接合	review	src/c.txt
+conjunction	《C》『接続詞』(and,but,for,sinceなど) / 《U》《C》《文》結合,連結;(事件などの)同時発生 / 《U》合(ごう)(二つ以上の天体が同じ黄経上にあること)	review	src/c.txt
+conjunctive	《形》結合(接合)の,結合する / 《形》(文法で)接続[法]の / 《名》接続詞 / 《U》接続法	review	src/c.txt
+conjuncture	《C》(重大な危機をはらんだ)局面,場合;急場	review	src/c.txt
+connoisseur	《C》(美術品などの)鑑定家,目利き	review	src/c.txt
+connotation	《C》《U》言外の意味 / 《名》(論理学で)内包	review	src/c.txt
+connotative	《形》含蓄のある / 《形》(論理学で)内包的な	review	src/c.txt
+conquerable	《形》征服できる,克服できる	review	src/c.txt
+conquistador	《C》スペイン人征服者(16世紀にメキシコ・ペルーを征服した)	review	src/c.txt
+consanguinity	《U》血族,血縁	flagged	src/c.txt
+consciously	《副》意識して,故意に	review	src/c.txt
+consciousness	《U》意識,知覚 / 《名》(個人や集団の)意識,精神,意見	review	src/c.txt
+conscription	《名》徴兵[制度];(戦時の)強制徴集(徴兵)	review	src/c.txt
+consecration	《U》神聖にすること;神にささげること,奉献 / 《U》(ローマカトリック教会でミサ聖祭中の)聖変化 / 《C》聖職への就任式 / 《U》(一般に)奉仕,献身	review	src/c.txt
+consecutive	《形》(間をおかず)連続した,引き続く / 《形》(論理的に)一貫性のある	review	src/c.txt
+consequence	《C》『結果』,成り行き;影響 / 《C》《文》重要性,重大さ	review	src/c.txt
+consequential	《形》結果として生じる / 《形》重大な / 《形》尊大な / =important	review	src/c.txt
+consequently	《副》『その結果として』,従って	review	src/c.txt
+conservancy	《C》(河川などの)管理委員会	review	src/c.txt
+conservatism	《U》保守的傾向;保守主義	review	src/c.txt
+conservative	《形》(人・考え方などが)『保守的な』・保守主義の / 《形》《Conservative》保守党の / 《形》(見積もり,評価などが)控え目の,穏健な,慎重な / 《C》保守的な人,保守主義者 / 《C》《Conservative》保守党員	review	src/c.txt
+conservator	《C》後見人,保護者,管理人	review	src/c.txt
+conservatory	《C》(小規模の)温室 / 《C》音楽(演劇)学校	review	src/c.txt
+considerable	《形》(人・意見・場所などが)『考慮に値する』,重要な / 《形》(程度・数量などが)『かなりの』,相当の	review	src/c.txt
+considerably	《副》『かなり』,相当に,非常に	review	src/c.txt
+considerate	《形》『思いやりのある』	review	src/c.txt
+considering	《前》…『のわりには』,を考慮すれば / 《副》すべてを考慮すれば / 《接》《『considering』+『that節』》…であることを思えば,考えれば	review	src/c.txt
+consigner	《C》(荷物の)送り主,荷主;(委託販売の)委託者	review	src/c.txt
+consignment	《U》《C》(商品の)委託 / 《C》委託貨物,積送品,入荷品	review	src/c.txt
+consignor	《C》(荷物の)送り主,荷主;(委託販売の)委託者	review	src/c.txt
+consistency	《U》(言語・論理などの)一致,一貫性 / 《U》(特に液体の)粘度,粘り	review	src/c.txt
+consistently	《副》一貫して;矛盾なく,きまって	review	src/c.txt
+consistorial	《形》枢機卿会議の	review	src/c.txt
+consolation	《C》慰め,慰安 / 《C》慰めとなるもの(人)	review	src/c.txt
+consolatory	《形》慰めの,慰問の	review	src/c.txt
+consolidate	《他》〈組織など〉を固める,〈地位・勢力・知識など〉を強化する / 《他》…を一つにする,を合わせて(…に)する《+『名』+『into』+『名』》	review	src/c.txt
+consolidation	《U》強化 / 《C》《U》合併,合体	review	src/c.txt
+consonantal	《形》子音の,子音の特徴のある	review	src/c.txt
+conspectus	《C》概観,概説 / 《C》要約,摘要	review	src/c.txt
+conspicuous	《形》『はっきり見える』,人目を引く,目につきやすい	review	src/c.txt
+conspirator	《C》共謀者,陰謀者	review	src/c.txt
+constabulary	《名》(一管区の)警察隊,保安隊; (単複両扱い) 警官隊(の), 警察(の)	review	src/c.txt
+consternation	《U》肝をつぶすような驚き,びっくり仰天	review	src/c.txt
+constipation	《名》便秘	review	src/c.txt
+constituent	《形》(またconstitutive)(ある物の)構成要素の / 《形》選挙権(指名権)のある,憲法制定(改正)権のある / 《C》(ある物質の)成分,[構成]要素 / 《C》選挙有権者,選挙人	review	src/c.txt
+constitution	《U》(物の)『構成』,構造《+『of』+『名』》 / 《C》《U》『体格』,体質,性質,気質 / 《C》政体 / 《C》『憲法』,国憲 / 《固》《the Constitution》合衆国憲法 / 《U》(制度などの)制定;(機関などの)設立	review	src/c.txt
+constitutive	《名》(哲学) 論理的構成要素 / =constituent	review	src/c.txt
+constrained	《形》強制された / 《形》(態度・表情・声などが)不自然な,無理な	review	src/c.txt
+constriction	《U》締めつけること,圧縮 / 《U》(胸などが)締めつけられる感じ / 《C》締めつけるもの	review	src/c.txt
+constrictive	《形》締めつける,圧縮する	review	src/c.txt
+constrictor	《C》括約筋・収縮筋 / 《C》獲物を締め殺す大蛇(ボアなど)	flagged	src/c.txt
+construction	《U》(…の)『組立て』,建築,建造《+『of』+『名』》;その工事,作業 / 《U》『構造』,造り,建築様式 / 《C》『建築物』,建物 / 《C》文の構成,構文 / 《C》(語句・法律などの)解釈,説明	review	src/c.txt
+constructive	《形》建設的な / 《形》構成の,構造上の	review	src/c.txt
+constructor	《C》建設者	review	src/c.txt
+consultancy	《C》コンサルタント業務 / 《U》助言業 / 《C》《英》コンサルタント会社	review	src/c.txt
+consultation	《U》《C》(…との)相談,協議《+『with』+『名』》;専門家との相談 / 《C》協議会,(専門家の)会議	review	src/c.txt
+consultative	《形》相談の;諮問の	review	src/c.txt
+consumerism	《U》消費者運動	review	src/c.txt
+consuming	《形》焼き尽くす,破壊的な / 《形》圧倒的な,抵抗しがたい	review	src/c.txt
+consummation	《C》《通例単数形で》達成,完成,成就 / 《U》(床入りによる)結婚の完了	review	src/c.txt
+consumption	《U》《C》『消費』《時に形容詞を伴ってa~》(…の)消費高(量) / 《U》(体力の)消耗 / 《U》《古》肺病,肺結核	flagged	src/c.txt
+consumptive	《形》消費の;消耗させる,破壊的な;(…を)消費する《+『of』+『名』》 / 《形》《古》肺結核の / 《C》肺病患者	flagged	src/c.txt
+containerise	《他》〈貨物〉をコンテナに入れて輸送する	review	src/c.txt
+containerize	《他》〈貨物〉をコンテナに入れて輸送する	review	src/c.txt
+containment	《U》(敵・反対勢力に対する)封じ込め政策(戦術)	review	src/c.txt
+contaminant	《C》汚染物質(放射能,毒ガスなど)	review	src/c.txt
+contaminate	《他》(汚ないものなどとの接触・混合によって)…を汚す,汚染する;〈人など〉に悪影響を及ぼす	review	src/c.txt
+contamination	《U》汚染(状態) / 《C》汚染(物)	review	src/c.txt
+contemplate	《他》…を『よく考える』,熟考する / 《他》…をじっと見つめる / 《他》…を予想する,期待する / 《自》じっくり考える,熟考する	review	src/c.txt
+contemplative	《形》黙想にふける,瞑想的な;(…を)じっと見つめている(考えている)《+『of』+『名』》	review	src/c.txt
+contemporary	《形》『同時代の』,同年代の…その時代の / 《形》『当代の』,現代の / 《C》『同年輩の人』,『同時代の人』	review	src/c.txt
+contemptible	《形》卑劣な,軽べつすべき	review	src/c.txt
+contemptuous	《形》(人・態度などが)軽べつを示す,人をばかにした(scornful)	review	src/c.txt
+contentious	《形》(人が)争いを好む;議論好きの / 《形》(問題などが)論争の原因になる	review	src/c.txt
+contentment	《U》満足	review	src/c.txt
+conterminous	《形》隣接する / 《形》(時間・空間が)同一限界の	review	src/c.txt
+contiguity	《U》接触,隣接	review	src/c.txt
+continental	《形》大陸の,大陸的な(に特有の) / 《形》《しばしばContinental》ヨーロッパ大陸の / 《形》《Continental》(米国独立戦争当時の)アメリカ植民地の / 《C》大陸の住人;《しばしばContinental》(英国人やアイルランド人から見て)ヨーロッパ本土の人 / 《C》《Continental》(米国独立戦争当時の)アメリカ兵	flagged	src/c.txt
+contingency	《C》偶発事件,不慮の事故;(ある事に)伴う事件 / 《U》偶然,偶発性	review	src/c.txt
+continually	《副》『ひんぱんに』,たびたび(again and again);絶えず	review	src/c.txt
+continuance	《U》《C》《しばしばa~》(…が)続くこと,(…の)継続,持続《+『of』+『名』》 / 《名》《しばしばa~》継続時間 / 《C》(訴訟手続きの)延期	review	src/c.txt
+continuation	《U》(途切れることなく)(…を)続けること,(…が)続くこと,(…の)継続;《しばしばa~》(いったん中断した後の)(…の)継続,再開《+『of』+『名』》 / 《U》(さらに先への)延長 / 《C》延長した部分 / 《C》(話・テレビ番組などの)続き,続編	review	src/c.txt
+contortionist	《C》(体を自由自在に曲げる)軽わざ師,曲芸師	review	src/c.txt
+contrabassoon	《C》コントラバスーン,コントラファゴット(普通のバスーン(ファゴット)より大きく音が低い木管楽器)	review	src/c.txt
+contraception	《U》避妊[法];受胎調節	review	src/c.txt
+contraceptive	《C》避妊薬;避妊用具 / 《形》避妊[用]の	review	src/c.txt
+contractile	《形》収縮性の	review	src/c.txt
+contraction	《U》《C》(…の)収縮,短縮《+『of』+『名』》 / 《U》(通貨・資金・支出などの)縮小,節減《+『of』+『名』》 / 《U》(いやなこと・よくないことを)身に負うこと,(悪習などが)身につくこと《+『of』+『名』》 / 《C》陣痛	review	src/c.txt
+contractual	《形》契約[上]の	review	src/c.txt
+contradiction	《U》《C》否定,反ばく / 《名》矛盾	review	src/c.txt
+contradictory	《形》矛盾した,正反対の;(…に)矛盾する《+『to』+『名』》 / 《C》否定の言葉,反ばく / 《C》矛盾した事実	review	src/c.txt
+contraption	《C》複雑な装置; 奇想天外な機械 / 《C》《話》仕掛け	review	src/c.txt
+contrapuntal	《形》(作曲法で)対位法の,対位法による	review	src/c.txt
+contrariwise	《副》これに反して / 《副》(順序・方向などが)反対に,逆に / 《副》《話》ひねくれて,意地悪く	review	src/c.txt
+contravention	《U》《C》(法律・習慣などに対する)違反行為	review	src/c.txt
+contretemps	《C》不幸なでき事,思いがけない事故	review	src/c.txt
+contribution	《U》(…を…に)『寄付』(『寄与』)『すること』《+『to』+『名』+『to』+『名』》 / 《C》(…に)寄付した物;寄与(貢献)したこと;(…への)寄稿記事《+『to』+『名』》	review	src/c.txt
+contributor	《C》(…への)寄付者《+『to』+『名』(do『ing』)》 / 《C》(…への)貢献者,寄与者;一助,一因《+『to』+『名』(do『ing』)》 / 《C》(雑誌・新聞などへの)寄稿家《+『to』+『名』》	review	src/c.txt
+contributory	《形》寄与する,原因となる / 《形》(年金・保険の掛金が)労資分担制の	review	src/c.txt
+contrivance	《U》くふう,考案;発明の才 / 《C》考案物,発明品;(考案した)仕掛け / 《C》《複数形で》たくらみ,計略	review	src/c.txt
+contrived	《形》人工的な,不自然な,作り物の	review	src/c.txt
+contriver	《C》考案者,発明者 / 《C》悪い事をもくろむ人	review	src/c.txt
+controllable	《形》支配できる,制御できる;操縦できる	review	src/c.txt
+controversial	《形》議論の,論争上の,論争の余地のある / 《形》議論好きの	review	src/c.txt
+controversy	《U》《C》(通例紙上での)『論争』;議論,口論	review	src/c.txt
+contumacious	《形》反抗的な,がんとして命令をきかない	review	src/c.txt
+contumacy	《U》権威無視,命令不服従	review	src/c.txt
+contumelious	《形》無礼な,横柄な	review	src/c.txt
+contuse	《他》…に打撲傷を負わせる	review	src/c.txt
+conurbation	《C》都市集団,(特に)大都市圏	review	src/c.txt
+convalescence	《U》(病後の)健康回復 / 《名》回復期	review	src/c.txt
+convalescent	《形》(病人が)回復期の,病気あがりの / 《形》(食事など)回復期患者のための / 《C》回復期の患者,病気あがりの人	review	src/c.txt
+convect	《他》〈熱・流体〉を対流によって移動させる	review	src/c.txt
+convenience	《U》『都合のよいこと』,便利,便宜 / 《C》『便利なもの』;好都合な事情;《複数形で》衣食住の便,便利な設備 / 《英》《文》=public convenience	review	src/c.txt
+conveniently	《副》『都合よく』,便利に	review	src/c.txt
+convenor	《C》(委員会・クラブなどの)会議召集者	review	src/c.txt
+conventicle	《C》(非国教徒の)秘密集会	review	src/c.txt
+conventional	《形》『型にはまった』,おきまりの / 《形》慣例の,習慣的な,因襲的な / 《形》(核兵器に対して)通常兵器の	review	src/c.txt
+conventioneer	《C》大会出席(参加)者	review	src/c.txt
+convergence	《U》《C》1点に集まること / 《C》1点に集まった箇所	review	src/c.txt
+convertible	《形》(用途・形・状態などが)変えられる,転換できる / 《形》等価交換できる / 《形》改宗させられる / 《形》(車などが)折りたたみ式ほろ屋根がついた / 《C》コンバーチブル型の車(船)	review	src/c.txt
+convexity	《U》《C》凸状,凸面[体]	review	src/c.txt
+conveyable	《形》運べる;伝達できる	review	src/c.txt
+conveyancer	《C》財産譲渡専門弁護士	review	src/c.txt
+conveyancing	《U》財産譲渡に関する法律	review	src/c.txt
+conviviality	《U》陽気さ,酒宴好き;お祭り気分	flagged	src/c.txt
+convocation	《U》(会議などの)召集 / 《名》《集合的に;《米》単数扱い,《英》単数・複数扱い》集会;大主教区会議;(大学の)評議会	review	src/c.txt
+convolute	《まれ》=convoluted	flagged	src/c.txt
+convoluted	《形》《文》回旋状の,渦(うず)巻き形の / 《形》複雑に入り組んだ;回りくどい	review	src/c.txt
+convolution	《C》《複数形で》渦巻き[状のもの] / 《C》(脳の)脳回,回転[部](いわゆる脳のしわの隆起した部分)	review	src/c.txt
+convolvulus	《C》サンシキヒルガオ(アサガオの一種)	review	src/c.txt
+coolheaded	《形》冷静な,落ち着いた,沈着な	review	src/c.txt
+coolie	《C》(中国の)苦力(クーリー),最下級労働者	review	src/c.txt
+cooly	《C》(中国の)苦力(クーリー),最下級労働者	review	src/c.txt
+cooperation	《U》『協力』,『協同』 / 《名》協業	review	src/c.txt
+cooperative	《形》協力的な,助けになる / 《形》協力の,協同の / 《形》協同組織の / 《C》協同組合 / 《C》共同アパート(コーポ)	review	src/c.txt
+coordination	《U》同等[にすること] / 《U》(筋肉運動の)整合,釣り合い	review	src/c.txt
+coordinator	《C》調和させる人(物)	review	src/c.txt
+copartner	《C》(事業などの)協同者仲間	review	src/c.txt
+copingstone	《C》(れんがべいなどの上にかぶせる)笠石 / 《名》《文》(作品・仕事などの)最後の仕上げ	review	src/c.txt
+copperas	《U》緑礬(りょくばん)(青緑色の結晶で毛染め・インクの材料)	review	src/c.txt
+copperhead	《C》北米産の毒蛇の一種;頭部が赤銅色 / 《C》《『Copperhead』》(南北戦争当時)南部に同情した北部人	flagged	src/c.txt
+copperplate	《C》《U》銅版 / 《C》銅版刷り	review	src/c.txt
+coppersmith	《C》銅細工師	review	src/c.txt
+copter	《話》=helicopter	review	src/c.txt
+copulation	《U》《C》性交,交接 / 《U》《C》連結,結合	flagged	src/c.txt
+copulative	《形》連辞の,連辞の役をする / 《形》性交の / 《C》連結詞,繋辞(けいじ)	flagged	src/c.txt
+copyboy	《C》(新聞社の)使い走り	review	src/c.txt
+copydesk	《名》(新聞社などの)編集チーム / 《C》編集作業を担当する部署	review	src/c.txt
+copyedit	《他》〈原稿〉を校正する	review	src/c.txt
+copyeditor	=copyreader / 《C》(新聞社の)原稿整理係,校正者	review	src/c.txt
+copyreader	《C》コピー作成者 / 《C》コピー担当者	review	src/c.txt
+coquetry	《U》(女が男に)こびを売ること / 《C》こび,しな,なまめかしさ	review	src/c.txt
+cor	《間》(驚いて)わあっ,えっ	review	src/c.txt
+cordillera	《C》(大陸を走る)大山脈,大連山	review	src/c.txt
+coreligionist	《C》同じ宗教の信者	review	src/c.txt
+corespondent	《C》共同被告(姦通(かんつう)を理由とした離婚訴訟の被告と共に訴えられている者)	review	src/c.txt
+corkage	《U》(ホテル,レストランなどで持ち込みのワインに対する)持ち込み料	review	src/c.txt
+corky	《形》コルクの[ような] / 《形》《俗》元気のよい,浮かれた	flagged	src/c.txt
+corm	《C》球茎	review	src/c.txt
+corncrib	《C》とうもろこし倉	review	src/c.txt
+corneous	《形》角質の,角状の	review	src/c.txt
+cornerstone	《C》(建物の起工年月日を刻んだ)すみ石,定礎石 / 《名》不可欠のもの;基礎,土台	review	src/c.txt
+cornflakes	《名》コーンフレーク(とうもろこしをつぶして焼いた薄片;牛乳,砂糖などを入れ朝食に食べる)	review	src/c.txt
+coronach	《名》(スコットランド・アイルランドの)弔歌,挽歌	review	src/c.txt
+coronary	《形》冠状動脈の / 《形》心臓の / 《名》冠状動脈血栓(けっせん)症(coronary thrombosis)	flagged	src/c.txt
+coroner	《C》検死官	flagged	src/c.txt
+corpora	《C》corpusの複数形	review	src/c.txt
+corporation	《C》『社団法人』,『法人』(《略》『corp.,Corp.』) / 《C》地方議会	review	src/c.txt
+corpse	《C》(特に人間の)死体	flagged	src/c.txt
+corpsman	《C》(軍隊の)衛生兵	review	src/c.txt
+corpulency	《U》肥満	review	src/c.txt
+correctitude	《U》品行方正	review	src/c.txt
+correctness	《U》正しいこと,正確さ / 《U》適正,適切	review	src/c.txt
+correlation	《C》(…間の)相互関係《+『between』+『名』》;(…との)関連《+『with』+『名』》 / 《U》《文》関連させること;相関関係にある状態 / 《C》相関グラフ	review	src/c.txt
+correlative	《形》相互に関連する,相関関係のある / 《C》《文》関連した物,相互関係にあるもの / 《C》(文法で)相関語句	review	src/c.txt
+correspondent	《C》『文通する人』,手紙を書く人 / 《C》(新聞・雑誌社などの)『通信員』,特派員 / 《形》《文》(…と)一致する,合致する《+『with』+『名』》 / =corresponding	review	src/c.txt
+corresponding	《形》一致する,対応する,相当する	review	src/c.txt
+corrigendum	《C》(印刷物の)誤植,正誤表	review	src/c.txt
+corrigible	《形》訂正しうる,改正の余地のある	review	src/c.txt
+corroborate	《他》〈意見・信念など〉を確証する,裏付ける	review	src/c.txt
+corroboration	《名》確証すること,事実を裏付けること / 《名》確証のための情報,裏付け	review	src/c.txt
+corroborative	《形》確証の,確証的な	review	src/c.txt
+corroborator	《C》確証のある人(物,情報,事実)	review	src/c.txt
+corroboree	《名》オーストラリア原住民の祭;その踊り(歌) / 《C》《話》騒々しいパーティー(踊り)	review	src/c.txt
+corrugate	《他》…に波形をつける;〈皮膚や顔〉にしわを寄せる / 《自》波形になる;しわが寄る	review	src/c.txt
+corrugation	《U》波形にすること;波形のついた状態,うね状 / 《C》(波形を構成する)うね,溝,しわ	review	src/c.txt
+corruptible	《形》(人が)堕落しやすい / 《形》(物が)腐敗しやすい	review	src/c.txt
+coruscate	《自》輝く,きらめく / 《自》(知性などが)きらめく	review	src/c.txt
+coruscation	《名》輝き,きらめき / 《名》(知性の)きらめき	review	src/c.txt
+corvet	《C》コルベット艦(対空対潜装置をもつ輸送船護送艦) / 《C》(昔の)小型戦艦	review	src/c.txt
+corvette	《C》コルベット艦(対空対潜装置をもつ輸送船護送艦) / 《C》(昔の)小型戦艦	review	src/c.txt
+coryza	《U》鼻カタル,鼻かぜ	review	src/c.txt
+cosignatory	《C》連判人,連署人(国)	review	src/c.txt
+cosmetician	《C》(化粧品を扱う)美容師	review	src/c.txt
+cosmetology	《U》美容術,化粧法	review	src/c.txt
+cosmically	《副》宇宙の原理に従って;広大無辺に	review	src/c.txt
+cosmogony	《名》宇宙成因論,宇宙生成論(宇宙の起源・生成などを扱う天文学の一部門) / 《名》宇宙創造説(宇宙の起源・生成に関する学説・物語)	review	src/c.txt
+cosmography	《U》天地学(自然・宇宙の一般的特徴を扱う科学) / 《U》宇宙現状誌(宇宙の現在の構造を記述する学問)	review	src/c.txt
+cosmopolis	《C》国際都市	review	src/c.txt
+cosmopolitan	《形》いろいろな国の人で構成された,国際的な / 《形》(物の考え方・関心が)世界的な,世界中のことをよく知っている / 《形》(動植物が)広布種の / 《C》(視野や関心の広い)国際人,世界人	review	src/c.txt
+costar	《C》(映画・テレビの)共演スター / 《自》(…と)共演する《+『with』+『名』》 / 《他》…を共演させる	review	src/c.txt
+costermonger	《C》(特にロンドンで)果物野菜を荷車にのせて呼売りする人	review	src/c.txt
+cotangent	《名》コタンジェト,余接	review	src/c.txt
+cottar	《C》(機械の)くさび栓(せん) / =cotter pin / 《C》小作人	review	src/c.txt
+cotyledon	《C》(種子の)子葉	review	src/c.txt
+couldst	《助》=couldの二人称単数形	review	src/c.txt
+coulee	《C》クーリー(急流の浸食によってできた,夏はよく水がかれる米国西部の深い峡谷)	review	src/c.txt
+councilor	《C》(市・町・村議会,参議院などの)『議員』,(各種の評議会,協議会の)評議員,委員	review	src/c.txt
+councilwoman	《C》(女の)市(町)議会議員	review	src/c.txt
+counselling	《U》カウンセリング(専門家との個人面接によって与えられる助言・指導)	review	src/c.txt
+countenance	《C》『顔つき』,顔色,表情 / 《U》《C》『落ち着き』,冷静,沈着(composure) / 《U》(精神的な)支持,援助,激励 / 《他》〈物事〉に暗に賛成する,を大目に見る	review	src/c.txt
+counteraction	《U》《C》反作用 / 《名》(計画などの)阻止 / 《U》《C》(薬の)中和作用	review	src/c.txt
+counterattack	《他》〈敵〉に反撃する / 《自》逆襲する	review	src/c.txt
+counterblast	《C》《おもに新聞用語》強硬な抗議(反撃)	review	src/c.txt
+counterclaim	《名》反対要求,(特に)反訴	review	src/c.txt
+counterfeit	《他》〈貨幣など〉を偽造する / 《他》…のふりをする,…をまねる,に似せる / 《C》にせ物,模造品,偽作 / 《形》模造の,偽造の / 《形》見せかけの,偽りの	review	src/c.txt
+counterfeiter	《C》にせ金造り;偽作者	review	src/c.txt
+counterfoil	《C》小切手(為替の)控え	review	src/c.txt
+countermand	《他》〈命令・注文など〉を取り消す / 《名》(命令・注文などの)取消し	review	src/c.txt
+countermarch	《自》〈兵隊が〉背面行進する / 《名》背面行進	review	src/c.txt
+counterpane	《C》(装飾的な)ベッドカバー(bedspread)	review	src/c.txt
+counterpart	《C》(正副2通のうちの)1通,副本,写し / 《C》対応する物(人);よく似た物(人)	review	src/c.txt
+counterpoint	《名》対位法(独立した二つ以上の旋律を一つに組み合わせる作曲法)	review	src/c.txt
+counterpoise	《C》釣合い, 安定; =counterbalance《名》	review	src/c.txt
+countersign	《C》(特に戦場で歩哨・斥候などの)合い言葉,応答信号 / 《C》副署(他の人の文書に確認のためにする署名) / 《他》…に連署(副署)する	review	src/c.txt
+countersink	《他》(ねじなどの頭を埋めるために)…にさら穴をあける;〈ねじなどの頭〉をさら穴に埋める / 《名》(さら穴をあける)さらぎり / 《C》さら穴	review	src/c.txt
+countertenor	《C》カウンターテナー(テナーより高い男声の最高音域) / 《C》カウンターテナー歌手	review	src/c.txt
+countervail	《他》…に匹敵する,同等の力で対抗する	review	src/c.txt
+counterweight	《C》釣合いおもり	review	src/c.txt
+countrified	《形》(人が)いなかじみた,やぼな / 《形》(けしきなどが)ひなびた	review	src/c.txt
+countryseat	《C》(貴族・名士の)いなかの大邸宅	review	src/c.txt
+countryside	《U》『いなか』,地方,田園 / 《名》《集合的に》地方の住民	review	src/c.txt
+courteously	《副》礼儀正しく,うやうやしく,丁重に	review	src/c.txt
+courteousness	《U》礼儀正しいこと	review	src/c.txt
+courtliness	《U》上品さ,礼儀正しさ,尊厳	review	src/c.txt
+couturiere	《C》(女性の)婦人服デザイナー,洋裁師	review	src/c.txt
+covalence	《U》共有原子価(ある原子が他の原子と共有できる電子対の数)	review	src/c.txt
+cowpat	《C》牛の糞(ふん)	review	src/c.txt
+cowpony	《C》カウボーイが牛追いに用いる馬	review	src/c.txt
+cowpox	《U》牛痘(牛の天然痘;人体用ワクチンを作る)	review	src/c.txt
+coypu	《C》コイプー(南アメリカ産の川ネズミ;その毛皮は高価)	review	src/c.txt
+crabbed	《形》(また『crabby』)(人・態度が)意地の悪い,気むずかしい / 《形》(文字が)読みにくい,(意味・文体が)難解の	review	src/c.txt
+crabwise	《副》(特にぎこちなく)横ばいに	review	src/c.txt
+crackbrained	《形》ばかげた,愚かな,気違いじみた	review	src/c.txt
+crackerjack	《C》一流の人,一級品 / 《形》抜群の	review	src/c.txt
+crackleware	《名》ひび焼き陶磁器	review	src/c.txt
+crackup	《C》(自動車などの)衝突,激突 / 《名》《話》神経衰弱,ノイローゼ	review	src/c.txt
+cradlesong	《C》子守歌(lullaby)	review	src/c.txt
+craftsmanship	《U》(職人の)技能,腕まえ	review	src/c.txt
+crap	《U》うんこ,くそ,糞 / 《U》《C》《a~》うんこをすること / 《U》ほら,たわごと / 《U》がらくた,ごみ / 《自》うんこをする / 《間》ふん,ばかばかしい / =craps	review	src/c.txt
+crappie	《C》クラッピー(中米産の小型のマンボウ類の魚)	review	src/c.txt
+crapshooter	《C》さいころ賭博師	flagged	src/c.txt
+craton	《C》大陸塊(地殻で比較的堅く安定した部分)	review	src/c.txt
+craver	《C》切望する人,懇願する人	review	src/c.txt
+creakily	《副》きしって,キーキー(ギシギシ)音をたてて	review	src/c.txt
+creakiness	《U》きしむこと,キーキー(ギシギシ)鳴ること	review	src/c.txt
+creampuff	《C》シュークリーム / 《C》めめしいやつ	review	src/c.txt
+credentials	《C》(大使・公使の)信任状 / 《C》(一般に)証明書,保証書	review	src/c.txt
+credibility	《U》信用できること,確実性	review	src/c.txt
+creepily	《副》はい回って / 《副》のろのろと / 《副》ぞくぞくして,身震いして	review	src/c.txt
+crematorium	《C》火葬場	review	src/c.txt
+crenelate	《他》…に銃眼[付き]胸壁を設ける / 《他》…に銃眼模様をつける	flagged	src/c.txt
+crenelated	《形》銃眼付き胸壁を備えた / 《形》銃眼模様の	flagged	src/c.txt
+crenellate	《他》…に銃眼[付き]胸壁を設ける / 《他》…に銃眼模様をつける	flagged	src/c.txt
+crenellated	《形》銃眼付き胸壁を備えた / 《形》銃眼模様の	flagged	src/c.txt
+creosol	《U》クレオソール(消毒剤)	review	src/c.txt
+crepuscular	《形》《文》たそがれ時の,薄明の / 《形》(動物が)薄明活動性の(たそがれ時に動き回る習性)	review	src/c.txt
+cresol	《U》クレゾール(殺菌消毒剤)	flagged	src/c.txt
+cresset	《C》かがり(かがり火を燃やす金属製のかご)	review	src/c.txt
+crested	《形》とさかのある / 《形》紋章のある	review	src/c.txt
+crestfallen	《形》(人が)しょげている;うなだれた	review	src/c.txt
+cretinism	《U》クレチン病(甲状腺障害で幼児期に発育が止まる)	review	src/c.txt
+crewel	《U》ししゅう用の毛糸	review	src/c.txt
+crewneck	《C》丸首セーター	review	src/c.txt
+crikey	《間》(驚いて)おや,ありゃ	review	src/c.txt
+crime	《C》(事件上の)『犯罪』,罪 / 《U》(一般に)犯罪[行為] / 《C》《a~》『よくない行為』,ばかげた行為	review	src/c.txt
+criminal	《形》『犯罪の』,罪の犯した / 《形》《名詞の前にのみ用いて》『刑事上の』 / 《形》《補語にのみ用いて》《話》ばかげた,途方もない / 《C》『犯人』	review	src/c.txt
+criminologist	《C》犯罪学者	review	src/c.txt
+criminology	《U》犯罪学	review	src/c.txt
+crimpy	《形》縮れた,しわになった	review	src/c.txt
+crinoid	《C》ウミユリ(ウミユリ綱の棘皮(きょくひ)動物)	review	src/c.txt
+cripes	《間》(驚いて)おやまあ,これは,おやおや	review	src/c.txt
+crocked	《形》泥酔した	review	src/c.txt
+cromlech	《C》環状列石(石を立てて円形に並べたもの;古代イギリス・フランスに見られる) / =dolmen	review	src/c.txt
+crookneck	《C》首が長くねじれたカボチャ	review	src/c.txt
+cropland	《U》耕作に適した土地	review	src/c.txt
+crossbenches	《C》(英議会の)無所属議員席	review	src/c.txt
+crossbred	《形》雑種の,[異種]交配によってできた	review	src/c.txt
+crosscurrent	《C》(海・川などで)逆流 / 《名》相反する傾向,反主流	review	src/c.txt
+crossfire	《U》《C》(2地点以上からの)十字砲火,集中攻撃 / 《U》《C》(質問などの)激しい応酬 / 《C》(野球の投球で)クロスファイヤ(ホームベース上を斜めに横ぎる球種)	review	src/c.txt
+crosshatch	《他》…に網目状の陰影をつける	review	src/c.txt
+crosstree	《C》クロスツリー(マスト上部の横木)	review	src/c.txt
+croupier	《C》(賭博のテーブルで金を集めたり払ったりする)元締め	flagged	src/c.txt
+croupy	《形》クループの(にかかった)	review	src/c.txt
+crucifixion	《U》磔刑(たっけい) / 《C》磔にすること / 《固》キリストの磔刑《宗教》	review	src/c.txt
+cruet	《C》(酢・こしょうなどを入れるガラス製の)薬味(やくみ)入れ / =cruet stand	review	src/c.txt
+crumpled	《形》しわくちゃの	review	src/c.txt
+cruzeiro	《C》クルゼイロ(ブラジルの貨幣単位)	review	src/c.txt
+cryosurgery	《U》低温(凍結)外科療法(組織の破壊などに極度の低温を用いる療法)	review	src/c.txt
+cryptic	《形》隠れた,秘密の;神秘的な	review	src/c.txt
+cryptical	《形》隠れた,秘密の;神秘的な	review	src/c.txt
+cryptographer	《C》暗号使用者	review	src/c.txt
+cryptography	《U》暗号学,暗号作成法	review	src/c.txt
+crystalline	《形》水晶のような,鮮明な / 《形》結晶状の,結晶質の	review	src/c.txt
+crystallise	《他》…を結晶化させる / 《他》〈思想など〉を具体化させる / 《他》〈果物〉を溶かした砂糖でおおう / 《自》結晶する / 《自》〈思想などが〉(…に)具体化する《+『into』+『名』》	review	src/c.txt
+crystallize	《他》…を結晶化させる / 《他》〈思想など〉を具体化させる / 《他》〈果物〉を溶かした砂糖でおおう / 《自》結晶する / 《自》〈思想などが〉(…に)具体化する《+『into』+『名』》	review	src/c.txt
+cuckoldry	《U》《まれ》女房を寝取られていること	flagged	src/c.txt
+cuesta	《C》ケスタ(片側は急で他方はゆるやかな傾斜の尾根)	review	src/c.txt
+cufflinks	《C》カフスボタン	review	src/c.txt
+culmination	《名》(…の)最高点,絶頂・成就《+『of』+『名』》	review	src/c.txt
+culottes	《C》キュロット(婦人用のスカート風の短いズボン)	review	src/c.txt
+culpability	《U》非難に価すること;有罪	review	src/c.txt
+culpably	《副》不届きにも,けしからんことに	review	src/c.txt
+cultic	《形》宗教的である,儀礼的である	review	src/c.txt
+cultism	《U》カルト信仰 / 《U》カルト活動	review	src/c.txt
+cultivable	《形》耕作(栽培)できる / 《形》教化できる	review	src/c.txt
+cultivation	《名》耕作;栽培;養殖 / 《U》養成,教化,修養	review	src/c.txt
+cumulonimbus	《名》積乱雲	review	src/c.txt
+cunt	《U》女性の性器 / 《C》《軽蔑的に》愚か者	flagged	src/c.txt
+cupbearer	《C》(宮廷,貴族の宴席の)酒をついで回る係,酌取(しゃくとり)	flagged	src/c.txt
+cupric	《形》第二銅の,銅を含んだ	review	src/c.txt
+cupronickel	《U》白銅(銅とニッケルの合金)	review	src/c.txt
+curacoa	《名》キュラソー(オレンジの皮で味つけした甘いリキュール酒)	flagged	src/c.txt
+curative	《形》治療の,病気を直す力のある / 《C》治療薬,治療法	review	src/c.txt
+cureless	《形》不治の,治療不能の	review	src/c.txt
+curia	《固》《しばしばCuria》ローマ教皇(法王)庁 / 《C》古代ローマの元老院	review	src/c.txt
+curium	《U》キュリウム(放射性元素;化学記号は『Cm』)	review	src/c.txt
+curliness	《U》ちぢれていること,ちぢれ,うねり	review	src/c.txt
+curlycue	《C》(サインなどの)飾り書き	review	src/c.txt
+currish	《形》野卑な;のら犬のような	review	src/c.txt
+curser	《C》のろう人,悪態をつく人,ののしる人	review	src/c.txt
+curtailment	《U》《C》切り詰め;削減,短縮	review	src/c.txt
+curvaceous	《形》(女性が)曲線美の	review	src/c.txt
+curvacious	《形》(女性が)曲線美の	review	src/c.txt
+curvedly	《副》曲がって,湾曲して	review	src/c.txt
+curvet	《名》(馬術の)クルベット跳躍(馬の両前足が地に着かないうちに両後足を伸ばして跳躍すること) / 《自》〈馬が〉クルベット跳躍する / 《他》〈馬〉をクルベット跳躍させる	review	src/c.txt
+cussed	《米》《話》=cursed / 《形》強情な,片意地な	review	src/c.txt
+customarily	《副》通例,慣例上	review	src/c.txt
+customhouse	《C》税関(《英》customs house)	review	src/c.txt
+cutlas	《C》(昔,船乗りが用いた)そり身の短剣	review	src/c.txt
+cutlass	《C》(昔,船乗りが用いた)そり身の短剣	review	src/c.txt
+cutthroat	《C》人殺し,殺人者 / 《形》殺人的な;残酷な;激烈な	flagged	src/c.txt
+cutup	《C》目立ちたがる人,(人の注意を引くために)いたずらをする人	review	src/c.txt
+cutworm	《C》ネキリムシ(根切り虫)(植物の根を食い切る害虫の総称)	review	src/c.txt
+cybernated	《形》電算機により自動制御化された	review	src/c.txt
+cybernation	《U》電算機の使用による自動制御	review	src/c.txt
+cybernetics	《U》人工頭脳学,サイバネティックス	review	src/c.txt
+cycad	《C》ソテツ(蘇鉄)	review	src/c.txt
+cyclamate	《名》チクロ(人工甘味料)	review	src/c.txt
+cyclazocine	《U》麻薬効力減衰剤	flagged	src/c.txt
+cyclometer	《C》(車輪の)回転記録器,走行距離計	review	src/c.txt
+cylindrical	《形》円筒[形]の	review	src/c.txt
+cymbalist	《C》シンバル演奏者(家)	review	src/c.txt
+cyme	《C》集散花序(植物の花の咲き方の一つ)	review	src/c.txt
+cymose	《形》有限花序の一種(枝の先端に花が咲く構造)	review	src/c.txt
+cytologic	《形》細胞に関する / 《形》細胞学的	review	src/c.txt
+cytological	《形》細胞に関する / 《形》細胞学的	review	src/c.txt
+cytologist	《C》細胞学者	review	src/c.txt
+cytoplasmic	《形》細胞質の	review	src/c.txt
+czardas	《名》チャルダッシュ(ハンガリアの国民舞踊)	review	src/c.txt
+dabchick	《C》カイツブリ(水鳥の一種)	review	src/d.txt
+dabs	《他》軽くたたく・軽く塗る / 《名》軽く押さえること・軽くたたくこと / 《C》《英》指紋(イギリスの警察用語)	review	src/d.txt
+dactylic	《形》(古典詩の韻律が)長短短格の,(英詩の韻律が)強弱弱格の	review	src/d.txt
+daemonic	=demonic / 《形》鬼神の[ような],悪魔的な / 《形》悪霊(魔)にとりつかれた	review	src/d.txt
+daffy	《形》ふざけた, ばかげた, とんまな, 正気でない(軽いユーモラスなニュアンス)	review	src/d.txt
+daguerreotype	《名》(昔の)銀板写真	review	src/d.txt
+daiquiri	《名》ダイキリ(ラム酒・レモンジュース・砂糖などを混ぜたカクテル)	flagged	src/d.txt
+dairying	《U》酪農業	review	src/d.txt
+damn	《他》…を『けなす』,酷評する / 《他》〈神が〉〈人〉を地獄に落とす,永遠に罰する / 《他》…を破滅させる,だめにする / 《他》…をのろう / 《U》《C》ののしり,けなし / 《C》《話》《否定文に用いて》《a~》少し / =damned / =damnation	flagged	src/d.txt
+damnable	《形》地獄に落ちるべき / 《形》《話》ひどい,憎むべき,いまいましい	review	src/d.txt
+damnation	《名》地獄に落ちる(落とす)こと / 《名》罵倒(ばとう),のろい / 《間》しまった,ちくしょう	review	src/d.txt
+damned	《形》のろわれた,地獄に落とされた / 《形》(また《俗》damn)いまわしい,ひどい / 《副》はなはだしく,いやに	flagged	src/d.txt
+damnedest	《形》最大限の / 《形》《話》とてつもない / 《U》《話》できる限りの努力 / do one's damnedest(全力を尽くす)	review	src/d.txt
+damning	《形》罪を免れない,(証拠などが)のっぴきならない	review	src/d.txt
+dampish	《形》少し湿っぽい	review	src/d.txt
+dandified	《形》《軽べつして》だて男のようにめかしこんで	review	src/d.txt
+dandify	《他》…をめかしこませる	review	src/d.txt
+dangerously	《副》危険なほど;危うく	review	src/d.txt
+dappled	《形》まだらの,ぶちの	review	src/d.txt
+daresay	《他》《『daresay+that節』》…であるとあえて言う / 《形》疑いのない / 《自》たぶんそうだ(dare say)	review	src/d.txt
+darksome	《形》うす暗い,陰気な	review	src/d.txt
+dashed	《形》失望した,がっかりした,落胆した / 《英》《遠回しに》=damned	review	src/d.txt
+dasher	《C》突進する人(物) / 《C》撹拌(かくはん)器	review	src/d.txt
+dashpot	《C》ダッシュポット(機械の急激な動きを緩和する装置)	review	src/d.txt
+databank	《C》データバンク(コンピューターを利用して多くの情報を必要に応じて取り出せるようにした装置)	review	src/d.txt
+dayboy	《C》通学男生徒(特に家庭から通学する寄宿学校の生徒)	review	src/d.txt
+dayflower	《C》ツユクサ(小さい青色の花をつける1日咲きの植物)	review	src/d.txt
+dayroom	《C》(軍のキャンプ・刑務所・病院などの)読書娯楽室	review	src/d.txt
+dazedly	《副》目がくらんで,ぼうっとして	review	src/d.txt
+dead	《形》『死んだ』,死んでいる / 《形》『生命を持っていない』 / 《形》『死んだような』;(死んだように)無感覚な / 《形》効力を失った / 《形》活動していない,働いていない,通用していない(no longer active) / 《形》《名詞の前にのみ用いて》全くの,完全な(complete) / 《形》(色が)さえない;(音が)鈍い / 《形》《補語にのみ用いて》《話》疲れきった;(…で)疲れ果てた《+『from』+『名』》 / 《副》《話》絶対に,完全に(completely) / 《副》(動作・行動などの停止について)ぱったり,突然 / 《副》《話》まっすぐに(straight) / 《U》(暗さ・寒さなどの)最中,まっただ中《+『of』+『名』》	flagged	src/d.txt
+deadliness	《U》致命[致死]的なこと・死にかかわること;死の状態	flagged	src/d.txt
+deadly	《形》『致命的な』,命にかかわる(fatal) / 《形》《名詞の前にのみ用いて》殺そう(滅ぼそう)とねらっている;生かしておけない / 《形》《名詞の前にのみ用いて》死(死人)のような / 《形》《名詞の前にのみ用いて》はなはだしい,過度の / 《形》耐えられないほど退屈な / 《副》『死んだように』,死人のように / 《副》はなはだしく,ひどく(extremely)	flagged	src/d.txt
+deadweight	《U》自重(車・船などのそれ自体の重さ);死重(自力で動けない物の重さ) / 《名》《a dead weight》《比喩(ひゆ)的に》重荷	flagged	src/d.txt
+deafening	《名》防音材料 / 《形》耳を聞こえなくするような	review	src/d.txt
+death	《U》《C》『死』,死亡;死に方,死にざま / 《U》死んだ[ような]状態 / 《U》《C》《the~》(…の)絶滅,破滅《+『of』+『名』》 / 《名》《the~》(…の)死の原因,命取り《+『of』+『名』》 / 《名》《通例『Death』》死神(手に鎌(かま)を持った黒装束の骸骨(がいこつ)で表される)	flagged	src/d.txt
+deathbed	《C》死の床;臨終	flagged	src/d.txt
+deathblow	《C》致命的打撃 / 《C》(…を)終結させるもの《+『to』+『名』》	review	src/d.txt
+deathless	《形》不死の,不滅の(immortal)	flagged	src/d.txt
+deathlike	《形》死(死人)のような	flagged	src/d.txt
+deathly	《形》死(死人)のような / 《副》死んだように	flagged	src/d.txt
+deathtrap	《C》危険な場所(老朽建造物,ぼろ船など) / 《C》死のわな(交通事故の起こりやすい場所や逃げ場のない炎上している建物のように非常に危険な場所・環境)	flagged	src/d.txt
+debarkation	《名》陸揚げ,上陸	review	src/d.txt
+debarment	《U》除外;禁止,防止	review	src/d.txt
+debauchery	《U》(特に酒色の)放蕩,道楽 / 《C》《通例複数形で》らんちき騒ぎ	flagged	src/d.txt
+debonair	《形》陽気な,快活な / 《形》愛想のよい,丁重な	review	src/d.txt
+debonaire	《形》陽気な,快活な / 《形》愛想のよい,丁重な	review	src/d.txt
+debouch	《自》(狭い所から広い所へ)流れ出る,抜け出る《+『into』(『on』)+『名』》	review	src/d.txt
+debunker	《C》正体をあばく人,仮面をはぐ人	review	src/d.txt
+decaffeinate	《他》〈コーヒー〉からカフェインを取り除く	review	src/d.txt
+decagon	《C》十角形,十辺形	review	src/d.txt
+decagram	《C》デカグラム(10グラム)	review	src/d.txt
+decagramme	《C》デカグラム(10グラム)	review	src/d.txt
+decahedron	《C》十面体	review	src/d.txt
+decalcify	《他》…から石灰[質]を除く	review	src/d.txt
+decaliter	《C》デカリットル(10リットル)	review	src/d.txt
+decalitre	《C》デカリットル(10リットル)	review	src/d.txt
+decameter	《C》デカメートル(10メートル) / 《英》decametre	review	src/d.txt
+decametre	《C》デカメートル(10メートル) / 《英》decametre	review	src/d.txt
+decanter	《C》食卓用栓つきガラスびん(ぶどう酒を入れることが多い)	flagged	src/d.txt
+decapitation	《U》《C》首を切り落とすこと,斬首(ざんしゅ)	review	src/d.txt
+decasyllable	《C》10音節[詩行]	review	src/d.txt
+deceleration	《名》減速	review	src/d.txt
+decelerator	《C》減速器	review	src/d.txt
+decennial	《形》10年間の,10年ごとの / 《C》10周年記念(祭)	review	src/d.txt
+decentralise	《他》〈行政〉の中央集権化を避ける,〈産業・人口など〉を分散させる	review	src/d.txt
+decentralize	《他》〈行政〉の中央集権化を避ける,〈産業・人口など〉を分散させる	review	src/d.txt
+decigram	《C》デシグラム(1/10グラム;《略》『dg』.)	review	src/d.txt
+decigramme	《C》デシグラム(1/10グラム;《略》『dg』.)	review	src/d.txt
+decilitre	《C》デシリットル(1/10リットル;《略》『dl.』)	review	src/d.txt
+decimalise	《他》〈通貨など〉を十進法にする	review	src/d.txt
+decimalize	《他》〈通貨など〉を十進法にする	review	src/d.txt
+decimate	《他》〈疫病・災害・戦争などが〉〈多くの人・動物など〉を殺す[10人に1人を選んで殺した古代ローマの軍隊の刑罰法から]	flagged	src/d.txt
+decimation	《U》《C》大量殺害	flagged	src/d.txt
+decimeter	《C》デシメートル(1/10メートル)	review	src/d.txt
+decimetre	《C》デシメートル(1/10メートル)	review	src/d.txt
+decipherable	《形》判読できる,解読できる	review	src/d.txt
+decistere	《C》デシステール(メートル法で体積の単位;10分の1 stere)	review	src/d.txt
+deckchair	《C》甲板いす	review	src/d.txt
+declamation	《U》《C》雄弁[術] / 《C》大げさな演説	review	src/d.txt
+declamatory	《形》大げさな,誇大な	review	src/d.txt
+declarable	《形》税関で申告すべき	review	src/d.txt
+declaration	《U》(…の)『宣言』,発表,布告《+『of』+『名』》 / 《C》申告書 / 《C》供述	review	src/d.txt
+declarative	《形》叙述の,陳述の	review	src/d.txt
+declarer	《C》宣言者,申告者	review	src/d.txt
+declination	《C》(真の北極と磁針の)偏差 / 《U》《C》赤緯(赤道からある天体までの角距離) / 《C》正式の辞退	review	src/d.txt
+decoct	《他》…を煎(せん)じる	review	src/d.txt
+decolletage	《U》デコルテ《U》大きくえりをくって首筋・胸を出すこと / 《C》大きくえりぐりした婦人服	review	src/d.txt
+decollete	《形》(婦人服の)えりぐりの深い	review	src/d.txt
+decolonise	《他》〈植民地〉の自治を許す,を独立させる	review	src/d.txt
+decolonize	《他》〈植民地〉の自治を許す,を独立させる	review	src/d.txt
+decommission	《他》〈船など〉を廃役にする	review	src/d.txt
+decompensate	《自》〈心臓が〉代償機能を失う	review	src/d.txt
+decomposition	《U》分解 / 《U》腐敗 / 《U》変質	review	src/d.txt
+decompression	《U》減圧	review	src/d.txt
+decongestant	《名》鼻づまりを解消する薬,(鼻炎の)消炎剤	review	src/d.txt
+decontaminate	《他》…を浄化する / 《他》〈物・場所〉から有害物を除く,汚染を除く	review	src/d.txt
+decontrol	《他》…の統制を撤廃する / 《U》統制撤廃	review	src/d.txt
+decrement	《U》減少,漸減 / 《C》減少高(量)	review	src/d.txt
+decrepitude	《U》老衰,老いぼれになった状態	review	src/d.txt
+decrescendo	《自》(音楽で)しだいに弱くなる / 《副》しだいに弱く	review	src/d.txt
+decriminalize	《他》(財産・能力などを考慮して)…を免罪する	review	src/d.txt
+deemphasize	《他》…にあまり重点をおかない,を強調しない	review	src/d.txt
+deepfreeze	《他》〈食料品〉を急速に冷凍する	review	src/d.txt
+deerfly	《C》メクラアブ(鹿の血を吸うアブ)	flagged	src/d.txt
+deerstalker	《C》鹿猟師 / 《C》(前後にひさしのついた)鳥打帽	review	src/d.txt
+deescalate	《自》〈大きさ・強さ・規模などが〉縮小する / 《他》〈大きさ・強さ・規模など〉を縮小する	review	src/d.txt
+defalcate	《他》〈公金など〉を横領する,使い込む	review	src/d.txt
+defecation	《名》脱糞,排便	review	src/d.txt
+defenseless	《形》防備のない,防御できない	review	src/d.txt
+deferential	《形》うやうやしい,丁重な	review	src/d.txt
+deflagrate	《他》…を急激に燃焼させる / 《自》急激に燃焼する	review	src/d.txt
+deflationary	《形》通貨収縮の,デフレの	review	src/d.txt
+defloration	《名》花を散らすこと;美(新鮮さ)を奪うこと / 《名》処女を奪うこと	review	src/d.txt
+defog	《他》〈自動車などの窓〉の曇り(水滴)を取り除く	review	src/d.txt
+defoliation	《U》落葉	review	src/d.txt
+deforestation	《U》森林伐採,森林開拓	review	src/d.txt
+deformation	《U》《C》形をくずすこと / 《U》ぶかっこう,醜さ	review	src/d.txt
+deformed	《形》醜い,不具の,奇形の	review	src/d.txt
+defs	《略》definitions	review	src/d.txt
+defuse	《他》〈爆弾など〉の信管を取り除く	review	src/d.txt
+defuze	《他》〈爆弾など〉の信管を取り除く	review	src/d.txt
+degauss	《他》〈船体・車体など〉の磁場を消す,を消磁する	review	src/d.txt
+degeneration	《U》退歩,退化,墜落	review	src/d.txt
+degenerative	《形》退化的な,墜落しやすい,退行性の	review	src/d.txt
+degradable	《形》(化学的に)分解できる	review	src/d.txt
+degradation	《名》(地位の)格下げ / 《U》(品位などの)下落	review	src/d.txt
+dehorn	《他》〈牛〉の角を切り取る	review	src/d.txt
+dehumanise	《他》…の人間性を失わせる,人間らしさを奪う	review	src/d.txt
+dehumanize	《他》…の人間性を失わせる,人間らしさを奪う	review	src/d.txt
+dehumidify	《他》…の湿気を除去する,を除湿する	review	src/d.txt
+dehydration	《名》脱水,乾燥;〈体の〉脱水状態	review	src/d.txt
+dehydrogenate	《他》〈水素化合物の〉水素を取り去る	review	src/d.txt
+deice	《他》〈飛行機・自動車・冷蔵庫など〉の結氷(結霜)を取り去る,結氷(結霜)を防ぐ	review	src/d.txt
+deification	《U》神としてあがめること,神に祀ること,神格化	review	src/d.txt
+deionise	《他》…からイオンを除去する	review	src/d.txt
+deionize	《他》…からイオンを除去する	review	src/d.txt
+dejected	《形》がっかりした	review	src/d.txt
+deka	decaの異形	review	src/d.txt
+dekagram	=decagram(《略》『dek.』)	review	src/d.txt
+dekaliter	=decaliter(《略》『dkl』)	review	src/d.txt
+dekameter	=decameter(《略》『dkm』)	review	src/d.txt
+dele	《他》(印刷物の校正で)…を削除する / 《C》削除記号	review	src/d.txt
+delectably	《副》快く,楽しく	review	src/d.txt
+delectation	《U》《気どって》喜び,楽しみ	review	src/d.txt
+delegacy	《U》代表の任務 / 《C》代表団 / 《名》《古》《文》代表の地位	flagged	src/d.txt
+deleterious	《形》心身に有害な	review	src/d.txt
+deliberately	《副》よく考えて,慎重に(cautiously) / 《副》故意に,わざと	review	src/d.txt
+deliberation	《U》熟慮,熟考 / 《U》《C》《しばしば複数形で》正式の協議,討議,審議 / 《U》(思考・行動などの)慎重さ	review	src/d.txt
+deliberative	《形》審議の,討議の	review	src/d.txt
+delicatessen	《C》高級食材店・惣菜店 / 《U》惣菜 / 《U》調理済み食品・惣菜類 / =deli	review	src/d.txt
+delightedly	《副》喜んで	review	src/d.txt
+delimitation	《名》境界,限界	review	src/d.txt
+delineation	《U》輪郭を描くこと / 《C》略図,図解 / 《U》《C》記述,叙述,描写	review	src/d.txt
+delinquency	《U》(義務・職務などの)怠慢,不履行 / 《U》(《まれ》《C》《文》)(特に未成年者の)非行,犯罪	flagged	src/d.txt
+deliquesce	《自》(化学的に)〈物質が〉溶ける,潮解する・溶解する	review	src/d.txt
+deliquescent	《形》潮解性の,融解性の	review	src/d.txt
+deliverance	《U》(…からの)救出,救助;解放,釈放《+『from』+『名』》 / 《C》公式見解;陳述	review	src/d.txt
+deliveryman	《C》(客の購入品・注文品の)配達員	review	src/d.txt
+deluxe	《形》豪華な,ぜいたくな / 《副》豪華に	review	src/d.txt
+demagnetise	《他》…から磁気を除く,を消磁する	review	src/d.txt
+demagnetize	《他》…から磁気を除く,を消磁する	review	src/d.txt
+demagog	《C》扇動政治家	review	src/d.txt
+demagoguery	《U》扇動行為,デマ	review	src/d.txt
+demarcation	《U》《C》境界設定,境界	review	src/d.txt
+demarche	《C》処置法,手続き / 《C》(外交上の)転換策,新政策	review	src/d.txt
+demesne	《名》(封建領主・貴族などの)私有地,領地	review	src/d.txt
+demilitarise	《他》〈ある地域・地区〉を非武装化する	review	src/d.txt
+demilitarize	《他》〈ある地域・地区〉を非武装化する	review	src/d.txt
+demineralise	《他》…から鉱物性含有物を取り除く;…を脱塩する	review	src/d.txt
+demineralize	《他》…から鉱物性含有物を取り除く;…を脱塩する	review	src/d.txt
+demobilise	《他》〈軍隊〉を解隊する,〈兵〉を復員させる	review	src/d.txt
+demobilize	《他》〈軍隊〉を解隊する,〈兵〉を復員させる	review	src/d.txt
+democratise	《他》…を民主化する / 《自》民主化する	review	src/d.txt
+democratize	《他》…を民主化する / 《自》民主化する	review	src/d.txt
+demodulate	《他》(無線で)〈電波〉を検波する,復調する	review	src/d.txt
+demographer	《C》人口統計学者	review	src/d.txt
+demographic	《形》人口統計学の	review	src/d.txt
+demon	《C》悪霊;悪魔 / 《C》悪魔(鬼)のように残酷な人;(悪などの)権化 / 《C》《話》(超人的な)精力家,名人,鬼才	review	src/d.txt
+demonetise	《他》…の本位貨幣性を失わせる	review	src/d.txt
+demonetize	《他》…の本位貨幣性を失わせる	review	src/d.txt
+demoniac	《形》悪魔の / 《形》悪魔に取りつかれた	review	src/d.txt
+demoniacal	《形》悪魔の / 《形》悪魔に取りつかれた	review	src/d.txt
+demonic	=demonic / 《形》鬼神の[ような],悪魔的な / 《形》悪霊(魔)にとりつかれた	review	src/d.txt
+demonology	《U》悪魔研究,鬼神学	review	src/d.txt
+demonstrable	《形》論証できる,証明できる	review	src/d.txt
+demonstrate	《他》〈真理・学説など〉を『論証する』,証明する(prove) / 《他》(実例・実験・標本などによって)…を『説明して見せる』,明示する / 《他》〈物事が〉…の証拠となる,を明らかに示す / 《他》〈感情など〉を表に出す,あらわに示す / 《自》(…に反対して,…を要求して)『示威運動をする』,デモをする《+『against』(『for』)+『名』》 / 《自》(観察する人々の前で)実験授業をする	review	src/d.txt
+demonstration	《U》《C》『論証』,立証;(…であることの)実証《+『that節』》 / 《名》(…の)実物説明,実物宣伝;(観察者の前で行う)実地授業,公開授業《+『of』+『名』》 / 《U》《C》(感情の)『表示』,表明《+『of』+『名』》 / 《C》《U》『示威運動』,デモ	review	src/d.txt
+demonstrative	《形》証明するのに役立つ,論証的な,例証的な;(…を)証明する,説明する《+『of』+『名』》 / 《形》(人・態度などが)感情をあらわに示す / 《形》(文法で)指示の / 《C》指示詞(指示代名詞(形容詞)this,that,指示副詞here, thereなど)	review	src/d.txt
+demonstrator	《C》立証者 / 《C》実演する人 / 《C》デモ参加者	review	src/d.txt
+demoralizer	《C》(人の)勇気をくじくもの;(人を)堕落させるもの	review	src/d.txt
+demulcent	《形》(薬剤などが)鎮痛の,沈静の / 《名》鎮痛剤,緩和剤	review	src/d.txt
+denationalise	《他》〈企業など〉を非国有化する	review	src/d.txt
+denationalize	《他》〈企業など〉を非国有化する	review	src/d.txt
+denaturant	《C》(物質の性質を変える)変性剤	review	src/d.txt
+denature	《他》〈物質〉の性質を変える	review	src/d.txt
+dendrology	《U》樹木学	review	src/d.txt
+dengue	《U》デング熱(蚊の媒介によって起こる急性伝染病)	review	src/d.txt
+denicotinize	《他》〈たばこ〉からニコチンを除く	flagged	src/d.txt
+denigration	《U》《C》中傷,侮辱,軽視	review	src/d.txt
+denominate	《他》…に命名する	review	src/d.txt
+denomination	《C》《文》名称 / 《U》命名 / 《C》宗派,教派 / 《C》(計量・貨幣などの)単位;額面価額	review	src/d.txt
+denominator	《C》分母	review	src/d.txt
+denotation	《U》(記号などによる)表示 / 《C》(語句などの)表示する意味,外延(がいえん)(語句の表面的な意味をいう;connotationは意味の背後に含まれた意味)	review	src/d.txt
+denotative	《形》表示的な,指示的な(…を)表示する《+『of』+『名』》 / 《形》(論理学で)外延の	review	src/d.txt
+densitometer	《C》(写真現像の)濃度計	review	src/d.txt
+dentate	《形》(植物・動物が)歯のある,歯状突起のある	review	src/d.txt
+dentifrice	《U》《C》歯みがき粉,練り歯みがき(toothpaste)	review	src/d.txt
+denuclearize	《他》…の核兵器設置(核武装)を禁止する	review	src/d.txt
+denude	《他》…を裸にする;(物を)〈人・物〉からはぎ取る《+『名』+『of』+『名』》	review	src/d.txt
+denunciation	《名》非難;否認 / 《名》(裁判官の面前などでの罪の)告発 / 《C》(条約の)廃棄通告	review	src/d.txt
+deodar	《C》ヒマラヤスギ	review	src/d.txt
+deodorise	《他》…の臭気を取り除く	review	src/d.txt
+deodorize	《他》…の臭気を取り除く	review	src/d.txt
+deoxidise	《他》…から酸素を除く,〈酸化物〉を還元する	review	src/d.txt
+deoxidize	《他》…から酸素を除く,〈酸化物〉を還元する	review	src/d.txt
+departmental	《形》部門[別]の;各部(局,省)の	review	src/d.txt
+dependability	《U》頼りになること,信頼性	review	src/d.txt
+depersonalise	《他》…を非人格化する / 《他》〈人〉から個性を奪い去る	review	src/d.txt
+depersonalize	《他》…を非人格化する / 《他》〈人〉から個性を奪い去る	review	src/d.txt
+depoliticize	《他》…から政治性を取り除く	review	src/d.txt
+deportation	《名》(好ましくない外国人などの)国外追放	review	src/d.txt
+deprecation	《U》不賛成,反対,非難	review	src/d.txt
+deprecatory	《形》弁解の,言い訳の / 《形》不賛成の	review	src/d.txt
+depreciation	《U》(消耗・年月による価値・価格の)下落,低落 / 《名》減価見積り[額];減価償却	review	src/d.txt
+depreciatory	《形》価値(価格)が低下しつつある	review	src/d.txt
+depredation	《C》[通例複数形で] 略奪行為,破壊	review	src/d.txt
+deprivation	《U》(特権などの)はく奪 / 《C》喪失,損失	review	src/d.txt
+derailleur	《C》(自転車の)変速装置	review	src/d.txt
+derangement	《U》《C》精神錯乱,狂気 / 《U》《C》乱すこと,乱れ,混乱	review	src/d.txt
+dereliction	《U》《C》(職務)怠慢 / 《U》放棄,遺棄	review	src/d.txt
+dermatologist	《C》皮膚学者,皮膚科専門医	review	src/d.txt
+dermatology	《U》皮膚科学	review	src/d.txt
+derogatory	《形》軽べつ的な;(権威・価値などを)傷つけるような《+『to(from)』+『名』》	review	src/d.txt
+derriere	《名》しり,臀(でん)部	review	src/d.txt
+derringer	《C》デリンジャー式ピストル(短い銃身で口径が大きい)	flagged	src/d.txt
+derv	《U》ダーブ(ディーゼルエンジン用燃料油;商標名)	review	src/d.txt
+desalinise	《他》…の塩分を除く	review	src/d.txt
+desalinize	《他》…の塩分を除く	review	src/d.txt
+descale	《他》…から湯あかを除く	review	src/d.txt
+description	《U》《C》(…の)『記述』,『描写』《+『of』+『名』》 / 《C》人相書き,人相 / 《C》種類,銘柄	review	src/d.txt
+descriptive	《形》記述的な,叙述的な,説明的な;(…を)記述(説明)している《+『of』+『名』》 / 《形》詳しく述べられた	review	src/d.txt
+desecration	《U》《C》神聖を汚すこと,冒瀆(ぼうとく)	review	src/d.txt
+desegregate	《他》〈学校・軍隊など〉の人種差別を廃止する / 《自》〈学校などの組織が〉人種差別を止める	review	src/d.txt
+desegregation	《U》人種差別の廃止	review	src/d.txt
+deselect	《他》〈特に職業訓練生〉を解雇する	review	src/d.txt
+desensitize	《他》〈フィルムなどの感光乳剤〉の感光度を弱める	review	src/d.txt
+desideratum	《C》必要な物,なくては困る物	review	src/d.txt
+designation	《U》指名,任命 / 《C》名称,称号	review	src/d.txt
+designedly	《副》計画的に,故意に	review	src/d.txt
+desirability	《U》望ましさ,願わしいこと	review	src/d.txt
+desirably	《副》望ましい形で(やり方で),願わしいことに	review	src/d.txt
+deskwork	《U》机上での仕事,事務	review	src/d.txt
+despairing	《形》絶望した,望みのない	review	src/d.txt
+desperation	《U》絶望状態 / 《U》自暴自棄,やけくそ,死にもの狂い	flagged	src/d.txt
+despoliation	《U》略奪[行為]	review	src/d.txt
+despondence	《U》失望,落胆	review	src/d.txt
+despondency	《U》失望,落胆	review	src/d.txt
+despotically	《副》独裁的に,横暴に	review	src/d.txt
+dessertspoon	《C》デザート用スプーン	review	src/d.txt
+destination	《C》(旅行・航海などの)『目的地』,行き先;(物の)『送付先』,到着地	review	src/d.txt
+destitution	《U》貧困,困窮	review	src/d.txt
+destructible	《形》破壊し(され)やすい,壊れやすい	review	src/d.txt
+destruction	《U》『破壊』[行為] / 《U》破壊された状態,破滅,絶滅 / 《名》破壊手段,破壊をもたらすもの	review	src/d.txt
+destructive	《形》『破壊的な』,破滅的な / 《形》破壊主義的な,否定的な	review	src/d.txt
+destructor	《C》廃物焼却炉	review	src/d.txt
+desuetude	《U》廃止[状態],不用	review	src/d.txt
+deteriorate	《他》…を悪化させる;…の品質などを低下させる / 《自》〈人格・品質・価値などが〉悪化する,低下する	review	src/d.txt
+deterioration	《名》(価値・質などの)低下,悪化	review	src/d.txt
+determinable	《形》決定できる,確定できる	review	src/d.txt
+determinant	《C》決定要素 / 《形》決定力のある	review	src/d.txt
+determinate	《形》限定された;明確な	review	src/d.txt
+determination	《U》『決心』,決意,決断力 / 《U》(…の)『決定』,決着《+『of』+『名』》 / 《C》(法律上の)(…の)判決,裁決,終結《+『of』+『名』》 / 《U》(…の)測定[法]《+『of』+『名』》	review	src/d.txt
+determiner	《C》決定詞(辞),限定詞(辞)(a,the,your,this,some,anyなど名詞の意味を限定する語)	review	src/d.txt
+determinism	《U》決定論(すべての行動やでき事はあらかじめ決められているものとして,人間の自由を否定する哲学論)	review	src/d.txt
+detestation	《U》嫌悪,憎悪,大きらい / 《C》大きらいな人(物)	review	src/d.txt
+dethronement	《名》廃位,強制退位	review	src/d.txt
+detrimental	《形》有害な;(…を)傷つける,(…に)有害な《+『to』+『名』》	review	src/d.txt
+deuteron	《C》重陽子(重水素の原子核)	review	src/d.txt
+deutschemark	《C》(西ドイツの)マルク,ドイツマルク(《略》『DM』)	review	src/d.txt
+devaluate	《他》…の価値を下げる;〈貨幣〉の平価を切り下げる	review	src/d.txt
+devaluation	《U》《C》(貨幣の)平価切り下げ,デノミ	review	src/d.txt
+devastating	《形》(戦争・あらしなどが)荒廃させる,破壊的な / 《形》《話》人を打ちひしぐような;辛らつな,痛烈な	flagged	src/d.txt
+devastation	《名》荒らすこと,荒廃;荒廃した様子;惨状	review	src/d.txt
+development	《U》《C》『発達』,発展,発育,成長;『開発』;進化 / 《U》(写真の)現像 / 《C》発達(発展)の結果できたもの / 《C》開発した土地(地区);(特に)住宅団地(housing development) / 《C》(最近の)でき事,新事実	review	src/d.txt
+developmental	《形》開発の;発達上の;発育上の	review	src/d.txt
+deviator	《C》逸脱する人(物);性欲倒錯者	review	src/d.txt
+devil	《C》《U》『悪魔』,悪鬼;《the Devil》魔王(Satan) / 《C》(悪魔のような)悪人,人非人;(…の)鬼,(悪徳の)権化(ごんげ)《+『of』+『名』》 / 《C》精力家,腕のたっしゃな人 / 《C》やつ(fellow),男 / 《副》《俗》《強意語として》 / 《副》《疑問詞の後で》いったいぜんたい / 《副》《強い否定》ぜったい…でない / 《C》(また『printer's devil』)印刷屋の使い走り,または見習いの少年 / 《他》《米》《話》…をいじめる,悩ませる / 《他》…を辛く料理する	flagged	src/d.txt
+deviled	《形》(料理が)辛く味付けした,辛味をきかした	review	src/d.txt
+devilish	《形》悪魔のような;残酷な,極悪の / 《形》《話》ひどい,はなはだしい / 《副》ばかに,ひどく(extremely)	review	src/d.txt
+devilishness	《U》悪魔のようであること,極悪非道;はなはだしさ	review	src/d.txt
+devitalise	《他》活力を奪う / 《他》弱らせる	review	src/d.txt
+devitalize	《他》活力を奪う / 《他》弱らせる	review	src/d.txt
+devoir	《U》本分,つとめ / 《C》《複数形で》敬意の表現,あいさつ	review	src/d.txt
+dewclaw	《C》狼(おおかみ)つめ(犬の足の上指) / 《C》(鹿・豚などの)にせけづめ	review	src/d.txt
+dewily	《副》露にぬれて,露のように	review	src/d.txt
+dewiness	《U》露にぬれていること,露に似ていること	review	src/d.txt
+dextrin	《U》デクストリン,糊精(こせい)(印刷用インク・水あめなどの粘着剤)	review	src/d.txt
+diabetes	《U》糖尿病(尿に糖が異常に出る病気)	review	src/d.txt
+diabetic	《形》糖尿病の / 《C》糖尿病患者	review	src/d.txt
+diabolic	《形》悪魔のような	review	src/d.txt
+diacritical	《形》区別に役立つ;発音を区別する	review	src/d.txt
+diaeresis	《U》《C》(音節の)分切;分音 / 《C》分音符号(naïveなど)	review	src/d.txt
+diagnostician	《C》診断専門医	review	src/d.txt
+diagrammatic	《形》図表(図式)で表した,図表(図式)の	review	src/d.txt
+dialectal	《形》方言の,通り言葉の / 《形》方言(通り言葉)に特有の	review	src/d.txt
+dialectical	=dialectic / 《廃》=dialectal	flagged	src/d.txt
+dialectician	《C》弁証法論者	review	src/d.txt
+diamagnetic	《形》反磁性の,逆磁気の	review	src/d.txt
+diametrical	《形》直径の / 《形》正反対の	review	src/d.txt
+diamondback	《C》ヒシモンガラガラヘビ(ひし形の斑(はん)点がある毒蛇)	review	src/d.txt
+dianthus	《C》ナデシコ・カーネーションなどセキチク類の植物	review	src/d.txt
+diaphoretic	《形》発汗させる,発汗性の / 《名》発汗剤	review	src/d.txt
+diastole	《名》心臓拡張[期],心弛緩(しかん)[期]	review	src/d.txt
+diastrophism	《U》地殻変動	review	src/d.txt
+diatomic	《形》(1分子中に)2原子の(を含む)	review	src/d.txt
+dick	《C》《米》《俗》デカ,刑事 / 《C》《卑》陰茎	flagged	src/d.txt
+dickens	《名》悪魔	review	src/d.txt
+dicotyledon	《名》双子葉植物	review	src/d.txt
+dicta	《名》dictumの複数形	review	src/d.txt
+dictatorial	《形》独裁者の;独裁的 / 《形》横暴な,横柄な	review	src/d.txt
+dictatorship	《U》独裁者の職(任期) / 《U》独裁政治 / 《C》独裁国家 / 《C》独裁政権	review	src/d.txt
+didactically	《副》教訓的に,説教じみて	review	src/d.txt
+didst	《助》doの二人称・単数・過去形	review	src/d.txt
+die	《自》〈人・動物が〉『死ぬ』,〈植物が〉『枯れる』 / 《自》《副詞[句]を伴って》〈音・光・風などが〉消えてゆく《+『away』》;〈火・感情などが〉次第に収まる《+『down』》;〈家系・習慣などが〉絶えてなくなる《+『out』》 / 《自》〈機械が〉動かなくなる,止まる / 《自》《話》《進行形で》死ぬほど望む / 《C》さい,さいころ / 《C》ダイス,雄ねじ切り / 《C》(貨幣・メダルなどの)打ち型,打ち抜き型	flagged	src/d.txt
+dietetics	《U》栄養学	review	src/d.txt
+differentia	《C》(論理学で)種差(ある種が同じ属の他の種と区別される属性);本質的な相違点	review	src/d.txt
+differential	《形》『差別的な』 / 《形》微分の / 《形》差動の / 《C》差別額,運賃差 / 《U》微分 / 《C》《U》(また『differential gear』)差動歯車,差動装置	review	src/d.txt
+differentiate	《他》(…から)…を『区別する』,識別する《+『名』+『from』+『名』》 / 《他》…を微分する / 《自》(…を)区別をつける,(…を)識別する《+『between』+『名』》 / 《自》別のものとなる	review	src/d.txt
+differently	《副》(…と)『異なって』,違って,さまざまに《+『from』+『名』》	review	src/d.txt
+diffract	《他》〈光線・音波など〉を回折させる(屈折によって散らす)	review	src/d.txt
+diffraction	《U》(光線・音波などの)回折	review	src/d.txt
+digestibility	《U》こなれやすいこと,消化能力,消化のよしあし	review	src/d.txt
+digraph	《C》グラフ理論における有向グラフ(頂点間の方向付き辺を持つグラフ)	review	src/d.txt
+dilapidated	《形》(建物などが)崩れかかった,荒廃した	review	src/d.txt
+dilapidation	《U》荒廃,破損 / 《C》《複数形で》(家具付き家などの)家具破損料	review	src/d.txt
+dilly	《C》すばらしいもの / 《C》《話》《米》とびきりの人・物	review	src/d.txt
+diluent	《形》(液体を)薄める,希薄用の / 《C》希釈剤	review	src/d.txt
+dimensional	《形》(長さ・幅・厚さなどの)寸法の / 《形》(数学で)…次元の	review	src/d.txt
+dimorphism	《名》二形性(同種の生物が異形態をもつこと)	review	src/d.txt
+dimwitted	《形》ばかな,愚かな	review	src/d.txt
+dingaling	《C》うすのろ,まぬけ	review	src/d.txt
+dingey	《C》小舟;艦載小艇	review	src/d.txt
+dingily	《副》くすんで,薄汚く	review	src/d.txt
+dinginess	《U》黒ずんでいること,薄汚さ	review	src/d.txt
+dingus	《C》なんとかいう物(人)	review	src/d.txt
+dinkum	《形》本物の,真正の;正直な	review	src/d.txt
+diplomatics	《U》古文書学	review	src/d.txt
+diplomatist	《C》外交的手腕のある人 / 《まれ》=diplomat	flagged	src/d.txt
+dippy	《形》気がふれた,ばかげた	review	src/d.txt
+dipsomania	《U》(発作性の)飲酒癖,アルコール中毒	flagged	src/d.txt
+dipsomaniac	《C》飲酒狂	flagged	src/d.txt
+dipswitch	《C》ディップスウィッチ(車のヘッドライトの光を下方へ下げる装置)	review	src/d.txt
+dipterous	《形》(昆虫が)双翅(そうし)目の	review	src/d.txt
+directional	《形》方向上の,方向を示す / 《形》(無線の電波が)指向性の	review	src/d.txt
+directorate	《名》管理職 / 《C》《U》《集合的に;《米》では複数扱い,《英》では単数・複数扱い》取締役会,重役会	review	src/d.txt
+directorship	《名》管理者の職(任期)	review	src/d.txt
+dirtily	《副》不潔に,汚く / 《副》下品に	review	src/d.txt
+disadvantage	《C》『不利な立場』(状態) / 《U》『不利』,不利益;(名声・信用などの)損傷,損失	review	src/d.txt
+disadvantaged	《形》恵まれない,不利な立場にいる	review	src/d.txt
+disaffect	《他》〈人〉に不満を抱かせる,をいやにさせる	review	src/d.txt
+disaffected	《形》政治的に不満な,非友好的な;(…に対して)不満のある《+『to』(『toward』)+『名』》	review	src/d.txt
+disaffection	《U》(政治上の)不平,不満;離反	review	src/d.txt
+disaffiliate	《他》(…から)〈自分自身〉の関係を絶つ,縁を切る《+one『self from』+『名』》 / 《自》(…を)脱退する《+『from』+『名』》	review	src/d.txt
+disagreeable	《形》『不愉快な』,いやな(unpleasant) / 《形》不きげんな,気難しい,愛想の悪い	review	src/d.txt
+disagreement	《U》(…間の)不一致,不調和《+between+『名』》 / 《C》(…の間の)意見の相違;争い,不和《+between+『名』》	review	src/d.txt
+disappearance	《U》《C》消失,消滅 / 《U》《C》失踪(しっそう)	review	src/d.txt
+disappointed	《形》当ての外れた / 《形》失望した,落胆した	review	src/d.txt
+disappointing	《形》失望させるような,意外につまらない	review	src/d.txt
+disapproval	《U》『不賛成』,不承認 / 《名》非難(censure)	review	src/d.txt
+disarmament	《U》武装解除;軍備縮小	review	src/d.txt
+disassemble	《他》…を分解する	review	src/d.txt
+disbandment	《名》(組織・隊などの)解散,解隊	review	src/d.txt
+disbeliever	《C》(言葉や人を)信用しない人;信仰しない人	review	src/d.txt
+disburden	《他》…の荷を降ろす / 《他》(…について)〈心の負担・重荷〉を軽くする《+『名』+『of』+『名』》	review	src/d.txt
+disbursement	《U》支出 / 《C》支払金 / 《U》《C》出費	review	src/d.txt
+discernible	《形》認識できる;区別できる,見分けがつく	review	src/d.txt
+discernment	《U》見分けること,識別 / 《名》見分ける(識別する)力	review	src/d.txt
+discipleship	《U》弟子(門人)としての身分	review	src/d.txt
+disciplinary	《形》訓練の,規律の / 《形》懲戒の	review	src/d.txt
+discoid	《形》円盤状の / 《C》円盤状のもの	review	src/d.txt
+discoidal	《形》円盤状の / 《C》円盤状のもの	review	src/d.txt
+discoloration	《U》変色,退色 / 《C》変色した部分,しみ	review	src/d.txt
+discolour	《他》…を変色させる;…の色を汚す / 《自》変色(退色)する	review	src/d.txt
+discomfit	《他》〈計画など〉を狂わせる / 《他》〈人〉を困惑させる	review	src/d.txt
+discomfiture	《U》《C》(希望・計画の)挫折 / 《U》当惑,困惑	review	src/d.txt
+discompose	《他》〈人〉を不安にする	review	src/d.txt
+discomposure	《U》心の不安,動揺,ろうばい	review	src/d.txt
+disconnected	《形》接続を断たれた,離れ離れの,ばらばらの	review	src/d.txt
+disconnection	《U》《C》切断,分離,断絶;(電気・電話の)断線	review	src/d.txt
+disconsolate	《形》ひどく落ち込んだ / 《形》慰めようのない / 《形》わびしい	review	src/d.txt
+discontented	《形》不平のある;(…に)不満な《+『with』+『名』》	review	src/d.txt
+discontinue	《他》〈続けていること〉をやめる,停止する,中止する / 《自》中止になる	review	src/d.txt
+discontinuity	《U》連続していないこと;中断 / 《C》途切れ,切れ目	review	src/d.txt
+discontinuous	《形》とぎれた,不連続の	review	src/d.txt
+discotheque	《C》ディスコ(流行の音楽に合わせ若者が踊るクラブ)	review	src/d.txt
+discouraging	《形》がっかりさせる,勇気をくじくような	review	src/d.txt
+discourteous	《形》失礼な,ぶしつけな(impolite)	review	src/d.txt
+discourtesy	《U》失礼,無礼,無作法 / 《C》無礼な行為,失礼な言動	review	src/d.txt
+discoverable	《形》発見できる,気付くことができる	review	src/d.txt
+discreditable	《形》信用を失う, 不名誉な	review	src/d.txt
+discrepancy	《名》(…との)相違,不一致,食い違い《+『between』+『名』》	review	src/d.txt
+discretionary	《形》任意の,自由裁量の	review	src/d.txt
+discriminate	《他》(…と)…を『見分ける』,識別する《+『名』+『from』+『名』》 / 《自》(…間の)『差異を見分ける』,識別する《+『between』+『名』》 / 《他》(…を)分け隔てする,差別待遇する《+『against』+『名』》	review	src/d.txt
+discussant	《C》討論者	review	src/d.txt
+disease	《C》個別の病気・疾患 / 《U》病気一般・病的状態 / 《名》異常状態	review	src/d.txt
+diseased	《形》病気にかかった / 《形》病的な,不健全な(morbid)	review	src/d.txt
+disembodied	《形》(霊魂などが)肉体から分離した;姿の見えない	review	src/d.txt
+disembody	《他》〈霊魂・精神など〉を肉体から分離(離脱)させる	review	src/d.txt
+disembroil	《他》…のもつれを解く;(混乱状態から)…を解き放す《+『名』+『from』+『名』》	review	src/d.txt
+disemploy	《他》〈人〉を失業(失職)させる	review	src/d.txt
+disenchant	《他》…の魔法を解く;(…から)…の迷いを覚ます《+『名』+『of』+『名』》	review	src/d.txt
+disencumber	《他》(じゃま物・苦労から)〈人〉を解放する《+『名』+『of』(『from』)+『名』》	review	src/d.txt
+disendow	《他》〈特に教会〉から基本財産を没収する	review	src/d.txt
+disengaged	《形》(仕事などから)解放されている,手(体)があいている	review	src/d.txt
+disengagement	《名》(…から)解放されること;自由《+『from』(『of』)+『名』》	review	src/d.txt
+disentangle	《他》…のもつれを解く,ほどく / 《他》(ごたごたから)…を解き放す《+『名』+『from』+『名』》 / 《自》ほぐれる,ほどける	review	src/d.txt
+disestablish	《他》〈既成の制度など〉を廃止する / 《他》〈教会〉の国教制を廃止する	review	src/d.txt
+disesteem	《他》…を侮る,軽べつする / 《U》軽べつ,軽視,冷遇	review	src/d.txt
+disfigurement	《U》美観を損なうこと / 《C》きず,汚点	review	src/d.txt
+disfranchise	《他》〈人〉から公民権(選挙権)を奪う,〈都市〉から特権を取り上げる	review	src/d.txt
+disgraceful	《形》恥ずかしい,不面目な,不名誉な	review	src/d.txt
+disgruntle	《他》〈人〉を不きげんにする,に不平(不満)を抱かせる	review	src/d.txt
+disgruntled	《形》(…に)不満な,不きげんな《+『at』(『with』)+『名』》	review	src/d.txt
+dishabille	《U》ふだん着[姿] / 《U》(女性の)身をはだけた姿	review	src/d.txt
+disharmonious	《形》不調和な,不協和な	review	src/d.txt
+dished	《形》へこんだ,くぼんだ / 《形》疲れた,へとへとの	review	src/d.txt
+dishevel	《他》〈髪など〉をぼさぼさに垂らす;〈着物など〉をだらんと着る	review	src/d.txt
+disheveled	《形》(服装・髪などが)乱れた,ぼさぼさの	review	src/d.txt
+dishevelled	《形》(服装・髪などが)乱れた,ぼさぼさの	review	src/d.txt
+dishful	《C》皿1杯の分量	review	src/d.txt
+dishonorable	《形》(行為などが)下劣な,恥ずべき	review	src/d.txt
+dishonourable	《形》(行為などが)下劣な,恥ずべき	review	src/d.txt
+dishy	《形》(女が)性的魅力のある	review	src/d.txt
+disillusion	《他》〈人〉に迷いを覚まさせる;…を幻滅させる;正気に返らせる / =disillusionment	review	src/d.txt
+disillusioned	《形》幻滅した,迷いが覚めた;(…に)幻滅を感じて《+『at』(『about, with』)+『名』》	review	src/d.txt
+disincentive	《C》行動を妨げるもの,意欲をくじくもの	review	src/d.txt
+disincline	《他》〈人〉にいや気を起こさせる;〈人〉に(…する)気をなくさせる《+『名』〈人〉+『to』do》 / 《自》気乗りしなくなる	review	src/d.txt
+disinclined	《形》気が進まない,いやがっている	review	src/d.txt
+disinfectant	《名》消毒液,滅菌剤 / 《形》消毒用の,滅菌(殺菌)する	flagged	src/d.txt
+disinfection	《U》消毒,滅菌,殺菌	flagged	src/d.txt
+disinfest	《他》…から害虫(ネズミなど)を駆除する	review	src/d.txt
+disingenuous	《形》腹黒い,陰険な,不正直な,不誠実な	review	src/d.txt
+disintegrate	《自》〈物が〉崩れる,崩壊する / 《自》〈原子核が〉崩壊する / 《他》〈物〉を崩す,崩壊させる	review	src/d.txt
+disintegrator	《C》崩壊(分解)させるもの / 《C》(鉱石・原料などの)粉砕機	review	src/d.txt
+disinter	《他》(墓地から)…を掘り出す,発掘する	review	src/d.txt
+disinterest	《U》無関心 / 《U》公平無私	review	src/d.txt
+disinterested	《形》公平無私の,公平な;(…に)公平な《+『in』+『名』》	review	src/d.txt
+disjoin	《他》…を引き離す,分離する	review	src/d.txt
+disjointed	《形》(考え・文章などが)支離滅裂の,脈絡を欠いた	review	src/d.txt
+disjointedly	《副》ばらばらに,とりとめなく	review	src/d.txt
+disjunctive	《形》(文法で)隣接的な / 《C》隣接的接続詞(but,either,orなど)	review	src/d.txt
+dislocation	《U》《C》位置を変えること / 《C》脱臼(だっきゅう) / 《U》《C》混乱	review	src/d.txt
+dismast	《他》〈船〉からマストを取り除く;〈風などが〉〈船〉のマストを折る	review	src/d.txt
+dismemberment	《U》《C》(人体の)手足の切断 / 《U》《C》(国土の)分割	review	src/d.txt
+disobedience	《U》不服従,不従順;(規則などに対する)違反	review	src/d.txt
+disobedient	《形》(人・命令・規則などに)服従しない,反抗的な	review	src/d.txt
+disoblige	《他》…の意に添わない,便宜を図ってやらない	review	src/d.txt
+disorganise	《他》…の組織(配列)を乱す,を混乱させる	review	src/d.txt
+disorganize	《他》…の組織(配列)を乱す,を混乱させる	review	src/d.txt
+disparagement	《名》見くびること / 《U》《C》悪口,非難	review	src/d.txt
+disparagingly	《副》軽んじて,見くびって	review	src/d.txt
+dispassionate	《形》感情に左右されない,冷静な / 《形》公平な	review	src/d.txt
+dispensable	《形》なくても済む,必ずしも必要ではない	review	src/d.txt
+dispensation	《U》《文》分配 / 《C》分配品,施し物 / 《C》(カトリックで)摂理(神の定めた秩序) / 《U》(施政・管理などの)体制,制度,体系 / 《C》《U》(カトリックで,規則・刑罰からの)特別免除	review	src/d.txt
+dispirit	《他》〈人〉をがっかりさせる,意気消沈させる	review	src/d.txt
+dispirited	《形》元気のない,意気消沈した	review	src/d.txt
+displacement	《名》とって代わること,置き換え / 《名》解職,罷免 / 《名》排水量	review	src/d.txt
+displeasing	《形》〈物事が〉不愉快な;(…の)気にさわる《+『to』+『名』》	review	src/d.txt
+displeasure	《U》不満,不きげん,腹立たしさ	review	src/d.txt
+disposition	《名》(人の)『気質』,性質 / 《C》(…する)傾向,(…したい)気持ち / 《U》『配置』,配列(arrangement) / 《U》(物事の最終的な)処理,処置;決着 / 《U》(物件などの)処分,譲渡,売却;使用権,自由裁量権	review	src/d.txt
+disproof	《U》《C》反証[すること],反ばく / 《C》反証物件	review	src/d.txt
+disproportion	《U》《C》(大きさ・数・量などの)不均衡;(二者間の)不釣り合い《+『between』+『名』》 / 《C》不釣り合いな物	review	src/d.txt
+disputant	《C》論争者,討論者	review	src/d.txt
+disputation	《名》論争,議論	review	src/d.txt
+disputatious	《形》論争(議論)好きな	review	src/d.txt
+disquietude	《U》不安,不穏	review	src/d.txt
+disquisition	《C》論文;演説,《時に》長々しい論文(演説)	review	src/d.txt
+disrelish	《U》きらうこと,嫌悪 / 《他》…をきらう,嫌悪する	review	src/d.txt
+disremember	《他》…を思い出せない,覚えていない	review	src/d.txt
+disreputable	《形》評判の悪い / 《形》みっともない	review	src/d.txt
+disrespectful	《形》失礼(無礼)な	review	src/d.txt
+dissatisfy	《他》〈人〉に不満を抱かせる	review	src/d.txt
+disseminate	《他》〈思想・ニュースなど〉を広める,普及させる	review	src/d.txt
+dissemination	《U》(思想・ニュースなどの)普及,流布	review	src/d.txt
+dissenting	《形》異議を唱える / 《形》《しばしば『Dissenting』》英国国教会に従わない	review	src/d.txt
+dissertation	《C》学位(博士)論文;論文,論説	review	src/d.txt
+dissever	《他》…を分離させる,区分する	review	src/d.txt
+dissimilarity	《U》《C》似ていないこと,相違 / 《C》相違点	review	src/d.txt
+dissimulation	《U》しらばくれること,見せかけ;偽善,偽装	review	src/d.txt
+dissipated	《形》道楽(酒色)にふけった,ふしだらな;大散財の	flagged	src/d.txt
+dissipation	《U》(霧・心配などの)消失,消散 / 《U》浪費,むだ使い / 《名》気晴らし;放蕩(ほうとう)	review	src/d.txt
+dissociation	《U》分離[作用];解離	review	src/d.txt
+dissoluble	《形》溶解性の,分解できる	review	src/d.txt
+dissolution	《U》(部分・要素への)『分解』[作用] / 《名》(契約・連合の)解除,解消 / 《名》(議会・組織の)解散;崩壊	review	src/d.txt
+distasteful	《形》不快な,いやな;(味が)まずい;(…にとって)いやな《+『to』+『名』》	review	src/d.txt
+distillation	《U》蒸留 / 《C》蒸留液 / 《U》蒸留製品	review	src/d.txt
+distiller	《C》蒸留酒製造者 / 《C》蒸留器	flagged	src/d.txt
+distillery	《C》蒸留酒製造所	flagged	src/d.txt
+distinction	《U》《C》(…の間の)『区別』,差異,相違《+『between』+『名』》,(…からの)区別《+『from』+『名』》 / 《U》(区別となる)『特徴』,特異性,(特に)優秀さ / 《C》名誉,栄誉	review	src/d.txt
+distinctive	《形》はっきりした差異のある,特有の,独特の	review	src/d.txt
+distinguish	《他》…を『区別する』,見分ける,識別する,(…と)…を区別する《+『名』+『from』+『名』》 / 《他》〈物事が〉…の『特徴である』 / 《他》《通例canと共に》…を『はっきり見る』(『聞く』) / 《他》〈自分〉を『目立たせる』,有名にする / 《自》(二つのものを)区別する,見分ける《+『between』+『名』》	review	src/d.txt
+distinguished	《形》『目立った』,顕著な;抜群の;優秀な	review	src/d.txt
+distraction	《U》気を散らすこと,注意散漫 / 《C》気を散らすもの,気晴らし / 《U》《文》精神錯乱,狂気	review	src/d.txt
+distressful	《形》(精神的・肉体的に)苦しみを引き起こす;苦しそうな	review	src/d.txt
+distribution	《U》(…への)『配分』,『分配』,配布,配達《+『to』+『名』》 / 《U》分布;分布区域 / 《C》配分されたもの,配給品 / 《U》(商品の)流通[組織,機構]	review	src/d.txt
+distributive	《形》分配の,配布の;分配(配布)に関する / 《形》(文法で)配分的な / 《形》(数学で)分配の / 《C》配分詞(each,every,eitherなど群を構成するものを個別に扱う語)	review	src/d.txt
+distributor	《C》分配する人(物),配分者 / 《C》販売会社,販売者;(特に)卸売り業者 / 《C》(エンジンの)配電器	review	src/d.txt
+distrustful	《形》信用しない,疑い深い	review	src/d.txt
+disturbance	《U》乱す(騒がす,妨害する)こと;乱れた状態 / 《C》騒ぎ,騒動,動乱 / 《C》乱す(騒がす,妨害する)もの	review	src/d.txt
+disunite	《他》…を分離させる,分裂させる / 《自》分離する,分裂する	review	src/d.txt
+disyllabic	《形》2音節の,2音節から成る	review	src/d.txt
+disyllable	《C》2音節語	review	src/d.txt
+diuretic	《形》排尿促進の,利尿の / 《C》利尿剤	review	src/d.txt
+divagate	《自》〈話が〉わき道にそれる,枝葉末節にわたる	review	src/d.txt
+divagation	《名》(話などが)わき道にそれること,枝葉末節にわたること	review	src/d.txt
+divalent	《形》(化学分子が)2価の(第一鉄イオンなど)	review	src/d.txt
+divebomb	《他》…を急降下爆撃する / 《自》急降下爆撃する	review	src/d.txt
+diversionary	《形》注意をほかにそらす,気晴らしの / 《形》(軍事行動が)陽動の,牽(けん)制の	review	src/d.txt
+divertimento	《C》ディベルティメント,嬉(き)遊曲(数楽章から成る軽快な器楽合奏曲)	review	src/d.txt
+diverting	《形》気晴らしになる,楽しい	review	src/d.txt
+divorcee	《C》離婚した女性	review	src/d.txt
+divulgence	《名》(個人的なこと・秘密などの)暴露,口外	review	src/d.txt
+dockage	《C》ドック使用料 / 《U》ドック設備	review	src/d.txt
+doctrinaire	《C》純理論家,空論家 / 《形》空論家の;非現実的な	review	src/d.txt
+documentarily	《副》文書に基づいて / 《副》事実を伝えて	review	src/d.txt
+documentary	《形》『文書の』,文書に基づく,文書から成る / 《形》『事実を扱った』,事実を伝える / 《C》(映画・テレビなどの)記録もの,実録,ドキュメンタリー	review	src/d.txt
+documentation	《U》文書調べ,文書による証拠固め / 《名》資料,証拠書類	review	src/d.txt
+dodder	《自》よぼよぼになる / 《自》(老齢などのために)よろよろと歩く / 《名》ネナシカズラ(ヒルガオ科の寄生植物)	review	src/d.txt
+doddering	《形》よろよろする / 《形》(老齢などのために)震えている	review	src/d.txt
+dodgems	《U》ダッジム(遊園地などで小型電気自動車を囲いの中で相手にぶつける遊び)	review	src/d.txt
+doeskin	《名》雌ジカの皮;雌ジカのなめし皮 / 《U》ドスキン(ラシャ織りのウール地)	review	src/d.txt
+dogbane	《U》《C》バシクルモン(キョウチクトウ科の多年草)	review	src/d.txt
+dogcart	《C》(背中合わせの2座席がある)軽二輪馬車 / 《C》犬に引かせる二輪車	review	src/d.txt
+dogcatcher	《C》(町・都市の)野犬捕獲員	review	src/d.txt
+dogged	《形》容易に屈しない;がんこな	review	src/d.txt
+doggone	《形》いまいましい,のろうべき,いやな / 《副》いまわしく,まったくひどく / 《他》…をのろう	review	src/d.txt
+dogmatics	《U》(特にキリスト教の)教義学,教理学	review	src/d.txt
+dogmatist	《C》(キリスト教の)教義学者 / 《C》独断する人	review	src/d.txt
+dogpaddle	《名》犬かき[泳法]	review	src/d.txt
+dogtrot	《名》(犬のするような)小走り	review	src/d.txt
+dolor	《名》悲しみ,心の痛み	review	src/d.txt
+dolour	《名》悲しみ,心の痛み	review	src/d.txt
+domestically	《副》家庭で / 《副》国内で	review	src/d.txt
+domesticate	《他》〈人〉を家庭的にする / 《他》〈動物〉を飼いならす	review	src/d.txt
+domestication	《U》飼いならすこと	review	src/d.txt
+domesticity	《U》家庭生活;家庭的なこと,家庭好み	review	src/d.txt
+domiciliary	《形》住所の,住居の	review	src/d.txt
+domineer	《自》(…に)いばりちらす,おうへいにふるまう《+『over』+『名』》	review	src/d.txt
+domineering	《形》いばりちらす,おうへいな,横暴な,圧制的な	review	src/d.txt
+dominie	《C》《おもにスコットランド》学校教師 / 《C》《方言》牧師	flagged	src/d.txt
+donjon	《C》(昔の城の)天守閣	review	src/d.txt
+donkeywork	《U》退屈なつらい仕事	review	src/d.txt
+donnish	《形》(英国大学の)学監 (don) らしい; 学者ぶる,学問一徹の,形式ばった,堅苦しい	review	src/d.txt
+donnybrook	《名》荒々しい口論;けんか騒ぎ,乱闘	review	src/d.txt
+doorknocker	《C》ドアノッカー / 《C》戸打ち金具	review	src/d.txt
+doorscraper	《C》泥などを払う金網製の玄関マット	review	src/d.txt
+doorstopper	《C》あおり止め(戸をある位置で開いたまま固定する装置) / 《C》戸当り(戸が壁などに直接当たるのを防ぐゴムなどでおおいをした突起物)	review	src/d.txt
+dopant	《名》電磁効果を上げるため半導体に加える少量の不純物	review	src/d.txt
+dope	《U》ドープ(機械の潤滑剤);ドープ塗料(航空機翼などに塗る) / 《U》《話》(人・馬の)興奮剤,麻酔薬,麻薬 / 《U》《俗》(特に確かな筋の)情報 / 《C》《俗》まぬけ,ばか者 / 《他》…にドープ塗料を塗る / 《他》《話》〈人・馬〉に興奮剤(麻薬)を飲ませる	flagged	src/d.txt
+dopey	《形》《話》(麻薬・アルコールなどで)意識がもうろうとした / 《形》《俗》ばかな	flagged	src/d.txt
+dopy	《形》《話》(麻薬・アルコールなどで)意識がもうろうとした / 《形》《俗》ばかな	flagged	src/d.txt
+doss	《U》睡眠,眠り / 《自》(手近な所に)寝る《+『down』》	review	src/d.txt
+dost	《助》doの二人称・単数・現在形	review	src/d.txt
+doth	《助》doの三人称・単数・現在形	review	src/d.txt
+doting	《形》溺愛(できあい)する	review	src/d.txt
+dottle	《名》(パイプの底に残った)たばこの吸いさし	flagged	src/d.txt
+doubleheader	《C》ダブルヘッダー(同じ2チームが1日に2試合すること)	review	src/d.txt
+doubletalk	《U》きまじめな調子で意味のない言葉を挾んで相手を煙にまく話し方 / 《名》内心とはかけ離れた話 / 《U》むやみに難解な話し方	review	src/d.txt
+doublethink	《U》二重信念(同時に二つの矛盾した思想を信じること)	review	src/d.txt
+doughty	《形》勇気のある,勇敢な(valiant);強い,がんじょうな	review	src/d.txt
+dovecot	《C》ハト小屋	review	src/d.txt
+dovecote	《C》ハト小屋	review	src/d.txt
+dowitcher	《C》オオハシシギ(くちばしの長い北米産のシギ)	review	src/d.txt
+downcourt	《U》バスケットボールで,相手のゴールに向けた攻撃の方向	review	src/d.txt
+downhearted	《形》落胆した,元気のない	review	src/d.txt
+downrange	《副》(ロケット・ミサイルなどが)射程に沿って	review	src/d.txt
+downstate	《名》州の南部 / 《副》州南部へ(で) / 《形》州南部の,州南部特有の	review	src/d.txt
+downtrodden	《形》圧迫された(oppressed);踏みつけられた	review	src/d.txt
+dozenth	《形》12番目の(twelfth)	review	src/d.txt
+dpt	《略》department / 《略》deponent	review	src/d.txt
+draftsman	《C》製図工 / 《C》起草者,立案者	review	src/d.txt
+drafty	《形》すき間風にさらされている / =drafty	review	src/d.txt
+draggle	《他》(地面・泥の中を引きずって)…を汚す,ぬらす / 《自》引きずって汚れる	review	src/d.txt
+draggy	《形》無気力の,不活発な / 《形》非常に退屈な	review	src/d.txt
+dramatically	《副》劇的に,非常に効果的に	review	src/d.txt
+dramatisation	《U》《C》戯曲化,脚色 / 《C》戯曲化(脚色)した作品	review	src/d.txt
+dramatization	《U》《C》戯曲化,脚色 / 《C》戯曲化(脚色)した作品	review	src/d.txt
+drastically	《副》徹底的に,猛烈に	review	src/d.txt
+draughtsman	《C》製図工 / 《C》起草者,立案者	review	src/d.txt
+draughty	《形》すき間風にさらされている / =drafty	review	src/d.txt
+drayman	《C》荷馬車屋	review	src/d.txt
+dreadfulness	《U》恐ろしいこと,ものすごいこと	review	src/d.txt
+dreadnaught	《C》(20世紀初頭の)大型戦艦	review	src/d.txt
+dreadnought	《C》(20世紀初頭の)大型戦艦	review	src/d.txt
+dreamboat	《C》魅力的な異性	review	src/d.txt
+dressmaking	《U》婦人服仕立[業],洋裁	review	src/d.txt
+driblet	《名》少量,小額 / 《C》小滴	review	src/d.txt
+dribs	《U》少量,ほんの少し	review	src/d.txt
+driest	《形》dryの最上級	review	src/d.txt
+driftage	《U》漂流 / 《U》漂程(船が押し流される距離) / 《U》(風による弾丸の)偏差 / 《C》漂流物	review	src/d.txt
+driftnet	《C》流し網	review	src/d.txt
+drillmaster	《C》軍事教練の教官	review	src/d.txt
+drinker	《C》飲む人;酒飲み	flagged	src/d.txt
+dropforge	《C》(鍛造用の)落としハンマー	review	src/d.txt
+dropsical	《形》水腫(しゅ)の[ような]	review	src/d.txt
+drub	《他》(棒などで)…を強く打つ / 《他》(試合などで)〈相手〉を決定的に負かす	review	src/d.txt
+drug	《C》《U》『薬』,薬品,薬剤 / 《C》《U》『麻薬』,麻酔剤 / 《他》〈人〉に薬(特に麻酔剤)を与える / 《他》〈飲食物〉に(麻酔薬・毒薬などの)薬を混ぜる	flagged	src/d.txt
+drugget	《U》ドラゲット(インド産の敷物用織物) / 《C》ドラゲットじゅうたん	review	src/d.txt
+drumfire	《U》連続集中砲撃	review	src/d.txt
+drunk	《動》drinkの過去分詞 / 《形》酒に酔って,酔っぱらって / 《形》(感動・喜びなどに)酔いしれて,夢中になって《+『with』+『名』》 / 《C》酔っぱらい	flagged	src/d.txt
+drunkard	《C》大酒飲み	flagged	src/d.txt
+drunken	《形》酒に酔った / 《形》酒の上での,酔ったあげくの	flagged	src/d.txt
+drunkometer	《C》アルコール度測定器(自動車運転者の飲酒量を検出する)	flagged	src/d.txt
+drycleaner	《C》(また『dry cleaner's』)ドライクリーニング屋(店) / 《C》ドライクリーニング屋の職人 / 《名》ドライクリーニング用剤(ベンジンなど)	review	src/d.txt
+dubbin	《U》皮革用油脂合剤(皮の仕上げに用いる) / 《他》〈皮革製品〉に油脂合剤を塗る	review	src/d.txt
+dubiety	《U》疑わしさ,疑念 / 《C》疑わしい事柄	review	src/d.txt
+duckboard	《C》(ぬかるみを歩くための)敷板,踏み板	review	src/d.txt
+duckpin	《U》《複数形で》《単数扱い》ダックピンズ(十柱戯(tenpin)に似たゲーム) / 《C》(1のゲームで用いる)とっくり形のピン	review	src/d.txt
+ductility	《U》引き伸ばせること / 《U》《文》従順	review	src/d.txt
+dukes	《C》握りこぶし,げんこつ	review	src/d.txt
+dumdum	《C》ダムダム弾(銃弾の先端が鉛などでできており,命中すると傷を大きくする)	flagged	src/d.txt
+dumfound	《他》…を驚きで(あきれて)物も言えなくさせる	review	src/d.txt
+duodecimal	《形》12の / 《形》12進法の / 《名》12進法	review	src/d.txt
+duologue	《C》二人の間の対話 / 《C》対話劇	review	src/d.txt
+duple	《形》(音楽が)2拍子の,偶数拍子の	review	src/d.txt
+duplication	《U》複製(複写)すること / 《C》複製した物	review	src/d.txt
+durably	《副》長持ちして / 《副》永続的に	review	src/d.txt
+durance	《U》拘束 / 《U》拘留 / 《U》《文》《古》監禁	flagged	src/d.txt
+durst	《助》dareの過去	review	src/d.txt
+duskiness	《U》黒みがかっていること,薄暗さ	review	src/d.txt
+dustbowl	《名》(砂あらしの吹く)黄塵(じん)地帯	review	src/d.txt
+dustsheet	《C》(家具などに掛ける)ほこりよけカバー	review	src/d.txt
+dutiable	《形》(輸入品などが)関税を課せられる,有税の	review	src/d.txt
+dwelt	《自》dwellの過去・過去分詞	review	src/d.txt
+dyarchy	《名》両頭政治 = diarchy	review	src/d.txt
+dybbuk	《C》(人に取り付くというユダヤ民俗の)悪霊(りょう),死人の霊	flagged	src/d.txt
+dyestuff	《名》染料	review	src/d.txt
+dynamometer	《C》(機械的力を計る)動力計,力量計	review	src/d.txt
+dysfunction	《名》機能障害,機能不全	review	src/d.txt
+dystrophy	《U》栄養障害 / 《U》《C》筋萎縮症,筋ジストロフィー(筋肉の退化・萎縮・運動障害などが起こる病気)	review	src/d.txt
+earflap	《C》(防寒用帽子の)耳おおい	review	src/e.txt
+earsplitting	《形》(音・声が)耳をつんざくような	review	src/e.txt
+earthenware	《U》土器,陶器	review	src/e.txt
+earthnut	《C》地中の根・茎が食用になる植物	review	src/e.txt
+earthshaking	《形》世界をゆるがす,非常に重要な	review	src/e.txt
+earthward	《形》地球(地面)に向かう / 《副》地球(地面)に向かって	review	src/e.txt
+easternmost	《形》最も東方(東部)の,極東の	review	src/e.txt
+eavesdropper	《C》立ち聞き(盗み聞き)する人	review	src/e.txt
+ebook	《C》電子書籍	review	src/e.txt
+eccentrically	《副》風変わりに / 《副》偏心(離心)的に	review	src/e.txt
+eccentricity	《C》風変わりな行為(癖) / 《U》風変わりなこと	review	src/e.txt
+ecclesiastic	《C》(キリスト教の)聖職者,牧師 / =ecclesiastical	review	src/e.txt
+echolocation	《U》レーダー反射法(レーダーを使って物体の位置を決定する方法)	review	src/e.txt
+eclat	《U》華々しい成功;拍手かっさい	review	src/e.txt
+eclectically	《副》取捨選択して,折衷して	review	src/e.txt
+eclecticism	《U》折衷主義;折衷派	review	src/e.txt
+eclogue	《C》田園詩,牧歌(対話形式の短詩)	review	src/e.txt
+economically	《副》倹約して / 《副》経済的に	review	src/e.txt
+ecstatically	《副》有頂天になって,無我夢中で	review	src/e.txt
+ecumenicalism	《U》全キリスト教会統一主義,世界教会主義	review	src/e.txt
+edibility	《U》食用に適すること	review	src/e.txt
+edification	《U》(道徳的・宗教的な)教化,啓発,感化	review	src/e.txt
+editorialise	《他》《米》社説(論説)で論じる / 《自》報道に私見をさしはさむ	review	src/e.txt
+editorialize	《他》《米》社説(論説)で論じる / 《自》報道に私見をさしはさむ	review	src/e.txt
+educational	《形》教育の,教育に関する / 《形》教育的な,教育のための	review	src/e.txt
+educe	《他》(…から)〈隠れた能力など〉を引き出す;(表情などから)〈気持ちなど〉を推し量る《+『名』+『from』+『名』》	review	src/e.txt
+eerie	《形》無気味な,気味悪い	review	src/e.txt
+eeriness	《U》無気味さ,気味悪さ	review	src/e.txt
+eery	《形》無気味な,気味悪い	review	src/e.txt
+effaceable	《形》消すことのできる,削除可能な	review	src/e.txt
+effeminacy	《U》めめしさ,柔弱	review	src/e.txt
+efferent	《形》(血管・導管が)輸出性の,導出性の;(神経が)遠心性の	flagged	src/e.txt
+effervescence	《名》泡立ち / 《U》興奮,活気	review	src/e.txt
+effervescent	《形》泡立つ / 《形》はしゃいだ,興奮した,活気づいた	review	src/e.txt
+efficacious	《形》(特に薬・治療法などが)効きめのある,効果的な	review	src/e.txt
+efflorescence	《U》《C》《文》(花・文明などの)開花,開花期;隆盛期 / 《名》(岩石などの)風解;白華(はっか)	review	src/e.txt
+efflorescent	《形》《文》開花している / 《形》(結晶が)風化性の	review	src/e.txt
+efflux	《名》(ガス・液体の)流出 / 《名》流出物	review	src/e.txt
+effulgence	《U》輝かしさ,光輝	review	src/e.txt
+egad	《間》やあ,いやはや!	review	src/e.txt
+egalitarian	《形》平等主義の / 《C》平等主義者	review	src/e.txt
+egoistically	《副》利己的に,自分勝手に	review	src/e.txt
+eidolon	《C》幻・幽霊・幻想・理想像	review	src/e.txt
+eightfold	《形》8倍の,8重の / 《副》8倍に,8重に	review	src/e.txt
+eightieth	《形》《the ~》『第80の』,80番目の / 《形》80分の1の / 《名》《the ~》『第80』,80番目[のもの] / 《C》80分の1	review	src/e.txt
+einsteinium	《U》アインスタイニウム(放射性元素;化学記号は『Es』)	review	src/e.txt
+ejaculation	《名》急に叫ぶこと,絶叫 / 《U》《C》(液などの)射出;射精	review	src/e.txt
+eke	《他》(…で)…の不足を補う《+『out』+『名』+『by』(『with』)+『名』(do『ing』)》 / 《副》また(also)	review	src/e.txt
+ekistics	《U》生活都市計画学	review	src/e.txt
+elaboration	《U》(…を)念入りに作り上げる(仕上げる)こと《+『of』+『名』》 / 《C》念入りに作り上げたもの,労作	review	src/e.txt
+elated	《形》得意の,意気揚々とした	review	src/e.txt
+elbowroom	《U》自由に身動き(行動)できる空間(余裕)	review	src/e.txt
+elderflower	《C》《U》西洋ニワトコの花	review	src/e.txt
+electioneer	《自》選挙運動をする	review	src/e.txt
+electrician	《C》電気技師,電気工	review	src/e.txt
+electricity	《U》『電気』;電流 / 《U》電気学 / 《U》極度の緊張(興奮)	review	src/e.txt
+electrocute	《他》…を電気死刑に処する;感電死させる	flagged	src/e.txt
+electrocution	《U》電気死刑;感電死	flagged	src/e.txt
+electrolyse	《他》…を電気分解する	review	src/e.txt
+electrolysis	《U》電気分解,電解 / 《名》電気分解法(腫瘍・毛根などを電気で破壊すること)	review	src/e.txt
+electrolyte	《名》電解液;電解質	review	src/e.txt
+electrolytic	《形》電気分解の / 《形》電解質の	review	src/e.txt
+electrolyze	《他》…を電気分解する	review	src/e.txt
+electromagnet	《C》電磁石	review	src/e.txt
+electrometer	《C》電位計	review	src/e.txt
+electromotive	《形》電動の,起電の	review	src/e.txt
+electronics	《U》電子工学	review	src/e.txt
+electroplate	《他》…に(通例銀の)電気めっきをする	review	src/e.txt
+electroshock	《名》電気ショック療法	review	src/e.txt
+electrostatic	《形》静電気の	review	src/e.txt
+electrotype	《C》電気版 / 《他》…の電気版を作る	review	src/e.txt
+eleemosynary	《形》施し物の,慈善による	review	src/e.txt
+elegiac	《形》(人が)挽歌(ばんか)形式の詩を書く(書いた);(詩が)挽歌形式で書かれた / 《形》哀愁を帯びた	review	src/e.txt
+elegiacal	《形》(人が)挽歌(ばんか)形式の詩を書く(書いた);(詩が)挽歌形式で書かれた / 《形》哀愁を帯びた	review	src/e.txt
+elephantiasis	《U》象皮病(皮膚や肉が厚くなる熱帯病)	review	src/e.txt
+elephantine	《形》象の / 《形》象のように巨大な;のっそりした	review	src/e.txt
+elevenses	《名》(朝の)11時ごろにとる茶菓子(軽食)	review	src/e.txt
+elhi	《形》小中高校の(elementary and high schoolの略)	review	src/e.txt
+elicitation	《U》(事実・返事などを)引き出すこと	review	src/e.txt
+elicitor	《C》引き出す人	review	src/e.txt
+eligibility	《U》適任,適格 / 《U》被選挙資格	review	src/e.txt
+eligibly	《副》選ばれるように,最適に	review	src/e.txt
+elimination	《名》(…の)除去,削除《+『of』+『名』》 / 《C》(競技の)予選	review	src/e.txt
+elitist	《C》エリート[の一人]	review	src/e.txt
+elkhound	《C》エルクハウンド(ノルウェー産シカ狩り用猟犬)	review	src/e.txt
+ellipsoid	《C》楕円(だえん)面,長円面	review	src/e.txt
+elocutionary	《形》演説法の,雄弁術の;発声法に関する	review	src/e.txt
+elocutionist	《C》雄弁家;(専門の)朗唱家	review	src/e.txt
+elucidation	《U》《C》説明,解明	review	src/e.txt
+elucidatory	《形》物事を明らかにする,説明的な	review	src/e.txt
+elusion	《U》回避(逃避)すること	review	src/e.txt
+emaciate	《他》…をやせ衰えさせる,やつれさせる	review	src/e.txt
+emaciated	《形》やせ衰えた,やつれた;(…で)やせ衰えた《+『from』+『名』》	review	src/e.txt
+emancipation	《名》(…の)解放;(…を)解放すること《+『of』+『名』》	review	src/e.txt
+emancipator	《C》解放者	review	src/e.txt
+emasculation	《U》去勢 / 《U》骨抜き,無力化	review	src/e.txt
+embalm	《他》〈死体〉に防腐処置を施す / 《他》《比喩的に》…を記憶に留める	flagged	src/e.txt
+embalmer	《C》(死体の)防腐処置人	flagged	src/e.txt
+embarkation	《U》《C》乗船,搭乗(とうじょう) / 《U》(…への)船出;(…の)着手《+『on』(『upon』)+『名』》	review	src/e.txt
+embarrassing	《形》(人を)まごつかせる,困惑させる,きまり悪がらせる	review	src/e.txt
+embarrassment	《U》困惑,当惑;きまりの悪さ / 《U》《C》財政困難 / 《C》じゃま者,妨害物	review	src/e.txt
+embattled	《形》戦闘態勢を整えた	review	src/e.txt
+embellishment	《U》《C》装飾;潤色 / 《C》飾り	review	src/e.txt
+embezzlement	《名》(金などの)使いこみ,横領,着服	review	src/e.txt
+emblazon	《他》(紋章などで)…を飾る / 《他》…をほめそやす	review	src/e.txt
+embonpoint	《U》ふくよかさ / 《U》肉付きのよさ《やや古風・婉曲》	review	src/e.txt
+embosom	《他》《文》…を心に抱く / 《他》《詩》《通例受動態で》…を囲む,包む	review	src/e.txt
+embosomed	《形》囲まれた,包まれた	review	src/e.txt
+embower	《他》〈家など〉を樹木(茂み)で囲む	review	src/e.txt
+embowered	《形》(樹木などで)囲まれた,おおわれた	review	src/e.txt
+embraceable	《形》包容(容認)できる	review	src/e.txt
+embrasure	《C》(城壁の)銃眼 / 《C》(戸口・窓の周囲の)朝顔形	flagged	src/e.txt
+embrocate	《他》〈ローション・塗り薬を〉…に塗る,すりこむ	review	src/e.txt
+embrocation	《U》(ローション・塗り薬などを)すりこむこと,塗布すること / 《C》塗り薬	review	src/e.txt
+emend	《他》〈原稿〉を校正する,の誤りを正す	review	src/e.txt
+emendation	《U》(…の)校正《+『of』+『名』》 / 《C》《しばしば複数形で》訂正[箇所]	review	src/e.txt
+emigre	《C》(特に政治的な)亡命者	review	src/e.txt
+emissive	《形》放射に関する・放射性の	review	src/e.txt
+emotionalism	《U》感情的で過剰な傾向 / 《U》感情に訴えること	review	src/e.txt
+emotionally	《副》感情的に,情緒的に;感情に訴えて	review	src/e.txt
+empanel	《他》〈人名〉を陪審名簿に載せる / 《他》〈陪審員〉を陪審名簿から選ぶ / =empanel	review	src/e.txt
+empennage	《名》(飛行機・飛行船の)尾部	review	src/e.txt
+emphatically	《副》断固として / 《副》目立って;強調して	review	src/e.txt
+emplacement	《C》(重砲の)砲床,砲座	review	src/e.txt
+employe	《C》『雇い人』,従業員	review	src/e.txt
+emptily	《副》むなしく	review	src/e.txt
+empurpled	《形》紫色をした	review	src/e.txt
+emulous	《形》競い合う,競争心の強い;(…を得ようと)競い合う《+『of』+『名』》	review	src/e.txt
+emulsive	《形》乳剤質の,乳濁性の	review	src/e.txt
+enabling	《形》(制定法などが)権能付与的な,授権する	review	src/e.txt
+enamelwork	《名》エナメル細工,ほうろう細工	review	src/e.txt
+enamored	《形》(…に)夢中の,心を奪われた《+『of』(『with』)+『名』》	review	src/e.txt
+enamoured	《形》(…に)夢中の,心を奪われた《+『of』(『with』)+『名』》	review	src/e.txt
+encapsulate	《他》…をカプセルに入れる / 《他》〈事実など〉を矮(わい)小化する	review	src/e.txt
+encaustic	《形》(れんが・タイルなどが)ろう画の,ろう焼き付けした	review	src/e.txt
+encephalitis	《U》脳炎	review	src/e.txt
+encephalon	《名》(医学用語で)脳(brain)	review	src/e.txt
+enchain	《他》…を(鎖で)つなぐ / 《他》〈注意・感情など〉を引き付けておく	review	src/e.txt
+enchantment	《U》《C》魔法にかけること;魅惑すること / 《U》《C》魔法にかかった(魅惑された)状態 / 《U》《C》うっとりさせた状態 / 《C》うっとりさせるもの,魅力あるもの	review	src/e.txt
+enchantress	《C》魔女 / 《C》魅力的な女	review	src/e.txt
+encirclement	《U》包囲;(外交的・戦略的)包囲政策 / 《C》1周	review	src/e.txt
+encomium	《名》大賛辞,大変なほめ言葉	review	src/e.txt
+encouragement	《U》激励,奨励 / 《C》励みになるもの,刺激	review	src/e.txt
+encouraging	《形》『元気付ける』,励ましとなる,奨励する	review	src/e.txt
+encroachment	《U》《C》(…への)侵入,侵害,侵食《+『on』(『upon』)+『名』》	review	src/e.txt
+encrust	《他》〈堅い外皮・表面が〉…を覆う / 《他》《受動態で》(宝石などで)…をちりばめる《+『名』+『with』+『名』》	review	src/e.txt
+encrustation	《U》《C》(堅い外皮や表面で)覆うこと;覆われている状態 / 《名》(宝石・貴金属を)ちりばめること	review	src/e.txt
+encumbrance	《U》《C》妨害,障害 / 《C》厄介もの,重荷 / 《名》不動産の負債(抵当権など)	review	src/e.txt
+encyclopaedia	《C》百科事典	review	src/e.txt
+encyclopedia	《C》百科事典	review	src/e.txt
+encyclopedic	《形》百科事典的な;博学の	review	src/e.txt
+encyst	《他》…を包嚢(ほうのう)に包む / 《自》包嚢(ほうのう)に包まれる	review	src/e.txt
+endearingly	《副》かわいらしく,心を引きつけるように	review	src/e.txt
+endmost	《形》いちばん端の	review	src/e.txt
+endocrinology	《U》内分泌学	review	src/e.txt
+endorsement	《名》裏書き / 《U》《C》是認,承認,保証	review	src/e.txt
+endothermic	《形》(化学反応が)吸熱性の,吸熱反応の	review	src/e.txt
+endue	《他》〈人〉に(資質・才能などを)与える,授ける《+『名』〈人〉+『with』(『in』)+『名』》	review	src/e.txt
+endurably	《副》耐えられるように,がまんできるほどに	review	src/e.txt
+enduro	《C》長距離オートバイレース(通常24時間で最長距離を争う)	review	src/e.txt
+endways	《副》端を前(上)にして / 《副》縦に / 《副》端を接して	review	src/e.txt
+energetically	《副》精力的に,元気旺盛に	review	src/e.txt
+enervate	《他》…の気力(体力)を奪う	review	src/e.txt
+enervating	《形》気力(体力)をなくさせる	review	src/e.txt
+enervation	《U》元気をなくすこと,無気力,衰弱	review	src/e.txt
+enfeeble	《他》〈体・気力など〉を弱める,弱らせる	review	src/e.txt
+enfeeblement	《U》衰弱;弱くする(なる)こと	review	src/e.txt
+enfilade	《C》縦射 / 《他》…に縦射をあびせる	review	src/e.txt
+enforceable	《形》実施できる / 《形》強制できる	review	src/e.txt
+enforcement	《名》(法律などの)実施,施行 / 《U》強制,強要	review	src/e.txt
+enfranchise	《他》…に参政権(選挙権,自治権)を与える / 《他》〈奴隷(どれい)など〉を解放する,自由にする	review	src/e.txt
+engineering	《U》『工学』 / 《名》土木工事	review	src/e.txt
+engraft	《他》(他の木に)…を接ぎ木する《+『名』+『on』(『upon』)+『名』》 / 《他》(人の心などに)〈主義・考えなど〉をしっかりと植え付ける《+『名』+『in』+『名』》	review	src/e.txt
+engrossing	《形》人を夢中にさせる,心を奪う	review	src/e.txt
+enhancement	《名》高揚,増進	review	src/e.txt
+enjambment	《U》《C》句またがり(詩韻律である行の意味・構文が次の行に続くこと)	review	src/e.txt
+enjoyably	《副》楽しく	review	src/e.txt
+enlargement	《U》《C》拡大,増大,拡張;増補;増築 / 《C》拡大(増大,拡張)された部分 / 《C》(写真)の引き伸ばし;引き伸ばした写真	review	src/e.txt
+enlightened	《形》啓発された,教化された	review	src/e.txt
+enlightenment	《U》啓発,啓蒙,教化;文明開化 / 《固》《the Enlightenment》啓蒙主義(17‐18世紀のヨーロッパの思想運動)	review	src/e.txt
+ennoblement	《U》品位向上 / 《名》爵位を授けること	review	src/e.txt
+enplane	《自》飛行機に乗る(《英》emplane)	review	src/e.txt
+ensanguined	《形》血で覆われた,血まみれの	flagged	src/e.txt
+ensconce	《他》(…に)〈自分〉を隠す《+『名』+『in』(『on, among』)+『名』》 / 《他》(…に)〈自分〉を落ち着かせる《+『名』+『in』(『on, among』)+『名』》	review	src/e.txt
+ensheathe	《他》…をさやに納める	review	src/e.txt
+ensile	《他》〈生牧草〉をサイロに貯蔵する,貯蔵牧草にする	review	src/e.txt
+enslavement	《U》奴隷にすること,奴隷状態	review	src/e.txt
+entablature	《C》(ギリシア・ローマ建築の)エンタブラチュア(柱頭の上に載っている水平部分)	review	src/e.txt
+entanglement	《U》もつれさせること / 《U》もつれ,紛糾	review	src/e.txt
+enterprising	《形》進取の気性に富んだ,積極的な	review	src/e.txt
+entertainer	《C》もてなす人;歌(漫談,寸劇)などで人を楽しませる芸人	review	src/e.txt
+entertaining	《形》愉快な,おもしろい,楽しい(amusing)	review	src/e.txt
+entertainment	《U》『娯楽』,気晴らし,楽しみ / 《C》催し物,余興,演芸 / 《U》客呼び,もてなし,歓待	review	src/e.txt
+enthrallingly	《副》心を奪う(魅了する)ように	review	src/e.txt
+enthroned	《形》王座を占めて,あがめられて	review	src/e.txt
+enthronement	《名》即位[式]	review	src/e.txt
+enthusiastic	《形》『熱狂的な』,熱烈な	review	src/e.txt
+entomb	《他》…を埋葬する / 《他》(場所などが)〈人〉の墓となる	review	src/e.txt
+entombment	《名》埋葬	review	src/e.txt
+entomological	《形》昆虫学の	review	src/e.txt
+entomologist	《C》昆虫学者	review	src/e.txt
+entracte	《C》(芝居などの)幕合い,幕間,中入り / 《C》幕合い音楽;幕間狂言	review	src/e.txt
+entreatingly	《副》懇願するように,おりいって	review	src/e.txt
+entrenched	《形》(権利・信念などが)確固とした / 《形》ざんごうで防備された	review	src/e.txt
+entrenchment	《名》ざんごう掘り / 《C》ざんごう	review	src/e.txt
+entrepot	《C》貨物の集散地,中央市場 / 《C》倉庫	review	src/e.txt
+entrepreneur	《C》企業家 / 《C》興行主(《米》producer)	review	src/e.txt
+entresol	《C》(建物の)中二階	review	src/e.txt
+enumeration	《U》数え上げること;列挙 / 《C》目録,表(list)	review	src/e.txt
+enunciation	《U》発音の仕方,口調 / 《C》公表,宣言,言明	review	src/e.txt
+enuresis	《U》遺尿(いにょう)症,尿失禁,寝小便	review	src/e.txt
+envelopment	《U》包むこと,包囲	review	src/e.txt
+environed	《形》(場所などが)(…で)取り囲まれている《+『by』(『with』)+『名』》	review	src/e.txt
+environment	《U》《C》『環境』,周囲の状況;《the~》自然環境	review	src/e.txt
+envyingly	《副》うらやんで,ねたんで	review	src/e.txt
+enwrap	《他》…を包む,くるむ	review	src/e.txt
+eolian	《形》風の堆積(たいせき)作用による,風成の	review	src/e.txt
+epee	《C》エペ(フェンシングで使う切っ先にたんぽのついた細身の剣)	review	src/e.txt
+epergne	《C》食卓中央の飾り皿(果実・花などを載せる)	review	src/e.txt
+epicene	《形》両性共通の,男女両性をそなえた / 《形》めめしい,男らしくない	review	src/e.txt
+epidemic	《形》(病気などが)『伝染性の』,急速に広がる / 《形》(一般に)流行している / 《名》(一時的な)流行病,伝染病 / 《U》《C》流行,はやり	review	src/e.txt
+epidiascope	《C》エピディアスコープ(物体をそのままスクリーンに映す幻燈機)	review	src/e.txt
+epigrammatic	《形》警句(風刺詩)の,警句ふうの,風刺的な;(人が)警句好きの	review	src/e.txt
+epigraphy	《U》墓碑銘学 / 《U》《集合的に》碑銘,碑文	review	src/e.txt
+epilog	《C》(劇の)納め口上,エピローグ / 《C》(小説・詩などの)結び,終章	review	src/e.txt
+episcopacy	《U》《文》監督(主教,司教)の職(任期) / 《名》《the~》主教(司教)団	review	src/e.txt
+episodically	《副》挿話的に	review	src/e.txt
+epistemology	《U》認識論(知識の起源・方法などを探求する哲学)	review	src/e.txt
+epithalamion	《C》祝婚歌	review	src/e.txt
+epitomise	《他》…を典型的に示す / 《他》《まれ》…を要約する	flagged	src/e.txt
+equability	《U》均等性 / 《U》穏やかさ,平静	review	src/e.txt
+equalisation	《U》平等化,均一化	review	src/e.txt
+equalitarian	《形》平等主義の / 《C》平等主義者	review	src/e.txt
+equalization	《U》平等化,均一化	review	src/e.txt
+equiangular	《形》等角の	review	src/e.txt
+equidistant	《形》等距離の	review	src/e.txt
+equilateral	《形》(三角形が)三辺の等しい	review	src/e.txt
+equilibrium	《名》(力・勢力・作用などの)釣り合い,均衡;(心の)平静	review	src/e.txt
+equinoctial	《形》春分(秋分)の,昼夜平分の / 《形》春分(秋分)に起こる	review	src/e.txt
+equipage	《C》馬車と従者の一団 / 《U》(軍隊・キャンプ用の)装備一式;《古》(一般に)一そろいの物	flagged	src/e.txt
+equivalence	《U》(価値・重要性などの)等しいこと,等価,同量 / 《名》(原子の)等価;(数学で)等価,同値;(図形の)等積	review	src/e.txt
+equivocation	《U》《C》どうにも取れる(あいまいな)言葉を使うこと	review	src/e.txt
+eradication	《U》(犯罪・病気などの)絶滅,根絶	review	src/e.txt
+ere	《前》…の前に / 《接》…する前に,しないうちに(before)	review	src/e.txt
+erectile	《形》(特に男性性器が)勃起する,勃起性の	flagged	src/e.txt
+erection	《U》建設;設置 / 《C》(生理現象)勃起	review	src/e.txt
+erectly	《副》直立して,まっすぐに	review	src/e.txt
+erectness	《U》直立,垂直性	review	src/e.txt
+erelong	《副》まもなく,遠からず	review	src/e.txt
+erotic	《形》性愛の;性愛を扱った;好色の	review	src/e.txt
+eroticism	《U》エロチシズム;色情;好色[的傾向];性的表現	review	src/e.txt
+errata	erratumの複数形	review	src/e.txt
+erratically	《副》散漫に,(考え・心が)ふらふらして	review	src/e.txt
+erratum	《C》誤字,誤記,誤植	review	src/e.txt
+eruct	《他》〈おくび・げっぷ〉を出す / 《他》〈火山などが〉〈煙など〉を噴出する / 《自》おくびを出す;吐き出す	review	src/e.txt
+eructation	《C》げっぷ,おくび / 《名》噴出	review	src/e.txt
+erythema	《名》紅斑(こうはん)(炎症などにより皮膚が異常に赤くなること)	review	src/e.txt
+erythrocyte	《C》赤血球	flagged	src/e.txt
+escalope	《C》豚・牛の肉の薄片を卵とパンくずでまぶして調理したもの	review	src/e.txt
+eschatology	《U》終末論(キリスト教の世界の終りに関する学問)	review	src/e.txt
+espadrille	《C》エスパドリーユ(キャンバス地で底の平らなサンダル)	review	src/e.txt
+espalier	《C》果樹だな(格子)(果樹などをからませる)	review	src/e.txt
+espousal	《U》《C》《文》(主義などの)支持,擁護 / 《C》《しばしば複数形で》《古》結婚;(…との)婚約《+『to』+『名』》	flagged	src/e.txt
+essentially	《副》本質的に;本来は / 《副》《否定構文で》必然的には(necessarily)	review	src/e.txt
+established	《形》確立した,定まった;定着した;常設の	review	src/e.txt
+establishment	《U》(…の)『設立』,設置;確立,樹立;制定;立証《+『of』+『名』》 / 《U》(確立された)『制度』,秩序 / 《名》《the Establishment》『体制』,権力機構;英国国教会 / 《C》(土地・家財道具・使用人などを含む)住居,家,世帯 / 《C》(公共または私設の)施設,機構(営業所・事業所・店・ホテル・食堂・学校・病院・図書館など);《集合的に》施設(機構)を構成する人々	review	src/e.txt
+estaminet	《C》(フランス風の)小食堂,居酒屋,小さなカフェ	flagged	src/e.txt
+ester	《C》エステル(酸とアルコールから水を分離してできる化合物の総称)	review	src/e.txt
+estimator	《C》見積りをする人,評価をする人	review	src/e.txt
+estrangement	《U》(…との,…間の)仲たがい《+『with』(『between』)+『名』》;(…からの)疎遠《+『from』+『名』》	review	src/e.txt
+etcher	《C》エッチングする人,食刻銅版工	review	src/e.txt
+ethnic	《形》(共通の言語・文化・歴史を持つ)民族の	review	src/e.txt
+ethnical	《形》(共通の言語・文化・歴史を持つ)民族の	review	src/e.txt
+ethnocentric	《形》自民族中心主義の	review	src/e.txt
+ethnocentrism	《U》自民族中心主義	review	src/e.txt
+ethnographer	《C》民族誌学者	review	src/e.txt
+ethnography	《名》民族誌[学]	review	src/e.txt
+ethnological	《形》民族学[上]の	review	src/e.txt
+ethnologist	《C》民族学者	review	src/e.txt
+etiolate	《他》(光をあてずに)〈植物〉を白く生長させる	review	src/e.txt
+etiological	《形》病因学的(原因を調べる学問)	review	src/e.txt
+etiology	《U》病原学 / 《C》《U》病気の原因,病因	review	src/e.txt
+etymological	《形》語源の,語源学上の	review	src/e.txt
+etymologist	《C》語源研究者,語源学者	review	src/e.txt
+eugenically	《副》優生学上,優生学的に	review	src/e.txt
+eugenicist	《C》優生学者	review	src/e.txt
+eulogise	《他》(演説・文章で)〈人・物〉を賞賛する,ほめたたえる	review	src/e.txt
+eulogist	《C》賞賛者	review	src/e.txt
+eulogistic	《形》(演説・文章が)賞賛の,ほめたたえる	review	src/e.txt
+euphemistic	《形》婉曲語法の,遠回しの	review	src/e.txt
+eurhythmic	《形》調和のとれた / 《形》リズム体操の	review	src/e.txt
+eurhythmics	《U》リズム体操	review	src/e.txt
+euthanasia	《名》安楽死術;安楽死	flagged	src/e.txt
+euthenics	《U》環境優生学,生活改善学	review	src/e.txt
+eutrophic	《形》(湖が)富栄養の / 《形》(動植物の)栄養物が豊かな	review	src/e.txt
+evanescence	《U》(物・気持ちなどが)次第に消えていくこと	review	src/e.txt
+evangelic	《形》福音[書]の / 《形》福音主義の	review	src/e.txt
+evangelical	《形》福音[書]の / 《形》福音主義の	review	src/e.txt
+evangelise	《他》〈人〉をキリスト教に改宗させる / 《自》福音を説く	review	src/e.txt
+evangelistic	《形》福音伝道者の	review	src/e.txt
+evangelize	《他》〈人〉をキリスト教に改宗させる / 《自》福音を説く	review	src/e.txt
+evaporation	《名》蒸発;(蒸発による)消散	review	src/e.txt
+evens	《名》(かけで)五分五分の可能性	review	src/e.txt
+eventuality	《C》起こりうる事柄,万一の事態	review	src/e.txt
+everblooming	《形》(花が)一年じゅう咲いている	review	src/e.txt
+everglade	《名》(米南部の)沼沢地,低湿地	review	src/e.txt
+everlasting	《形》《文》『永久に続く』,永遠の / 《形》『長い間続く』;(時に,うんざりするほど)長々しい,度重なる / 《U》永久,永遠 / 《固》《the Everlasting》神(God)	review	src/e.txt
+evolutionary	《形》発展の / 《形》進化の;進化論に関する	review	src/e.txt
+evzone	《C》(ギリシアの)陸軍精鋭部隊所属の歩兵	review	src/e.txt
+exacerbation	《U》《C》(病気・事態などの)悪化	review	src/e.txt
+exacter	《C》(税金など)取り立て人;収税吏	review	src/e.txt
+exacting	《形》(人が)厳格な / 《形》(仕事などが)骨の折れる	review	src/e.txt
+exaction	《C》《U》(税金などの)強制取り立て;不当な要求 / 《C》強制されたもの,強制取り立て金,重税	review	src/e.txt
+exaggerated	《形》大げさな,誇張された	review	src/e.txt
+exaggeration	《U》誇張,過大視 / 《C》誇張した表現,大げさな言い方	review	src/e.txt
+examination	《C》(…の)『試験』《+『in』(『on』)+『名』ofを用いない》 / 《U》《C》(…の)『調査』,検討《+『into』(『of』)+『名』》 / 《C》《U》『診察』,診断 / 《C》試験問題[用紙];試験答案[用紙]	review	src/e.txt
+exasperating	《形》(言動など)腹の立つ,しゃくにさわる	review	src/e.txt
+exasperation	《名》憤激;いら立ち	review	src/e.txt
+exceeding	《形》非常な;過度の	review	src/e.txt
+exceedingly	《副》非常に,大いに,とても	review	src/e.txt
+excepted	《形》除かれた,例外の	review	src/e.txt
+exceptionable	《形》異議を唱えられる,反対できる	review	src/e.txt
+exceptional	《形》『例外の』,まれな / 《形》非常にすぐれた	review	src/e.txt
+exceptionally	《副》例外的に;非常に	review	src/e.txt
+excessively	《副》過度に,極端に;非常に	review	src/e.txt
+exchangeable	《形》交換可能な;(…と)交換できる《+『for』+『名』》	review	src/e.txt
+excitability	《U》すぐのぼせあがる(かっとなる)性質	review	src/e.txt
+exclamation	《U》《C》(怒り・驚きなどの)『叫び』,絶叫《+『of』+『名』》 / 《C》感嘆文;感嘆詞(O,ah;Thank Heaven!など)	review	src/e.txt
+exclamatory	《形》感嘆の	review	src/e.txt
+exclave	《C》飛び領土(他国の領土に取り囲まれ,本土から離れている領土)	review	src/e.txt
+excluding	《前》…を除いて,含めないで	review	src/e.txt
+exclusively	《副》排他的に,独占的に;全く(solely)	review	src/e.txt
+exclusiveness	《U》排他[性],独占	review	src/e.txt
+excogitate	《他》〈計画・難しい考えなど〉を考え出す,ひねり出す	review	src/e.txt
+excommunicate	《他》(教会から)〈人〉を破門する	review	src/e.txt
+excoriation	《U》《C》樹皮をはぐこと	review	src/e.txt
+excrement	《名》排泄(はいせつ)物,大便	flagged	src/e.txt
+excrescence	《C》(動植物にできる)異常成長物(いぼ・まめ・こぶなど) / 《C》よけいなもの,無用の長物	review	src/e.txt
+excreta	《U》排出物(汗・尿・便など)	review	src/e.txt
+excretory	《形》排泄の	flagged	src/e.txt
+excruciating	《形》(頭痛・心労などが)非常に苦しい,耐えがたい	review	src/e.txt
+exculpate	《他》〈証拠などが〉〈人〉の罪を免れさせる;(…から)〈人〉を無罪にする《+『名』+『from』+『名』》	review	src/e.txt
+exculpation	《U》無実の罪が晴れること,無罪を証明すること	review	src/e.txt
+excursionist	《C》遊覧(周遊)旅行者	review	src/e.txt
+excursive	《形》(主題が)わきにそれる;とりとめのない,散漫な	review	src/e.txt
+excursus	《C》(本の巻末につけた)詳説,補説	review	src/e.txt
+excusably	《副》無理もないことだが	review	src/e.txt
+execrably	《副》憎々しく;ひどく悪く	review	src/e.txt
+executant	《C》実行者;(特に音楽の)演奏者	review	src/e.txt
+executioner	《C》死刑執行人	flagged	src/e.txt
+exegete	《C》(特に)聖書解釈学者	review	src/e.txt
+exeunt	《自》退場する	review	src/e.txt
+exhibitionism	《U》(能力の)誇示癖,自己宣伝癖	review	src/e.txt
+exhibitionist	《C》自己顕示欲の強い人 / 《C》露出狂	review	src/e.txt
+exhilarating	《形》うきうきさせる,快活にさせる	review	src/e.txt
+exhilaration	《U》うきうきさせること,陽気	review	src/e.txt
+exhortation	《C》《U》熱心な勧め;(…するようにという)勧告《+『to』do》	review	src/e.txt
+exhume	《他》(調べるために)〈埋葬されているもの,特に死体〉を発掘する	flagged	src/e.txt
+exiguous	《形》ごくわずかな;不十分な	review	src/e.txt
+existential	《形》存在の / 《形》実存主義の	review	src/e.txt
+exocrine	《形》外分泌腺の,外分泌液の	review	src/e.txt
+exogenous	《形》(植物の生長が)外生の(木部年輪が外方へ追加されて生長すること) / 《形》外因性の	review	src/e.txt
+exoneration	《名》免罪,罪を晴らすこと	review	src/e.txt
+exorbitance	《U》(金額・要求などが)法外なこと,途方もないこと	review	src/e.txt
+exordium	《名》(演説・論文などの)導入部,前置き	review	src/e.txt
+exosphere	《U》外気圏(大気圏中最も高い層)	review	src/e.txt
+exotically	《副》異国ふうに	review	src/e.txt
+expansionism	《U》(領土・通貨などの)拡張政策,膨張政策	review	src/e.txt
+expatiate	《自》(…について)詳しく話す(書く)《+『on』(『upon』)+『名』》	review	src/e.txt
+expectation	《U》《時に複数形で》(…を)『期待』(『予期』,『予想』)『すること』《+『of』+『名』》 / 《C》《複数形で》(成功・幸運などの)『見込み』;遺産相続の見込み	review	src/e.txt
+expectorant	《形》痰(たん)が出るのを促す / 《名》去痰(きょたん)剤	review	src/e.txt
+expectorate	《他》〈痰(たん)・血など〉を吐き出す / 《自》つばを吐く	flagged	src/e.txt
+expeditionary	《形》遠征(探検)の	review	src/e.txt
+expeditious	《形》迅速な,手早い	review	src/e.txt
+expenditure	《U》(…に対する時・金・労力などの)『消費』,『支出』《+『of』+『名』+『on』+『名』》 / 《C》《U》(…に)消費(支出)されたもの,(…の)『費用』,経費《+『on』(『for』)+『名』》	review	src/e.txt
+expensively	《副》費用をかけて,高価に	review	src/e.txt
+experienced	《形》(…に)『経験を積んだ』《+『in』+『名』(do『ing』)》	review	src/e.txt
+experimenter	《C》実験者	review	src/e.txt
+experimentor	《C》実験者	review	src/e.txt
+expertness	《U》練達	review	src/e.txt
+explainable	《形》説明できる;弁明しうる	review	src/e.txt
+explainer	《C》解説する人,説明者	review	src/e.txt
+explanation	《U》《C》(…の)『説明』,解説,弁明《+『of』+『名』》 / 《C》(…の)説明(弁明)となる事(物)《+『of』(『for』)+『名』》	review	src/e.txt
+explanatory	《形》解説の,説明に役立つ	review	src/e.txt
+exploitation	《U》《C》(鉱山・資源などの)開発;活用《+『of』+『名』》 / 《名》(…の)利己的な利用,(労働などの)搾取《+『of』+『名』》	review	src/e.txt
+exploration	《U》《C》(未知・未調査の場所の)『探検』,『実地調査』《+『of』+『名』》 / 《名》(問題の)探索,調査《+『of』+『名』》	review	src/e.txt
+exploratory	《形》探検の;調査の	review	src/e.txt
+exponential	《形》(数学で)指数の	review	src/e.txt
+exportation	《U》輸出 / 《C》輸出品	review	src/e.txt
+expositor	《C》説明者,解説者	review	src/e.txt
+expostulate	《自》(…について人を)いさめる,訓戒する《+『with』+『名』+『about』(『on, for』)+『名』(do『ing』)》	review	src/e.txt
+expostulation	《名》いさめること,訓戒;説伏	review	src/e.txt
+expressionism	《U》表現主義(19世紀後半から20世紀にかけての芸術運動で,色彩・象徴などを用いて情緒を表現しようとした)	review	src/e.txt
+expressionist	《C》表現主義者 / 《形》表現主義の	review	src/e.txt
+expressively	《副》表情たっぷりに;意味ありげに	review	src/e.txt
+expressman	《C》運送会社員,(特に荷物の集配に従事する)運送トラック運転手	review	src/e.txt
+expropriate	《他》(特に,公共の用にあてるため,個人・企業から)〈私有財産〉を没収する / 《他》〈人〉から(財産を)没収する《+『名』〈人〉+『from』+『名』》	review	src/e.txt
+expropriation	《U》《C》(土地の)収用,没収,買上げ	review	src/e.txt
+expurgate	《他》〈書物など〉の不穏当な箇所を削除する	review	src/e.txt
+expurgation	《U》《C》不穏当な部分の削除	review	src/e.txt
+expwy	《略》expressway	review	src/e.txt
+extemporise	《自》即興的に演じる	review	src/e.txt
+extemporize	《自》即興的に演じる	review	src/e.txt
+extenuation	《U》(罪などの)情状酌量	review	src/e.txt
+exteriorise	《他》(手術で)〈内臓〉を一時的に取り出す	review	src/e.txt
+exteriorize	《他》(手術で)〈内臓〉を一時的に取り出す	review	src/e.txt
+exterminate	《他》…を絶滅する,根絶する;〈害虫など〉を駆除する	review	src/e.txt
+extermination	《U》《C》絶滅,根絶;駆除	review	src/e.txt
+externalise	《他》(感情・考えなどを)外に表す / 《他》(費用・責任などを)外部に転嫁する / 《他》外在化する	review	src/e.txt
+externalize	《他》(感情・考えなどを)外に表す / 《他》(費用・責任などを)外部に転嫁する / 《他》外在化する	review	src/e.txt
+extinguisher	《C》消火器	review	src/e.txt
+extirpation	《U》《C》根絶,撲滅	review	src/e.txt
+extoll	《他》…を絶賛する,激賞する	review	src/e.txt
+extortionate	《形》(値段・要求などが)法外な,途方もない	review	src/e.txt
+extortioner	《C》(金・物品の)強奪者,ゆすり	review	src/e.txt
+extractive	《形》抽出する,抜き取る,引き出す;抜粋的な	review	src/e.txt
+extraditable	《形》(犯罪者が)引き渡せる;(国外・州外逃亡犯人が)引き渡し可能な	review	src/e.txt
+extradition	《U》逃亡犯人の送還,亡命者の引き渡し	review	src/e.txt
+extrados	《C》(建物のアーチ・円天井の)外輪(そとわ)	review	src/e.txt
+extragalactic	《形》銀河系外の	review	src/e.txt
+extrajudicial	《形》法廷外の;裁判権外の	review	src/e.txt
+extramarital	《形》婚姻外の性関係の	review	src/e.txt
+extramural	《形》(都市・機関などの)城壁外の,外部の / 《形》(大学生・講座が)学外の / 《形》《米》(試合などが)対校の	review	src/e.txt
+extrapolate	《他》(数学で,与えられた値から)〈未確認の変数値〉を推定する,外挿する / 《他》(既知のものから)…を推定する,推測する	review	src/e.txt
+extravagance	《U》(金銭の)浪費,乱費 / 《U》(行為・意思などの)常軌を逸していること,行過ぎ,過度 / 《C》ぜいたくな行為;ぜいたく品;とっぴな言葉(考え,行動)	review	src/e.txt
+extravagant	《形》(人が)『むだ遣いをする』,ぜいたくな / 《形》常軌を逸した,とっぴな;法外な,過度の	review	src/e.txt
+extravaganza	《C》手のこんだ豪華なショー(劇,映画)	review	src/e.txt
+extricable	《形》救出できる;脱出できる	review	src/e.txt
+extrication	《U》脱出,救出	review	src/e.txt
+extroversion	《U》(心の)外向性(自分以外の物に興味が向けられる性格)	review	src/e.txt
+extrusive	《形》突き出す,押し出す / 《形》(岩石が火山から)噴出する	review	src/e.txt
+exurb	《C》準郊外(郊外のさらに外部にあり,富裕階級が住む地域)	review	src/e.txt
+exurbanite	《C》準郊外の住民	review	src/e.txt
+exurbia	《U》準郊外地域	review	src/e.txt
+eyecup	《C》洗眼用コップ	review	src/e.txt
+eyedropper	《C》点眼器	review	src/e.txt
+eyot	《C》(川の中の)小島	review	src/e.txt
+impanel	《他》〈人名〉を陪審名簿に載せる / 《他》〈陪審員〉を陪審名簿から選ぶ / =empanel	review	src/e.txt
