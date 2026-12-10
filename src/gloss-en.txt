@@ -9,7 +9,7 @@ cup|カップ|a drinking vessel
 map|地図|a drawing of an area
 key|鍵|it opens a lock
 pen|ペン|a writing tool
-ten|10|the number 10
+ten|十（じゅう）|the number 10
 net|網|woven mesh
 bat|こうもり|a flying animal
 hat|帽子|headwear
@@ -68,7 +68,7 @@ box|箱|a container
 fox|狐|a wild animal
 fix|直す|to repair
 mix|混ぜる|to stir together
-six|6|the number 6
+six|六（ろく）|the number 6
 zip|ジップ|a fastener
 lip|唇|the edge of the mouth
 tip|先端|the point
@@ -183,8 +183,8 @@ new|新しい|not old
 old|古い|not new
 far|遠い|a long way off
 low|低い|not high
-one|1|the number 1
-two|2|the number 2
+one|一（いち）|the number 1
+two|二（に）|the number 2
 cake|ケーキ|a sweet baked food
 book|本|pages bound together
 tree|木|a tall plant
