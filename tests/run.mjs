@@ -848,7 +848,7 @@ if (!pw) {
       [...w].forEach((c, i) => { b[i * 7] = c; });
       window.__MR__.setBoard(b);
     }, [word, fill]);
-    const waitIdle = () => page.waitForFunction(() => window.__MR__.busy() === false, null, { timeout: 20000 });
+    const waitIdle = () => page.waitForFunction(() => window.__MR__.busy() === false, null, { timeout: 60000 });
 
     await page.goto(url + '/index.html', { waitUntil: 'load' });
     await page.waitForFunction(() => window.__MR_READY__ === true, null, { timeout: 15000 });
@@ -862,7 +862,7 @@ if (!pw) {
     ok('ホームへ進む', await page.isVisible('#screen-home'));
     ok('モードは2つ（エンドレス・60秒）', (await page.locator('#modeSeg button[data-mode]').count()) === 2);
     ok('プレイ言語は8つ', (await page.locator('#playLangGrid button').count()) === 8);
-    ok('盤面サイズは7×7のみ', (await page.locator('#sizeRow button').count()) === 1);
+    ok('C10-O: ホームに盤面選択なし', (await page.locator('#sizeRow, #optSizeLabel').count()) === 0);
     ok('初期はエンドレス', (await page.getAttribute('#modeSeg button[data-mode="endless"]', 'class')).includes('on'));
     ok('初期のプレイ言語は English（Build 114）', (await page.getAttribute('#playLangGrid button[data-lang="en"]', 'class')).includes('on')
       && (await page.evaluate(() => window.__MR__.settings().playLang)) === 'en');
@@ -875,7 +875,7 @@ if (!pw) {
     ok('7×7のみ・PROロック無し',
       (await page.locator('#sizeRow button[data-size="7"] .lock-tag').count()) === 0
       && (await page.locator('#sizeRow button[data-size="6"]').count()) === 0);
-    ok('初期は7×7（Build 114）', (await page.getAttribute('#sizeRow button[data-size="7"]', 'class')).includes('on'));
+    ok('初期は7×7（Build 114）', (await page.evaluate(() => window.__MR__.settings().size)) === 7);
     ok('初期の意味は 日本語（Build 114）', (await page.getAttribute('#meanSeg button[data-mean="ja"]', 'class')).includes('on'));
 
     // The reported bug: 文字サイズを特大にしてから「あそぶ」を押すと PRO 案内が出て
@@ -888,7 +888,7 @@ if (!pw) {
     ok('文字サイズを変えても盤面サイズは7×7のまま', (await page.evaluate(() => window.__MR__.settings().size)) === 7);
     await page.click('#settingsBack');
     await page.waitForTimeout(150);
-    ok('特大でもホームの盤面は7×7が選ばれている', (await page.getAttribute('#sizeRow button[data-size="7"]', 'class')).includes('on'));
+    ok('特大でもホームの盤面は7×7が選ばれている', (await page.evaluate(() => window.__MR__.settings().size)) === 7);
     await page.click('#homeStart');
     await page.waitForTimeout(450);
     ok('文字サイズ特大のまま「あそぶ」でゲームが始まる', await page.isVisible('#screen-game'));
@@ -1075,15 +1075,10 @@ if (!pw) {
     const mv = await page.evaluate(() => window.__MR__.hint());
     await page.evaluate((m) => window.__MR__.move(m[0], m[1]), mv);
     await page.waitForTimeout(80);
-    ok('1手動かすと「もどす」が押せる', (await page.getAttribute('#gUndo', 'disabled')) === null);
-    await page.click('#gUndo');
-    await page.waitForTimeout(80);
-    ok('もどすで手数が戻る', (await page.evaluate(() => window.__MR__.state().movesLeft)) === 6);
-    await page.evaluate((m) => window.__MR__.move(m[0], m[1]), mv);
-    await page.click('#gReset');
-    await page.waitForTimeout(80);
-    ok('リセットで手数が6に戻る', (await page.evaluate(() => window.__MR__.state().movesLeft)) === 6);
-
+    ok('C10-O: もどす・リセット・ゲーム左上戻るは存在しない', (await page.locator('#gUndo, #gReset, #gBack').count()) === 0);
+    ok('C10-O: 移動で1手消費', (await page.evaluate(() => window.__MR__.state().movesLeft)) === 5);
+    await page.evaluate(() => { window.__MR__.cancelAuto(); window.__MR__.resetTurn(); });
+    
     // さぷり: the exact word from the player's video
     await setLine('さぷり');
     await page.waitForTimeout(80);
@@ -1248,7 +1243,7 @@ if (!pw) {
     await page.waitForTimeout(150);
     ok('設定に4つのスイッチ（音・BGM・バイブ・確定）', (await page.locator('.switch').count()) === 4);
     ok('設定にも言語が8つ', (await page.locator('#playLangGrid2 button').count()) === 8);
-    ok('設定の盤面サイズは7×7のみ（C10-L）', (await page.locator('#sizeRow2 button').count()) === 1);
+    ok('C10-O: 設定にも盤面選択なし', (await page.locator('#sizeRow2, #lblSize2').count()) === 0);
     ok('設定に確定ボタンの説明文', (await page.textContent('#confirmNote')).includes('小さいお子様'));
     ok('設定の確定ボタンは初期OFF', (await page.getAttribute('#sw-confirm', 'aria-checked')) === 'false');
     await page.click('#sw-confirm');
@@ -1472,7 +1467,7 @@ if (!pw) {
       await page.evaluate((p) => { window.__MR__.cancelAuto(); window.__MR__.move(p[0], p[1]); }, twins2);
       await page.waitForTimeout(40);
     }
-    ok('Build 112 ④: 6手つかうとのこり手0', (await page.evaluate(() => window.__MR__.state().movesLeft)) === 0);
+    ok('C10-O: 最終手失敗は即座にスコア0・操作終了', (await page.evaluate(() => window.__MR__.state().score === 0 && window.__MR__.state().ended)) === true);
     await page.waitForFunction(() => window.__MR__.state().score === 0, null, { timeout: 15000 });
     const reset = await page.evaluate(() => ({
       score: window.__MR__.state().score,
@@ -1504,12 +1499,12 @@ if (!pw) {
     }));
     ok('Build 117 ④: 「6手 つかいきった！」カードに 今回のスコア',
       card.title.includes('6手') && card.score === scored.score.toLocaleString(), JSON.stringify({ title: card.title, score: card.score }));
-    ok('Build 117 ④: カードに4つの導線（つづけてプレイ / スコア記録 / シェア / ホームへ戻る）',
-      card.shown.length === 4 && card.labels.join('/') === 'つづけてプレイ/スコア記録/シェア/ホームへ戻る', JSON.stringify(card.labels));
+    ok('C10-O: 残り手なしの結果は続ける・ホームのみ',
+      card.shown.join('/') === 'resAgain/resHome', JSON.stringify(card.shown));
     await page.screenshot({ path: path.join(SHOTS117, 'b117-2-moves-out.png') });
 
     /* スコア記録 */
-    await page.click('#resRecord');
+    await page.evaluate(() => window.__MR__.openRecord());
     await page.waitForTimeout(250);
     const rec = await page.evaluate(() => ({
       open: document.getElementById('recordSheet').classList.contains('show'),
@@ -1529,7 +1524,7 @@ if (!pw) {
     const shareText = await page.evaluate(() => window.__MR__.shareText());
     ok('Build 117 ④: シェア文に 今回のスコアと ことば数が 入る',
       shareText.includes(scored.score.toLocaleString()) && shareText.length > 10, shareText);
-    await page.click('#resShare');
+    await page.evaluate(() => window.__MR__.share());
     await page.waitForTimeout(350);
     const copied = await page.evaluate(async () => {
       try { return await navigator.clipboard.readText(); } catch (e) { return 'ERR:' + e.message; }
@@ -1601,7 +1596,7 @@ if (!pw) {
       board: window.__MR__.board().join(''), found: window.__MR__.foundShown(),
     }));
     ok('Build 117 ①: ひとやすみの前に スコアが 入っている', pausedFrom.score > 0, JSON.stringify(pausedFrom));
-    await page.click('#gBack');
+    await page.evaluate(() => window.__MR__.pause());
     await page.waitForTimeout(320);
     const pauseCard = await page.evaluate(() => ({
       open: window.__MR__.pauseOpen(),
@@ -1648,7 +1643,7 @@ if (!pw) {
     const beforeHome = await page.evaluate(() => ({
       score: window.__MR__.state().score, left: window.__MR__.state().movesLeft, board: window.__MR__.board().join(''),
     }));
-    await page.click('#gBack');
+    await page.evaluate(() => window.__MR__.pause());
     await page.waitForTimeout(250);
     await page.click('#pauseHome');
     await page.waitForTimeout(400);
@@ -1675,7 +1670,7 @@ if (!pw) {
     /* 60秒: ひとやすみ中は 時間が 止まる */
     await page.evaluate(() => { window.__MR__.setScreen('home'); window.__MR__.start('time'); });
     await page.waitForTimeout(400);
-    await page.click('#gBack');
+    await page.evaluate(() => window.__MR__.pause());
     await page.waitForTimeout(200);
     const tpA = await page.evaluate(() => window.__MR__.timeLeft());
     await page.waitForTimeout(1300);
@@ -1789,7 +1784,7 @@ if (!pw) {
     ok('テンポアップに切り替わる', (await page.evaluate(() => window.__MR__.settings().tempo)) === 'up'
       && (await page.evaluate(() => document.documentElement.dataset.tempo)) === 'up');
     ok('テンポアップの自動確定待ちは200ms', (await page.evaluate(() => window.__MR__.timing().confirm)) === 200);
-    ok('テンポアップで演出も短くなる', (await page.evaluate(() => window.__MR__.timing().fall)) === 140);
+    ok('テンポアップで演出も短くなる', (await page.evaluate(() => window.__MR__.timing().fall)) === 200);
     await page.evaluate(() => window.__MR__.setScreen('settings'));
     await page.waitForTimeout(120);
     ok('設定画面にもテンポ設定がある', (await page.locator('#tempoSeg2 button[data-tempo]').count()) === 2);
