@@ -342,6 +342,10 @@
       o.start(t0); o.stop(t0 + dur + 0.02);
     }
 
+    const rewardSample = 'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/83DAAAAAAAAAAAAASW5mbwAAAA8AAAAOAAAE/wA0NDQ0NDQ0Q0NDQ0NDQ1NTU1NTU1NjY2NjY2NjcnJycnJycoKCgoKCgoKSkpKSkpKSoaGhoaGhoaGxsbGxsbGxwcHBwcHBwdDQ0NDQ0NDg4ODg4ODg8PDw8PDw8P////////8AAAAATGF2YzYxLjE5AAAAAAAAAAAAAAAAJARJAAAAAAAABP9E52XqAAAAAAAAAAAAAAAAAP/zMMQADhg+6H9GGAJKW20bcAXd3d2xABgMLJp28oUBDicPvT4Y4DfpBDl393+UBAEAQBMHwfB8PggCAIS4f/KAmD4Pg+oigAKQBgMCgf/zMsQIEADWzlmZUAAAwDhJzfjYf8lcPhwsma8ZMAI5lBmvONZeG4AaAJAK/isIoRX5CPR6d/j4fEI9HvxEFQV/lgqCqhICFG0tKWhGQJj/8zDEChDYZlQB3hAAwTQbjClD8MRMEoxZwRDApQQPRxPEzEBrzEwDfMJgEMwAQCjAfAcEgMgwAFca71OI3KK9IGgo0pNdVXABP/twAJ3/8zLEBw/ojtJY3rCjo5Y77KFp6yf5EJPNzH7chBGee7iMcLOnkdnLGAboRIweABLLcJlsKYc4sDQJF6S7kpVGVRlqgZXiGlIZf5/X6aaW//MwxAkP0IJUAM+0ZGjITM+ww7ApSFZjAAAnMDsGww6CuzqmSmMUwIUwNQIGEGjJAvqDgL6PNROVDOOFezsBFhrlZGoMAByUAAGJd3eY//MwxAoQmJaBuEc0LWkIqLvYmxNQxAQZEbBkbVmQxKYvD4cVNDPPetLCAzwouItSzK0AiRCmj8Y08bjdPYcPw/AAAPSAFTcgBh3b8AL1//MyxAgQkKLKeA7YHyqGlTKmfr60qppUwJQZ+n2WFBAGACqwYmsnGOpszSbIlmaFaV1OraiqoKu0KXDIxMXZheDDegor8XcVCqP2eo7cgv/zMMQHDnCiUACfsGjUUAwR5Z9phfMwMAQjIggRMI4AgbWmYoW4qr0k3sWO+k26EZnqWd7WvMEIXB/RdK///7lCWgBeH/AC+RlWqzUphv/zMMQOEejG2ngPNFedn/72wuaFxSnpK8wOmQGIMxW7DvEiMSHExuJjlJzbhB6aUOBY+HCC6bXHbiElmqazavBhaKErJElKEDI/ZLV2xf/zMsQHDqiqWCCXcFQ87DzWYAgeHvdJ1vVSaG6iuhkAASCphMNB0HyhmkMhgyBZiUXDSoVQWO5EKvWgWF3f//9Vg4ABW//+nqqWJyIQI3P/8zDEDg3w2nQ4bzDFaEKAUxFIQc0VfqVpFpFoOJgLsXyZ4hF2QMQdx343Ty/VJSUlgfwQZ7AhQAn4ADv//szBmZntNASJy7wABStcmW7/8zLEFw4Q6oh4OPSlpS7LDUTTtIT2vgEKadXhp/n+Yczp/pd2rTU1rJ4KDPmBVR9IMtpooaywSBiKOUSJVr1Vd5mceUZBQm9XZzdZEwsZ//MwxCAOKMI8AHm0OExzYAVUmwIvyu13qz/PW7EQNPh38V///3IUFZZY6DigoYKCBhA6EayyyqyywOgsUFDBRURhjxYWFmm///xUVFUg//MwxCgNEKD4IhjGTFFRUV+LCwsJDYSFhapMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
+    function playRewardSample() {
+      try { const sample = new Audio(rewardSample); sample.volume = 0.45; sample.play().catch(() => {}); } catch(e) {}
+    }
     function play(name, level) {
       if (!S.settings.sound || (name === 'clear' && level < 5) || (name === 'chain' && level < 3)) return;
       const c = ac();
@@ -364,6 +368,17 @@
           blip(196, 0, 0.12, 0.035, 'sawtooth');
         } else if (name === 'win') {
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => blip(f, i * 0.09, 0.28, 0.05));
+        } else if (name === 'itemReward') {
+          playRewardSample();
+          [523,784,1047].forEach((f,i)=>blip(f,i*0.09,0.28,0.038));
+        } else if (name === 'rocketV' || name === 'rocketH' || name === 'rocketX') {
+          const o=c.createOscillator(), g=c.createGain(), t0=c.currentTime;
+          o.type='triangle'; o.frequency.setValueAtTime(name==='rocketH'?1150:180,t0);
+          o.frequency.exponentialRampToValueAtTime(name==='rocketH'?190:1350,t0+0.65);
+          g.gain.setValueAtTime(0.065,t0); g.gain.exponentialRampToValueAtTime(0.0001,t0+0.85);
+          o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+0.9);
+          [440,660,880].forEach((f,i)=>blip(f,0.15+i*0.18,0.35,0.05));
+          if(name==='rocketX'){playRewardSample();blip(110,0.35,0.65,0.06,'triangle');}
         } else if (name === 'bomb') {
           const o = ac().createOscillator(), g = ac().createGain();
           const t0 = ac().currentTime;
@@ -681,14 +696,16 @@
     for (let i = 0; i < g.board.length; i++) {
       const tile = S.tiles[i];
       const ch = g.board[i];
-      if (ch === MR_ENGINE.BOMB) {
-        tile.textContent = '💣';
-        let bcls = 'tile bomb';
+      if (MR_ENGINE.isItem(ch)) {
+        tile.textContent = ch === MR_ENGINE.BOMB ? '💣' : ch === MR_ENGINE.ROCKET_V ? '🚀↕' : ch === MR_ENGINE.ROCKET_H ? '🚀↔' : '🚀✚';
+        tile.setAttribute('aria-label', ch === MR_ENGINE.BOMB ? 'Bomb' : ch === MR_ENGINE.ROCKET_V ? 'Vertical rocket' : ch === MR_ENGINE.ROCKET_H ? 'Horizontal rocket' : 'Cross rocket');
+        let bcls = 'tile bomb' + (ch === MR_ENGINE.ROCKET_V ? ' rocket-v' : ch === MR_ENGINE.ROCKET_H ? ' rocket-h' : ch === MR_ENGINE.ROCKET_X ? ' rocket-x' : '');
         if (vanish.has(i)) bcls += ' vanish';
         if (fallSet.has(i)) bcls += ' fall';
         tile.className = bcls;
         continue;
       }
+      tile.removeAttribute('aria-label');
       tile.textContent = ch == null ? '' : dispChar(ch);
       let cls = 'tile';
       cls += ch == null ? ' empty' : ' ' + colorClass(ch);
@@ -1525,7 +1542,11 @@
     g.board = finalBoard;
     liveWords = [];
     renderFoundStrip();
-    if (res.bombs && res.bombs.length) toast(t('game.bombMade'), 'boom');
+    if (res.bombs && res.bombs.length) {
+      const made=res.bombs.map(i=>finalBoard[i]).filter(MR_ENGINE.isItem);
+      if(made.some(i=>i!==MR_ENGINE.BOMB)){Audio2.play('itemReward');toast(made.map(i=>i===MR_ENGINE.BOMB?'💣':'🚀'+i).join(' '),'boom');}
+      else toast(t('game.bombMade'), 'boom');
+    }
     if (res.noteCells && res.noteCells.length) {
       popCells = new Set(res.noteCells);
       setTimeout(() => { popCells = new Set(); paint(); }, tp.note);
@@ -1553,7 +1574,7 @@
   function queueBomb(index) {
     const g = S.game;
     if (!g || g.ended || S.endedShown || (g.mode === 'endless' && g.movesLeft <= 0)) return false;
-    if (g.board[index] !== MR_ENGINE.BOMB) return false;
+    if (!MR_ENGINE.isItem(g.board[index])) return false;
     if (S.busy) { queuedBomb = index; return true; }
     blast(index);
     return true;
@@ -1564,30 +1585,39 @@
     queuedBomb = -1;
     setTimeout(() => {
       const g = S.game;
-      if (g && !S.busy && !S.endedShown && !g.ended && g.board[i] === MR_ENGINE.BOMB) blast(i);
+      if (g && !S.busy && !S.endedShown && !g.ended && MR_ENGINE.isItem(g.board[i])) blast(i);
     }, 20);
   }
 
   async function blast(index) {
     const g = S.game;
     if (!g || S.busy || S.endedShown || g.ended || (g.mode === 'endless' && g.movesLeft <= 0)) return;
-    if (g.board[index] !== MR_ENGINE.BOMB) return;
+    if (!MR_ENGINE.isItem(g.board[index])) return;
     S.busy = true;
     S.sel = null; S.hover = null; S.dragFrom = null; clearHint();
     const t0 = performance.now();
     const tp = tempoMs();
     liveWords = [];
-    Audio2.play('bomb');
+    const item=g.board[index];
+    const cue=item===MR_ENGINE.ROCKET_V?'rocketV':item===MR_ENGINE.ROCKET_H?'rocketH':item===MR_ENGINE.ROCKET_X?'rocketX':'bomb';
+    const itemLabel=item===MR_ENGINE.BOMB?t('game.bomb'):'🚀'+item;
+    Audio2.play(cue);
     Native.haptic('heavy');
-    toast(t('game.bomb'), 'boom');
+    toast(itemLabel, 'boom');
     const beforeBlast = g.board.slice();
     const res = g.explode(index);
     if (!res) { S.busy = false; return; }
     const finalBlast = g.board.slice();
     g.board = beforeBlast;
     paint();
-    for (const cell of res.cells) S.tiles[cell]?.classList.add('bomb-impact');
-    await sleep(tp.blastPre);
+    for (const cell of res.cells) {
+      const tile=S.tiles[cell]; if(!tile)continue;
+      const distance=Math.abs(cell%g.size-index%g.size)+Math.abs(Math.floor(cell/g.size)-Math.floor(index/g.size));
+      tile.style.setProperty('--rocket-delay', (distance*45)+'ms');
+      tile.classList.add(item===MR_ENGINE.BOMB?'bomb-impact':item===MR_ENGINE.ROCKET_V?'rocket-v-impact':item===MR_ENGINE.ROCKET_H?'rocket-h-impact':'rocket-x-impact');
+    }
+    await sleep(item===MR_ENGINE.BOMB?tp.blastPre:Math.max(tp.blastPre,item===MR_ENGINE.ROCKET_X?1200:1000));
+    for(const cell of res.cells) S.tiles[cell]?.style.removeProperty('--rocket-delay');
     g.board = res.fall.afterClear.slice();
     paint();
     g.board = res.fall.afterFall.slice();
@@ -1629,7 +1659,7 @@
     if (S.running) S.deadline += performance.now() - t0;
     renderFoundStrip();
     paint();
-    setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + t('game.bomb') + '</span>', 'ok');
+    setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + itemLabel + '</span>', 'ok');
     S.busy = false;
     renderHud();
     /* A bomb on a spent hand still hands over to 確定 / the score reset. */
@@ -1677,7 +1707,7 @@
     const g = S.game;
     if (!g) return;
     /* A 💣 may have landed where the selected tile is no longer a letter. */
-    if (S.sel != null && g.board[S.sel] === MR_ENGINE.BOMB) S.sel = null;
+    if (S.sel != null && MR_ENGINE.isItem(g.board[S.sel])) S.sel = null;
     liveWords = g.words();
     paint();
     if (liveWords.length) {
@@ -1711,7 +1741,7 @@
   function doMove(a, b) {
     const g = S.game;
     if (!g || S.busy || S.endedShown || g.ended || a === b) return false;
-    if (b != null && g.board[b] === MR_ENGINE.BOMB) { queueBomb(b); return false; }
+    if (b != null && MR_ENGINE.isItem(g.board[b])) { queueBomb(b); return false; }
     if (!g.move(a, b)) {
       Audio2.play('miss');
       setStatus('<span class="dim">' + t('game.noMoves') + '</span>', 'warn');
@@ -1735,7 +1765,7 @@
       const hit = tileCellAt(e.clientX, e.clientY);
       /* A 💣 tap counts even while a clear is playing: the tap is kept and the
        * bomb goes off when the animation ends, so it is never swallowed. */
-      if (!g.ended && !S.endedShown && g.board[hit.i] === MR_ENGINE.BOMB) {
+      if (!g.ended && !S.endedShown && MR_ENGINE.isItem(g.board[hit.i])) {
         e.preventDefault();
         Audio2.unlock();
         clearTimeout(S.pendingConfirm);
@@ -1797,7 +1827,7 @@
       } else {
         /* the tap may have landed on a 💣 that fell in under the finger */
         const at = tileCellAt(e.clientX, e.clientY).i;
-        if (S.game && S.game.board[at] === MR_ENGINE.BOMB) { queueBomb(at); return; }
+        if (S.game && MR_ENGINE.isItem(S.game.board[at])) { queueBomb(at); return; }
         S.sel = d.from;
         paint();
         setStatus('<span class="dim">' + t('game.pickSecond') + '</span>', 'ok');

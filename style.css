@@ -566,3 +566,10 @@ html[data-tempo="up"] .tile.hint-from, html[data-tempo="up"] .tile.hint-to { ani
 html[data-tempo="up"] .tile.bomb-impact { animation-duration: .72s; }
 @keyframes c10o-impact { 0% { transform: scale(1); filter: brightness(1); } 18% { transform: scale(1.12); filter: brightness(1.65); box-shadow: 0 0 18px #ffd166, inset 0 0 12px #fff; } 45% { transform: scale(.92); filter: brightness(1.35); box-shadow: 0 0 12px #fb923c; } 100% { transform: scale(.25); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tile.bomb-impact { animation: none; opacity: .55; } }
+
+/* C10-P: directional rocket tiles and travelling impact. */
+.tile.rocket-v,.tile.rocket-h,.tile.rocket-x{font-size:clamp(.75rem,3.7vw,1.2rem);white-space:nowrap;color:#fff}.tile.rocket-v{background:#1769b5}.tile.rocket-h{background:#bc6814}.tile.rocket-x{background:#7939bc}
+.tile.rocket-v-impact,.tile.rocket-h-impact,.tile.rocket-x-impact{animation:c10p-rocket .65s ease-out both;animation-delay:var(--rocket-delay,0ms);z-index:2}
+.tile.rocket-v-impact{--rocket-glow:#54d9ff}.tile.rocket-h-impact{--rocket-glow:#ffbc42}.tile.rocket-x-impact{--rocket-glow:#eaa0ff}
+@keyframes c10p-rocket{0%{box-shadow:inset 0 0 0 2px var(--rocket-glow);filter:brightness(1)}35%{background:var(--rocket-glow);box-shadow:0 0 18px 3px var(--rocket-glow);filter:brightness(1.8);transform:scale(1.08)}100%{opacity:.14;transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){.tile.rocket-v-impact,.tile.rocket-h-impact,.tile.rocket-x-impact{animation:none;opacity:.55;outline:2px solid var(--rocket-glow)}}
