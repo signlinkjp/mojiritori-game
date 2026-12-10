@@ -459,3 +459,5 @@ Technology and LICENSEE agrees to preserve same.
 
 
 No.001-C5 draft morphology batch: candidate selection cross-checked with UniMorph English (https://github.com/unimorph/eng, blob 8eae5ed242e87e50f6bd182133277f50fe93cef3), CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). New Japanese and English glosses authored for the game; C5 derived lexical rows are distributed under CC BY-SA 3.0. Changes: filtered forms and added explanatory glosses. Independent POS, alternate-sense, age-suitability and distribution review required before release.
+
+No.001-C8 development glossary: morphology selections cross-checked with UniMorph eng CC BY-SA 3.0 (https://github.com/unimorph/eng); selection and editor-authored glosses distributed under CC BY-SA 3.0. WordNet selections checked against C6 shared synset candidates from Princeton WordNet 3.0 and Japanese WordNet (NICT); new editor-authored glosses. Existing copyright notices apply; see docs/en-c6-wordnet-sources-LICENSE.txt. Changed by filtering and authoring new glosses. Independent linguistic, safety and distribution review remains required before release.
