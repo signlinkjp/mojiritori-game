@@ -1,0 +1,16 @@
+# No.001-C4 — partial development checkpoint (2026-12-10)
+
+Base C3: 2c4257d72f4b11067b03540dfcae7ff804a9ce53. Development only; no main merge, native build, TestFlight, Apple submission or metadata write.
+
+## Lexicon
+- Screened all 97,801 outstanding C3 candidates (16,425 EJDict + 81,376 CMUdict). Audit branch `audit/english-puzzle-c4-bilingual`, commit b64b3c2d96990dbba5cc3d938c5f892510d9f465. It contains full decision list, summary, screening function and rows with source/synset/POS. Do not merge audit tree into game.
+- Exact WordNet 3.0 English lemmas joined to Japanese WordNet synsets; EJDict entries require a uniquely matching synset by Japanese lemma substring; CMU-only entries require a single WordNet sense with Japanese mapping. Conservative source/alternate-sense flags; not an exhaustive safety check. 3,359 automated bilingual matches (1,395 length 3–7), all integrated into draft game data. Other 94,442 remain unregistered. No invented translations; Japanese lemmas and English definitions are from aligned WordNet records. Gloss selection and category assignment are heuristic, not independently reviewed; homographs, technical words and potentially inappropriate senses can still occur. All new safe decisions pending. Do not publish.
+- Source hashes and decision counts in audit summary. Original Princeton WordNet and NICT Japanese WordNet license texts included in english-lexicon-notices.txt, embedded in data.js. CMU/EJDict provenance retained in audit; candidate spelling only.
+- 23,303 -> 26,662 registered (14,309 length 3–7). Original seed 17,588 unchanged; all other dictionaries unchanged by construction. Existing English entries preserved. 23,338 additional registered words needed for 50k. Words longer than 7 are registered but not recognized on current board paths.
+- English-only source generation parity verified against data.js; no full multi-language generator run. Regression: 9,074 expansion entries, 29,416 horizontal/vertical/reverse cases across 5/6/7 sizes, 160 valid competing reverse readings, zero unexpected failures. See regression JSON. This is engine-only JS testing, not npm/Chromium/iPhone testing.
+
+## 7x7 simulation
+4 seeds x 50 attempts per configuration; 800 total. C3 2+ chain 99/200 (49.5%), 3+ 51/200 (25.5%), mean 2.33 words and 1,891 score/clear. C4 default calm .15: 114/200 (57%), 63/200 (31.5%), mean 2.63 words and 2,439 score/clear; max 14. C4 .20: 94/200 (47%), 44/200 (22%), mean 2.225 words and 1,762 score/clear. C4 .10: 100/200 (50%), 56/200 (28%), mean 2.39 words and 2,092 score/clear. No missed clears, missing hints or reshuffles in these trials. Existing .15 retained; higher scores and max chain require larger holdout runs and time-mode balance testing. No statistical significance or performance claim, no engine constants changed.
+
+## Gates
+5k+ independent bilingual and alternate-sense review needed for all earlier draft expansions as well; 50k still incomplete. Acquire semantic dictionaries / grammatical evidence for remaining spellings rather than enabling raw lists. Resolve paid smaller-board entitlement issue before launch. ASC English name proposal remains English Puzzle: Word Blast; no availability or actual edit confirmed. Run full npm test, native performance and iPhone UI tests before release.

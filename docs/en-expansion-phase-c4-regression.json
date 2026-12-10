@@ -1,0 +1,12 @@
+{
+  "rows": 9074,
+  "unique": 9074,
+  "seed": 17588,
+  "registered": 26662,
+  "playable": 14309,
+  "boardChecks": 29416,
+  "competingReverse": 160,
+  "failures": [],
+  "failureCount": 0,
+  "englishPackGeneratorParity": true
+}
