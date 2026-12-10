@@ -1,0 +1,32 @@
+{
+  "base": "cf827de963a8e1ed9e9829f52c17a6828be5e527",
+  "auditCommit": "1359b98f0201246870da94e78b6244c8f62150fb",
+  "sourceFiles": 26,
+  "candidates": 16562,
+  "candidateLength3to7": 4968,
+  "candidateLength3to10": 11163,
+  "heuristicFlagged": 972,
+  "newDevelopmentWords": 37,
+  "registered": 23203,
+  "playableLength3to7": 12814,
+  "recognitionCases": 296,
+  "validCompetingReverse": 0,
+  "optimizationParityBoards": 24,
+  "seed": 17588,
+  "metrics": [
+    {
+      "version": "before",
+      "clear": 60,
+      "c2": 18,
+      "c3": 8,
+      "miss": 0
+    },
+    {
+      "version": "after",
+      "clear": 60,
+      "c2": 28,
+      "c3": 19,
+      "miss": 0
+    }
+  ]
+}

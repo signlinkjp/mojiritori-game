@@ -21,6 +21,7 @@ const MR_ENGINE = (() => {
 
   const SIZES = [5, 6, 7];
   const DEFAULT_SIZE = 7;
+  const MAX_RECOGNITION_LENGTH = Math.max(...SIZES);
   const BOMB = '💣';
   const LANGS = (typeof MR_LANGS !== 'undefined') ? MR_LANGS : ['ja', 'en'];
   const RARE = {
@@ -63,7 +64,8 @@ const MR_ENGINE = (() => {
       if (!byFirst.has(c)) byFirst.set(c, []);
       byFirst.get(c).push(w);
     }
-    DICTS[lang] = { set, list: all, seedList, byFirst };
+    const playableList = all.filter(w => Array.from(w).length <= MAX_RECOGNITION_LENGTH);
+    DICTS[lang] = { set, list: all, playableList, seedList, byFirst };
     GLOSSES[lang] = (typeof MR_GLOSS !== 'undefined' && MR_GLOSS[lang]) ? MR_GLOSS[lang] : {};
     const src = (typeof MR_SENSES !== 'undefined' && MR_SENSES[lang]) ? MR_SENSES[lang] : null;
     const map = {};
@@ -142,10 +144,8 @@ const MR_ENGINE = (() => {
   function patternsFor(lang) {
     if (PATTERNS[lang]) return PATTERNS[lang];
     const map = new Map();
-    for (const w of DICTS[lang].list) {
+    for (const w of DICTS[lang].playableList) {
       const arr = chars(w);
-      // No current reading window or curved path can exceed seven tiles.
-      if (arr.length > Math.max(...SIZES)) continue;
       for (let i = 0; i < arr.length; i++) {
         const p = arr.slice(); p[i] = '?';
         const k = p.join('');
@@ -242,8 +242,8 @@ const MR_ENGINE = (() => {
   function prefixesFor(lang) {
     if (PREFIXES[lang]) return PREFIXES[lang];
     const set = new Set();
-    for (const w of DICTS[lang].list) {
-      if (w.length > Math.max(...SIZES)) continue;
+    for (const w of DICTS[lang].playableList) {
+      if (w.length > MAX_RECOGNITION_LENGTH) continue;
       for (let i = 1; i <= w.length; i++) set.add(w.slice(0, i));
     }
     PREFIXES[lang] = set;

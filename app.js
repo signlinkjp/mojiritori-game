@@ -42,8 +42,7 @@
      settings + records
      ============================================================ */
   /* Build 114: English is the free language and 7×7 the standard board, so the
-   * free choice comes first. ひらがな and the other six languages, and the 5×5 /
-   * 6×6 boards, are PRO. */
+   * free choice comes first. ひらがな and the other six languages, are PRO. All new games are 7×7. */
   const PLAY_LANGS = [
     { code: 'en', label: 'English', free: true },
     { code: 'ja', label: 'ひらがな', free: false },
@@ -54,18 +53,12 @@
     { code: 'it', label: 'Italiano', free: false },
     { code: 'pt', label: 'Português', free: false },
   ];
-  const SIZES = [
-    { size: 7, key: 'size.long', free: true },
-    { size: 6, key: 'size.normal', free: false },
-    { size: 5, key: 'size.short', free: false },
-  ];
   const FREE_LANG = 'en';
   const FREE_SIZE = 7;
   const langFree = (code) => {
     const row = PLAY_LANGS.find((l) => l.code === code);
     return Boolean(row && row.free);
   };
-  const sizeFree = (size) => SIZES.some((s2) => s2.size === size && s2.free);
 
   /* `size` is the board (5/6/7). `text` is the player's own text size. They
    * used to share the one `size` key, so picking 特大 in the settings turned
@@ -105,14 +98,13 @@
   }
 
   /* Reads the save file of any version: a stored text size ('normal'/'large'/
-   * 'xlarge') moves to `text` and the board goes back to 6×6. */
+   * 'xlarge') moves to `text` and the board is fixed to 7×7. */
   function loadSettings() {
     const raw = readJson(KEY_SETTINGS, {}) || {};
     const s = Object.assign(defaultSettings(), raw);
     const legacy = raw.size;
     const legacyText = TEXT_STEPS.includes(legacy) ? legacy : null;
-    const board = Number(raw.size);
-    s.size = [5, 6, 7].includes(board) ? board : FREE_SIZE;
+    s.size = FREE_SIZE; // fixed 7×7; keep legacy text size migration
     s.text = TEXT_STEPS.includes(raw.text) ? raw.text : (legacyText || 'normal');
     if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = FREE_LANG;
     if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = 'ja';
@@ -174,15 +166,13 @@
    * left, the start button plays. */
   function fitSettings() {
     let changed = false;
-    if (![5, 6, 7].includes(Number(S.settings.size))) { S.settings.size = FREE_SIZE; changed = true; }
-    S.settings.size = Number(S.settings.size);
+    if (S.settings.size !== FREE_SIZE) { S.settings.size = FREE_SIZE; changed = true; }
     if (!TEXT_STEPS.includes(S.settings.text)) { S.settings.text = 'normal'; changed = true; }
     if (!PLAY_LANGS.some((l) => l.code === S.settings.playLang)) { S.settings.playLang = FREE_LANG; changed = true; }
     if (!['endless', 'time'].includes(S.settings.mode)) { S.settings.mode = 'endless'; changed = true; }
     if (!['normal', 'up'].includes(S.settings.tempo)) { S.settings.tempo = 'normal'; changed = true; }
     if (!isPro()) {
       if (!langFree(S.settings.playLang)) { S.settings.playLang = FREE_LANG; changed = true; }
-      if (!sizeFree(S.settings.size)) { S.settings.size = FREE_SIZE; changed = true; }
     }
     if (changed) saveSettings();
     return changed;
@@ -563,15 +553,6 @@
     }).join('');
   }
 
-  function buildSizeRow(container) {
-    container.innerHTML = SIZES.map((s2) => {
-      const on = s2.size === S.settings.size ? ' on' : '';
-      const locked = !s2.free && !isPro();
-      const lock = locked ? '<span class="lock-tag">PRO</span>' : '';
-      return '<button data-size="' + s2.size + '" class="size-btn' + on + (locked ? ' locked' : '') + '">' + t(s2.key) + lock + '</button>';
-    }).join('');
-  }
-
   function renderHome() {
     $('homeTitle').textContent = t('home.title');
     $('homeStart').textContent = t('home.start');
@@ -587,7 +568,6 @@
     $('optPlayLangLabel').textContent = t('opt.playLang');
     $('optMeanLabel').textContent = t('opt.mean');
     $('optReverseLabel').textContent = t('opt.reverse');
-    $('optSizeLabel').textContent = t('opt.size');
     $('optTempoLabel').textContent = t('settings.tempo');
     $('tempoNormal').textContent = t('tempo.normal');
     $('tempoUp').textContent = t('tempo.up');
@@ -598,7 +578,6 @@
     $('reverseOn').textContent = t('settings.on');
     $('homeProBtn').textContent = isPro() ? t('pro.ownedBadge') : t('common.pro');
     buildLangGrid($('playLangGrid'), 'home');
-    buildSizeRow($('sizeRow'));
     syncHomeOptions();
   }
 
@@ -1082,7 +1061,7 @@
       mode: m,
       reverse: S.settings.reverse,
       mean: S.settings.mean,
-      size: S.settings.size,
+      size: FREE_SIZE,
       pro: isPro(),
       catLabel: (cat) => t('cat.' + cat),
     });
@@ -1898,8 +1877,6 @@
     $('szXlarge').textContent = t('text.xlarge');
     qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.text));
     buildLangGrid($('playLangGrid2'), 'settings');
-    buildSizeRow($('sizeRow2'));
-    $('lblSize2').textContent = t('opt.size');
     qsa('#meanSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.mean === S.settings.mean));
     qsa('#reverseSeg2 button').forEach((b) => b.classList.toggle('on', (b.dataset.rev === '1') === S.settings.reverse));
     $('meanJa2').textContent = t('lang.ja');
@@ -1940,9 +1917,9 @@
     $('proTitle').textContent = t('pro.title');
     $('proLead').textContent = t('pro.lead');
     /* PRO の特典は、実際に開くものだけを並べる（Build 113: しりとりモードの
-     * 解放はなくなった）。f2=追加6言語 / f3=5×5・7×7 盤面 / f4=図鑑の全語と
+     * 解放はなくなった）。f2=追加7言語 / f4=図鑑の全語と
      * ヒント無制限 / f5=買い切り。 */
-    $('proList').innerHTML = ['pro.f2', 'pro.f3', 'pro.f4', 'pro.f5'].map((k) => '<li>' + t(k) + '</li>').join('');
+    $('proList').innerHTML = ['pro.f2', 'pro.f4', 'pro.f5'].map((k) => '<li>' + t(k) + '</li>').join('');
     $('proBuy').textContent = isPro() ? t('pro.thanks') : t('pro.buy');
     $('proBuy').disabled = isPro();
     $('proRestore').textContent = t('pro.restore');
@@ -2005,14 +1982,6 @@
       saveSettings();
       return true;
     };
-    const chooseSize = (size) => {
-      const n = Number(size);
-      if (![5, 6, 7].includes(n) || n === S.settings.size) return false;
-      if (!sizeFree(n) && !isPro()) { openPro('size'); return false; }
-      S.settings.size = n;
-      saveSettings();
-      return true;
-    };
     const chooseText = (text) => {
       if (!TEXT_STEPS.includes(text)) return false;
       S.settings.text = text;
@@ -2026,15 +1995,6 @@
         if (!b) return;
         Audio2.play('tap');
         if (!chooseLang(b.dataset.lang)) return;
-        renderHome(); renderSettings();
-      });
-    });
-    ['#sizeRow', '#sizeRow2'].forEach((sel) => {
-      $(sel.slice(1)).addEventListener('click', (e) => {
-        const b = e.target.closest('button[data-size]');
-        if (!b) return;
-        Audio2.play('tap');
-        if (!chooseSize(b.dataset.size)) return;
         renderHome(); renderSettings();
       });
     });
@@ -2464,7 +2424,7 @@
     timeLeft: () => Math.round(S.remaining),
     busy: () => S.busy,
     setLang: (code) => { S.settings.playLang = code; saveSettings(); renderHome(); renderSettings(); return code; },
-    setSize: (n) => { S.settings.size = Number(n); saveSettings(); applySize(); renderHome(); renderSettings(); return S.settings.size; },
+    setSize: () => { S.settings.size = FREE_SIZE; saveSettings(); applySize(); return FREE_SIZE; },
     bombs: () => (S.game ? S.game.bombCells() : []),
     bombsMade: () => (S.game ? S.game.bombsMade : 0),
     explode: async (i) => { await blast(i); return true; },

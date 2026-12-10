@@ -149,7 +149,7 @@ for (const line of splitLines(read('src/names-en.txt'))) {
  * Append after all legacy English entries to preserve their order and glosses.
  * Candidate word lists are never imported directly into the game. */
 const enSeedCount = words.en.length;
-for (const [filename, origin] of [['src/dict-en-expansion.txt', 'reviewed-expansion'], ['src/dict-en-inflections.txt', 'screened-inflection'], ['src/dict-en-phase-c.txt', 'phase-c-meaning-checked']]) {
+for (const [filename, origin] of [['src/dict-en-expansion.txt', 'reviewed-expansion'], ['src/dict-en-inflections.txt', 'screened-inflection'], ['src/dict-en-phase-c.txt', 'phase-c-meaning-checked'], ['src/dict-en-phase-c2.txt', 'phase-c2-meaning-checked']]) {
   const expansionPath = path.join(ROOT, filename);
   if (!fs.existsSync(expansionPath)) continue;
   for (const line of splitLines(fs.readFileSync(expansionPath, 'utf8'))) {

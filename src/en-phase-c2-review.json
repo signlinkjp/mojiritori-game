@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "sourceAuditCommit": "1359b98f0201246870da94e78b6244c8f62150fb",
+  "defaultSafeModeDecision": "deny-until-reviewed",
+  "entries": [
+    {
+      "word": "babbler",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "babyish",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "back",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": [
+        "weapon-related-alternate-sense"
+      ]
+    },
+    {
+      "word": "backup",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "bade",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "baffler",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "cabby",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "cabbie",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "cable",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "caesura",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "cafe",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": [
+        "substance-related-alternate-sense"
+      ]
+    },
+    {
+      "word": "cagey",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "cagily",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "daisy",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": [
+        "slang-sense"
+      ]
+    },
+    {
+      "word": "dampish",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "dandle",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "dapple",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "dappled",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "daresay",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "darkish",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "darter",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "ebook",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "eaglet",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "eared",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "earflap",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "earmark",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "earmuff",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "earplug",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "earthy",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": [
+        "coarse-language-alternate-sense"
+      ]
+    },
+    {
+      "word": "ebonite",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "eclair",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "eclat",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "eclogue",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "edify",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "educe",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "eerie",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "eery",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    }
+  ]
+}

@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = vm.createContext({});
 for (const file of ['data.js','engine.js']) vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx,{filename:file});
 const E = vm.runInContext('MR_ENGINE',ctx);
-const rows = ['src/dict-en-expansion.txt','src/dict-en-inflections.txt','src/dict-en-phase-c.txt'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n').split(/\r?\n/).filter(x=>x&&!x.startsWith('#')).map(x=>x.split('|'));
+const rows = ['src/dict-en-expansion.txt','src/dict-en-inflections.txt','src/dict-en-phase-c.txt','src/dict-en-phase-c2.txt'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n').split(/\r?\n/).filter(x=>x&&!x.startsWith('#')).map(x=>x.split('|'));
 assert.equal(E.DICTS.en.seedList.length,17588);
 assert.equal(E.dictSize('en'),17588+rows.length);
 assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
