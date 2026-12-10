@@ -223,6 +223,14 @@ for (const line of splitLines(read('src/dict-en-c10n.txt'))) {
   add('en', w, [jaText, enText, enText, cat], 'c10n');
 }
 
+/* C10-O: reviewed gloss corrections for already shipped words; no changes to membership or order. */
+for (const line of splitLines(read('src/gloss-en-c10o.txt'))) {
+  const [w, jaText, enText, ...extra] = line.split('|');
+  if (!Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || extra.length) throw new Error('Invalid C10O gloss: ' + w);
+  const row = gloss.en[w];
+  gloss.en[w] = [jaText, enText, enText, row[3]];
+}
+
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {
