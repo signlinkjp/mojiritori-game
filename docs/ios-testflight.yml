@@ -29,7 +29,7 @@
 #
 # Build number
 #   ${{ github.run_number }} + 100, or the workflow_dispatch input. The marketing
-#   version stays 1.0.0 and is bumped with a tag later.
+#   version starts at 1.0.1 (1.0.0 is live) and is bumped here for each release.
 #
 # ★ Manual only: a push to main never starts a store build.
 # ★ upload=no archives, signs and exports the IPA without touching TestFlight.
@@ -114,7 +114,7 @@ jobs:
           echo "BUILD_NUMBER=$CODE" >> "$GITHUB_ENV"
           echo "building $SCHEME build $CODE"
           cd ios/App
-          xcrun agvtool new-marketing-version 1.0.0
+          xcrun agvtool new-marketing-version 1.0.1
           xcrun agvtool new-version -all "$CODE"
 
       - name: Team and key names
