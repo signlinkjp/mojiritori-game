@@ -53,13 +53,17 @@ const MR_ENGINE = (() => {
   for (const lang of LANGS) {
     const list = (typeof MR_WORDS !== 'undefined' && MR_WORDS[lang]) ? MR_WORDS[lang] : [];
     const set = new Set(list);
+    const all = [...set];
+    // Preserve the original letter/planting distribution when recognition expands.
+    const seedList = lang === 'en' && typeof MR_EN_SEED_COUNT !== 'undefined'
+      ? all.slice(0, MR_EN_SEED_COUNT) : all;
     const byFirst = new Map();
-    for (const w of set) {
+    for (const w of seedList) {
       const c = w[0];
       if (!byFirst.has(c)) byFirst.set(c, []);
       byFirst.get(c).push(w);
     }
-    DICTS[lang] = { set, list: [...set], byFirst };
+    DICTS[lang] = { set, list: all, seedList, byFirst };
     GLOSSES[lang] = (typeof MR_GLOSS !== 'undefined' && MR_GLOSS[lang]) ? MR_GLOSS[lang] : {};
     const src = (typeof MR_SENSES !== 'undefined' && MR_SENSES[lang]) ? MR_SENSES[lang] : null;
     const map = {};
@@ -87,7 +91,7 @@ const MR_ENGINE = (() => {
     const key = lang + (starterOnly ? ':start' : '');
     if (POOLS[key]) return POOLS[key];
     const freq = new Map();
-    for (const w of DICTS[lang].list) {
+    for (const w of DICTS[lang].seedList) {
       if (starterOnly) {
         const c = chars(w)[0];
         freq.set(c, (freq.get(c) || 0) + 1);
@@ -140,6 +144,8 @@ const MR_ENGINE = (() => {
     const map = new Map();
     for (const w of DICTS[lang].list) {
       const arr = chars(w);
+      // No current reading window or curved path can exceed seven tiles.
+      if (arr.length > Math.max(...SIZES)) continue;
       for (let i = 0; i < arr.length; i++) {
         const p = arr.slice(); p[i] = '?';
         const k = p.join('');
@@ -237,7 +243,7 @@ const MR_ENGINE = (() => {
     if (PREFIXES[lang]) return PREFIXES[lang];
     const set = new Set();
     for (const w of DICTS[lang].list) {
-      for (let i = 1; i <= w.length; i++) set.add(w.slice(0, i));
+      for (let i = 1; i <= Math.min(w.length, Math.max(...SIZES)); i++) set.add(w.slice(0, i));
     }
     PREFIXES[lang] = set;
     return set;
@@ -380,7 +386,7 @@ const MR_ENGINE = (() => {
   const POOL_BY_LEN = {};
   function wordsOfLength(lang, len) {
     const key = lang + ':' + len;
-    if (!POOL_BY_LEN[key]) POOL_BY_LEN[key] = DICTS[lang].list.filter((w) => chars(w).length === len);
+    if (!POOL_BY_LEN[key]) POOL_BY_LEN[key] = DICTS[lang].seedList.filter((w) => chars(w).length === len);
     return POOL_BY_LEN[key];
   }
 
@@ -392,7 +398,7 @@ const MR_ENGINE = (() => {
   function commonWords(lang, len) {
     const key = lang + ':' + len;
     if (COMMON_BY_LEN[key]) return COMMON_BY_LEN[key];
-    const list = DICTS[lang].list;
+    const list = DICTS[lang].seedList;
     const cut = Math.min(2600, Math.max(200, Math.round(list.length * 0.3)));
     COMMON_BY_LEN[key] = list.slice(0, cut).filter((w) => chars(w).length === len);
     return COMMON_BY_LEN[key];
@@ -1000,7 +1006,7 @@ const MR_ENGINE = (() => {
     const N = size || DEFAULT_SIZE;
     const d = DICTS[lang];
     const cand = prefer && d.byFirst.get(prefer);
-    const pool = cand && cand.length > 4 ? cand : d.list;
+    const pool = cand && cand.length > 4 ? cand : d.seedList;
     for (let t = 0; t < 600; t++) {
       const w = pick(pool);
       const arr = chars(w);
