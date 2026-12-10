@@ -111,6 +111,7 @@
     const legacyText = TEXT_STEPS.includes(legacy) ? legacy : null;
     const board = Number(raw.size);
     s.size = FREE_SIZE;
+    s.reverse = false;
     s.text = TEXT_STEPS.includes(raw.text) ? raw.text : (legacyText || 'normal');
     if (!PLAY_LANGS.some((l) => l.code === s.playLang)) s.playLang = FREE_LANG;
     if (!['ja', 'en', 'self', 'off'].includes(s.mean)) s.mean = 'ja';
@@ -172,6 +173,7 @@
    * left, the start button plays. */
   function fitSettings() {
     let changed = false;
+    if (S.settings.reverse) { S.settings.reverse = false; changed = true; }
     if (Number(S.settings.size) !== FREE_SIZE) { S.settings.size = FREE_SIZE; changed = true; }
     S.settings.size = Number(S.settings.size);
     if (!TEXT_STEPS.includes(S.settings.text)) { S.settings.text = 'normal'; changed = true; }
@@ -1273,7 +1275,7 @@
     S.game = MR_ENGINE.create({
       lang: s.lang,
       mode: s.mode,
-      reverse: s.reverse,
+      reverse: false,
       mean: s.mean,
       size: s.size,
       pro: isPro(),
@@ -2049,7 +2051,7 @@
     $('reverseSeg').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-rev]');
       if (!b) return;
-      S.settings.reverse = b.dataset.rev === '1';
+      S.settings.reverse = false;
       saveSettings();
       syncHomeOptions();
     });
@@ -2263,7 +2265,7 @@
     $('reverseSeg2').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-rev]');
       if (!b) return;
-      S.settings.reverse = b.dataset.rev === '1';
+      S.settings.reverse = false;
       saveSettings();
       renderSettings();
     });
