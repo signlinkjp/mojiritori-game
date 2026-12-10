@@ -18,15 +18,15 @@
    * side shortens the clear / drop animations with html[data-tempo="up"]. */
   const TEMPO = {
     normal: { confirm: 430, waitWord: 1200, waitMiss: 750, manualWait: 750, wrongHead: 1400,
-      preClear: 220, burst: 300, popup: 360, vanish: 150, refill: 70, fall: 240,
-      popupHide: 470, popupClear: 780, note: 420, resetModal: 780,
-      blastPre: 260, blastFall: 260, blastBurst: 280, blastPopup: 340,
-      blastVanish: 140, blastRefill: 60, blastFall2: 220 },
+      preClear: 220, burst: 360, popup: 850, vanish: 260, refill: 80, fall: 300,
+      popupHide: 1000, popupClear: 1300, note: 420, resetModal: 780,
+      blastPre: 950, blastFall: 360, blastBurst: 360, blastPopup: 850,
+      blastVanish: 260, blastRefill: 80, blastFall2: 300 },
     up: { confirm: 200, waitWord: 700, waitMiss: 480, manualWait: 480, wrongHead: 850,
-      preClear: 110, burst: 170, popup: 210, vanish: 90, refill: 45, fall: 140,
-      popupHide: 280, popupClear: 470, note: 260, resetModal: 430,
-      blastPre: 150, blastFall: 150, blastBurst: 160, blastPopup: 200,
-      blastVanish: 80, blastRefill: 40, blastFall2: 130 },
+      preClear: 110, burst: 230, popup: 600, vanish: 170, refill: 50, fall: 200,
+      popupHide: 730, popupClear: 980, note: 260, resetModal: 430,
+      blastPre: 720, blastFall: 260, blastBurst: 240, blastPopup: 600,
+      blastVanish: 170, blastRefill: 50, blastFall2: 200 },
   };
   const tempoMs = () => TEMPO[S.settings.tempo] || TEMPO.normal;
   function applyTempo() {
@@ -350,12 +350,12 @@
         if (name === 'clear') {
           const steps = [0, 4, 7, 12, 16, 19];
           const n = Math.min(6, 2 + Math.floor((level - 5) / 2));
-          for (let i = 0; i < n; i++) blip(523.25 * Math.pow(2, steps[i] / 12), i * 0.085, 0.22, 0.045, 'sine');
+          for (let i = 0; i < n; i++) blip(523.25 * Math.pow(2, steps[i] / 12), i * 0.12, 0.44, 0.055, 'triangle');
         } else if (name === 'chain') {
           const steps = [0, 2, 4, 7, 9, 12];
           const n = level >= 12 ? 6 : level >= 10 ? 5 : level >= 8 ? 4 : level >= 5 ? 3 : 2;
           const base = 440 * Math.pow(2, Math.min(level - 3, 9) / 12);
-          for (let i = 0; i < n; i++) blip(base * Math.pow(2, steps[i] / 12), i * 0.08, 0.24, 0.047, 'sine');
+          for (let i = 0; i < n; i++) blip(base * Math.pow(2, steps[i] / 12), i * 0.12, 0.46, 0.055, 'triangle');
         } else if (name === 'tap') {
           blip(880, 0, 0.06, 0.03, 'sine');
         } else if (name === 'move') {
@@ -369,12 +369,14 @@
           const t0 = ac().currentTime;
           o.type = 'sawtooth';
           o.frequency.setValueAtTime(180, t0);
-          o.frequency.exponentialRampToValueAtTime(40, t0 + 0.32);
+          o.frequency.exponentialRampToValueAtTime(40, t0 + 0.65);
           g.gain.setValueAtTime(0.11, t0);
-          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.78);
           o.connect(g).connect(ac().destination);
-          o.start(t0); o.stop(t0 + 0.38);
-          blip(90, 0, 0.3, 0.09, 'square');
+          o.start(t0); o.stop(t0 + 0.8);
+          blip(90, 0, 0.55, 0.06, 'triangle');
+          blip(220, 0.12, 0.48, 0.045, 'triangle');
+          blip(330, 0.23, 0.45, 0.035, 'sine');
         } else if (name === 'buy') {
           [659.25, 880, 1174.66].forEach((f, i) => blip(f, i * 0.08, 0.3, 0.06));
         }
@@ -589,7 +591,6 @@
     $('optPlayLangLabel').textContent = t('opt.playLang');
     $('optMeanLabel').textContent = t('opt.mean');
     $('optReverseLabel').textContent = t('opt.reverse');
-    $('optSizeLabel').textContent = t('opt.size');
     $('optTempoLabel').textContent = t('settings.tempo');
     $('tempoNormal').textContent = t('tempo.normal');
     $('tempoUp').textContent = t('tempo.up');
@@ -600,7 +601,6 @@
     $('reverseOn').textContent = t('settings.on');
     $('homeProBtn').textContent = isPro() ? t('pro.ownedBadge') : t('common.pro');
     buildLangGrid($('playLangGrid'), 'home');
-    buildSizeRow($('sizeRow'));
     syncHomeOptions();
   }
 
@@ -863,13 +863,11 @@
     }
     $('gHintLabel').textContent = t('game.hint');
     /* のこり手 1 ではヒントを使えない（Build 112）。押せない見た目にする。 */
-    const hintOff = g.hintBlocked();
+    const hintOff = g.hintBlocked() || S.busy || S.endedShown;
     $('gHint').disabled = hintOff;
     $('gHint').setAttribute('aria-disabled', hintOff ? 'true' : 'false');
     $('gHint').title = hintOff ? t('game.hintBlocked') : '';
     $('gMenuBtn').setAttribute('aria-label', t('settings.title'));
-    if ($('gUndoLabel')) $('gUndoLabel').textContent = t('game.undo');
-    if ($('gResetLabel')) $('gResetLabel').textContent = t('game.reset');
     if ($('gConfirmLabel')) $('gConfirmLabel').textContent = t('game.confirm');
     /* 確定 is only there in manual mode (the default clears by itself). */
     const manual = Boolean(S.settings.manualConfirm);
@@ -878,8 +876,6 @@
     const ready = manual && liveWords.length > 0 && !S.busy;
     $('gConfirm').disabled = !ready;
     $('gConfirm').classList.toggle('ready', ready);
-    $('gUndo').disabled = !(g.turnHistory && g.turnHistory.length) || S.busy;
-    $('gReset').disabled = S.busy;
     $('collHeadLabel').textContent = t('game.found');
   }
 
@@ -1157,6 +1153,7 @@
     $('resNote').textContent = r.reason === 'moves' ? t('result.keptNote') : '';
     $('resBest').hidden = !r.best;
     $('resBest').textContent = t('result.best');
+    $('resultExtras').hidden = r.reason === 'moves';
     $('resAgain').textContent = t('result.continue');
     $('resRecord').textContent = t('result.record');
     $('resShare').textContent = t('result.share');
@@ -1470,6 +1467,7 @@
         S.busy = false;
         /* The clean board behind waits for the card — no input until then. */
         S.endedShown = true;
+        g.ended = true;
         queuedBomb = -1;
         const run = { score: res.scoreReset, words: runFound, chain: runChain };
         prepareResult('moves', run);
@@ -1481,6 +1479,7 @@
       Native.haptic('warning');
       settleClock();
       S.busy = false;
+      renderHud();
       flushBomb();
       return;
     }
@@ -1537,6 +1536,7 @@
     setStatus(res.note === 'reshuffle' ? t('game.reshuffle') : turnMessage(res), res.note === 'reshuffle' ? 'warn' : 'ok');
     renderHud();
     S.busy = false;
+    renderHud();
     flushBomb();
     if (S.settings.playLang === 'en') $('board').dataset.en = '1';
   }
@@ -1552,7 +1552,7 @@
   let queuedBomb = -1;
   function queueBomb(index) {
     const g = S.game;
-    if (!g || g.ended || S.endedShown) return false;
+    if (!g || g.ended || S.endedShown || (g.mode === 'endless' && g.movesLeft <= 0)) return false;
     if (g.board[index] !== MR_ENGINE.BOMB) return false;
     if (S.busy) { queuedBomb = index; return true; }
     blast(index);
@@ -1570,7 +1570,7 @@
 
   async function blast(index) {
     const g = S.game;
-    if (!g || S.busy || S.endedShown) return;
+    if (!g || S.busy || S.endedShown || g.ended || (g.mode === 'endless' && g.movesLeft <= 0)) return;
     if (g.board[index] !== MR_ENGINE.BOMB) return;
     S.busy = true;
     S.sel = null; S.hover = null; S.dragFrom = null; clearHint();
@@ -1580,14 +1580,16 @@
     Audio2.play('bomb');
     Native.haptic('heavy');
     toast(t('game.bomb'), 'boom');
+    const beforeBlast = g.board.slice();
     const res = g.explode(index);
     if (!res) { S.busy = false; return; }
-    vanish = new Set(res.cells);
-    popCells = new Set(res.cells);
+    const finalBlast = g.board.slice();
+    g.board = beforeBlast;
     paint();
+    for (const cell of res.cells) S.tiles[cell]?.classList.add('bomb-impact');
     await sleep(tp.blastPre);
-    vanish = new Set();
-    popCells = new Set();
+    g.board = res.fall.afterClear.slice();
+    paint();
     g.board = res.fall.afterFall.slice();
     fallSet = new Set(res.fall.touched);
     paint();
@@ -1618,6 +1620,7 @@
       await sleep(tp.blastFall2);
       fallSet = new Set();
     }
+    g.board = finalBlast;
     liveWords = [];
     if (res.noteCells && res.noteCells.length) {
       popCells = new Set(res.noteCells);
@@ -1627,8 +1630,8 @@
     renderFoundStrip();
     paint();
     setStatus('<span class="w">+' + res.gained.toLocaleString() + '</span><span class="dim">' + t('game.bomb') + '</span>', 'ok');
-    Audio2.play('clear', 4);
     S.busy = false;
+    renderHud();
     /* A bomb on a spent hand still hands over to 確定 / the score reset. */
     if (g.mode === 'endless' && g.movesLeft === 0) syncWords();
     flushBomb();
@@ -1691,6 +1694,8 @@
     }
     clearTimeout(S.pendingConfirm);
     const tp = tempoMs();
+    // Last move is judged immediately: no undo, bomb or hint escape window.
+    if (g.mode === 'endless' && g.movesLeft === 0) { void confirmTurn(); return; }
     if (!S.settings.manualConfirm) {
       /* auto: a finished word goes at once; with no moves left the turn is
        * judged anyway, so a miss never leaves a stuck board. */
@@ -1705,7 +1710,7 @@
 
   function doMove(a, b) {
     const g = S.game;
-    if (!g || a === b) return false;
+    if (!g || S.busy || S.endedShown || g.ended || a === b) return false;
     if (b != null && g.board[b] === MR_ENGINE.BOMB) { queueBomb(b); return false; }
     if (!g.move(a, b)) {
       Audio2.play('miss');
@@ -1916,8 +1921,6 @@
     $('szXlarge').textContent = t('text.xlarge');
     qsa('#szSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === S.settings.text));
     buildLangGrid($('playLangGrid2'), 'settings');
-    buildSizeRow($('sizeRow2'));
-    $('lblSize2').textContent = t('opt.size');
     qsa('#meanSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.mean === S.settings.mean));
     qsa('#reverseSeg2 button').forEach((b) => b.classList.toggle('on', (b.dataset.rev === '1') === S.settings.reverse));
     $('meanJa2').textContent = t('lang.ja');
@@ -2047,15 +2050,6 @@
         renderHome(); renderSettings();
       });
     });
-    ['#sizeRow', '#sizeRow2'].forEach((sel) => {
-      $(sel.slice(1)).addEventListener('click', (e) => {
-        const b = e.target.closest('button[data-size]');
-        if (!b) return;
-        Audio2.play('tap');
-        if (!chooseSize(b.dataset.size)) return;
-        renderHome(); renderSettings();
-      });
-    });
 
     $('meanSeg').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-mean]');
@@ -2099,11 +2093,6 @@
     $('homeProBtn').addEventListener('click', () => openPro());
 
     /* 左上の ‹ は ひとやすみ（Build 117）: 誤タップで スコアが 消えない。 */
-    $('gBack').addEventListener('click', () => {
-      if (S.busy || S.endedShown) return;
-      Audio2.play('tap');
-      openPause();
-    });
     $('pauseResume').addEventListener('click', () => {
       Audio2.play('tap');
       closePause();
@@ -2163,32 +2152,9 @@
       if (e.target === $('wordSheet')) closeWordSheet();
     });
     $('gConfirm').addEventListener('click', () => confirmTurn());
-    $('gUndo').addEventListener('click', () => {
-      const g = S.game;
-      if (!g || S.busy) return;
-      clearTimeout(S.pendingConfirm);
-      if (!g.undoMove()) return;
-      S.sel = null;
-      clearHint();
-      Audio2.play('tap');
-      syncWords();
-      renderHud();
-    });
-    $('gReset').addEventListener('click', () => {
-      const g = S.game;
-      if (!g || S.busy) return;
-      clearTimeout(S.pendingConfirm);
-      g.resetTurn();
-      S.sel = null;
-      clearHint();
-      Audio2.play('tap');
-      syncWords();
-      renderHud();
-      setStatus(g_html_drag());
-    });
     $('gHint').addEventListener('click', () => {
       const g = S.game;
-      if (!g || S.busy || g.ended) return;
+      if (!g || S.busy || g.ended || S.endedShown) return;
       /* Build 112: のこり手 1 ではヒント禁止（ボタンは disabled だが念のため）. */
       if (g.hintBlocked()) {
         setStatus('<span class="dim">' + esc(t('game.hintBlocked')) + '</span>', 'warn');
