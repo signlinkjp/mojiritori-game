@@ -1,0 +1,76 @@
+# C10-L reviewed additions, source EJDict; model-reviewed, not human-reviewed
+hey|ねえ・おい|used to attract attention|other
+huh|えっ・へえ|used to express surprise or ask for repetition|other
+whoa|おっと・止まれ|used to tell someone to stop or express surprise|other
+hmm|うーん|used when thinking or hesitating|other
+seconds|お代わり|an additional serving of food|food
+yep|うん|informal yes|other
+roger|了解|acknowledgment that a message was received|other
+nope|いいえ|informal no|other
+gosh|おや・まあ|an expression of mild surprise|other
+media|媒体・メディア|plural of medium; channels of communication|thing
+ouch|痛い|an expression of sudden pain|other
+oops|しまった|used after a small mistake|other
+aha|なるほど|an expression of discovery or understanding|other
+unto|へ・に|an older form of to|other
+lent|貸した|past tense and past participle of lend|action
+phew|ふう|an expression of relief or fatigue|other
+golly|おや・まあ|an expression of surprise|other
+hallo|やあ・もしもし|a greeting or call for attention|other
+fancies|高級な菓子|small fancy cakes or sweets|food
+whomever|誰を…しても|any person who is the object of an action|other
+repressed|抑制された|held back or restrained|feeling
+fused|ヒューズ付きの|equipped with a fuse|thing
+nesting|鳥の巣探し|the activity of looking for birds' nests|action
+dotted|点々のある|marked with small dots|other
+crowning|最高の|forming the highest or greatest achievement|other
+fiddling|ささいな|small or unimportant|other
+sparing|控えめな|using only a small amount|other
+revolving|回転する|turning around a central point|action
+beaming|輝く|shining brightly or smiling happily|feeling
+fortified|強化された|made stronger|other
+sunken|沈んだ|lying below the surrounding surface|other
+subdued|控えめな・静かな|reduced in brightness or intensity|other
+albeit|…にもかかわらず|although|other
+feathered|羽毛のある|covered with feathers|animal
+overcame|克服した|past tense of overcome|action
+coworker|仕事仲間|a person one works with|person
+canning|缶詰製造|preserving food in sealed cans|food
+towering|そびえ立つ|rising to a great height|other
+exalted|高位の・気高い|raised to a high rank or status|other
+foretold|予告した|past tense and past participle of foretell|action
+teeming|満ちあふれた|filled with a large number of things|other
+gushing|ほとばしる|flowing out rapidly and abundantly|action
+stuntman|スタントマン|a man performing difficult scenes for a film actor|person
+glaring|ぎらぎら輝く|shining with a harsh bright light|other
+jagged|ぎざぎざのある|having rough or uneven edges|other
+unbalanced|不均衡な|not in balance|other
+sprang|跳んだ|past tense of spring|action
+sped|急いで進んだ|past tense and past participle of speed|action
+endearing|愛らしい|inspiring affection|feeling
+simulated|模擬の|made to imitate something real|other
+leapt|跳んだ|past tense and past participle of leap|action
+booted|ブーツを履いた|wearing boots|other
+gratifying|満足を与える|giving pleasure or satisfaction|feeling
+inflated|膨らんだ|filled with air or gas|other
+wrought|作られた|formed or made by working a material|other
+strapping|がっしりした|tall and strongly built|other
+peaked|先のとがった|having a pointed top|other
+titled|称号のある|having a formal title|other
+carpool|車の相乗り|an arrangement to share car journeys|action
+unmanned|無人の|operated without a person aboard|other
+puffed|息を弾ませた|breathing in short quick breaths|other
+wherein|どの点で|in what respect or in which|other
+outdone|上回った|past participle of outdo|action
+seeming|うわべの|apparent rather than necessarily real|other
+whereby|…によって|by which means|other
+gripping|興味を引く|holding one's attention strongly|feeling
+clung|しがみついた|past tense and past participle of cling|action
+overdone|煮すぎた|cooked too much|food
+prepaid|前払いの|paid for in advance|other
+veiled|覆い隠された|covered or concealed|other
+tweezers|ピンセット|a small tool for picking up tiny objects|thing
+sown|種をまいた|past participle of sow|action
+undergone|経験した|past participle of undergo|action
+sideburns|もみあげ|hair growing along the sides of the face|body
+loaves|パンの塊（複数）|plural of loaf|food

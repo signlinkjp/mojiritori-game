@@ -343,17 +343,19 @@
     }
 
     function play(name, level) {
-      if (!S.settings.sound) return;
+      if (!S.settings.sound || (name === 'clear' && level < 5) || (name === 'chain' && level < 3)) return;
       const c = ac();
       if (!c) return;
       try {
         if (name === 'clear') {
-          const n = Math.min(6, Math.max(2, level || 2));
-          for (let i = 0; i < n; i++) blip(523.25 * Math.pow(2, (i * 3) / 12), i * 0.055, 0.18, 0.05);
+          const steps = [0, 4, 7, 12, 16, 19];
+          const n = Math.min(6, 2 + Math.floor((level - 5) / 2));
+          for (let i = 0; i < n; i++) blip(523.25 * Math.pow(2, steps[i] / 12), i * 0.085, 0.22, 0.045, 'sine');
         } else if (name === 'chain') {
           const steps = [0, 2, 4, 7, 9, 12];
-          const n = Math.min(6, Math.max(1, level || 1));
-          for (let i = 0; i < n; i++) blip(659.25 * Math.pow(2, steps[i] / 12), i * 0.07, 0.22, 0.055);
+          const n = level >= 12 ? 6 : level >= 10 ? 5 : level >= 8 ? 4 : level >= 5 ? 3 : 2;
+          const base = 440 * Math.pow(2, Math.min(level - 3, 9) / 12);
+          for (let i = 0; i < n; i++) blip(base * Math.pow(2, steps[i] / 12), i * 0.08, 0.24, 0.047, 'sine');
         } else if (name === 'tap') {
           blip(880, 0, 0.06, 0.03, 'sine');
         } else if (name === 'move') {
@@ -898,13 +900,28 @@
     setTimeout(() => { if (token === popToken) el.classList.remove('show'); }, 1900);
     setTimeout(() => { if (token === popToken) el.innerHTML = ''; }, 2300);
   }
+  function celebration(step) {
+    const len = Math.max(0, ...step.words.map(w => w.len));
+    const chain = step.chain;
+    const wordTitle = len >= 13 ? 'LEGENDARY!!' : len >= 11 ? 'AMAZING!!' : len >= 9 ? 'EXCELLENT!!' : len >= 7 ? 'GREAT!' : len >= 5 ? 'GOOD!' : '';
+    const chainTitle = chain >= 12 ? 'SUPER CHAIN!!' : chain >= 10 ? 'MEGA CHAIN!!' : chain >= 8 ? 'AMAZING CHAIN!' : chain >= 5 ? 'GREAT CHAIN!' : chain >= 3 ? 'CHAIN!' : '';
+    return {len, chain, wordTitle, chainTitle, special: len >= 5 || chain >= 3};
+  }
+  function playCelebration(step) {
+    const c = celebration(step);
+    // One musical cue per wave: avoid competing fanfares when both qualify.
+    if (c.chain >= 3 && (c.chain >= 10 || c.len < 9)) Audio2.play('chain', c.chain);
+    else if (c.len >= 5) Audio2.play('clear', c.len);
+  }
   function showPopup(step) {
     const el = $('pop');
     const main = step.words.map((w) => dispWord(w.word));
     const multi = main.length > 1;
     let badge = '';
-    if (step.chain > 1) badge = '<div class="badge">' + step.chain + ' ' + t('popup.chain') + '</div>';
-    else if (multi) badge = '<div class="badge">' + main.length + ' ' + t('popup.multi') + '</div>';
+    const c = celebration(step);
+    if (c.wordTitle) badge += '<div class="badge word-award">' + c.wordTitle + '</div>';
+    if (c.chainTitle) badge += '<div class="badge chain-award">' + c.chain + ' ' + c.chainTitle + '</div>';
+    if (!c.special) { el.classList.remove('show'); el.innerHTML = ''; ++popToken; return; }
     const first = step.words[0];
     const gloss = step.words.length === 1 ? S.game.glossOf(first.word, first.sense) : '';
     const sub = [];
@@ -912,7 +929,7 @@
     sub.push(step.words[0].len + ' ' + unit);
     sub.push('+' + step.pts.toLocaleString());
     el.innerHTML =
-      '<div class="box">' + badge +
+      '<div class="box celebration" data-level="' + (c.chain >= 12 || c.len >= 13 ? 'legend' : c.chain >= 8 || c.len >= 9 ? 'high' : 'normal') + '">' + badge +
       '<div class="main' + (multi ? ' multi' : '') + '">' + main.join('・') + '</div>' +
       (gloss ? '<div class="gloss">' + gloss + '</div>' : '') +
       '<div class="sub">' + sub.join(' ／ ') + '</div></div>';
@@ -1477,17 +1494,17 @@
 
     for (const step of res.steps) {
       liveWords = step.words;
-      burst = true;
+      burst = celebration(step).special;
       paint();
-      Audio2.play(step.chain > 1 ? 'chain' : 'clear', step.chain > 1 ? step.chain + 1 : step.words[0].len);
-      Native.haptic(step.chain > 1 ? 'success' : 'light');
+      playCelebration(step);
+      Native.haptic(celebration(step).special ? 'success' : 'light');
       await sleep(tp.burst);
       burst = false;
       bookAdd(g.lang, step.words);
       renderHud();
       renderFoundStrip();
       showPopup(step);
-      await sleep(tp.popup);
+      if (celebration(step).special) await sleep(tp.popup);
 
       liveWords = [];
       vanish = new Set(step.words.flatMap((m) => m.cells));
@@ -1578,15 +1595,15 @@
     fallSet = new Set();
     for (const step of res.steps) {
       liveWords = step.words;
-      burst = true;
+      burst = celebration(step).special;
       paint();
-      Audio2.play('chain', step.chain + 1);
+      playCelebration(step);
       await sleep(tp.blastBurst);
       burst = false;
       bookAdd(g.lang, step.words);
       showPopup(step);
       renderFoundStrip();
-      await sleep(tp.blastPopup);
+      if (celebration(step).special) await sleep(tp.blastPopup);
       liveWords = [];
       vanish = new Set(step.words.flatMap((m) => m.cells));
       paint();
@@ -1926,7 +1943,7 @@
   function renderRules() {
     $('rulesTitle').textContent = t('rules.title');
     const keys = ['rules.r1', 'rules.r2', 'rules.r3', 'rules.r4', 'rules.r5', 'rules.r6', 'rules.r7', 'rules.curve', 'rules.bomb', 'rules.confirm'];
-    $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>').join('');
+    $('rulesList').innerHTML = keys.map((k) => '<p>' + t(k) + '</p>' + (k === 'rules.curve' ? '<div class="reading-examples" aria-label="→ ↓ →↑ →↓ ↓→; × ← ↑ ↗ ↘"><span>✓ →</span><span>✓ ↓</span><span>✓ →↑</span><span>✓ →↓</span><span>✓ ↓→</span><span>× ←</span><span>× ↑</span><span>× ↗ ↘</span><span>× →↓→</span></div>' : '')).join('');
     $('tipsTitle').textContent = t('rules.tipTitle');
     const tipHtml = (key) => t(key).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
     $('tip1').innerHTML = tipHtml('rules.tip1');

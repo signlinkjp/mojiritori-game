@@ -29,7 +29,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 const LANGS = ['ja', 'en', 'ko', 'es', 'fr', 'de', 'it', 'pt'];
 const MIN = 3, MAX = 6;
-const MAX_BY_LANG = { ja: 7, en: 10 };  /* the English dictionary keeps 8–10 too */
+const MAX_BY_LANG = { ja: 7, en: 13 };  /* the English dictionary keeps 8–10 too */
 const CATS = ['animal', 'food', 'plant', 'nature', 'person', 'action', 'feeling', 'place', 'thing', 'body', 'time', 'skill', 'other'];
 
 /* Age 4+ safety: nothing about blood, death, weapons, war or sex. */
@@ -190,6 +190,20 @@ for (const line of splitLines(read('src/dict-en-c10f.txt'))) {
   const [w, jaText, enText, cat, ...extra] = line.split('|');
   if (!/^[a-z]{3,10}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10F row: ' + w);
   add('en', w, [jaText, enText, enText, cat], 'c10f');
+}
+
+/* C10-K: reviewed additions, up to the 7x7 one-turn limit. */
+for (const line of splitLines(read('src/dict-en-c10k.txt'))) {
+  const [w, jaText, enText, cat, ...extra] = line.split('|');
+  if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10K row: ' + w);
+  add('en', w, [jaText, enText, enText, cat], 'c10k');
+}
+
+/* C10-L: reviewed additions, up to the 7x7 one-turn limit. */
+for (const line of splitLines(read('src/dict-en-c10l.txt'))) {
+  const [w, jaText, enText, cat, ...extra] = line.split('|');
+  if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10L row: ' + w);
+  add('en', w, [jaText, enText, enText, cat], 'c10l');
 }
 
 /* The six added languages */

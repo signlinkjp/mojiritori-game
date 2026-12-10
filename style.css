@@ -548,3 +548,12 @@ html[data-tempo="up"] .tile.hint-from, html[data-tempo="up"] .tile.hint-to { ani
 @media (max-width: 340px) {
   html[data-size="xlarge"] .stats { gap: .18rem; }
 }
+
+/* C10-K: special celebrations only; fit long words on a phone. */
+.pop .celebration .main { overflow-wrap:anywhere; font-size:clamp(1rem,6vw,2rem); }
+.pop .celebration .badge { margin:.1rem; }
+.pop .celebration[data-level="high"] {border-color:#7c3aed;box-shadow:0 0 25px #a78bfa99;}
+.pop .celebration[data-level="legend"] {border:2px solid #eab308;box-shadow:0 0 32px #facc1588;}
+.pop .word-award {background:#087f75;}
+.reading-examples {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.5rem 0;}
+.reading-examples span {border:1px solid var(--line);border-radius:.5rem;text-align:center;padding:.35rem;font-weight:bold;}

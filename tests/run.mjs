@@ -46,7 +46,7 @@ for (const lang of E.LANGS) {
   ok(`${lang}: ${NEED[lang]}語以上`, n >= NEED[lang], n + ' 語');
 }
 ok('ひらがなは3〜7もじのみ', E.allWords('ja').every((w) => /^[ぁ-んー]{3,7}$/.test(w)));
-ok('英語は3〜10レターのみ', E.allWords('en').every((w) => /^[a-z]{3,10}$/.test(w)));
+ok('英語は3〜13レターのみ', E.allWords('en').every((w) => /^[a-z]{3,13}$/.test(w)));
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   const bad = E.allWords(lang).filter((w) => [...w].length < 3 || [...w].length > 6);
   ok(`${lang}: すべて3〜6もじ`, bad.length === 0, bad.slice(0, 5).join(' '));

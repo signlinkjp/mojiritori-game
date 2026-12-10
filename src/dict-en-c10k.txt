@@ -1,0 +1,112 @@
+# C10-K model-reviewed glosses, cross-checked for headword presence in bundled EJDict
+that|それ・あの|the thing or person indicated|other
+this|これ・この|the thing near the speaker|other
+your|あなたの|belonging to you|other
+with|と一緒に・を使って|accompanied by or using|other
+they|彼ら・それら|those people or things|other
+from|から|indicating a starting point|other
+when|いつ・するとき|at what time or at the time|other
+would|だろう・したものだ|past or conditional form of will|other
+them|彼らを・それらを|object form of they|other
+where|どこ・する場所|at what place|other
+were|beの過去形|past form of be|other
+been|beの過去分詞|past participle of be|other
+could|できた・できるだろう|past or conditional form of can|other
+something|何か|an unspecified thing|other
+has|haveの三人称単数現在形|third-person singular of have|other
+because|なぜなら・だから|for the reason that|other
+should|すべきである|used to express advice or duty|other
+these|これら|plural of this|other
+into|の中へ|to the inside of|other
+anything|何か・何でも|any thing|other
+their|彼らの・それらの|belonging to them|other
+than|よりも|used in comparisons|other
+those|それら・あれら|plural of that|other
+everything|すべてのもの|all things|other
+which|どれ・どの|asking for a choice|other
+else|そのほかに|in addition or instead|other
+yourself|あなた自身|reflexive form of you|other
+without|なしに|in the absence of|other
+since|以来・なので|from a past time or because|other
+everyone|みんな|every person|other
+myself|私自身|reflexive form of I|other
+until|まで|up to a specified time|other
+everybody|みんな|every person|other
+against|に対して・に反対して|in opposition to|other
+shall|するだろう|used to express future action or obligation|other
+goes|goの三人称単数現在形|third-person singular of go|other
+yours|あなたのもの|belonging to you|other
+anybody|誰か・誰でも|any person|other
+himself|彼自身|reflexive form of he|other
+cannot|できない|be unable to|other
+during|の間に|throughout or within a time|other
+unless|でない限り|except if|other
+whether|かどうか|introducing alternatives|other
+whose|誰の|asking who possesses something|other
+upon|の上に|on or above|other
+themselves|彼ら自身|reflexive form of they|other
+herself|彼女自身|reflexive form of she|other
+ourselves|私たち自身|reflexive form of we|other
+itself|それ自身|reflexive form of it|other
+whom|誰を・誰に|object form of who|other
+whoever|誰でも|any person who|other
+although|だけれども|even though|other
+ought|すべきである|used to express duty or advice|other
+among|の間に|in the midst of|other
+whenever|いつでも|at any time that|other
+yourselves|あなたたち自身|plural reflexive form of you|other
+toward|の方へ|in the direction of|other
+goodnight|おやすみなさい|a farewell said at night|other
+whereas|一方で|in contrast with|other
+versus|対・に対して|in opposition to|other
+whatsoever|いかなる・少しも|emphatic form of whatever|other
+accommodation|宿泊施設・適応|a place to stay or an adjustment|other
+conscientious|良心的な・誠実な|careful to do what is right|other
+contemplation|熟考・瞑想|deep consideration|other
+communication|伝達・意思疎通|exchange of information|other
+conversation|会話|spoken exchange of ideas|other
+understanding|理解|comprehension|other
+international|国際的な|involving different countries|other
+investigation|調査|careful examination|other
+concentration|集中・濃度|focused attention or density|other
+consideration|考慮|careful thought|other
+collaboration|共同作業|working together|other
+comprehension|理解力|ability to understand|other
+configuration|構成・配置|arrangement of parts|other
+constellation|星座|a group of stars|other
+pronunciation|発音|way a word is spoken|other
+participation|参加|taking part|other
+photography|写真撮影|making photographs|other
+imagination|想像力|ability to form mental images|other
+independence|独立|freedom from control|other
+intelligence|知能|ability to learn and reason|other
+architecture|建築・構造|design of buildings or systems|other
+appreciation|感謝・評価|recognition of value|other
+satisfaction|満足|a feeling of fulfillment|other
+relationship|関係|connection between people or things|other
+opportunity|機会|a favorable chance|other
+perseverance|忍耐・根気|continued effort despite difficulty|other
+professional|専門職の・専門家|relating to a profession|other
+conservation|保全|protection of resources|other
+environmental|環境の|relating to the environment|other
+biodiversity|生物多様性|variety of living organisms|other
+thermometer|温度計|instrument measuring temperature|other
+microscopic|顕微鏡で見えるほど小さい|too small to see clearly unaided|other
+constituency|選挙区|district represented by an elected official|other
+mathematical|数学の|relating to mathematics|other
+experimental|実験的な|relating to experiments|other
+technological|技術の|relating to technology|other
+extraordinary|並外れた|remarkable or unusual|other
+unforgettable|忘れられない|impossible to forget|other
+unbelievable|信じられない|difficult to believe|other
+unpredictable|予測できない|not predictable|other
+indispensable|不可欠な|absolutely necessary|other
+uncomfortable|居心地の悪い|causing discomfort|other
+inconvenience|不便|difficulty or trouble|other
+miscellaneous|雑多な|of various kinds|other
+metamorphosis|変態・変形|a major change in form|other
+revolutionary|革新的な|involving major change|other
+subtraction|引き算|operation of subtracting|other
+circumference|円周|distance around a circle|other
+parallelogram|平行四辺形|a quadrilateral with parallel opposite sides|other
+perpendicular|垂直な|at a right angle|other

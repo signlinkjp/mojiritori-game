@@ -4,7 +4,7 @@
  * read left→right / top→bottom (or backwards when 逆読み is on) vanish, the rest
  * falls and the board chains.
  *
- * C10-F: start right or down; then move right, up or down, never left.
+ * C10-F: start right or down; then turn at most once: right→down, right→up, down→right.
  * No diagonal or reused cell. Straight vertical reads top to bottom.
  * Legacy reverse arguments are accepted for compatibility, but ignored.
  *
@@ -244,14 +244,15 @@ const MR_ENGINE = (() => {
   }
 
   /* C10-F: keep the established 4-letter curved minimum (straight: 3).
-   * A route starts right or down, then may turn up/down/right any number of times.
+   * A route starts right or down and turns at most once.
    * All matching, hint generation and curved planting use this one predicate. */
   const CURVE_MIN = 4;
   const SIGNS = () => [1];
-  function stepAlong(axis, sign, px, py, dx, dy) {
+  function stepAlong(axis, sign, px, py, dx, dy, turns) {
     if (dx < 0 || Math.abs(dx) + Math.abs(dy) !== 1) return false;
     if (px === -1 && py === -1) return axis === 'h' ? dx === 1 : dy === 1;
-    return true;
+    if (px === dx && py === dy) return true;
+    return turns === 0 && ((px === 1 && dx === 0) || (py === 1 && dx === 1));
   }
   function curvedWordsIn(b, lang, reverse, size, minLen) {
     reverse = false; // C10-F: no reverse reading
@@ -259,7 +260,7 @@ const MR_ENGINE = (() => {
     const min = minLen || CURVE_MIN;
     const dict = DICTS[lang].set;
     const pref = prefixesFor(lang);
-    const maxLen = Math.min(7, N);
+    const maxLen = Math.min(lang === 'en' ? 13 : 7, 2 * N - 1);
     const found = new Map();
     const add = (word, cells, turns) => {
       const key = word + ':' + cells.join(',');
@@ -270,7 +271,7 @@ const MR_ENGINE = (() => {
     };
     const DIRS = [[1, 0], [0, 1], [0, -1]];
     const walk = (x, y, visited, s, cells, axis, sign, turns, px, py) => {
-      if (s.length >= min && dict.has(s)) add(s, cells, turns);
+      if (turns === 1 && s.length >= min && dict.has(s)) add(s, cells, turns);
       if (reverse && s.length >= min) {
         const r = chars(s).reverse().join('');
         if (dict.has(r)) add(r, [...cells].reverse(), turns);
@@ -281,7 +282,7 @@ const MR_ENGINE = (() => {
         if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
         const ni = ny * N + nx;
         if (visited.has(ni)) continue;
-        if (!stepAlong(axis, sign, px, py, dx, dy)) continue;
+        if (!stepAlong(axis, sign, px, py, dx, dy, turns)) continue;
         const ch = b[ni];
         if (ch == null || ch === BOMB) continue;
         const ns = s + ch;
@@ -505,7 +506,7 @@ const MR_ENGINE = (() => {
           if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
           const ni = ny * N + nx;
           if (visited.has(ni) || !allowed(ni)) continue;
-          if (!stepAlong(axis, sign, px, py, dx, dy)) continue;
+          if (!stepAlong(axis, sign, px, py, dx, dy, turns)) continue;
           step.push([nx, ny, ni, dx, dy]);
         }
         if (!step.length) return null;
@@ -727,7 +728,7 @@ const MR_ENGINE = (() => {
     const dict = DICTS[lang].set;
     const pat = patternsFor(lang);
     const pref = prefixesFor(lang);
-    const maxLen = Math.min(7, N);
+    const maxLen = Math.min(lang === 'en' ? 13 : 7, 2 * N - 1);
     const at = new Map();
     for (let i = 0; i < b.length; i++) {
       const ch = b[i];
@@ -777,14 +778,14 @@ const MR_ENGINE = (() => {
     };
     const DIRS = [[1, 0], [0, 1], [0, -1]];
     const walk = (x, y, visited, s, cells, axis, sign, turns, px, py) => {
-      if (s.length >= min) test(s, cells, turns);
+      if (turns === 1 && s.length >= min) test(s, cells, turns);
       if (s.length >= maxLen) return;
       for (const [dx, dy] of DIRS) {
         const nx = x + dx, ny = y + dy;
         if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
         const ni = ny * N + nx;
         if (visited.has(ni)) continue;
-        if (!stepAlong(axis, sign, px, py, dx, dy)) continue;
+        if (!stepAlong(axis, sign, px, py, dx, dy, turns)) continue;
         const ch = b[ni];
         if (ch == null || ch === BOMB) continue;
         const ns = s + ch;
@@ -1079,13 +1080,13 @@ const MR_ENGINE = (() => {
    * tools/sim-chains.mjs 1200 en 7` measures about 45% of clears chaining
    * twice or more (39% before Build 116). */
   const CHAIN = {
-    en: { letter: 0, plant: 0, force: 0, calm: 0.15 },
+    en: { letter: 0, plant: 0, force: 0, calm: 0 },
     other: { letter: 0.07, plant: 1, force: 0.06, calm: 0 },
   };
   const chainCfg = (lang) => CHAIN[lang] || CHAIN.other;
 
   function boostRefill(board, cells, lang, chain, size, reverse, prefer) {
-    if (chain > 3) return 0;
+    if (lang === 'en' || chain > 3) return 0; // C10-K: English chains use natural gravity only
     const N = size || DEFAULT_SIZE;
     const pat = patternsFor(lang);
     const cfg = chainCfg(lang);
