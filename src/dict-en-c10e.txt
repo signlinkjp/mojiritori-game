@@ -1,0 +1,153 @@
+# C10-E: manually selected EJDict headwords, independent concise explanations.
+# Source: dict-sources/ejdict-all.tsv (CC0). No automatic approval.
+abash|当惑させる|to make someone feel embarrassed|feeling
+abnegate|放棄する|to give up a right or claim|action
+abscise|自然に離れる|to separate naturally from a plant|plant
+abscissa|横座標|the horizontal coordinate of a point|skill
+absorbedly|夢中になって|with one's attention fully occupied|other
+absorbing|夢中にさせる|holding one's interest completely|feeling
+abuttal|土地の境界|a boundary of adjoining land|place
+acidulate|酸性にする|to make slightly acidic|action
+acidulated|酸味を帯びた|made slightly sour or acidic|food
+acidulous|やや酸っぱい|slightly sour in taste|food
+acquirable|取得可能な|able to be acquired|other
+acrostic|折り句|a poem whose initial letters spell a message|skill
+actinic|光化学作用のある|capable of producing chemical changes by light|nature
+addend|加数|a number added to another number|skill
+adjectival|形容詞の|relating to or functioning as an adjective|skill
+adjunctive|補助的な|serving as an addition or supplement|other
+admonitory|注意を促す|giving advice or a caution|other
+adoring|愛情のこもった|showing deep affection|feeling
+adsorb|吸着する|to hold molecules on a surface|action
+adsorbate|吸着物|a substance held on a surface by adsorption|nature
+adsorption|吸着作用|the attachment of molecules to a surface|nature
+aerobatic|曲技飛行の|relating to skilled aerial maneuvers|skill
+aerobe|好気性生物|an organism that needs oxygen|nature
+aerology|高層気象学|the study of the upper atmosphere|skill
+aestivate|夏眠する|to spend a hot season in dormancy|action
+afforest|植林する|to establish a forest on land|action
+affricate|破擦音|a consonant combining a stop and a fricative|skill
+aftermost|最後部の|nearest the rear of something|other
+aftershave|ひげ剃り後の化粧水|a lotion used after shaving|thing
+ageratum|カッコウアザミ|a flowering plant of the aster family|plant
+aglitter|きらきら輝く|shining with many points of light|other
+ailanthus|ニワウルシ|a tree with compound leaves and winged seeds|plant
+airbag|エアバッグ|an inflatable cushion for vehicle safety|thing
+airbed|空気ベッド|an inflatable mattress|thing
+airbladder|浮き袋|a gas-filled organ that helps a fish float|body
+airbrake|空気ブレーキ|a brake operated by compressed air|thing
+airbrick|通気用れんが|a brick with openings for ventilation|thing
+airedale|エアデールテリア|a large breed of terrier dog|animal
+airshaft|通風孔|a passage that allows air to circulate|thing
+airwaves|放送電波|the radio frequencies used for broadcasting|nature
+alarming|不安を感じさせる|causing concern or worry|feeling
+aleatory|偶然による|determined by chance|other
+algebraist|代数学者|a mathematician specializing in algebra|person
+alienable|譲渡可能な|able to be transferred to another owner|other
+aliquant|割り切れない|not dividing another number exactly|skill
+alizarin|アリザリン|a red coloring compound used in dyes|nature
+alkalinize|アルカリ性にする|to make alkaline|action
+alliterate|頭韻を踏む|to repeat initial consonant sounds|skill
+allotropy|同素体を生じる性質|the existence of an element in different forms|nature
+alluvium|沖積土|sediment deposited by flowing water|nature
+alongshore|海岸に沿って|along the shore|place
+alpenhorn|アルペンホーン|a long wooden horn used in Alpine regions|thing
+alpenstock|登山づえ|a long staff used in mountain walking|thing
+alyssum|ニワナズナ|a plant with clusters of small flowers|plant
+ambivert|両向型の人|a person with both outgoing and reserved traits|person
+amide|アミド|an organic compound with an amide group|nature
+amoeboid|アメーバ状の|resembling an amoeba in shape or movement|nature
+anabolism|同化作用|the building of complex molecules in organisms|nature
+anadem|花輪|a wreath worn on the head|thing
+anaerobe|嫌気性生物|an organism that can live without oxygen|nature
+anapestic|弱弱強格の|using a poetic foot with two weak syllables then a strong one|skill
+angiosperm|被子植物|a flowering plant with seeds enclosed in an ovary|plant
+anhydride|無水化合物|a compound formed by removal of water|nature
+animalcule|微小動物|a tiny organism visible under magnification|nature
+animato|活発に|a musical instruction to perform with animation|skill
+annalist|年代記の編者|a writer of chronological records|person
+anneal|焼きなます|to heat and cool a material to relieve internal stress|action
+annuitant|年金受給者|a person receiving regular annuity payments|person
+anodize|陽極酸化する|to form an oxide coating by an electrolytic process|action
+antedate|先の日付を付ける|to assign an earlier date or occur earlier|action
+anticline|背斜褶曲|an upward arch in folded rock layers|nature
+antinomy|二律背反|a contradiction between two principles|skill
+antinovel|反小説|a novel that departs from conventional narrative forms|skill
+antipodal|地球の反対側の|located on opposite sides of the globe|place
+antiquate|時代遅れにする|to make something outdated|action
+aoudad|バーバリーシープ|a wild sheep-like animal of North Africa|animal
+apatite|リン灰石|a group of phosphate minerals|nature
+aphoristic|格言風の|expressed in brief memorable sayings|skill
+aphotic|光の届かない|without sufficient light for photosynthesis|nature
+apiculture|養蜂|the practice of keeping bees|skill
+aplenty|たっぷり|in abundant quantity|other
+apologizer|謝る人|a person who offers an apology|person
+apolune|遠月点|the point in an orbit farthest from the Moon|nature
+apothegm|格言|a short instructive saying|skill
+apothem|辺心距離|the perpendicular distance from a regular polygon center to a side|skill
+appaloosa|アパルーサ|a horse breed often known for spotted coats|animal
+appointive|任命による|filled or determined by appointment|other
+appose|隣り合わせに置く|to place one thing beside another|action
+aquacade|水上ショー|an aquatic performance with swimming and diving|skill
+aquatint|アクアチント版画|a print made using a tonal etching process|thing
+arched|アーチ形の|curved like an arch|other
+arcuate|弓形の|shaped like a bow or arc|other
+armorial|紋章の|relating to heraldic coats of arms|other
+aspectual|文法上の相に関する|relating to grammatical aspect|skill
+assignable|割り当て可能な|able to be assigned or transferred|other
+assonant|母音が響き合う|having repeated similar vowel sounds|skill
+assumptive|仮定に基づく|based on an assumption|other
+asterism|星群|a recognizable pattern of stars|nature
+atonality|無調性|the absence of a tonal center in music|skill
+attractant|誘引物質|a substance that draws something toward it|nature
+atwitter|そわそわした|excited or fluttering with anticipation|feeling
+aubrietia|オーブリエチア|a low-growing plant with colorful flowers|plant
+audiometer|聴力測定器|an instrument for measuring hearing ability|thing
+audiophile|音響愛好家|a person keen on high-quality sound reproduction|person
+aureate|金色の|golden in color or appearance|other
+auriferous|金を含む|containing gold|nature
+auxin|オーキシン|a plant hormone that regulates growth|plant
+avowed|公言した|openly declared or acknowledged|other
+axletree|車軸|an axle supporting vehicle wheels|thing
+backburner|後回し|a position of lower priority|other
+backcomb|逆毛を立てる|to comb hair toward the roots for volume|action
+backmost|最も後ろの|farthest to the rear|other
+backorder|繰り越し注文|an order awaiting stock availability|other
+backspin|逆回転|backward rotation imparted to a ball|skill
+backstay|後方支索|a rope or cable supporting a mast from behind|thing
+phenomena|現象（複数）|plural of phenomenon|nature
+strained|緊張した|showing tension or effort|feeling
+disposed|気が向いた|inclined to act in a certain way|other
+misguided|見当違いの|based on mistaken judgment|other
+sighted|目の見える|able to see|other
+barred|横木で囲まれた|secured or enclosed with bars|other
+eureka|分かったぞ|an exclamation of discovery|feeling
+vested|既得の|established as a legal right|other
+pence|ペンス（複数）|plural of penny in a monetary amount|other
+borne|運ばれた|past participle of bear in the sense of carry|action
+hardened|硬くなった|made or become hard|other
+imposing|堂々とした|impressive in size or appearance|other
+sheltered|守られた|protected from exposure|other
+selves|自己（複数）|plural of self|person
+owing|未払いの|remaining to be paid|other
+respecting|に関して|concerning a particular subject|other
+rambling|ぶらぶら歩く|walking without a fixed route|action
+homing|巣へ戻る|returning toward home or a nest|action
+utopia|理想郷|an imagined ideal society|place
+famished|とても空腹な|extremely hungry|feeling
+cultured|教養のある|showing education and refinement|other
+impending|間近に迫った|about to happen|time
+fetching|魅力的な|attractive or charming|feeling
+elves|妖精たち|plural of elf|person
+hurray|万歳|a cheer expressing joy|feeling
+trousers|ズボン|a garment covering both legs separately|thing
+superhero|スーパーヒーロー|a fictional hero with extraordinary abilities|person
+voiceover|ナレーション|a spoken commentary heard over a scene|skill
+app|アプリ|a software application|thing
+anytime|いつでも|at any time|time
+beside|のそばに|at the side of something|place
+hers|彼女のもの|belonging to her|other
+ours|私たちのもの|belonging to us|other
+theirs|彼らのもの|belonging to them|other
+shook|振った|past tense of shake|action
+sweaty|汗をかいた|covered with perspiration|body
