@@ -1,0 +1,50 @@
+{
+  "seeds": [
+    20261210,
+    314159,
+    271828
+  ],
+  "attemptsPerSeed": 40,
+  "method": "seeded hint -> move -> confirm, fresh game every 20 attempts, English endless 7x7; no native timing; no statistical significance claim",
+  "stats": [
+    {
+      "name": "C2",
+      "attempts": 120,
+      "clears": 120,
+      "chain2": 66,
+      "chain3": 33,
+      "words": 278,
+      "score": 198600,
+      "miss": 0,
+      "noHint": 0,
+      "max": 9,
+      "reshuffle": 0
+    },
+    {
+      "name": "C3",
+      "attempts": 120,
+      "clears": 120,
+      "chain2": 57,
+      "chain3": 28,
+      "words": 249,
+      "score": 163400,
+      "miss": 0,
+      "noHint": 0,
+      "max": 9,
+      "reshuffle": 0
+    },
+    {
+      "name": "C3-calm25",
+      "attempts": 120,
+      "clears": 120,
+      "chain2": 46,
+      "chain3": 20,
+      "words": 250,
+      "score": 200700,
+      "miss": 0,
+      "noHint": 0,
+      "max": 10,
+      "reshuffle": 0
+    }
+  ]
+}
