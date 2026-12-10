@@ -9,6 +9,7 @@
  *                                        word|Japanese|plain English|category per line
  *   src/dict-en-large.txt                the everyday English dictionary built by
  *                                        tools/build-en-dict.py (17k words, frequency order)
+ *   src/dict-en-large2.txt               Build 118: the same builder, wider band (30k total)
  *   src/names-ja.txt, src/names-en.txt   historical / mythical names (3–6)
  *   src/senses-ja.txt                    reading|kanji|English|pos|count|index,
  *                                        one line per meaning (up to 3 per word)
@@ -133,6 +134,18 @@ for (const line of splitLines(read('src/dict-en-large.txt'))) {
   const [w, jaText, enText, cat] = line.split('|');
   if (!w) continue;
   add('en', w, [jaText || '', enText || '', enText || '', CATS.includes(cat) ? cat : 'other'], 'large');
+}
+
+/* Build 118: the words that take the English dictionary from 17,588 to
+ * 30,000 — the everyday words the old safety scan had thrown out, the rest of
+ * the frequency band, WordNet headwords ejdict never listed, and the regular
+ * forms (plurals, -ed, -ing) of words already in the game.  Rows keep the same
+ * word|日本語|plain English|category shape and are read after the large list, so
+ * the head of the dictionary — what a hint prefers — does not move. */
+for (const line of splitLines(read('src/dict-en-large2.txt'))) {
+  const [w, jaText, enText, cat] = line.split('|');
+  if (!w) continue;
+  add('en', w, [jaText || '', enText || '', enText || '', CATS.includes(cat) ? cat : 'other'], 'large2');
 }
 
 /* Names: historical, mythical and folk-tale figures (never a living person) */

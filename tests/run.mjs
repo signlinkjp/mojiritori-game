@@ -1137,8 +1137,14 @@ if (!pw) {
       return { steps: r.steps, bombs: window.__MR__.bombs().length };
     });
     await page.waitForTimeout(200);
-    ok('5文字単語で💣が1つ出る', bombMade.bombs === 1, JSON.stringify(bombMade));
-    ok('💣が💣として描かれる', (await page.locator('#board .tile.bomb').count()) === 1);
+    /* The clear can chain: the refill letters may finish a second word, and a
+     * 5-letter word or a Q/X/Z/J/K letter leaves a bomb too.  The point here is
+     * that the 5-letter clear left a bomb on the board and that it is drawn and
+     * removable, not that the board holds exactly one.  (The 17,588 dictionary
+     * already answered with two bombs in 2 of 40 seeded boards.) */
+    ok('5文字単語で💣が出る', bombMade.bombs >= 1, JSON.stringify(bombMade));
+    const bombDrawn = await page.evaluate(() => window.__MR__.bombs().length);
+    ok('💣が💣として描かれる', (await page.locator('#board .tile.bomb').count()) === bombDrawn, bombDrawn);
     const bombIndex = await page.evaluate(() => window.__MR__.bombs()[0]);
     const scoreBeforeBomb = await page.evaluate(() => window.__MR__.state().score);
     const bombCenter = await page.evaluate((i) => {
@@ -1151,7 +1157,7 @@ if (!pw) {
     await page.waitForTimeout(150);
     const scoreAfterBomb = await page.evaluate(() => window.__MR__.state().score);
     ok('💣をタップすると3×3が消えて得点', scoreAfterBomb > scoreBeforeBomb, scoreBeforeBomb + ' → ' + scoreAfterBomb);
-    ok('💣は盤面から消える', (await page.evaluate(() => window.__MR__.bombs().length)) === 0);
+    ok('💣は盤面から消える', (await page.evaluate(() => window.__MR__.bombs().length)) === bombDrawn - 1, bombDrawn + ' → ' + (await page.evaluate(() => window.__MR__.bombs().length)));
 
     // BGM: the pop loop runs while playing and stops when switched off
     const bgmOn = await page.evaluate(() => window.__MR__.bgm());
