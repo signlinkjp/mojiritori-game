@@ -1,0 +1,85 @@
+# C10-O corrections only; exact headwords verified in C10-N data.js. Source evidence in audit/c10o-translation-source-*.tsv; remaining corrections crosschecked against existing English gloss or morphology.
+nothing|何もない|a quantity of no importance
+paddy|水田・もみ米|an irrigated or flooded field where rice is grown
+puncture|穴を開ける・パンク|pierce with a pointed object; make a hole into
+smear|塗り付ける・汚れ・中傷|slanderous defamation
+infiltrate|浸透する・潜入する|cause (a liquid) to enter by penetrating the interstices
+naught|ゼロ・何もないこと|a quantity of no importance
+nil|ゼロ・皆無|a quantity of no importance
+eject|排出する・追い出す|put out or expel from a place
+garnish|料理の付け合わせ・飾る|something (such as parsley) added to a dish for flavor or decoration
+dub|あだ名を付ける・吹き替える|give a nickname to
+evict|立ち退かせる|expel or eject without recourse to legal process
+craze|一時的な大流行・熱中|an interest followed with exaggerated zeal
+absolve|責任を免除する・赦免する|grant remission of a sin to
+disengage|解き放す・切り離す|release from something that holds fast, connects, or entangles
+nix|拒否する・何もないこと|a quantity of no importance
+exempt|免除された・免除する|(of persons) freed from or not subject to an obligation or liability…
+extort|無理に取り立てる|obtain through intimidation
+enslave|奴隷にする|make a slave of; bring into servitude
+drape|布を掛ける・ひだを付ける|arrange in a particular way
+rummage|かき回して探す|search haphazardly
+dissuade|思いとどまらせる|turn away from by persuasion
+entail|伴う・必要とする|to involve or require as a necessary consequence
+aught|何か・何でも・ゼロ（古語）|anything; also zero in older usage
+engulf|飲み込む・すっぽり覆う|devote (oneself) fully to
+overlay|上に重ねる・上を覆う|put something on top of something else
+restock|補充する・再び仕入れる|stock again
+affiliate|提携する・加入者|a subordinate or subsidiary associate; a person who is affiliated…
+impeach|弾劾する・信頼性を疑う|challenge the honesty or veracity of
+impale|突き刺す|pierce with a sharp stake or point
+pique|好奇心をそそる・ピケ織物|tightly woven fabric with raised cords
+collate|照合する・順番にそろえる|compare critically; of texts
+inlay|はめ込む・象眼|decorate the surface of by inserting wood, stone, and metal
+saturate|浸す・飽和させる|cause (a chemical compound, vapour, solution, magnetic material) to…
+acclimate|新しい環境に慣れる|get used to a certain climate
+devolve|権限や責任を委ねる|pass on or delegate to another
+percolate|ろ過する・しみ込む|to pass slowly through a porous material; to filter
+induct|正式に就任させる・入会させる|place ceremoniously or formally in an office or position
+inset|差し込み図・はめ込む|a small picture inserted within the bounds or a larger one
+disabuse|誤解を解く|free somebody (from an erroneous belief)
+interdict|禁止する・禁止命令|an ecclesiastical censure by the Roman Catholic Church withdrawing…
+forewarn|前もって警告する|warn in advance or beforehand; give an early warning
+immolate|犠牲としてささげる|offer as a sacrifice by killing or by giving up to destruction
+dispossess|財産や土地を取り上げる|deprive of the possession of real estate
+void|空虚・無効な|the state of nonexistence
+nada|何もないこと・ゼロ|a quantity of no importance
+symbolize|象徴する|express indirectly by an image, form, or model; be a symbol
+zippo|何もないこと・ゼロ（口語）|a quantity of no importance
+nihility|無の状態|the state of nonexistence
+forename|姓ではない個人の名前|the name that precedes the surname
+nothingness|何も存在しない状態|the state of nonexistence
+signification|意味・意義|the message that is intended or expressed or signified
+gen|情報（英口語）|informal term for information
+pct|パーセント（略語）|a proportion in relation to a whole (which is usually the amount per…
+pes|足（解剖学）|the part of the leg of a human being below the ankle joint
+thou|あなた（古語）・千（口語）|archaic singular you; informal thousand
+sub|代役・代わりを務める|be a substitute
+seas|海（複数形）|plural / -s form of sea
+had|持っていた・していた|past / participle form of have
+said|言った|past / participle form of say
+told|伝えた・話した|past / participle form of tell
+does|する（doの三人称単数現在形）・雌ジカ（複数形）|third-person singular present of do; plural of doe
+made|作った・作られた|past / participle form of make
+wanted|欲しかった・望んだ|past form of want
+happened|起こった|past form of happen
+came|来た|past / participle form of come
+trying|試みている・努力している|past / participle form of try
+seen|見た（seeの過去分詞）|past / participle form of see
+heard|聞いた|past / participle form of hear
+called|呼んだ・電話した|past form of call
+used|使った・使用済みの|past / participle form of use
+knew|知っていた|past / participle form of know
+took|取った・持っていった|past / participle form of take
+says|言う（sayの三人称単数現在形）|third-person singular present of say
+gave|与えた|past / participle form of give
+asked|尋ねた・頼んだ|past form of ask
+brought|持ってきた|past / participle form of bring
+tried|試した・努力した|past / participle form of try
+friends|友人たち|plural / -s form of friend
+children|子どもたち|plural of child
+women|女性たち|plural of woman
+guys|人たち・男性たち（口語）|plural / -s form of guy
+kids|子どもたち（口語）|plural / -s form of kid
+girls|女の子たち|plural / -s form of girl
+boys|男の子たち|plural / -s form of boy
