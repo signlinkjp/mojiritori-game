@@ -1,0 +1,18 @@
+{
+  "source": {
+    "englishBlob": "4ddc0bdeba3323afc6e264243a17bba7bbf0b07a",
+    "japaneseBlob": "9867949096c0b90e0820f450b749000db8872f3b",
+    "englishLines": 206980,
+    "japaneseLines": 526007
+  },
+  "japaneseUsableLemmaRows": 146504,
+  "englishUnregisteredLemmaRows": 37688,
+  "uniqueUnregisteredEnglish": 26260,
+  "bilingualMatched": 11815,
+  "boardLengthMatched": 4728,
+  "singleEnglishSynsetMatched": 7647,
+  "preliminarySingleSynsetAfterKeywordFilter": 7251,
+  "boardLengthPreliminary": 2549,
+  "gameApproved": 0,
+  "disclaimer": "A shared synset provides candidate translations, not an approved dictionary. Exact English definitions, POS, alternate senses outside WordNet, age suitability, overlap with morphology drafts and license notices require review."
+}
