@@ -1,0 +1,48 @@
+# C10-F: independently reviewed EJDict headwords from priority queue
+mayday|遭難救助信号|a distress call|other
+pharaoh|古代エジプトの王|a ruler of ancient Egypt|person
+whichever|どちらでも|any one of the alternatives|other
+oneself|自分自身|one's own self|other
+attaboy|よくやった|an expression of encouragement|feeling
+ladyship|貴婦人の敬称|a title of respect for a lady|person
+lest|しないように|in order to prevent something|other
+kappa|ギリシャ文字のカッパ|the tenth Greek letter|other
+ahoy|おーい|a call used by sailors|other
+pickled|酢漬けの・塩漬けの|preserved in vinegar or brine|food
+amidst|真っ只中に|in the middle of|other
+flares|裾の広いズボン|trousers with wide lower legs|thing
+barbed|返しのある|having backward-pointing projections|other
+afternoons|午後の時間帯|during the afternoon on multiple days|time
+faraday|ファラデー（電気量の単位）|a unit of electric charge|skill
+bloated|膨れ上がった|swollen or inflated|other
+hotline|緊急直通電話|a direct telephone connection|thing
+pooped|疲れ果てた|very tired|feeling
+petit|小さな・ささいな|small or minor|other
+prejudiced|偏見を持った|having an unfair preconceived opinion|feeling
+shuddering|身震いする|shaking involuntarily|action
+ravishing|うっとりするほど美しい|extremely attractive|other
+revised|改訂された|changed to improve or correct|other
+amid|真っ只中に|in the middle of|other
+secluded|人里離れた|away from other people|place
+manned|有人の|having people on board|other
+overjoyed|大喜びした|extremely happy|feeling
+bowed|頭を下げた・曲がった|bent or lowered the head|action
+yippee|やったあ|an exclamation of joy|feeling
+misleading|誤解を招く|likely to give a wrong impression|other
+situated|位置している|located in a particular place|place
+glittering|きらきら光る|shining with flashes of light|other
+woven|織られた|formed by interlacing threads|other
+centered|中心に置かれた|placed at the center|other
+poised|準備ができた|ready or balanced|other
+plastics|プラスチック製品・素材|plastic materials or products|thing
+waxed|ろうを塗った|coated with wax|other
+salted|塩味の・塩漬けの|seasoned or preserved with salt|food
+thundering|雷鳴のように響く|making a sound like thunder|nature
+spilt|こぼした|past tense of spill|action
+crept|忍び足で進んだ|past tense of creep|action
+overgrown|草木が生い茂った|covered with excessive vegetation|plant
+flung|勢いよく投げた|past tense of fling|action
+cultivated|耕作された・栽培された|prepared for growing crops or grown|plant
+hooded|フード付きの|having a hood|thing
+axes|斧・軸（複数）|plural of axe or axis|thing
+laundromat|コインランドリー|a self-service laundry|place
