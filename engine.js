@@ -243,7 +243,8 @@ const MR_ENGINE = (() => {
     if (PREFIXES[lang]) return PREFIXES[lang];
     const set = new Set();
     for (const w of DICTS[lang].list) {
-      for (let i = 1; i <= Math.min(w.length, Math.max(...SIZES)); i++) set.add(w.slice(0, i));
+      if (w.length > Math.max(...SIZES)) continue;
+      for (let i = 1; i <= w.length; i++) set.add(w.slice(0, i));
     }
     PREFIXES[lang] = set;
     return set;
