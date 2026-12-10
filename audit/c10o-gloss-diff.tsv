@@ -1,0 +1,85 @@
+word	old_ja	new_ja	evidence
+nothing	無	何もない	src/n.txt
+paddy	代	水田・もみ米	src/p.txt
+puncture	名	穴を開ける・パンク	src/p.txt
+smear	名	塗り付ける・汚れ・中傷	src/s.txt
+infiltrate	名	浸透する・潜入する	src/i.txt
+naught	無	ゼロ・何もないこと	src/n.txt
+nil	無	ゼロ・皆無	src/n.txt
+eject	名	排出する・追い出す	src/e.txt
+garnish	名	料理の付け合わせ・飾る	src/g.txt
+dub	名	あだ名を付ける・吹き替える	src/d.txt
+evict	名	立ち退かせる	src/e.txt
+craze	名	一時的な大流行・熱中	src/c.txt
+absolve	名	責任を免除する・赦免する	src/a.txt
+disengage	名	解き放す・切り離す	src/d.txt
+nix	無	拒否する・何もないこと	src/n.txt
+exempt	名	免除された・免除する	src/e.txt
+extort	名	無理に取り立てる	src/e.txt
+enslave	名	奴隷にする	src/e.txt
+drape	名	布を掛ける・ひだを付ける	src/d.txt
+rummage	名	かき回して探す	src/r.txt
+dissuade	名	思いとどまらせる	src/d.txt
+entail	意味	伴う・必要とする	src/e.txt
+aught	無	何か・何でも・ゼロ（古語）	src/a.txt
+engulf	名	飲み込む・すっぽり覆う	src/e.txt
+overlay	名	上に重ねる・上を覆う	src/o.txt
+restock	名	補充する・再び仕入れる	src/r.txt
+affiliate	名	提携する・加入者	src/a.txt
+impeach	名	弾劾する・信頼性を疑う	src/i.txt
+impale	名	突き刺す	src/i.txt
+pique	名	好奇心をそそる・ピケ織物	src/p.txt
+collate	名	照合する・順番にそろえる	src/c.txt
+inlay	名	はめ込む・象眼	src/i.txt
+saturate	名	浸す・飽和させる	src/s.txt
+acclimate	名	新しい環境に慣れる	src/a.txt
+devolve	名	権限や責任を委ねる	src/d.txt
+percolate	名	ろ過する・しみ込む	src/p.txt
+induct	名	正式に就任させる・入会させる	src/i.txt
+inset	名	差し込み図・はめ込む	src/i.txt
+disabuse	名	誤解を解く	src/d.txt
+interdict	名	禁止する・禁止命令	src/i.txt
+forewarn	名	前もって警告する	src/f.txt
+immolate	名	犠牲としてささげる	src/i.txt
+dispossess	名	財産や土地を取り上げる	src/d.txt
+void	無	空虚・無効な	src/v.txt
+nada	無	何もないこと・ゼロ	existing English gloss / inflection
+symbolize	意味	象徴する	existing English gloss / inflection
+zippo	無	何もないこと・ゼロ（口語）	existing English gloss / inflection
+nihility	無	無の状態	existing English gloss / inflection
+forename	名	姓ではない個人の名前	src/f.txt
+nothingness	無	何も存在しない状態	src/n.txt
+signification	意味	意味・意義	src/s.txt
+gen	艮	情報（英口語）	existing English gloss / inflection
+pct	百分比	パーセント（略語）	existing English gloss / inflection
+pes	足	足（解剖学）	existing English gloss / inflection
+thou	千	あなた（古語）・千（口語）	src/t.txt
+sub	代理	代役・代わりを務める	src/s.txt
+seas	海	海（複数形）	existing English gloss / inflection
+had	持っている	持っていた・していた	src/h.txt
+said	言う	言った	src/s.txt
+told	話す	伝えた・話した	src/t.txt
+does	雌	する（doの三人称単数現在形）・雌ジカ（複数形）	src/d.txt
+made	作る	作った・作られた	src/m.txt
+wanted	ほしがる	欲しかった・望んだ	existing English gloss / inflection
+happened	起こる	起こった	existing English gloss / inflection
+came	来る	来た	src/c.txt
+trying	努力する	試みている・努力している	src/t.txt
+seen	見える	見た（seeの過去分詞）	src/s.txt
+heard	聞こえる	聞いた	src/h.txt
+called	呼ぶ	呼んだ・電話した	existing English gloss / inflection
+used	使う	使った・使用済みの	src/u.txt
+knew	知る	知っていた	src/k.txt
+took	取る	取った・持っていった	src/t.txt
+says	言う	言う（sayの三人称単数現在形）	src/s.txt
+gave	与える	与えた	src/g.txt
+asked	ついて質問する	尋ねた・頼んだ	existing English gloss / inflection
+brought	持ってくる	持ってきた	src/b.txt
+tried	努力する	試した・努力した	src/t.txt
+friends	友人	友人たち	existing English gloss / inflection
+children	子供	子どもたち	existing English gloss / inflection
+women	女	女性たち	existing English gloss / inflection
+guys	奴	人たち・男性たち（口語）	existing English gloss / inflection
+kids	子供	子どもたち（口語）	existing English gloss / inflection
+girls	女の子	女の子たち	existing English gloss / inflection
+boys	少年,男の子	男の子たち	existing English gloss / inflection
