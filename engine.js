@@ -4,9 +4,9 @@
  * read left→right / top→bottom (or backwards when 逆読み is on) vanish, the rest
  * falls and the board chains.
  *
- * Reading direction (Build 110): every word — straight or curved — starts
- * left→right or top→bottom and never steps back along that axis. 逆読み (reverse)
- * is the only thing that opens right→left and bottom→top starts.
+ * C10-F: start right or down; then move right, up or down, never left.
+ * No diagonal or reused cell. Straight vertical reads top to bottom.
+ * Legacy reverse arguments are accepted for compatibility, but ignored.
  *
  * 💣 bombs: a tile that is not a letter. Making a word that is 5+ letters long,
  * or uses a rare letter (Q X Z J K W), leaves a bomb on the board. Tapping it
@@ -243,24 +243,18 @@ const MR_ENGINE = (() => {
     return set;
   }
 
-  /* Words that turn while they are read: L, N, V, W, Z and other orthogonal
-   * paths, no diagonal and no cell twice. Curved words start at 4 letters:
-   * measured on real boards, 3-letter curves fire about 7 times per random
-   * move (before the player means them), while 4+ fire under once.
-   *
-   * The reading starts left→right (axis h) or top→bottom (axis v) and never
-   * steps back along that axis, so a curve cannot begin right→left or
-   * bottom→top (that was the Build 109 defect: a vertical-start walk was free
-   * to run leftwards, so 「あかつき」 read あ←か←つ across the top row cleared).
-   * Turning up/down inside a word is part of the curve. 逆読み is the only
-   * switch that opens the other two starts. */
+  /* C10-F: keep the established 4-letter curved minimum (straight: 3).
+   * A route starts right or down, then may turn up/down/right any number of times.
+   * All matching, hint generation and curved planting use this one predicate. */
   const CURVE_MIN = 4;
-  const SIGNS = (reverse) => (reverse ? [1, -1] : [1]);
+  const SIGNS = () => [1];
   function stepAlong(axis, sign, px, py, dx, dy) {
-    if (px < 0) return axis === 'h' ? (dy === 0 && dx === sign) : (dx === 0 && dy === sign);
-    return axis === 'h' ? sign * dx >= 0 : sign * dy >= 0;
+    if (dx < 0 || Math.abs(dx) + Math.abs(dy) !== 1) return false;
+    if (px === -1 && py === -1) return axis === 'h' ? dx === 1 : dy === 1;
+    return true;
   }
   function curvedWordsIn(b, lang, reverse, size, minLen) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const min = minLen || CURVE_MIN;
     const dict = DICTS[lang].set;
@@ -274,7 +268,7 @@ const MR_ENGINE = (() => {
         found.set(key, { word, cells: cells.slice(), dir: 'curve', len: chars(word).length, rev: false, curve: true, turns });
       }
     };
-    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const DIRS = [[1, 0], [0, 1], [0, -1]];
     const walk = (x, y, visited, s, cells, axis, sign, turns, px, py) => {
       if (s.length >= min && dict.has(s)) add(s, cells, turns);
       if (reverse && s.length >= min) {
@@ -292,7 +286,7 @@ const MR_ENGINE = (() => {
         if (ch == null || ch === BOMB) continue;
         const ns = s + ch;
         if (!pref.has(ns)) continue;
-        const turn = (px < 0 || (dx !== px || dy !== py)) ? 1 : 0;
+        const turn = (px >= 0 && (dx !== px || dy !== py)) ? 1 : 0;
         visited.add(ni); cells.push(ni);
         walk(nx, ny, visited, ns, cells, axis, sign, turns + turn, dx, dy);
         cells.pop(); visited.delete(ni);
@@ -310,6 +304,7 @@ const MR_ENGINE = (() => {
   }
 
   function findWordsIn(b, lang, reverse, size) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const dict = DICTS[lang].set;
     const raw = [];
@@ -420,6 +415,7 @@ const MR_ENGINE = (() => {
   }
 
   function plantWordInto(b, lang, reverse, size, len, opts) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const o = opts || {};
     const avail = o.available || null;
@@ -478,6 +474,7 @@ const MR_ENGINE = (() => {
   /* A curved word planted the same way: its letters lie along an L/N/V/W/Z
    * path except one, and the missing letter waits in another cell. */
   function plantCurvedInto(b, lang, reverse, size, len, opts) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const o = opts || {};
     const avail = o.available || null;
@@ -489,7 +486,7 @@ const MR_ENGINE = (() => {
     const pref = prefer ? pool.filter((w) => w[0] === prefer) : null;
     const finalPool = (prefer && o.allowOther === false) ? (pref || []) : ((pref && pref.length >= 3) ? pref : pool);
     if (!finalPool.length) return null;
-    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const DIRS = [[1, 0], [0, 1], [0, -1]];
     const allowed = (c) => b[c] !== BOMB && (!avail || avail.has(c)) && (!protect || !protect.has(c)) && !used.has(c);
     const makePath = () => {
       const sx = rnd(N), sy = rnd(N);
@@ -714,6 +711,7 @@ const MR_ENGINE = (() => {
   }
 
   function freshBoard(lang, reverse, size, prefer) {
+    reverse = false; // C10-F: no reverse reading
     return craftBoard(lang, reverse, size, prefer);
   }
 
@@ -723,6 +721,7 @@ const MR_ENGINE = (() => {
   /* The same idea on curved paths: one letter may be brought in from another
    * cell, or two letters of the path may be exchanged. */
   function curvedSolutionsIn(b, lang, reverse, size, minLen) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const min = minLen || CURVE_MIN;
     const dict = DICTS[lang].set;
@@ -776,7 +775,7 @@ const MR_ENGINE = (() => {
         arr[j] = arr[i]; arr[i] = t;
       }
     };
-    const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const DIRS = [[1, 0], [0, 1], [0, -1]];
     const walk = (x, y, visited, s, cells, axis, sign, turns, px, py) => {
       if (s.length >= min) test(s, cells, turns);
       if (s.length >= maxLen) return;
@@ -789,7 +788,7 @@ const MR_ENGINE = (() => {
         const ch = b[ni];
         if (ch == null || ch === BOMB) continue;
         const ns = s + ch;
-        const turn = (px < 0 || dx !== px || dy !== py) ? 1 : 0;
+        const turn = (px >= 0 && (dx !== px || dy !== py)) ? 1 : 0;
         visited.add(ni); cells.push(ni);
         walk(nx, ny, visited, ns, cells, axis, sign, turns + turn, dx, dy);
         cells.pop(); visited.delete(ni);
@@ -797,7 +796,7 @@ const MR_ENGINE = (() => {
     };
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const ch = b[y * N + x];
-      if (ch == null || ch === BOMB || !pref.has(ch)) continue;
+      if (ch == null || ch === BOMB) continue;
       for (const axis of ['h', 'v']) for (const sign of SIGNS(reverse)) {
         const visited = new Set([y * N + x]);
         walk(x, y, visited, ch, [y * N + x], axis, sign, 0, -1, -1);
@@ -807,6 +806,7 @@ const MR_ENGINE = (() => {
   }
 
   function solutionsIn(b, lang, reverse, size) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const pat = patternsFor(lang);
     const dict = DICTS[lang].set;
@@ -874,6 +874,7 @@ const MR_ENGINE = (() => {
    * `near` is the tighter, player-visible count: the spots whose two tiles sit
    * within two cells of each other, which is a swap the eye finds. */
   function spotStats(b, lang, reverse, size, prefer, near) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const lim = near == null ? 2 : near;
     const sols = solutionsIn(b, lang, reverse, size);
@@ -897,6 +898,7 @@ const MR_ENGINE = (() => {
   /* Plants more answers into the cells that are free (or newly fallen).
    * Returns the cells it wrote and the near-spot count it reached. */
   function topUpBoard(b, lang, reverse, size, opts) {
+    reverse = false; // C10-F: no reverse reading
     const o = opts || {};
     const need = o.need == null ? 3 : o.need;
     const prefer = o.prefer || null;
@@ -955,6 +957,7 @@ const MR_ENGINE = (() => {
    * The pattern index (a word with one letter blanked) answers that in a few
    * lookups per window instead of trying every pair of cells. */
   function oneSwap(b, lang, reverse, size) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const pat = patternsFor(lang);
     const dict = DICTS[lang].set;
@@ -997,6 +1000,7 @@ const MR_ENGINE = (() => {
   }
 
   function plant(b, lang, reverse, size, prefer) {
+    reverse = false; // C10-F: no reverse reading
     const N = size || DEFAULT_SIZE;
     const d = DICTS[lang];
     const cand = prefer && d.byFirst.get(prefer);
@@ -1223,7 +1227,7 @@ const MR_ENGINE = (() => {
     const g = {
       lang: DICTS[o.lang] ? o.lang : 'en',
       mode: ['endless', 'time'].includes(o.mode) ? o.mode : 'endless',
-      reverse: !!o.reverse,
+      reverse: false,
       mean: ['ja', 'en', 'self', 'off'].includes(o.mean) ? o.mean : 'ja',
       size,
       pro: !!o.pro,
