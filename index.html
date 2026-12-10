@@ -71,10 +71,6 @@
       <div class="lang-grid" id="playLangGrid"></div>
     </div>
     <div class="opt-row">
-      <span class="lbl" id="optSizeLabel">盤面サイズ</span>
-      <div class="size-row" id="sizeRow"></div>
-    </div>
-    <div class="opt-row">
       <span class="lbl" id="optTempoLabel">テンポ</span>
       <div class="seg mini" id="tempoSeg">
         <button data-tempo="normal" class="on" id="tempoNormal">標準</button>
@@ -108,7 +104,6 @@
 <!-- ============ ゲーム ============ -->
 <section class="screen" id="screen-game" aria-hidden="true">
   <header class="bar game-bar">
-    <button class="icon-btn" id="gBack" aria-label="もどる">‹</button>
     <div class="stats">
       <div class="stat"><small id="gScoreLabel">スコア</small><strong id="gScore" class="gold">0</strong></div>
       <div class="stat"><small id="gChainLabel">最大連鎖</small><strong id="gChain">—</strong></div>
@@ -139,8 +134,6 @@
 
   <div class="actions" id="actions">
     <button id="gHint"><span aria-hidden="true">💡</span> <span id="gHintLabel">ヒント</span></button>
-    <button id="gUndo"><span aria-hidden="true">↶</span> <span id="gUndoLabel">もどす</span></button>
-    <button id="gReset"><span aria-hidden="true">⟲</span> <span id="gResetLabel">リセット</span></button>
     <button id="gConfirm" class="primary" disabled><span aria-hidden="true">✓</span> <span id="gConfirmLabel">確定</span></button>
   </div>
 
@@ -166,7 +159,7 @@
       <div class="best-flash" id="resBest" hidden>ベスト更新！</div>
       <div class="result-actions">
         <button class="big-btn" id="resAgain">つづけてプレイ</button>
-        <div class="result-row">
+        <div class="result-row" id="resultExtras">
           <button class="ghost-btn" id="resRecord">スコア記録</button>
           <button class="ghost-btn" id="resShare">シェア</button>
         </div>
@@ -242,10 +235,6 @@
     <div class="row col">
       <span id="lblPlayLang2">プレイ言語</span>
       <div class="lang-grid" id="playLangGrid2"></div>
-    </div>
-    <div class="row col">
-      <span id="lblSize2">盤面サイズ</span>
-      <div class="size-row" id="sizeRow2"></div>
     </div>
     <div class="row col">
       <span id="lblMean2">意味の訳語</span>
