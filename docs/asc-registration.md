@@ -19,7 +19,7 @@ App Store Connect の API では「アプリの新規作成」と「アプリ内
 - 年齢制限: 4+
 - 著作権: © 2026 Sign Link
 
-英名（英語ストア用）: **English Puzzle**（409 の場合は `English Puzzle: Word Chain`）
+英名（英語ストア用）: **English Puzzle**（名称重複の場合の新候補: `English Puzzle: Word Match`。旧 Word Chain は使用しない。名称空き状況・ASCの編集可能状態は未確認）
 
 ## 2. アプリ内課金（PRO）
 
@@ -91,3 +91,11 @@ Actions →「MojiRitori iOS TestFlight」→ Run workflow
 
 成功すると IPA が Artifact `mojiritori-ipa` に残る（14日）。`upload: yes` にすれば
 そのまま TestFlight に載る。
+
+## No.001-C3 次回更新案（未提出）
+
+日本語サブタイトル: 英単語を作って爽快連鎖
+
+英語サブタイトル: Make Words, Match & Cascade
+
+7×7専用化に伴うPRO説明の変更は既存購入者対応の確認後に実施する。旧説明は履歴として上に残す。次回更新の詳細は [C3開発メモ](en-expansion-phase-c3.md) を参照。Bundle ID、SKU、製品ID、既存レコードは維持する。
