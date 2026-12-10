@@ -15,7 +15,7 @@ const sources = [
     parse: s => s },
   { name: 'alt12dicts', blob: '20c16da2f0a56d6bc55b934012b1bee420e250c7',
     url: 'https://raw.githubusercontent.com/en-wl/wordlist/5ef55f9c42730ebe4394a78b77855468a6f15dd2/alt12dicts/2of12full.txt', license: 'Public domain',
-    parse: s => s.trim().split(/\s+/).at(-1) },
+    parse: s => s.match(/^\s*\d+:\s+\S+\s+\S+#\s+\S+&\s+\S+=\s+([a-z]{3,})\s*$/)?.[1] || '' },
 ];
 const args = process.argv.slice(2);
 if (args.length !== 4) throw new Error('Provide the three pinned input files and a new output JSON path.');
