@@ -557,3 +557,12 @@ html[data-tempo="up"] .tile.hint-from, html[data-tempo="up"] .tile.hint-to { ani
 .pop .word-award {background:#087f75;}
 .reading-examples {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.5rem 0;}
 .reading-examples span {border:1px solid var(--line);border-radius:.5rem;text-align:center;padding:.35rem;font-weight:bold;}
+
+/* C10-O: fixed board / two-action result / readable impact timing. */
+.actions { grid-template-columns: 1fr 1fr; }
+.actions.auto { grid-template-columns: 1fr; }
+#resultExtras[hidden] { display: none !important; }
+.tile.bomb-impact { animation: c10o-impact .95s ease-out both; z-index: 1; }
+html[data-tempo="up"] .tile.bomb-impact { animation-duration: .72s; }
+@keyframes c10o-impact { 0% { transform: scale(1); filter: brightness(1); } 18% { transform: scale(1.12); filter: brightness(1.65); box-shadow: 0 0 18px #ffd166, inset 0 0 12px #fff; } 45% { transform: scale(.92); filter: brightness(1.35); box-shadow: 0 0 12px #fb923c; } 100% { transform: scale(.25); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tile.bomb-impact { animation: none; opacity: .55; } }
