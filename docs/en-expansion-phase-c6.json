@@ -1,0 +1,25 @@
+{
+  "base": "28d1561a3efea56f073b81bce0d0b609610a0406",
+  "registered": 26712,
+  "boardRegistered": 14359,
+  "shortlist": 3545,
+  "pending": 3495,
+  "boardPending": 1536,
+  "dictionaryOnlyPending": 1959,
+  "missingBase": 0,
+  "tagCounts": {
+    "N": 1658,
+    "V": 1587,
+    "ADJ": 250
+  },
+  "editorDraft": 93,
+  "duplicateDraft": 0,
+  "invalidDraft": 0,
+  "remainingWithoutDraft": 3402,
+  "projectedRegistered": 26805,
+  "projectedBoard": 14452,
+  "runtimeIntegrated": 0,
+  "independentReview": false,
+  "fullRegression": false,
+  "simulation": false
+}
