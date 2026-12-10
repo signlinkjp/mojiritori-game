@@ -511,15 +511,15 @@ group('A6. 読みの向き（Build 110 #1）');
       find(b, false).map((x) => x.word).join(','));
     ok('逆読みOFF: 右→左は1手の答えにも数えない', !E.solutionsIn(b, 'ja', false, N).some((x) => x.word === w));
     const on = find(b, true).find((x) => x.word === w);
-    ok('逆読みON: 右→左も消える', Boolean(on));
-    ok('逆読みON: 右→左は直線として読む（曲がり扱いにしない）', Boolean(on) && on.curve === false && on.rev === true);
+    ok('旧逆読みONでも右→左は消えない', !on);
+    ok('旧逆読みONでも右→左はヒントに出ない', !E.solutionsIn(b, 'ja', true, N).some((x) => x.word === w));
   }
   {
     const b = blank();
     [...w].forEach((c, i) => { b[(3 - i) * N] = c; });  /* 下→上 in column 0 */
     ok('逆読みOFF: 下→上に読む言葉は消えない', !find(b, false).some((x) => x.word === w),
       find(b, false).map((x) => x.word).join(','));
-    ok('逆読みON: 下→上も消える', find(b, true).some((x) => x.word === w));
+    ok('旧逆読みONでも下→上のみの直線は消えない', !find(b, true).some((x) => x.word === w));
   }
   {
     const b = blank();
@@ -555,6 +555,7 @@ group('A6. 読みの向き（Build 110 #1）');
           const p0 = x.cells[0], p1 = x.cells[1];
           const dx = (p1 % 6) - (p0 % 6), dy = ((p1 / 6) | 0) - ((p0 / 6) | 0);
           if (!(dx === 1 || dy === 1)) bad++;
+          for (let i = 1; i < x.cells.length; i++) { const a = x.cells[i-1], b = x.cells[i]; const dx = b % 6 - a % 6, dy = Math.floor(b/6)-Math.floor(a/6); if (dx < 0 || Math.abs(dx)+Math.abs(dy)!==1) bad++; }
         }
         if (ax === cx && ay === cy) bad++;
       }
