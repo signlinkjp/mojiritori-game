@@ -18,7 +18,7 @@ Base: 7d9d23b026663c06cbfe95c2245808f5429ac6d8 (Build 119, C10-N).
 - PASS: hint at one blocked
 - PASS: six moves exhausted
 - PASS: failed final move resets score
-- FAIL: last-move solvability
+- FAIL: valid final move still earns score and replenishes (fixture now obtains a known answer before setting moves to 1, because hint lookup is intentionally blocked at 1)
 - PASS: time mode unchanged
 - PASS: 12 languages final rules available
 - PASS: app syntax
