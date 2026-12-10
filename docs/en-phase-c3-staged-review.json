@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "sourceAuditCommit": "1359b98f0201246870da94e78b6244c8f62150fb",
+  "sourceFile": "candidates/u-z.json",
+  "license": "CC0-1.0",
+  "note": "Staged primary meaning comparison and authored gloss only; spelling and alternate-sense approval pending; not production eligible.",
+  "entries": [
+    {
+      "word": "unbend",
+      "japanese": "曲がったものを伸ばす・くつろぐ",
+      "english": "straighten or relax",
+      "category": "action",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "uncap",
+      "japanese": "ふたを外す",
+      "english": "remove a cap or cover",
+      "category": "action",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "uncoil",
+      "japanese": "巻いたものをほどく",
+      "english": "unwind something coiled",
+      "category": "action",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "undated",
+      "japanese": "日付のない",
+      "english": "having no date",
+      "category": "other",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "unlace",
+      "japanese": "ひもをほどく",
+      "english": "loosen or undo laces",
+      "category": "action",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "upturn",
+      "japanese": "上昇・好転",
+      "english": "an upward change or improvement",
+      "category": "other",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "useable",
+      "japanese": "使用できる",
+      "english": "able to be used",
+      "category": "other",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "vacuole",
+      "japanese": "空胞",
+      "english": "a membrane-bound compartment in a cell",
+      "category": "body",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "velour",
+      "japanese": "ベロア",
+      "english": "a soft fabric resembling velvet",
+      "category": "thing",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "vicuna",
+      "japanese": "ビクーナ・その毛織物",
+      "english": "a South American camelid or its wool fabric",
+      "category": "animal",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "vireo",
+      "japanese": "モズモドキ",
+      "english": "a small American songbird",
+      "category": "animal",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "waxen",
+      "japanese": "ろう製の・ろうのような",
+      "english": "made of or resembling wax",
+      "category": "other",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "winnow",
+      "japanese": "穀物を選り分ける",
+      "english": "separate grain from chaff or sift",
+      "category": "action",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "woodcut",
+      "japanese": "木版・木版画",
+      "english": "a woodblock or print made from it",
+      "category": "thing",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "woolly",
+      "japanese": "羊毛状の・ぼんやりした",
+      "english": "covered in wool or vague",
+      "category": "other",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "xylem",
+      "japanese": "木部",
+      "english": "plant tissue that carries water and minerals",
+      "category": "plant",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    },
+    {
+      "word": "zinnia",
+      "japanese": "ヒャクニチソウ",
+      "english": "a flowering plant in the daisy family",
+      "category": "plant",
+      "normalStatus": "primary-meaning-staged",
+      "safeStatus": "pending"
+    }
+  ]
+}
