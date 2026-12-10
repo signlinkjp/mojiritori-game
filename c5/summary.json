@@ -1,0 +1,22 @@
+{
+  "registered": 26662,
+  "boardRegistered": 14309,
+  "candidates": 78258,
+  "matchedRows": 23027,
+  "attested": 16499,
+  "ambiguous": 4550,
+  "unsupported": 8404,
+  "shortlist": 3545,
+  "short": 1586,
+  "sourceBlobs": {
+    "data": "cfb724e8d1ac670ad22f81c59acc139c796fbb06",
+    "large": "886da732602fab8a84505da7fdb4b674d630a871",
+    "extra": "653c16ae943f1174d2004e8776134eaed7be7054",
+    "decisions": "e46b14bb62ca68927a1815193cc5b941134199d9",
+    "unimorph": "8eae5ed242e87e50f6bd182133277f50fe93cef3"
+  },
+  "license": "UniMorph eng, CC BY-SA 3.0, https://github.com/unimorph/eng ; derived candidate list, not game data.",
+  "fixture": "PASS",
+  "integrated": 0,
+  "status": "POS, meaning, alternate-sense, safety, and license review pending"
+}
