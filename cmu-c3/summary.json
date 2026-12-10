@@ -1,0 +1,12 @@
+{
+  "registered": 23303,
+  "ejdictRemaining": 16425,
+  "ejdictRemaining3to7": 4831,
+  "cmuUnique3to10": 106317,
+  "cmuNewAgainstC3AndEJDict": 81376,
+  "cmuNew3to7": 52466,
+  "combinedUniqueCandidatePool": 121104,
+  "sourceBlob": "2c0411740cce3e2026a80b90b650d5f6a7258164",
+  "licenseBlob": "81a0ae8ec00962d2ccce9f93c1dcb17d3cb57abb",
+  "reviewStatus": "all pending; CMU is pronunciation data and includes names, abbreviations, offensive words; no meanings; not playable"
+}
