@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Build an audit-only candidate pool. Never writes data.js or game assets.
-// Usage: node tools/prepare-en-expansion.mjs WORDNIK ENABLE ALT12DICTS OUTPUT.json
+// Usage: node tools/prepare-en-expansion.mjs WORDNIK ENABLE ALT12DICTS [AGID] OUTPUT.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -18,8 +18,14 @@ const sources = [
     parse: s => s.match(/^\s*\d+:\s+\S+\s+\S+#\s+\S+&\s+\S+=\s+([a-z]{3,})\s*$/)?.[1] || '' },
 ];
 const args = process.argv.slice(2);
-if (args.length !== 4) throw new Error('Provide the three pinned input files and a new output JSON path.');
-const output = path.resolve(args[3]);
+if (![4,5].includes(args.length)) throw new Error('Provide three or four pinned input files and a new output JSON path.');
+if (args.length === 5) sources.push({
+  name: 'agid', blob: '531c9d02690a4d0f40ab226410c4c4edc9c753f7',
+  url: 'https://raw.githubusercontent.com/en-wl/wordlist/5ef55f9c42730ebe4394a78b77855468a6f15dd2/agid/infl.txt',
+  license: 'AGID and upstream notices: english-lexicon-notices.txt',
+  parse: s => { const m = /^([a-z]{3,}) [NVA]: (.+)$/.exec(s); return m ? [m[1], ...m[2].split(' | ')] : []; },
+});
+const output = path.resolve(args.at(-1));
 // Keep candidate data outside the root (which serves the web app).
 if (output === root || output.startsWith(root + path.sep)) {
   throw new Error('Place unreviewed candidate output outside the game repository.');
@@ -35,7 +41,7 @@ for (let i = 0; i < sources.length; i++) {
   const bytes = fs.readFileSync(args[i]);
   const blob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
   if (blob !== src.blob) throw new Error('Pinned Git blob mismatch: ' + src.name);
-  const words = new Set(bytes.toString('utf8').split(/\r?\n/).map(src.parse).filter(w => /^[a-z]{3,}$/.test(w)));
+  const words = new Set(bytes.toString('utf8').split(/\r?\n/).flatMap(src.parse).filter(w => /^[a-z]{3,}$/.test(w)));
   for (const w of words) {
     const from = union.get(w) || [];
     from.push(src.name);
