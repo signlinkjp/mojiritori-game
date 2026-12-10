@@ -171,6 +171,13 @@ for (const line of splitLines(read('src/dict-en-c10-reviewed.txt'))) {
   else add('en', w, row, 'c10-reviewed');
 }
 
+/* C10-D reviewed entries, append only; keep all existing word order. */
+for (const line of splitLines(read('src/dict-en-c10d.txt'))) {
+  const [w, jaText, enText, cat] = line.split('|');
+  if (!/^[a-z]{3,10}$/.test(w) || !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !enText || !CATS.includes(cat)) throw new Error('Invalid C10D row: ' + w);
+  add('en', w, [jaText, enText, enText, cat], 'c10d');
+}
+
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {
