@@ -1,0 +1,88 @@
+# C10-M model-reviewed staging only. Not shipped. CC0 EJDict source checked; English gloss written for project. Requires actual integration/regression and age-4+ review.
+astronautics|宇宙航行学|the science of travel in space|skill
+baccalaureate|学士号|a bachelor's degree|skill
+barometrical|気圧計の・気圧に関する|relating to a barometer or air pressure|nature
+belted|ベルト付きの|having a belt|thing
+bibliographic|書誌・参考文献に関する|relating to lists of books or references|skill
+bittersweet|ほろ苦い・喜びと悲しみが混じった|both sweet and bitter; both happy and sad|feeling
+bookbinding|製本|the craft of making books from pages|skill
+breaded|パン粉をまぶした|covered with breadcrumbs|food
+budgeter|予算を立てる人|a person who plans spending|person
+continuation|継続・続き|the act of continuing or a part that follows|other
+counterpart|対応するもの・人|a person or thing with a corresponding role|other
+dabchick|カイツブリ|a small diving waterbird|animal
+decomposition|分解|the process of breaking into simpler parts|nature
+demodulate|復調する|to recover information from a modulated signal|action
+discoverable|発見できる|able to be found|other
+disproportion|不均衡|a lack of balance in size or amount|other
+domestication|家畜化・栽培化|the process of adapting animals or plants for human use|nature
+earflap|帽子の耳当て|a flap on a hat that covers the ear|thing
+electrolyze|電気分解する|to separate a substance using electricity|action
+emissive|放射する性質の|capable of emitting energy|nature
+enforceable|施行できる|able to be made effective or obeyed|other
+exploratory|探検・調査のための|intended to explore or investigate|skill
+fabaceous|マメ科の|belonging to the pea and bean family|plant
+filmgoer|映画を見に行く人|a person who goes to see films|person
+foxfire|菌類による発光・狐火|light produced by certain fungi|nature
+gabled|切妻屋根のある|having a gable|thing
+geographical|地理の・地理学の|relating to geography|skill
+grayling|カワヒメマス|a freshwater fish with a large dorsal fin|animal
+guipure|厚手の透かし模様のレース|lace with motifs joined without a net background|thing
+happenstance|偶然の出来事|a chance event|other
+hoarfrost|白霜|white ice crystals formed on a cold surface|nature
+housekeeping|家事・家の管理|the work of maintaining a home|action
+hydrography|水路測量学|the study and mapping of bodies of water|skill
+impersonator|ものまねをする人|a person who imitates another person|person
+indirectness|間接的であること|the quality of not being direct|other
+interlocutor|対話者|a person taking part in a conversation|person
+invigilate|試験を監督する|to supervise people taking an examination|action
+jounce|上下に揺れる|to bounce or jolt up and down|action
+juxtaposition|並置|the act of placing things side by side|other
+kindergartner|幼稚園児|a child attending kindergarten|person
+labeler|ラベルを貼る人・機器|a person or device that applies labels|thing
+leaseholder|賃借権を持つ人|a person who holds a lease|person
+lengthily|長々と|at great length|other
+lightshow|光のショー|a display using lights|thing
+liquefaction|液化|the process of becoming liquid|nature
+localization|現地化・局所化|the process of adapting to a local setting or locating in an area|skill
+loudhailer|拡声器|a device that makes the voice louder|thing
+manganese|マンガン|a metallic chemical element|nature
+merchantable|商品として売れる|suitable for sale|other
+muddily|泥だらけで・濁って|in a muddy or unclear manner|other
+naturalistic|写実的な・自然主義的な|representing nature or life realistically|skill
+neoclassical|新古典主義の|relating to a revival of classical styles|skill
+nonmetal|非金属|an element or substance that is not a metal|nature
+northeasterly|北東の・北東へ|toward or coming from the northeast|nature
+oarlock|オール受け|a fitting that holds an oar in place|thing
+occupational|職業の|relating to a job or occupation|other
+orchestrate|管弦楽用に編曲する・計画的にまとめる|to arrange music for an orchestra or coordinate a plan|action
+orthodontist|歯列矯正医|a dentist specializing in tooth alignment|person
+overstatement|誇張|a statement that makes something seem greater than it is|other
+precondition|前提条件|a condition that must be met first|other
+protagonist|主人公|the main character in a story|person
+quadrangular|四角形の|having four angles|other
+questionnaire|質問票・アンケート|a set of questions for collecting information|thing
+rejuvenation|若返り・活力の回復|the process of becoming fresh or energetic again|other
+residential|住宅の・居住用の|relating to places where people live|place
+reverberate|響き渡る|to echo or continue resounding|action
+sforzando|強く強調する音・記号|a sudden strong accent in music|skill
+sinuosity|曲がりくねっていること|the quality of having many curves|nature
+statistical|統計の|relating to statistics|skill
+structuralism|構造主義|an approach that studies underlying systems and relationships|skill
+superintend|監督する|to oversee or manage work|action
+theatergoer|劇場によく行く人|a person who attends theater performances|person
+toboggan|雪上用のそり|a sled used for sliding over snow|thing
+transparence|透明性|the quality of being transparent|other
+trisect|三等分する|to divide into three equal parts|action
+undiscovered|未発見の|not yet found|other
+ungrudging|惜しみなく与える・快い|given willingly and without resentment|feeling
+varicolored|多彩な|having several different colors|other
+vivify|生き生きさせる|to give life or energy to something|action
+wastepaper|紙くず|paper that has been used and discarded|thing
+workaround|代替手段・回避策|an alternative way to solve a problem|skill
+yellowhammer|キアオジ|a yellow songbird of the bunting family|animal
+youthfulness|若々しさ|the quality of appearing or feeling young|other
+zealousness|熱心さ|the quality of being very enthusiastic|feeling
+zeitgeist|時代精神|the defining spirit or ideas of an era|other
+zipcode|郵便番号|a code used for postal addresses|thing
+zooplankton|動物プランクトン|small drifting animals and animal-like organisms in water|animal
