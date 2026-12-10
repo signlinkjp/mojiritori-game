@@ -158,6 +158,19 @@ for (const line of splitLines(read('src/names-en.txt'))) {
   add('en', w, [jaText || '', enText || '', enText || '', 'person'], 'name');
 }
 
+/* C10: explicitly reviewed C8 additions and corrections. Apply after names
+ * to preserve the exact Build 118 ordering. Unreviewed audit candidates are
+ * deliberately not loaded. */
+for (const line of splitLines(read('src/dict-en-c10-reviewed.txt'))) {
+  const [w, jaText, enText, cat] = line.split('|');
+  if (!/^[a-z]{3,10}$/.test(w) || unsafe('en', w) || !jaText || !enText || !CATS.includes(cat)) {
+    throw new Error('Invalid C10 reviewed entry: ' + w);
+  }
+  const row = [jaText, enText, enText, cat];
+  if (Object.hasOwn(gloss.en, w)) gloss.en[w] = row;
+  else add('en', w, row, 'c10-reviewed');
+}
+
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {
