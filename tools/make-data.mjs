@@ -145,6 +145,25 @@ for (const line of splitLines(read('src/names-en.txt'))) {
   add('en', w, [jaText || '', enText || '', enText || '', 'person'], 'name');
 }
 
+/* Expanded English recognition is opt-in at build time by reviewed rows only.
+ * Append after all legacy English entries to preserve their order and glosses.
+ * Candidate word lists are never imported directly into the game. */
+const enSeedCount = words.en.length;
+const expansionPath = path.join(ROOT, 'src/dict-en-expansion.txt');
+if (fs.existsSync(expansionPath)) {
+  for (const line of splitLines(fs.readFileSync(expansionPath, 'utf8'))) {
+    const fields = line.split('|');
+    const [w, jaText, enText, cat] = fields;
+    if (fields.length !== 4 || !/^[a-z]{3,10}$/.test(w) ||
+        !/[ぁ-んァ-ヶ一-龯]/.test(jaText || '') || !/[a-zA-Z]/.test(enText || '') ||
+        /[\t\r\n]/.test(line) || !CATS.includes(cat) || unsafe('en', w) ||
+        Object.prototype.hasOwnProperty.call(gloss.en, w)) {
+      throw new Error('Invalid or duplicate reviewed English row: ' + w);
+    }
+    add('en', w, [jaText, enText, enText, cat], 'reviewed-expansion');
+  }
+}
+
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {
@@ -224,6 +243,7 @@ const packEN = words.en.map((w) => {
 }).join('\n');
 
 parts.push(`const MR_LANGS = ${JSON.stringify(LANGS)};`);
+parts.push(`const MR_EN_SEED_COUNT = ${enSeedCount};`);
 for (const lang of LANGS.filter((l) => l !== 'en')) {
   parts.push(`const MR_WORDS_${lang.toUpperCase()} = ${JSON.stringify(words[lang])};`);
 }
