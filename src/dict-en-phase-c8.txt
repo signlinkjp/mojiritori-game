@@ -1,0 +1,261 @@
+# No.001-C8 development-only editor-reviewed entries; independent review still pending. See english-lexicon-notices.txt.
+adores|大好きである（adoreの三単現）|likes or loves very much|feeling
+alcoves|壁のくぼみ・小さな空間（複数形）|small recessed spaces in rooms|place
+amperes|アンペア（複数形）|units of electric current|skill
+anglers|釣り人（複数形）|people who fish with a rod and line|person
+aphids|アブラムシ（複数形）|small insects that feed on plant sap|animal
+arcades|アーケード・屋根付き通路（複数形）|covered passages or places with games|place
+assumes|仮定する（assumeの三単現）|takes something to be true|action
+bankers|銀行家（複数形）|people who work in or manage banks|person
+berets|ベレー帽（複数形）|soft round caps|thing
+biggest|最も大きい（bigの最上級）|largest in size|other
+biked|自転車に乗った（bikeの過去形・過去分詞）|rode a bicycle|action
+blazers|ブレザー（複数形）|tailored jackets|thing
+blushed|顔を赤らめた（blushの過去形・過去分詞）|became red in the face|action
+bobcats|ボブキャット（複数形）|North American wild cats|animal
+boilers|ボイラー（複数形）|devices that heat water or produce steam|thing
+bounced|はずんだ（bounceの過去形・過去分詞）|rebounded after hitting a surface|action
+bounces|はずむ（bounceの三単現）・はずみ（複数形）|rebounds; also instances of rebounding|action
+busier|より忙しい（busyの比較級）|more occupied with activities|other
+busiest|最も忙しい（busyの最上級）|most occupied with activities|other
+buyers|買い手（複数形）|people who purchase things|person
+bytes|バイト（複数形）|units of digital information, typically eight bits each|skill
+cameras|カメラ（複数形）|devices for taking pictures|thing
+campers|キャンプをする人・キャンピングカー（複数形）|people who camp or vehicles used for camping|person
+cars|自動車（複数形）|motor vehicles|thing
+dairies|酪農場・乳製品の店（複数形）|farms or businesses dealing in milk products|place
+dangled|ぶら下がった（dangleの過去形・過去分詞）|hung loosely|action
+darker|より暗い（darkの比較級）|having less light|other
+darkest|最も暗い（darkの最上級）|having the least light|other
+debates|討論する（debateの三単現）・討論（複数形）|discusses different views; also formal discussions|action
+decides|決める（decideの三単現）|makes a choice|action
+deeper|より深い（deepの比較級）|extending farther down|other
+deepest|最も深い（deepの最上級）|extending the farthest down|other
+denser|より密度の高い（denseの比較級）|more closely packed|other
+densest|最も密度の高い（denseの最上級）|most closely packed|other
+diodes|ダイオード（複数形）|electronic components that mainly conduct in one direction|thing
+dollars|ドル（複数形）|units of currency called dollars|other
+dolls|人形（複数形）|toy figures representing people|thing
+donates|寄付する（donateの三単現）|gives to a good cause|action
+dozed|うたた寝した（dozeの過去形・過去分詞）|slept lightly for a short time|action
+drivers|運転手（複数形）|people who drive vehicles|person
+drummed|太鼓をたたいた（drumの過去形・過去分詞）|played a drum or tapped rhythmically|action
+editors|編集者（複数形）|people who prepare material for publication|person
+emits|放出する（emitの三単現）|gives out light, sound or other material|action
+emptied|空にした（emptyの過去形・過去分詞）|removed the contents of something|action
+endings|結末・終わり（複数形）|final parts of things|other
+equated|同等とみなした（equateの過去形・過去分詞）|treated things as equal|action
+excels|優れている（excelの三単現）|does something especially well|skill
+exited|退出した（exitの過去形・過去分詞）|went out of a place|action
+experts|専門家（複数形）|people with special knowledge or skill|person
+extras|追加のもの・予備（複数形）|additional things or people|other
+eyelids|まぶた（複数形）|folds of skin that cover the eyes|body
+farmers|農家・農業従事者（複数形）|people who work on farms|person
+faucets|蛇口（複数形）|fixtures that control the flow of water|thing
+ferries|渡し船で運ぶ（ferryの三単現）・渡し船（複数形）|transports across water; also boats providing such transport|action
+finals|決勝・期末試験（複数形）|last rounds or examinations|other
+fished|釣りをした（fishの過去形・過去分詞）|tried to catch fish|action
+fishers|漁をする人（複数形）|people who catch fish|person
+floats|浮かぶ（floatの三単現）・浮き（複数形）|stays on the surface; also floating objects|action
+flows|流れる（flowの三単現）・流れ（複数形）|moves steadily; also streams or movements|action
+flutes|フルート（複数形）|musical wind instruments|thing
+focuses|集中する（focusの三単現）・焦点（複数形）|concentrates attention; also focal points|action
+folders|フォルダー・書類入れ（複数形）|containers for documents or digital files|thing
+fonder|より好きな（fondの比較級）|having greater affection|feeling
+fondest|最も好きな（fondの最上級）|having the greatest affection|feeling
+forgets|忘れる（forgetの三単現）|fails to remember|action
+forgot|忘れた（forgetの過去形）|failed to remember|action
+fullest|最も満ちた（fullの最上級）|most completely filled|other
+funnier|よりおもしろい（funnyの比較級）|more amusing|feeling
+fuzzier|よりふわふわした・ぼやけた（fuzzyの比較級）|more fluffy or less clear|other
+gadgets|小型の便利な道具（複数形）|small useful devices|thing
+gallons|ガロン（複数形）|units of liquid volume|skill
+gave|与えた（giveの過去形）|handed or provided something|action
+giants|巨人・巨大なもの（複数形）|very large people or things|other
+giggled|くすくす笑った（giggleの過去形・過去分詞）|laughed quietly in short bursts|action
+gives|与える（giveの三単現）|hands or provides something|action
+glanced|ちらっと見た（glanceの過去形・過去分詞）|looked briefly|action
+glances|ちらっと見る（glanceの三単現）・一瞥（複数形）|looks briefly; also brief looks|action
+gleamed|きらめいた（gleamの過去形・過去分詞）|shone brightly|nature
+glowed|ほのかに光った（glowの過去形・過去分詞）|gave off a steady soft light|nature
+golfers|ゴルフをする人（複数形）|people who play golf|person
+gourds|ヒョウタン類（複数形）|fruits of plants in the gourd family|plant
+growers|栽培者（複数形）|people who grow plants or crops|person
+guessed|推測した（guessの過去形・過去分詞）|made an estimate without certainty|action
+agilely|機敏に|in a quick and nimble way|action
+agouti|アグーチ|a rodent of tropical America|animal
+airfoil|翼型|a shape designed to produce lift in moving air|thing
+albedo|反射率・アルベド|the fraction of incoming light reflected by a surface|skill
+alga|藻類の一個体|a simple photosynthetic organism|plant
+alyssum|アリッサム|a plant with clusters of small flowers|plant
+amiably|愛想よく|in a friendly and pleasant manner|feeling
+amoeba|アメーバ|a single-celled organism that changes shape|nature
+ananas|パイナップル|a pineapple or a plant of the pineapple genus|food
+aniseed|アニスの種|an aromatic seed used as a flavoring|food
+apiary|養蜂場|a place where beehives are kept|place
+arbour|あずま屋・つる棚|a shaded garden structure often covered with plants|place
+auberge|宿屋|a small inn or lodging house|place
+autobus|バス|a vehicle that carries passengers on roads|thing
+aviate|飛行機を操縦する|to fly an aircraft|action
+azurite|藍銅鉱|a naturally occurring blue copper mineral|nature
+bandana|バンダナ|a cloth worn around the head or neck|thing
+bezel|ベゼル・縁枠|a rim around a display or other inset object|thing
+bifocal|二重焦点の|having two different focal lengths|thing
+billowy|波打つ・ふくらんだ|forming large flowing folds or waves|other
+bitmap|ビットマップ|an image represented by a grid of pixels|skill
+bluish|青みがかった|somewhat blue in color|other
+bract|苞葉|a modified leaf associated with a flower|plant
+breccia|角礫岩|rock made of angular fragments cemented together|nature
+brinjal|ナス|another name for eggplant|food
+bulbil|むかご・珠芽|a small bulb-like structure that can grow into a plant|plant
+busbar|母線・ブスバー|a conductor that distributes electric current|thing
+bushtit|ヤブガラ|a small bird with a long tail|animal
+byroad|わき道|a minor road away from main roads|place
+calyx|がく|the outer set of flower parts made of sepals|plant
+canola|キャノーラ・菜種油|a crop grown for edible oil or its oil|food
+capably|有能に・上手に|in a competent manner|skill
+capelin|カラフトシシャモ|a small fish found in cold northern seas|animal
+caracal|カラカル|a wild cat with long tufts on its ears|animal
+caret|挿入記号|a mark indicating where text should be inserted|skill
+cashbox|現金箱|a box for keeping money|thing
+catalpa|キササゲ属|a tree with large leaves and showy flowers|plant
+cattail|ガマ|a wetland plant with a brown cylindrical flower head|plant
+cedilla|セディーユ|a mark under a letter such as the c in French|skill
+cervid|シカ科の動物|a member of the deer family|animal
+chanoyu|茶の湯|the Japanese practice of preparing and serving tea|skill
+chapati|チャパティ|a flatbread made without yeast|food
+chignon|シニヨン|hair arranged in a bun near the back of the head|thing
+chroma|彩度|the strength or vividness of a color|skill
+cichlid|シクリッド|a fish belonging to the cichlid family|animal
+cleome|クレオメ|a flowering plant with distinctive long stamens|plant
+coati|ハナグマ|a long-snouted mammal related to raccoons|animal
+codon|コドン|a group of three nucleotides specifying genetic information|skill
+coleus|コリウス|a plant often grown for colorful foliage|plant
+colobus|コロブス|an African monkey of the colobus group|animal
+colugo|ヒヨケザル|a tree-dwelling mammal that glides between trees|animal
+copepod|カイアシ類|a small aquatic crustacean|animal
+corer|芯抜き器|a tool used to remove the core of fruit|thing
+cosily|心地よく|in a warm and comfortable way|feeling
+cozily|心地よく|in a warm and comfortable way|feeling
+crafter|手工芸をする人|a person who makes things by hand|person
+craton|安定陸塊|an ancient stable part of continental crust|nature
+floret|小花|a small flower within a cluster of flowers|plant
+frypan|フライパン|a shallow pan used for frying|thing
+galago|ガラゴ|a small nocturnal African primate|animal
+gauzy|薄いガーゼのような|thin and light like gauze|other
+gazania|ガザニア|a plant with brightly colored daisy-like flowers|plant
+ghee|ギー|clarified butter used in cooking|food
+gifted|才能のある|having a special natural ability|skill
+glyph|文字や記号の形|a visual shape representing a character or symbol|skill
+gnomon|日時計の影を作る部分|the part of a sundial that casts a shadow|thing
+googol|グーゴル|the number one followed by one hundred zeros|skill
+gram|グラム|a metric unit of mass equal to one thousandth of a kilogram|skill
+guenon|オナガザルの一群|an African monkey of the guenon group|animal
+hagfish|ヌタウナギ|an eel-shaped marine animal without jaws|animal
+hatband|帽子の帯|a band around a hat|thing
+hatpin|帽子を留めるピン|a pin used to secure a hat|thing
+hatrack|帽子掛け|a stand or rack for hats|thing
+hayrick|干し草の山|a large stack of hay|thing
+helical|らせん状の|shaped like a helix|other
+hummock|小丘|a small rounded mound|nature
+hyena|ハイエナ|a mammal of the hyena family|animal
+icecap|氷帽|a large covering of ice over land|nature
+inkpad|インク台・スタンプ台|a pad that supplies ink to a stamp|thing
+inkpot|インク壺|a small container for ink|thing
+insole|中敷き|the inner sole of a shoe|thing
+isopod|等脚類|a crustacean of the order Isopoda|animal
+jewelry|宝飾品|decorative objects worn on the body|thing
+legibly|読みやすく|in a way that is easy to read|skill
+liter|リットル（米式）|a metric unit of volume equal to one cubic decimeter|skill
+litre|リットル（英式）|a metric unit of volume equal to one cubic decimeter|skill
+loach|ドジョウの仲間|a small freshwater fish of the loach group|animal
+loamy|壌土質の|having soil rich in a mixture of sand silt and clay|nature
+lockbox|鍵付きの箱|a box that can be locked for safekeeping|thing
+louver|ルーバー・羽板|a set of angled slats for ventilation or shade|thing
+meerkat|ミーアキャット|a small social mongoose found in southern Africa|animal
+miso|味噌|a fermented soybean paste used in Japanese cooking|food
+monocot|単子葉植物|a flowering plant with one seed leaf|plant
+nameko|ナメコ|an edible mushroom with a glossy cap|food
+numbat|フクロアリクイ|a small Australian marsupial that eats termites|animal
+oarfish|リュウグウノツカイ|a long ribbon-shaped marine fish|animal
+oarlock|オール受け|a fitting that holds an oar while rowing|thing
+ocarina|オカリナ|a small wind instrument with finger holes|thing
+orca|シャチ|a large black-and-white oceanic dolphin|animal
+orzo|オルゾー|small pasta shaped like grains of rice|food
+owlet|フクロウのひな|a young or small owl|animal
+paella|パエリア|a Spanish rice dish cooked with other ingredients|food
+pakchoi|チンゲンサイ|a leafy vegetable with thick pale stalks|food
+panpipe|パンパイプ|a wind instrument made of pipes of different lengths|thing
+parboil|下ゆでする|to partially cook food in boiling water|action
+pavlova|パブロバ|a dessert of meringue often topped with fruit|food
+peacoat|ピーコート|a short heavy double-breasted coat|thing
+penne|ペンネ|short tube-shaped pasta with slanted ends|food
+pesto|ペスト・バジルソース|a sauce often made with basil and olive oil|food
+pigeon|ハト|a bird belonging to the pigeon and dove family|animal
+pika|ナキウサギ|a small mountain-dwelling relative of rabbits|animal
+pilaf|ピラフ|rice cooked with seasonings and other ingredients|food
+playday|遊びの日|a day set aside for recreation|time
+polenta|ポレンタ|a dish made from cooked cornmeal|food
+popover|ポップオーバー|a light baked roll that puffs up in the oven|food
+postbag|郵便袋|a bag used for carrying mail|thing
+pushpin|画びょう|a small pin with a head used to attach paper|thing
+racquet|ラケット|an alternative spelling of racket used in sports|thing
+radian|ラジアン|a unit of angle based on the radius of a circle|skill
+raster|ラスター|a grid or pattern of lines used to represent an image|skill
+reheat|再加熱する|to heat something again|action
+rhizome|根茎|a horizontal plant stem usually growing underground|plant
+rockery|ロックガーデン|a garden feature made with rocks and plants|place
+rooibos|ルイボス|a South African plant used to make herbal tea|plant
+ropeway|索道|a transport system supported or pulled by cables|thing
+rosehip|ローズヒップ|the fruit-like structure of a rose plant|plant
+roselle|ローゼル|a hibiscus plant used in food and drinks|plant
+rubato|ルバート|expressive flexibility in musical timing|skill
+sashimi|刺身|a Japanese dish of thinly sliced raw seafood or other ingredients|food
+satiny|サテンのような|smooth and glossy like satin|other
+saury|サンマの仲間|a long slender marine fish|animal
+seafowl|海鳥|a bird that lives near or on the sea|animal
+serow|カモシカの仲間|a goatlike mammal of Asian mountains|animal
+serval|サーバル|an African wild cat with long legs and large ears|animal
+shogi|将棋|a Japanese strategy board game|skill
+siamang|フクロテナガザル|a large black-furred gibbon|animal
+sienna|シェンナ色|a brownish earthy pigment or color|other
+sika|ニホンジカ|an East Asian deer species|animal
+silage|サイレージ|plant material preserved for animal feed|food
+sloop|スループ|a sailing boat typically having one mast|thing
+snowcap|山頂などの積雪|a covering of snow at the top of a mountain|nature
+soymilk|豆乳|a drink made from soybeans|food
+statice|スターチス|a flowering plant often used in dried arrangements|plant
+stator|固定子|the stationary part of a motor or generator|thing
+stipule|托葉|a small leaflike structure at the base of a leaf stalk|plant
+submenu|サブメニュー|a menu contained within another menu|skill
+subsoil|下層土|the layer of soil below topsoil|nature
+sunhat|日よけ帽|a hat worn to provide shade from the sun|thing
+sunsuit|夏用の軽い服|a light outfit worn in warm sunny weather|thing
+synergy|相乗効果|an effect produced by working together|skill
+tangram|タングラム|a puzzle made of seven geometric pieces|skill
+tartlet|小さなタルト|a small pastry tart|food
+taxon|分類群|a named group of organisms in biological classification|skill
+teacart|ティーワゴン|a small wheeled table for serving tea|thing
+teashop|喫茶店・茶店|a shop or cafe serving tea|place
+tempura|天ぷら|a Japanese dish of lightly battered fried ingredients|food
+tendril|巻きひげ|a slender plant part that curls around a support|plant
+tepal|花被片|one of the similar outer parts of a flower|plant
+tinware|ブリキ製品|objects made from tin or tin-plated metal|thing
+toyshop|おもちゃ屋|a shop selling toys|place
+trekker|長距離を歩く人|a person who goes on a long walking journey|person
+triode|三極管|an electronic tube with three electrodes|thing
+tuatara|ムカシトカゲ|a reptile native to New Zealand|animal
+tussock|草の株|a dense clump of grass|plant
+twilit|薄明かりの|lit by twilight|other
+tyre|タイヤ（英式）|the British spelling of tire in the wheel sense|thing
+uncurl|巻いたものを伸ばす|to straighten something that is curled|action
+unitard|ユニタード|a close-fitting one-piece garment|thing
+vaquita|コガシラネズミイルカ|a small porpoise native to the Gulf of California|animal
+webcam|ウェブカメラ|a camera used for video over a computer network|thing
+wheaten|小麦の・小麦で作った|made from or relating to wheat|food
+wigeon|ヒドリガモの仲間|a kind of dabbling duck|animal
+wittily|機知に富んで|in a clever and amusing manner|skill
+workbag|仕事道具を入れる袋|a bag for carrying work materials|thing
+workbox|裁縫道具などの箱|a box for keeping tools or craft materials|thing
+ziti|ジーティ|a kind of tube-shaped pasta|food
+zoysia|シバ属|a genus of grasses often grown as lawn turf|plant
