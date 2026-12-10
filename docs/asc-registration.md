@@ -32,13 +32,13 @@ App Store Connect の API では「アプリの新規作成」と「アプリ内
 | 表示名（英語） | English Puzzle PRO |
 | 価格 | ¥300（日本・基準地域 JPN）／ 米国 $1.99 目安 |
 | ファミリー共有 | 可 |
-| 内容 | ひらがな＋韓国語・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語の7言語 / 盤面サイズ 5×5・6×6 / 図鑑フル＋ヒント無制限 |
+| 内容 | ひらがな＋韓国語・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語の7言語 / 図鑑フル＋ヒント無制限 |
 
 説明（日本語）:
-> ひらがな＋韓国語・西・仏・独・伊・葡の7言語、盤面サイズ 5×5・6×6、図鑑の全ことばとヒント無制限が使える買い切りのアップグレードです。無料では English・7×7 で遊べます。
+> ひらがな＋韓国語・西・仏・独・伊・葡の7言語、図鑑の全ことばとヒント無制限が使える買い切りのアップグレードです。無料では English・7×7 で遊べます。
 
 説明（英語）:
-> Unlock seven play languages (Hiragana, Korean, Spanish, French, German, Italian, Portuguese), the 5×5 and 6×6 boards, every word in the book and unlimited hints. One-time purchase. English on the 7×7 board is free.
+> Unlock seven play languages (Hiragana, Korean, Spanish, French, German, Italian, Portuguese), every word in the book and unlimited hints. One-time purchase. English on the 7×7 board is free.
 
 **注意**: アプリ内課金は「アプリ」を作った後でないと作成できません。作成後、状態が
 「提出準備完了」になると、アプリ内の PRO 画面に実際の価格（例 ¥300）が表示されます
