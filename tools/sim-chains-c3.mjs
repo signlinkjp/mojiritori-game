@@ -1,36 +1,18 @@
-/* C3 reproducible 7x7 English endless hint-play benchmark. No game changes.
- * node tools/sim-chains-c3.mjs [attemptsPerSeed=120] [seedCount=10]
- */
+// C3: reproducible 7x7 seeded chain sweep; does not change the game.
 import fs from 'node:fs';
 import vm from 'node:vm';
-import path from 'node:path';
-import { performance } from 'node:perf_hooks';
-import { fileURLToPath } from 'node:url';
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const attempts=Number(process.argv[2]??120), seeds=Number(process.argv[3]??10);
-if(!Number.isSafeInteger(attempts)||attempts<1||!Number.isSafeInteger(seeds)||seeds<1) throw Error('positive integers required');
-const src=['data.js','engine.js'].map(f=>[f,fs.readFileSync(path.join(root,f),'utf8')]);
-function random(seed){let x=seed>>>0;return()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296;};}
-function quantile(xs,p){if(!xs.length)return null;const a=[...xs].sort((a,b)=>a-b);return a[Math.ceil(p*a.length)-1];}
-const runs=[];
-for(let seed=1;seed<=seeds;seed++){
- const math=Object.create(Math);math.random=random(seed);
- const ctx=vm.createContext({console,Math:math});
- for(const [filename,code] of src)vm.runInContext(code,ctx,{filename});
- const E=vm.runInContext('MR_ENGINE',ctx);
- let g=null,clears=0,noHint=0,misses=0,chain2=0,chain3=0,totalChains=0,words=0,maxChain=0,scoreGain=0;
- const hintMs=[],confirmMs=[],distribution={};
- for(let i=0;i<attempts;i++){
-  if(!g||i%20===0)g=E.create({lang:'en',mode:'endless',size:7});
-  let t=performance.now();const h=g.hintInfo();hintMs.push(performance.now()-t);
-  if(!h){noHint++;g=null;continue;}
-  g.move(h.a,h.b);const beforeScore=g.score;t=performance.now();const res=g.confirm();confirmMs.push(performance.now()-t);
-  if(!res.chains){misses++;continue;}
-  clears++;scoreGain+=g.score-beforeScore;chain2+=Number(res.chains>=2);chain3+=Number(res.chains>=3);totalChains+=res.chains;
-  maxChain=Math.max(maxChain,res.chains);words+=res.steps.reduce((a,s)=>a+s.words.length,0);
-  distribution[res.chains]=(distribution[res.chains]??0)+1;
- }
- runs.push({seed,attempts,clears,noHint,misses,chain2,chain3,totalChains,words,maxChain,scoreGain,distribution,hintP95Ms:quantile(hintMs,.95),confirmP95Ms:quantile(confirmMs,.95)});
+const data=fs.readFileSync(new URL('../data.js',import.meta.url),'utf8');
+const engine=fs.readFileSync(new URL('../engine.js',import.meta.url),'utf8');
+const n=Number(process.argv[2]||40);
+if(!Number.isSafeInteger(n)||n<1)throw Error('positive integer attempts per seed required');
+const seeds=[20261210,314159,271828];
+const out=[];
+for(const calm of [0.15,0.25]){
+ const src=engine.replace('calm: 0.15','calm: '+calm);
+ const r={calm,attempts:0,clears:0,chain2:0,chain3:0,words:0,score:0,miss:0,noHint:0,max:0,reshuffle:0};
+ for(const seed of seeds){let x=seed>>>0;const m=Object.create(Math);m.random=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296};
+ const ctx=vm.createContext({Math:m});vm.runInContext(data+'\n'+src,ctx);const E=vm.runInContext('MR_ENGINE',ctx);let g;
+ for(let k=0;k<n;k++){if(!g||k%20===0)g=E.create({lang:'en',mode:'endless',size:7});r.attempts++;const h=g.hintInfo();if(!h){r.noHint++;g=null;continue;}g.move(h.a,h.b);const s=g.confirm();if(!s.chains){r.miss++;continue;}r.clears++;r.chain2+=+(s.chains>=2);r.chain3+=+(s.chains>=3);r.max=Math.max(r.max,s.chains);r.words+=s.steps.reduce((a,b)=>a+b.words.length,0);r.score+=s.gained||0;r.reshuffle+=+(s.note==='reshuffle');}}
+ out.push(r);
 }
-const sum=k=>runs.reduce((n,r)=>n+r[k],0), n=sum('clears');
-console.log(JSON.stringify({size:7,lang:'en',mode:'endless',attempts:sum('attempts'),clears:n,noHint:sum('noHint'),misses:sum('misses'),chain2Rate:n?sum('chain2')/n:null,chain3Rate:n?sum('chain3')/n:null,meanChains:n?sum('totalChains')/n:null,meanWords:n?sum('words')/n:null,meanScoreGain:n?sum('scoreGain')/n:null,maxChain:Math.max(...runs.map(r=>r.maxChain)),runs},null,2));
+console.log(JSON.stringify({seeds,attemptsPerSeed:n,stats:out},null,2));

@@ -1,26 +1,9 @@
-# No.001-C3 — development checkpoint (not release-ready)
-Base 57354dc4d2f50b10c5fd08518cd3323d0fb4af20; audit 1359b98f0201246870da94e78b6244c8f62150fb. All five audit JSON files were retrieved and parsed: 16,562 unique candidates, 4,968 of length 3–7, 972 flagged, all pending in original audit. Current game registry 23,203 and playable 12,814 (C2 report; not remeasured in this environment). C2 already integrated 37 meaning-checked entries from this audit pool: do not sum candidates without deduplicating against the current pack. Even the naive ceiling 39,765 leaves 10,235 to 50k; actual shortfall will be larger. Target 50k distinct registered, report playable separately.
- 
-## Store metadata proposal (not submitted)
-- Japanese name: イングリッシュパズル
-- Japanese subtitle: 英単語を作って爽快連鎖
-- English name: English Puzzle
-- If unavailable: English Puzzle: Word Match (26 characters)
-- English subtitle: Make Words, Match & Cascade (27 characters)
-- Description JA: 7×7の文字盤で文字を入れ替えて単語を作ろう。単語を消して、落ちてくる文字で連鎖を狙おう。エンドレスと60秒タイムアタックで語彙力とひらめきを楽しめます。
-- Description EN: Swap letters on a 7×7 board to make words. Clear words and create cascading combos as new letters fall. Play Endless or 60-second Time Attack.
-- Remove Word Chain / shiritori / last-letter linking from current listing, keywords, screenshots and review notes; keep historical changelog, Bundle ID, SKU, purchase ID and existing app record unchanged.
-- Do not change live metadata before verifying existing listing status, availability of name, age-rating questionnaire, current build and prior PRO size entitlements. Proposed text describes C2+ build, not necessarily live build. Apple name and subtitle max 30 characters each. Source: https://developer.apple.com/app-store/product-page/
- 
-## Candidate expansion
-- ESDB/SCOWL https://github.com/en-wl/wordlist ; verify selected release, spelling/region and applicable notices https://github.com/en-wl/wordlist/blob/v2/Copyright .
-- Princeton WordNet https://wordnet.princeton.edu/license-and-commercial-use ; retain required notices, use for English gloss and alternate sense corroboration, not proof of child safety.
-- Deduplicate against MR_EN_PACK, preserve provenance and actual reviewed meanings; no fabricated definitions. Existing Wordnik/ENABLE/AGID sources are already used in candidate workflow, don't recount them.
-- Normal: valid words with verified meanings. Minor mode: separate fail-closed allowlist, all senses screened, no pending candidates; enforce in matching, hints, automatic cascades, board generation, dictionary and saved state. Existing age rating must be reassessed before exposing unrestricted mode, and a minor-mode toggle is not sufficient to preserve 4+.
-- C3 staged sample is audit only; no production generator change and no new recognition claim.
- 
-## 7×7 validation
-Use tools/sim-chains-c3.mjs on exact base and post-integration using same seed schedule. Record successful/attempted clears, 2+/3+ chain fractions, mean/max chains, words and score gain, hint and confirm timings. Compare results separately for both modes in future extended tests; script tests endless only. Do not alter score/time/chain constants until data supports a change. Run full generator, existing regression, browser and device tests. Retain 7×7 UI and C2 purchase release gate.
- 
-## Blockers
-Local git clone failed DNS; GitHub connector read/write works. No full runtime, no native build, no TestFlight, no ASC access. No candidate auto-approval or new word count claimed. Main and previous branches unchanged. Do not merge audit branch.
+# No.001-C3 — partial development checkpoint
+
+Base C2 57354dc4d2f50b10c5fd08518cd3323d0fb4af20. Integrated 100 additional EJDict CC0 spellings with checked Japanese senses and authored English glosses, all length 3–7. Safe review pending; not a production approval. 23,303 registered, 12,914 length 3–7, seed 17,588 unchanged. English pack regeneration matched exactly. 19048 straight/reverse/vertical regression conditions across 5/6/7 boards, 78 valid competing reverse selections, 0 failures. No npm/Chromium or native run.
+
+CMUdict acquired, source blob 2c0411740cce3e2026a80b90b650d5f6a7258164, license retained. 81,376 new 3–10 letter candidates after deduplication against C3 and C2 EJDict audit; 52,466 length 3–7. Remaining EJDict candidates 16,425 (4,831 length 3–7). Candidate + registered union 121,104; NOT playable vocabulary. See isolated audit branch audit/english-puzzle-cmu-c3, commit b2390c0f7f3d07b25b4d113959f7fa509f092d85. Never merge audit tree into game. CMUdict contains names and unsuitable words, no semantic glosses. Earlier candidate pools not included in overlap calculation. 50k registered target remains short by 26,697.
+
+7x7 seeded hint-play sweep, 3 seeds × 40 attempts per configuration: C2 66/120 2+ chains, C3 57/120, C3 calm .25 46/120. All 360 attempts cleared; no no-hint or reshuffle. Retain .15 for now; no robust optimization claim, no parameter change. See simulation JSON and reproducible tool. Need larger holdout, time mode and iPhone tests.
+
+ASC English name proposal: English Puzzle: Word Blast. No live ASC change, name availability unverified. Existing paid board-size entitlement issue remains a release blocker; do not remove purchased benefits without resolution. No main merge, Actions, build, upload or submission.
