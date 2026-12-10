@@ -1,0 +1,147 @@
+{
+  "checks": {
+    "newRows": 260,
+    "unique": 260,
+    "oldWords": 26712,
+    "registered": 26972,
+    "boardBefore": 14359,
+    "boardAfter": 14619,
+    "oldChanged": 0,
+    "oldOrderPreserved": true,
+    "otherLanguagesUnchanged": true,
+    "missingOrMismatched": 0
+  },
+  "priority": {
+    "priority": 3961,
+    "integrated": 177,
+    "hold": 58,
+    "morphReview": 1414,
+    "wordnetReview": 2312
+  },
+  "morphAdded": 83,
+  "wordnetAdded": 177,
+  "baseline": {
+    "attempts": 500,
+    "clears": 500,
+    "misses": 0,
+    "noHint": 0,
+    "chain2": 236,
+    "chain3": 124,
+    "words": 1116,
+    "max": 9,
+    "distribution": {
+      "1": 264,
+      "2": 112,
+      "3": 73,
+      "4": 22,
+      "5": 20,
+      "6": 5,
+      "7": 1,
+      "8": 2,
+      "9": 1
+    },
+    "seeds": [
+      {
+        "seed": 607,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 55,
+        "chain3": 28
+      },
+      {
+        "seed": 1213,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 42,
+        "chain3": 21
+      },
+      {
+        "seed": 2027,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 51,
+        "chain3": 25
+      },
+      {
+        "seed": 4093,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 40,
+        "chain3": 28
+      },
+      {
+        "seed": 8191,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 48,
+        "chain3": 22
+      }
+    ],
+    "resetFix": 0
+  },
+  "c8": {
+    "attempts": 500,
+    "clears": 500,
+    "misses": 0,
+    "noHint": 0,
+    "chain2": 233,
+    "chain3": 111,
+    "words": 1151,
+    "max": 13,
+    "distribution": {
+      "1": 267,
+      "2": 122,
+      "3": 69,
+      "4": 12,
+      "5": 11,
+      "6": 8,
+      "7": 5,
+      "8": 2,
+      "9": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1
+    },
+    "seeds": [
+      {
+        "seed": 607,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 41,
+        "chain3": 22
+      },
+      {
+        "seed": 1213,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 48,
+        "chain3": 20
+      },
+      {
+        "seed": 2027,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 51,
+        "chain3": 24
+      },
+      {
+        "seed": 4093,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 43,
+        "chain3": 20
+      },
+      {
+        "seed": 8191,
+        "attempts": 100,
+        "clears": 100,
+        "chain2": 50,
+        "chain3": 25
+      }
+    ],
+    "resetFix": 0
+  },
+  "independentReview": false,
+  "fullNpm": false,
+  "nativeTest": false
+}
