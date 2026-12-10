@@ -6,3 +6,6 @@ Checks: [["dictionary 36778",true],["bomb center",true],["bomb unique",true],["b
 - Exact EJDict match remains 29,733; 7,045 tracked in audit/c10p-unmatched.tsv. All 36,778 have Japanese-script glosses, membership unchanged.
 - 50 editorial gloss corrections applied in runtime engine overlay (all 50 tested), generation source override included. Generated data.js is not regenerated in this environment due large payload transport failure; runtime uses the corrected gloss. Full build reproduction pending.
 - Retrieved 11 CC0 Japanese-English original entries, tkgally/je-dict-1, for reverse lookup. No automatic translation import; new exact-source matches not claimed. Source SHA index and original JSON archived. 
+
+## Additional seeded 4,000-clear sweep (post-rocket engine)
+1000 per value; seed 20261211. All clears successful, no missing hints. Results saved in audit/c10p-vowel-sweep.json. Reproduce with node tools/sim-vowels-c10p.mjs. Current boost unchanged; 2.5 candidate (3+ 38.0% vs 32.8%, not yet approved). Items counted on board after confirm, not triggered by simulator. Rocket acquisition is relatively rare and may warrant tuning. New test source tools/test-c10p.mjs saved; tests were executed through connector-side equivalent assertions, not the Node CLI. Native signing, CI, device sound audition and full regression still outstanding.
