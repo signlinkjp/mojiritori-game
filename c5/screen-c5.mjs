@@ -14,4 +14,4 @@ const [data,large,extra,decisions,unimorph]=process.argv.slice(2).map(p=>fs.read
 const pack=JSON.parse(data.match(/const MR_EN_PACK = ("(?:\\.|[^"\\])*");/)[1]);
 const r=screenC5(pack,large,extra,decisions,unimorph);
 console.log(JSON.stringify(r.summary,null,2));
-fs.writeFileSync('c5-candidates.tsv',r.rows.map(row=>row.join('\t')).join('\n')+'\n');
+fs.writeFileSync('c5-candidates.tsv',"# Derived from UniMorph English (https://github.com/unimorph/eng), CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); modified: filtered against C4 candidate list. Not approved game entries.\nform\tlemma\ttags\teligibility\tstatus\n"+r.rows.map(row=>row.join('\t')).join('\n')+'\n');
