@@ -1,9 +1,0 @@
-{
-  "appId": "jp.signlink.MojiRitori",
-  "appName": "English Puzzle",
-  "webDir": "www",
-  "ios": {
-    "contentInset": "never",
-    "backgroundColor": "#eaf7ff"
-  }
-}
