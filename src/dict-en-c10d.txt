@@ -1,0 +1,66 @@
+# C10-D reviewed EJDict headwords; concise original glosses.
+abiding|永続的な|lasting for a long time|other
+abstracted|ぼんやりした|not paying attention|feeling
+accidence|語形論|the study of word inflection|skill
+accordant|一致した|in agreement|other
+accredited|公認の|officially recognized|other
+achene|痩果（そうか）|a dry single-seeded fruit|plant
+achromatic|無彩色の|having no hue|other
+acidify|酸性にする|to make acidic|action
+adjoining|隣接した|next to another place|place
+aliment|栄養物|food or nourishment|food
+alterable|変更可能な|able to be changed|other
+ammeter|電流計|an instrument measuring electric current|thing
+assorted|各種取り合わせた|of various kinds|other
+soothing|心を落ち着かせる|making someone feel calmer|feeling
+clinging|ぴったりくっついた|holding tightly or fitting closely|other
+contracted|縮んだ|made smaller or shorter|other
+swung|揺れた|past tense of swing|action
+ridden|乗った|past participle of ride|action
+wept|泣いた|past tense of weep|action
+molten|溶融した|melted by heat|other
+calves|子牛たち|plural of calf|animal
+criteria|判断基準|plural of criterion|other
+bearded|ひげのある|having a beard|other
+rewarding|やりがいのある|giving satisfaction|feeling
+cramped|狭苦しい|uncomfortably small|other
+thriving|繁栄している|growing or developing well|other
+enchanting|魅力的な|delightfully charming|feeling
+outgoing|社交的な|friendly and sociable|feeling
+mistook|間違えた|past tense of mistake|action
+sewn|縫った|past participle of sew|action
+ragged|ぼろぼろの|worn and torn|other
+rooted|根づいた|having taken root|plant
+deserving|値する|worthy of something|other
+underlying|根底にある|forming the basis of something|other
+inhabited|人が住んでいる|having residents|place
+outdated|時代遅れの|no longer current|other
+powdered|粉末状の|in the form of powder|other
+detached|分離した|separate from something else|other
+enduring|長く続く|lasting over time|other
+winged|翼のある|having wings|animal
+startling|驚くべき|causing sudden surprise|feeling
+prolonged|長引いた|continuing for a long time|time
+alumni|卒業生たち|former students of a school|person
+slid|滑った|past tense of slide|action
+awoke|目覚めた|past tense of awake|action
+midtown|市街地の中心部|the central part of a city|place
+misled|誤った方向に導いた|past tense of mislead|action
+repaid|返済した|past tense of repay|action
+shrunk|縮んだ|past participle of shrink|action
+furnished|家具付きの|provided with furniture|other
+paved|舗装された|covered with a hard surface|other
+crunchy|歯ごたえのある|making a crisp sound when eaten|food
+restrained|控えめな|showing moderation|other
+strolling|散歩している|walking in a relaxed way|action
+offline|オフラインの|not connected to a network|other
+shone|輝いた|past tense of shine|action
+halves|半分ずつのもの|plural of half|other
+arose|生じた|past tense of arise|action
+striped|しま模様の|having stripes|other
+sung|歌った|past participle of sing|action
+drew|描いた|past tense of draw|action
+fed|食べ物を与えた|past tense of feed|action
+sent|送った|past tense of send|action
+led|導いた|past tense of lead|action
+went|行った|past tense of go|action
