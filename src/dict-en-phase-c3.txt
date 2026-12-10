@@ -1,0 +1,101 @@
+# EJDict CC0 spelling and Japanese sense checked; authored English gloss; safe review pending.
+facade|建物の正面|the front of a building|thing
+facula|太陽面の白斑|a bright patch on the sun|nature
+faerie|妖精・妖精の国|a fairy or fairyland|other
+faery|妖精・妖精の国|a fairy or fairyland|other
+faille|うねのある織物|a soft ribbed fabric|thing
+fanjet|ファンジェット機関|a jet engine with a fan|thing
+fasten|固定する・締める|to attach or close securely|action
+feet|足（複数）|plural of foot|body
+felloe|車輪の外縁|the outer rim of a wheel|thing
+ferny|シダの茂った|covered with ferns|plant
+ferric|鉄を含む|containing iron|nature
+fescue|ウシノケグサ|a kind of grass|plant
+festal|祝祭の|relating to a celebration|other
+fete|祝祭|a festive celebration|other
+fiber|繊維|a fine thread or strand|thing
+fibre|繊維|British spelling of fiber|thing
+fichu|三角形の肩掛け|a small triangular shawl|thing
+filar|糸状の|shaped like a thread|other
+finny|ひれのある|having fins|animal
+fiord|フィヨルド|a long narrow inlet of the sea|nature
+fjord|フィヨルド|a long narrow inlet of the sea|nature
+firkin|小型の桶|a small wooden cask|thing
+fitted|ぴったり合った|made to fit closely|other
+fixity|固定性|the state of being fixed|other
+flacon|栓付きの小瓶|a small stoppered bottle|thing
+flared|裾が広がった|widening toward the end|other
+flares|裾広がりのズボン|trousers with wide lower legs|thing
+flavor|風味|the taste of food or drink|food
+kaolin|カオリン・白陶土|a fine white clay|nature
+kapok|カポックの綿|soft fiber from a tropical tree|plant
+kappa|ギリシャ文字のカッパ|the tenth Greek letter|skill
+karst|カルスト地形|landscape formed by dissolved limestone|nature
+kart|ゴーカート|a small vehicle used for racing|thing
+kebab|ケバブ|food cooked on a skewer|food
+kebob|ケバブ|variant spelling of kebab|food
+kegler|ボウリング競技者|a person who bowls|person
+kept|保った・取っておいた|past tense of keep|action
+kersey|粗い毛織物|a coarse woolen cloth|thing
+kiddie|子ども|a young child|person
+kiddy|子ども|a young child|person
+kidvid|子ども向け映像|video programming for children|thing
+knelt|ひざまずいた|past tense of kneel|action
+knew|知っていた|past tense of know|action
+known|知られている|recognized or familiar|other
+koban|交番|a small Japanese police station|place
+kopje|小丘|a small hill|nature
+koppie|小丘|a small hill|nature
+kuchen|クーヘン|a German-style cake|food
+kurus|クルシュ|a Turkish monetary unit|other
+lamina|薄い層・薄板|a thin layer or plate|thing
+lappet|衣服の垂れひだ|a hanging flap of fabric|thing
+lateen|三角帆|a triangular sail|thing
+lath|細長い薄板|a narrow strip of wood|thing
+paean|賛歌|a song of praise|skill
+paeony|シャクヤク|a flowering peony plant|plant
+peony|シャクヤク|a plant with large showy flowers|plant
+paid|支払った|past tense of pay|action
+paints|絵の具一式|a set of colors for painting|thing
+papery|紙のような|thin or resembling paper|other
+parer|皮をむく道具|a tool for removing a peel|thing
+parkin|しょうが入りの菓子|a traditional ginger cake|food
+parlor|居間|a sitting room|place
+pavane|パバーヌ|a stately historical dance|skill
+pavan|パバーヌ|variant spelling of pavane|skill
+paved|舗装された|covered with a hard surface|other
+pawl|歯止め|a catch that engages a ratchet|thing
+payee|支払いの受取人|a person receiving payment|person
+peahen|雌のクジャク|a female peafowl|animal
+pebbly|小石の多い|covered with small stones|nature
+pectin|ペクチン|a substance in fruit used to set jam|food
+peepul|インドボダイジュ|a kind of fig tree|plant
+pelage|動物の毛並み|the coat of a mammal|animal
+pelmet|カーテンの上飾り|a cover above a curtain rail|thing
+pence|ペンス（複数）|plural of penny in amounts of money|other
+phloem|師部|plant tissue that transports sugars|plant
+umbel|散形花序|a flower cluster with stalks from one point|plant
+umlaut|ウムラウト|a vowel change or its written mark|skill
+unbar|かんぬきを外す|to remove a bar from a door|action
+unbend|まっすぐに伸ばす|to straighten something bent|action
+unbent|曲がっていない|not bent or straightened|other
+uncap|ふたを取る|to remove a cap|action
+uncial|アンシアル書体|an old rounded style of handwriting|skill
+uncoil|巻いたものをほどく|to unwind something coiled|action
+unlace|ひもをほどく|to loosen or undo laces|action
+unless|もしも～でなければ|except if|other
+unmade|作られていない|not made or prepared|other
+unsaid|言われていない|not spoken|other
+unsay|発言を取り消す|to take back something said|action
+until|～まで|up to a time|time
+unto|～へ・～まで|an old form of to|other
+upon|～の上に|on or onto|other
+upturn|上昇・好転|an upward movement or improvement|other
+ursine|クマに似た|resembling a bear|animal
+usable|使用できる|able to be used|other
+utile|役に立つ|useful|other
+valse|ワルツ|a waltz|skill
+valued|大切にされる|regarded as important|other
+valuer|鑑定人|a person who estimates value|person
+veery|ツグミの一種|a North American thrush|animal
+veined|筋のある|marked with a network of lines|other

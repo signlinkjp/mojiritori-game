@@ -1,0 +1,807 @@
+{
+  "schemaVersion": 1,
+  "sourceAuditCommit": "1359b98f0201246870da94e78b6244c8f62150fb",
+  "defaultSafeModeDecision": "deny-until-reviewed",
+  "entries": [
+    {
+      "word": "facade",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "facula",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "faerie",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "faery",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "faille",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fanjet",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fasten",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "feet",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "felloe",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "ferny",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "ferric",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fescue",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "festal",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fete",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fiber",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fibre",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fichu",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "filar",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "finny",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fiord",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fjord",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "firkin",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fitted",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "fixity",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "flacon",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "flared",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "flares",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "flavor",
+      "source": "src/f.txt",
+      "sourceBlob": "5fa504ac5e387635fa8b78a00c5156175f8d9a61",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kaolin",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kapok",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kappa",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "karst",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kart",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kebab",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kebob",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kegler",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kept",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kersey",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kiddie",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kiddy",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kidvid",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "knelt",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "knew",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "known",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "koban",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kopje",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "koppie",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kuchen",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "kurus",
+      "source": "src/k.txt",
+      "sourceBlob": "d82567c1a65de4812b5105b29b2898efc56f6ad1",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "lamina",
+      "source": "src/l.txt",
+      "sourceBlob": "972acf9614799ee3f5c4e5f31df9fa162690b369",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "lappet",
+      "source": "src/l.txt",
+      "sourceBlob": "972acf9614799ee3f5c4e5f31df9fa162690b369",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "lateen",
+      "source": "src/l.txt",
+      "sourceBlob": "972acf9614799ee3f5c4e5f31df9fa162690b369",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "lath",
+      "source": "src/l.txt",
+      "sourceBlob": "972acf9614799ee3f5c4e5f31df9fa162690b369",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "paean",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "paeony",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "peony",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "paid",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "paints",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "papery",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "parer",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "parkin",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "parlor",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pavane",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pavan",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "paved",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pawl",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "payee",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "peahen",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pebbly",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pectin",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "peepul",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pelage",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pelmet",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "pence",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "phloem",
+      "source": "src/p.txt",
+      "sourceBlob": "96fc8365276861db571958244c935874151db345",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "umbel",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "umlaut",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unbar",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unbend",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unbent",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "uncap",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "uncial",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "uncoil",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unlace",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unless",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unmade",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unsaid",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unsay",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "until",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "unto",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "upon",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "upturn",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "ursine",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "usable",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "utile",
+      "source": "src/u.txt",
+      "sourceBlob": "2831a8b0cc512073e414b9e7458c2d06f797d6c2",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "valse",
+      "source": "src/v.txt",
+      "sourceBlob": "33b529af7c410e8962f26ff638e95143a82ec8e8",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "valued",
+      "source": "src/v.txt",
+      "sourceBlob": "33b529af7c410e8962f26ff638e95143a82ec8e8",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "valuer",
+      "source": "src/v.txt",
+      "sourceBlob": "33b529af7c410e8962f26ff638e95143a82ec8e8",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "veery",
+      "source": "src/v.txt",
+      "sourceBlob": "33b529af7c410e8962f26ff638e95143a82ec8e8",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    },
+    {
+      "word": "veined",
+      "source": "src/v.txt",
+      "sourceBlob": "33b529af7c410e8962f26ff638e95143a82ec8e8",
+      "normalStatus": "development-meaning-checked",
+      "safeStatus": "pending",
+      "riskFlags": []
+    }
+  ]
+}
