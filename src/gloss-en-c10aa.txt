@@ -1,0 +1,101 @@
+sergeant|曹長|an army rank above sergeant
+league|リーグ|an association of sports teams
+stretch|伸ばす|to extend to full length
+baron|男爵|a British noble of the lowest rank
+lance|やり|a long pointed rod used as a weapon
+dinosaur|恐竜|an extinct reptile of the Mesozoic era
+platoon|小隊|a military unit of two or more squads
+commandant|司令官|an officer in command of a military unit
+lesser|より小さい|of less size or importance
+chute|シュート|a parachute
+cheetah|チーター|a long-legged spotted wild cat
+crimson|深紅|a deep and vivid red color
+friar|托鉢修道士|a male member of a religious order
+magma|マグマ|molten rock under the earth's crust
+rosary|ロザリオ|a string of beads used in prayer
+bogey|ボギー|a golf score of one stroke over par
+delirium|精神錯乱|a state of violent mental agitation
+shrew|トガリネズミ|a small mouselike mammal
+pastrami|パストラミ|highly seasoned smoked beef
+creeper|つる植物|a plant that climbs or creeps
+gerbil|アレチネズミ|a small burrowing desert rodent
+rectory|司祭館|a house provided for a priest
+goblet|ゴブレット|a drinking glass with a base and stem
+sombrero|ソンブレロ|a straw hat with a tall crown and broad brim
+freedman|自由民|a person freed from slavery
+grapple|組みつく|to grip or seize in a struggle
+manatee|マナティー|a large plant-eating water mammal
+volt|ボルト|a unit of electric potential
+belfry|鐘楼|a tower that holds a bell
+metronome|メトロノーム|a device that marks time by clicking
+menorah|メノラー|a candelabrum with seven or nine branches
+cohort|歩兵隊|a company of soldiers
+linseed|亜麻仁|the seed of flax
+byte|バイト|a sequence of eight bits
+barbell|バーベル|a bar with heavy discs at each end
+roughage|食物繊維|coarse plant food that aids digestion
+whodunit|推理小説|a story about a crime and its solution
+dugong|ジュゴン|a large plant-eating sea mammal
+sacrum|仙骨|the bone between the lumbar vertebrae and the tailbone
+freeborn|自由の身に生まれた|born free of free parents
+crosse|クロス|a long racket with a triangular net
+quadruped|四足動物|an animal that walks on four legs
+flyweight|フライ級|a boxer of the lightest class
+subaltern|准大尉|a British army officer below captain
+genuflect|片ひざをつく|to bend one knee in worship
+yards|ヤード|units of length equal to three feet
+bingo|ビンゴ|a game in which numbered balls are drawn
+dinosaurs|恐竜|extinct reptiles of the Mesozoic era
+stretched|伸ばす|to extend to full length
+leagues|リーグ|associations of sports teams
+barley|大麦|a grain used for food and beer
+ramrod|装填棒|a rod used to ram a charge into a muzzle
+pustule|膿疱|a small inflamed pimple containing pus
+sateen|綿サテン|a cotton fabric with a satiny finish
+woad|ホソバタイセイ|a plant whose leaves give a blue dye
+breve|短音記号|a diacritical mark shaped like a cup
+howdah|象の鞍|a seat for riding on an elephant
+offertory|奉献|the offering of bread and wine at a service
+paraplegia|対麻痺|paralysis of the lower half of the body
+pantaloon|道化役の老人|a foolish old man in a pantomime
+zwieback|ツヴィーバック|a sweet bread baked twice
+spoonbill|ヘラサギ|a wading bird with a long flat bill
+tetrameter|四歩格|a verse line of four metrical feet
+adenoidal|アデノイドの|of or relating to the adenoids
+rowel|拍車の小歯車|a small spiked wheel on a spur
+friary|修道院|a monastery of friars
+idiot|愚か者|a very foolish person
+idiocy|極度の愚かさ|extreme foolishness
+madman|精神を病んだ人|a person who is mentally ill
+madwoman|精神を病んだ女性|a woman who is mentally ill
+lunacy|精神の錯乱|foolish or wildly unreasonable behavior
+wacky|風変わりな|ludicrous or foolish
+batty|風変わりな|slightly mad in a harmless way
+wacko|変わり者|an eccentric person
+nutter|変わり者|an eccentric person
+whacko|変わり者|an eccentric person
+fatso|太った人|a fat person
+butterball|太った人|a plump person
+fatness|肥満|excess bodily weight
+oaf|不器用な人|an awkward stupid person
+lout|無作法者|an awkward stupid person
+lummox|不器用な大男|a clumsy stupid person
+lubber|不器用な人|an awkward stupid person
+stumblebum|不器用な人|a clumsy person
+goon|ごろつき|a rough or hired thug
+goons|ごろつき|rough or hired thugs
+goggle|目を見張る|to look with wide-open eyes
+untrained|未熟な|not trained or disciplined
+duffer|下手な人|an incompetent or clumsy person
+dauber|下手な画家|an unskilled painter
+foolishly|愚かにも|without good sense or judgment
+unwisely|愚かにも|without good sense or judgment
+whetstone|砥石|a stone for sharpening blades
+fowl|家禽|a bird kept for its eggs or meat
+annoyingly|うるさく|in an annoying manner
+robustly|頑健に|in a strong and healthy manner
+sportingly|潔く|in a fair and sporting way
+amorously|色っぽく|in a loving or amorous manner
+sharpie|抜け目ない人|an alert and energetic person
+scree|がれき|a slope of loose broken rock
+quack|にせ医者|an untrained person who pretends to be a doctor

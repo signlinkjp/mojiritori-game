@@ -322,6 +322,16 @@ for (const file of ['src/dict-en-c10aa.txt', 'src/dict-en-c10ab.txt']) {
   }
 }
 
+/* C10-AA gloss repairs for words that shipped before Build 120: the EJDict
+ * queue left granted parentheses and fragments in the Japanese gloss, and a few
+ * derogatory words (気違い・白痴・でぶ) read badly. Only the gloss changes; no
+ * membership or order change. */
+for (const line of splitLines(read('src/gloss-en-c10aa.txt'))) {
+  const [w, ja, en, ...extra] = line.split('|');
+  if (!Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(ja || '') || !en || extra.length) throw new Error('Invalid C10AA gloss: ' + w);
+  gloss.en[w] = [ja, en, en, gloss.en[w][3]];
+}
+
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {
