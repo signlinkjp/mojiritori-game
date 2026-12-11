@@ -710,7 +710,13 @@ group('A10. 日本語の盤面（Build 111 #4）');
   const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
   ok('日本語の盤面の文字は19種類以下（Build 110 は平均25）', Math.max(...distinct) <= 19,
     'min ' + Math.min(...distinct) + ' / avg ' + avg(distinct).toFixed(1) + ' / max ' + Math.max(...distinct));
-  ok('日本語の盤面: ことばを始められない文字は25%以下', Math.max(...dead) <= 0.25,
+  /* A single board's dead-letter share has a long tail (measured over 20 runs of
+   * 72 boards: usually 22.2–25.0%, once 27.8%), so the per-board max alone fails
+   * about once in 20 runs. The product requirement is the average — 11% of the
+   * tiles in a 6×6 Japanese board should not be word starters — so that is
+   * asserted tightly and the max only as a loose guard. */
+  ok('日本語の盤面: ことばを始められない文字は平均15%以下・どの盤面も33%以下',
+    avg(dead) <= 0.15 && Math.max(...dead) <= 0.33,
     'avg ' + (avg(dead) * 100).toFixed(1) + '% / max ' + (Math.max(...dead) * 100).toFixed(1) + '%');
   /* The hard guarantee is 3 answers (Build 110); 4+ is typical but one board
    * in ~250 comes out at 3, so the floor is asserted and the average kept. */
@@ -971,8 +977,9 @@ if (!pw) {
       && (await page.locator('#moveInfo .pip.on').count()) === 6 && !(await page.textContent('#moveInfo')).includes('のこり'));
     ok('初期設定は自動モード（確定ボタンは出ない）',
       (await page.evaluate(() => window.__MR__.manual())) === false && (await page.evaluate(() => window.__MR__.confirmVisible())) === false);
-    ok('自動モードでもヒント・もどす・リセットは残る',
-      (await page.locator('#actions button').evaluateAll((b) => b.filter((x) => !x.hidden).length)) === 3);
+    /* C10-O で もどす・リセットは廃止。自動モードで残るのはヒントだけ。 */
+    ok('自動モードではヒントだけが残る（C10-O でもどす・リセット廃止）',
+      (await page.locator('#actions button').evaluateAll((b) => b.filter((x) => !x.hidden).map((x) => x.id).join(','))) === 'gHint');
     await page.evaluate(() => window.__MR__.setManual(true));
     await page.waitForTimeout(100);
     ok('確定ボタン（手動）をオンにすると確定が出る', (await page.evaluate(() => window.__MR__.confirmVisible())) === true);
@@ -1214,7 +1221,7 @@ if (!pw) {
     ok('ルールに確定ボタンの説明', rules.includes('確定ボタン'));
     ok('ルールに自由ドラッグ', rules.includes('ドラッグ') && rules.includes('6手'));
     ok('ルールにのこり手の説明（Build 112）', rules.includes('のこり手6手') && rules.includes('リセット'));
-    ok('ルールにヒントは1手', rules.includes('ヒントは1回で のこり手を1手'));
+    ok('ルールにヒントは1手', rules.includes('ヒントは1回1手') && rules.includes('残り2手以上のときだけ'));
     ok('ルールに60秒の回復', rules.includes('＋2秒'));
     ok('ルールにしりとり・❤️・90秒の説明は無い',
       !rules.includes('❤') && !rules.includes('しりとり') && !rules.includes('90秒') && !rules.includes('つながらない'));
@@ -1761,10 +1768,11 @@ if (!pw) {
     const rulesB111 = await page.textContent('#rulesList');
     await page.waitForTimeout(1950);   /* let the last toast fade before the shot */
     ok('Build 117: ルールがのこり手とラウンド終了の仕様になっている',
-      rulesB111.includes('のこり手6手') && rulesB111.includes('ラウンドは おしまい')
-      && rulesB111.includes('スコア記録') && !rulesB111.includes('15ターン'), rulesB111.slice(0, 160));
+      rulesB111.includes('のこり手6手') && rulesB111.includes('スコアは0にリセット')
+      && rulesB111.includes('ホームへ戻る') && rulesB111.includes('記録に残ります')
+      && !rulesB111.includes('15ターン'), rulesB111.slice(0, 160));
     ok('Build 112: ルールにヒントが1手・残り1手で使えないことが書いてある',
-      rulesB111.includes('ヒントは1回で のこり手を1手') && rulesB111.includes('のこり手が1手のときは つかえません'));
+      rulesB111.includes('ヒントは1回1手') && rulesB111.includes('残り2手以上のときだけ'));
     ok('Build 113: ルールにしりとりの❤️−1は無い', !rulesB111.includes('❤️−1') && !rulesB111.includes('つながらない'));
     await page.screenshot({ path: path.join(SHOTS112, 'b112-5-rules.png') });
 

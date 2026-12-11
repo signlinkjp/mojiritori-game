@@ -1,0 +1,70 @@
+wifi|無線LAN|a wireless way of connecting to the internet|other
+kimono|着物|a traditional Japanese robe with wide sleeves|other
+zen|禅|a calm state of mind gained by meditation|other
+sudoku|数独|a puzzle that fills a grid with the numbers one to nine|other
+ramen|ラーメン|a noodle soup from Japan|food
+matcha|抹茶|finely ground green tea powder|food
+quinoa|キヌア|a small grain from South America|food
+hummus|フムス|a dip made from chickpeas|food
+burrito|ブリトー|a rolled tortilla filled with meat and beans|food
+mochi|もち|a soft Japanese rice cake|food
+kimchi|キムチ|a spicy Korean dish of fermented cabbage|food
+pickleball|ピックルボール|a racket game like tennis on a small court|action
+esports|イースポーツ|competitive video gaming|action
+rollerblade|ローラーブレードで滑る|to skate on boots with a line of wheels|action
+dodgeball|ドッジボール|a game where players throw a ball to hit others|action
+kendo|剣道|Japanese fencing with bamboo swords|action
+smartwatch|スマートウォッチ|a watch that runs apps and shows messages|thing
+skatepark|スケートパーク|an area built for skateboarding|place
+wetsuit|ウェットスーツ|a close-fitting suit for water sports|thing
+lifebuoy|救命浮き輪|a ring thrown to a person in the water|thing
+castanet|カスタネット|a small wooden clapper held in the hand|thing
+swingset|ブランコ遊具|a frame with swings hanging from it|thing
+keyboardist|キーボード奏者|a musician who plays the keyboard|person
+earbuds|イヤホン|small earphones that fit in the ear|thing
+sprinting|全力疾走|running at full speed for a short distance|action
+pilates|ピラティス|a gentle exercise method for the body core|action
+zumba|ズンバ|an exercise class that mixes dance and music|action
+cardio|有酸素運動|exercise that makes the heart beat faster|action
+lockdown|外出制限|an order to stay indoors during an emergency|other
+staycation|近場の休暇|a holiday spent at or near home|other
+webinar|ウェビナー|a talk or class held over the internet|other
+unboxing|開封動画|the filming of opening a new product|other
+vlog|ブイログ|a video diary posted on the internet|other
+blogging|ブログを書くこと|writing and posting on a blog|action
+podcasting|ポッドキャスト配信|making audio shows for the internet|action
+emoji|絵文字|a small picture used in messages|other
+trending|話題の|being widely talked about right now|other
+paywall|有料の壁|a block on a website that needs payment|other
+clickbait|釣り見出し|a headline made to attract clicks|other
+phishing|フィッシング詐欺|a scam that tricks people into giving passwords|other
+ransomware|ランサムウェア|software that locks files until money is paid|other
+passcode|パスコード|a short code used to unlock a device|other
+touchpad|タッチパッド|a flat pad used to move a pointer|thing
+trackpad|トラックパッド|a flat pad that controls a computer pointer|thing
+mousepad|マウスパッド|a mat placed under a computer mouse|thing
+gamepad|ゲームパッド|a handheld controller for games|thing
+speedrun|タイムアタック|playing a game as fast as possible|action
+gameplay|ゲームプレイ|the way a game is played|other
+multiplayer|多人数対戦|a game mode for several players at once|other
+leaderboard|ランキング表|a table showing the top scores|thing
+pegasus|ペガサス|a mythical horse with wings|animal
+minotaur|ミノタウロス|a mythical monster with a bull's head|animal
+vintage|ヴィンテージの|old but valued for its style|other
+retro|レトロの|copying the style of the past|other
+cybernetic|サイバネティックの|combining people and machines|other
+metaverse|メタバース|a shared virtual world online|other
+augmented|拡張された|made greater by adding something|other
+immersive|没入感のある|surrounding you completely|other
+interactive|双方向の|acting and responding with the user|other
+vlogger|ブイロガー|a person who posts video diaries|person
+livestream|ライブ配信|video sent live over the internet|other
+chatbot|チャットボット|a program that answers in a chat|other
+playlist|プレイリスト|a list of songs to play|thing
+touchscreen|タッチパネル|a screen you control by touching it|thing
+malware|悪意あるソフト|software made to damage a computer|other
+reboot|再起動する|to start a computer or system again|action
+influencer|インフルエンサー|a person who sways what others buy|person
+snowboard|スノーボード|a board for sliding on snow|thing
+whiteboard|ホワイトボード|a white board for writing with markers|thing
+vaccine|ワクチン|a medicine that protects from a disease|other

@@ -116,16 +116,24 @@ GitHub の Actions →「MojiRitori iOS TestFlight」→ Run workflow。
 
 ## 辞書と訳語
 
-- ひらがな **10,134語**（3〜7もじ・日常名詞／カタカナ語をひらがな表記で／図鑑・広辞苑クラスの一般名詞）。うち **1,800語** は意味を2〜3つ持ち、プレイ中に順番に出ます／ English **36,778語**／ 한국어 **406語**／ Español **443語**／ Français **421語**／ Deutsch **425語**／ Italiano **405語**／ Português **425語**
+- ひらがな **10,134語**（3〜7もじ・日常名詞／カタカナ語をひらがな表記で／図鑑・広辞苑クラスの一般名詞）。うち **1,800語** は意味を2〜3つ持ち、プレイ中に順番に出ます／ English **40,025語**／ 한국어 **406語**／ Español **443語**／ Français **421語**／ Deutsch **425語**／ Italiano **405語**／ Português **425語**
 - ひらがな辞書は [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html)（© Electronic Dictionary Research and Development Group, **CC BY-SA 4.0**）の一般語から、3〜7もじの読み・漢字・英語訳を抽出して作成（`src/dict-ja-large.txt`）。対訳のない語も、かな読みだけで認識・消去できます（例: **さぷり**）。
 - 歴史上の人物・神話・昔話の名前（存命人物・著作権キャラは含めない）を各言語に20語以上
 - 訳語は全語に 日本語・English・補足 を用意（ひらがな語は漢字、英語語はやさしい英語、他言語はカテゴリ名）
 - **ぶんるい** は全語・全意味に付与（動物・食べ物・植物・自然・人物・動作・気持ち・場所・もの・からだ・時間・ことば／スキル・その他）。`tools/classify-ja.py` が漢字の接尾辞・英訳・品詞・WordNet の分類を組み合わせて付け、手作業の例外表で日常語を補正します
-- English は `tools/build-en-dict.py`（Build 115・118）と `tools/build-en-dict-c10n.py`（Build 119 / C10-N）が、ejdict-hand（パブリックドメイン／CC0）・WordNet 3.0・日本語 WordNet（OMW）・FrequencyWords から **36,778語** を生成（3〜13文字。7×7盤面では曲がり1回で最長13文字まで読める）。すべてに日本語訳・やさしい英語・ぶんるい付き、Age 4+ の不適切語は除外
+- English は `tools/build-en-dict.py`（Build 115・118）と `tools/build-en-dict-c10n.py`（Build 119 / C10-N）と `tools/build-c10aa.mjs`（Build 120 / C10-AA）が、ejdict-hand（パブリックドメイン／CC0）・WordNet 3.0・日本語 WordNet（OMW）・FrequencyWords から **40,025語** を生成（3〜13文字。7×7盤面では曲がり1回で最長13文字まで読める）。すべてに日本語訳・やさしい英語・ぶんるい付き、Age 4+ の不適切語は除外
 - 補充タイルは辞書の文字出現頻度で重み付け。English は母音（A・E・I・O・U）の重みを **1.5倍**にして、補充・初期盤面の母音を少し多めにしている（Build 116。補充の母音比率 20.8% → **28.1%**）。連鎖アシストは English では止めたまま、`CHAIN.en.calm = 0.15` で偶発連鎖をときどき崩し、実測 **2連鎖以上 44.8〜46.7%**（7×7・1,200クリア×2）
 - 1スワップで作れる言葉が無い盤面は、自動で作れる形に調整（詰み防止）
 
 ## 更新メモ
+
+### Build 120（2026-12-11）— English 辞書 40,025語（40,000語突破）
+
+- **C10-Z の優先候補 2,171語を全件精査**（`audit/c10aa/`）。45語を除外（ローマ数字・略語、蔑称・スラング、露骨な性表現、生殖器の手術名、殺傷・暴力、罵倒語、ラテン語法曹語）、**1,523語の日本語訳を書き直し**（例: implemented 強制的な→実装された、furled ふるえ音の→巻き上げられた、sneering 大柄→あざけるような、colonized 特定→植民地化された）、残る2,126語を正式採用
+- 40,000語を超えるよう、既存辞書に無かった日常語 **70語**（wifi / ramen / kimono / sudoku / emoji / vlog / gamepad / vaccine / smartwatch など）を和訳・やさしい英語・ぶんるい付きで追加（`src/dict-en-c10ab.txt`）
+- 生成は `tools/build-c10aa.mjs`（`src/dict-en-c10aa.txt` 2,126語＋`src/dict-en-c10ab.txt` 70語）。既存語の順序はそのまま、他の7言語は不変
+- **English 37,829語 → 40,025語**。自然連鎖1,000回×3シード（en 7×7）で 2連鎖以上 62.4/59.2/59.9%、3連鎖以上 38.5/36.3/35.9%、**ヒント欠落0・確定失敗0**
+- 検証: `npm test` 484/484 PASS、`node tools/check-c10aa.mjs` 全PASS、`data.js`・`www/data.js`・`ios/App/App/public/data.js` は同一バイト
 
 ### Build 117（2026-12-07）— 左上の ‹ は ひとやすみ・6手つかいきりは 4導線の結果カード
 

@@ -311,6 +311,17 @@ for (const line of splitLines(read('src/gloss-en-c10z.txt'))) {
  if(!Object.hasOwn(gloss.en,w)||!/[ぁ-んァ-ヶ一-龯]/.test(ja||'')||!en||extra.length)throw new Error('Invalid C10Z gloss: '+w);
  gloss.en[w]=[ja,en,en,gloss.en[w][3]];
 }
+/* C10-AA: the C10-Z priority queue, reviewed (45 dropped, 1,518 Japanese glosses
+ * rewritten), and C10-AB: the reviewed replacements that carry the dictionary past
+ * 40,000 words. Both are written by tools/build-c10aa.mjs. */
+for (const file of ['src/dict-en-c10aa.txt', 'src/dict-en-c10ab.txt']) {
+  for (const line of splitLines(read(file))) {
+    const [w, ja, en, cat, ...extra] = line.split('|');
+    if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(ja || '') || !en || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10AA/C10AB row: ' + w);
+    add('en', w, [ja, en, en, cat], 'c10aa');
+  }
+}
+
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {

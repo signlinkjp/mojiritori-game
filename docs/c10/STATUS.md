@@ -66,3 +66,15 @@ Three statistical board checks fired by luck (they read the Japanese board, whic
 ## Remaining
 - TestFlight `1.0.1 (119)` — dispatch only, workflow unchanged (marketing version already 1.0.1).
 - App Store version `1.0.1` is still uncreated in ASC; 1.0.0 stays READY_FOR_SALE.
+
+# No.001-C10-AA — 2,171-word review and 40,000 passed (Build 120)
+
+The C10-Z priority queue (2,171 words) was reviewed word by word: 45 dropped (Roman numerals/abbreviations, slurs and slang, explicit sexual senses, genital surgery, killing/violence, profanity, Latin legal), 1,523 Japanese glosses rewritten from the WordNet definition (the queue's lemma often named another sense or a noun form of an adverb), and 70 everyday words added to clear 40,000.
+
+| | C10-Z | Build 120 (C10-AA) |
+|---|---:|---:|
+| English words | 37,829 | **40,025** |
+| other 7 languages | unchanged | unchanged |
+| data.js | 3,688,425 B | 3,936,218 B |
+
+1,000 seeded clears per arm (en 7×7, `tools/sim-chains-seeded.mjs`): 2+ chain 58.3% → 62.4/59.2/59.9% (seeds 20261211/111/20261212), 3+ chain 35.5% → 38.5/36.3/35.9%, misses 0 / fails 0 in all runs. `npm test` 484/484 PASS. `node tools/check-c10aa.mjs` checks the queue, the drops, the replacements and the untouched languages. Details: `docs/c10/NO001-C10AA-STATUS.md`.

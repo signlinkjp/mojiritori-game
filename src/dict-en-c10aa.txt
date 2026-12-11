@@ -1,0 +1,2126 @@
+implemented|実装された|forced or compelled or put in force|other
+unfertile|生殖不能な|incapable of reproducing|other
+absolutistic|絶対主義的な|pertaining to the principle of totalitarianism|other
+lawlessly|不法に|in an illegal manner|other
+raffishly|放蕩に|in a rakish manner|other
+ferociously|猛烈に|in a physically fierce manner|other
+knavishly|ずる賢く|in an artful manner|other
+unsparingly|容赦なく|in a scathing and unsparing manner|other
+corruptedly|堕落して|in a corrupt manner|other
+micturate|排尿する|eliminate urine|action
+regorge|吐き戻す|eject the contents of the stomach through the mouth|action
+vilipend|軽んじる|belittle|action
+unchurch|破門する|exclude from a church or a religious community|action
+yaup|泣き叫ぶ|emit long loud cries|action
+wrawl|吠える|cry loudly, as of animals|action
+chouse|だます|defeat someone through trickery or deceit|action
+bullyrag|いばり散らす|be bossy towards|action
+ballyrag|いばり散らす|be bossy towards|action
+chevvy|しつこく悩ませる|annoy continually or chronically|action
+hornswoggle|だまし取る|deprive of by deceit|action
+gaolbreak|脱獄|an escape from jail|other
+arrogation|僭称|seizure by the government|other
+impoundment|差し押さえ|placing private property in the custody of an officer of the law|other
+paragliding|パラグライダー|gliding in a parasail|other
+cannulation|カニューレ挿入|the insertion of a cannula or tube into a hollow body organ|other
+canulation|カニューレ挿入|the insertion of a cannula or tube into a hollow body organ|other
+cannulization|カニューレ挿入|the insertion of a cannula or tube into a hollow body organ|other
+cannulisation|カニューレ挿入|the insertion of a cannula or tube into a hollow body organ|other
+canulization|カニューレ挿入|the insertion of a cannula or tube into a hollow body organ|other
+canulisation|カニューレ挿入|the insertion of a cannula or tube into a hollow body organ|other
+tauromachy|闘牛|the activity at a bullfight|other
+goldbricking|仕事逃れ|the evasion of work or duty|other
+cozenage|詐欺|a fraudulent business scheme|other
+misdemeanor|微罪|a crime less serious than a felony|other
+misdemeanour|微罪|a crime less serious than a felony|other
+sapphism|同性愛|female homosexuality|other
+relistening|再聴取|the act of hearing again|other
+reconnoitring|偵察|exploring in order to gain information|other
+reburying|改葬|the act of burying again|other
+agism|年齢差別|discrimination against middle-aged and elderly people|other
+divorcement|離婚|the legal dissolution of a marriage|other
+vibrion|ビブリオ菌|curved rodlike motile bacterium|other
+breechclout|ふんどし|a garment that provides covering for the loins|other
+underbodice|キャミソール|a short sleeveless undergarment for women|other
+cartouch|カルトゥーシュ|a cartridge (usually with paper casing)|other
+boxershorts|ボクサーパンツ|underpants worn by men|other
+asphyxiator|消火器|a manually operated device for extinguishing small fires|other
+pointel|彫刻刀|a tool used by an engraver|other
+pointrel|彫刻刀|a tool used by an engraver|other
+rayons|レーヨンのストッキング|women's stockings made from a sheer material (nylon or rayon or silk)|other
+alleviant|緩和薬|remedy that alleviates pain without curing|other
+sanatarium|療養所|a hospital for recuperation or for the treatment of chronic diseases|other
+pigboat|潜水艦|a submersible warship usually armed with torpedoes|other
+billystick|警棒|a short stout club used primarily by policemen|other
+underclothing|下着|undergarment worn next to the skin and under the outer garments|other
+archness|小生意気さ|inappropriate playfulness|other
+terribleness|ひどさ|a quality of extreme unpleasantness|other
+freakishness|異常さ|marked strangeness as a consequence of being abnormal|other
+academism|学究主義|orthodoxy of a scholastic variety|other
+impiousness|不信心|unrighteousness by virtue of lacking respect for a god|other
+inhumaneness|非情さ|the quality of lacking compassion or consideration for others|other
+atrociousness|残虐さ|the quality of being shockingly cruel and inhumane|other
+barbarousness|野蛮さ|the quality of being shockingly cruel and inhumane|other
+heinousness|凶悪さ|the quality of being shockingly cruel and inhumane|other
+minginess|けち|extreme stinginess|other
+bitchiness|意地悪さ|malevolence by virtue of being malicious or spiteful or nasty|other
+nefariousness|極悪さ|the quality of being wicked|other
+sanctitude|神聖さ|the quality of being holy|other
+deceitfulness|ずる賢さ|the quality of being crafty|other
+faithlessness|不誠実|unfaithfulness by virtue of being unreliable or treacherous|other
+fatuousness|愚かさ|a ludicrous folly|other
+prudishness|淑女ぶり|excessive or affected modesty|other
+fractiousness|反抗気質|the trait of being prone to disobedience and lack of discipline|other
+willfulness|わがまま|the trait of being prone to disobedience and lack of discipline|other
+prankishness|いたずら好き|the trait of indulging in disreputable pranks|other
+suaveness|物腰の柔らかさ|the quality of being bland and gracious or ingratiating in manner|other
+adiposity|肥満|having the property of containing fat|other
+adiposeness|肥満|having the property of containing fat|other
+fleshiness|肥満|more than average fatness|other
+adiposis|肥満症|the property of excessive fatness|other
+plumpness|ふくよかさ|the bodily property of being well rounded|other
+tubbiness|丸っこさ|the property of having a plump and round body|other
+rolypoliness|丸々とした体|the property of having a plump and round body|other
+lustiness|強健さ|the property of being strong and healthy in constitution|other
+sanies|膿|a fluid product of inflammation|other
+mammilla|乳首|the small projection of a mammary gland|other
+mamilla|乳首|the small projection of a mammary gland|other
+keister|尻|the fleshy part of the human body that you sit on|other
+tooshie|尻|the fleshy part of the human body that you sit on|other
+foxiness|ずるさ|shrewdness as demonstrated by being skilled in deception|other
+amentia|知的障害|extreme mental retardation|other
+cocksureness|自信過剰|total certainty or greater certainty than circumstances warrant|other
+rhabdomancy|水脈探し|searching for underground water or minerals by using a dowsing rod|other
+ignorantness|無知|ignorance (especially of orthodox beliefs)|other
+nescience|不可知|ignorance (especially of orthodox beliefs)|other
+tocology|産科学|the branch of medicine dealing with childbirth and care of the mother|other
+infotainment|情報娯楽番組|a film or TV program presenting the facts about a person or event|other
+objurgation|叱責|rebuking a person harshly|other
+revilement|罵倒|a rude expression intended to offend or hurt|other
+ebullition|感情の爆発|an unrestrained expression of emotion|other
+berceuse|子守歌|a quiet song intended to lull a child to sleep|other
+gigue|ジーグ|music in three-four time for dancing a jig|other
+bombast|大げさな言葉|pompous or pretentious talk or writing|other
+verboseness|冗長さ|an expressive style that uses excessive or empty words|other
+phonation|発声|the sound made by the vibration of vocal folds modified by the resonance of the vocal tract|other
+holloa|大声|a very loud utterance (like the sound of an animal)|other
+ululation|悲鳴|a long loud emotional utterance|other
+pettifoggery|つまらない口論|a quarrel about petty points|other
+disownment|勘当|refusal to acknowledge as one's own|other
+vaporing|自慢話|an instance of boastful talk|other
+denouncement|非難|a public act of denouncing|other
+ranting|大声の演説|a loud bombastic declamation expressed with strong emotion|other
+remonstration|抗議|the act of expressing earnest opposition or protest|other
+advertizement|広告|a public promotion of some product or service|other
+advertizing|広告|a public promotion of some product or service|other
+abettal|教唆|the verbal act of urging on|other
+wafture|手振り|the act of signaling by a movement of the hand|other
+nascency|誕生|the event of being born|other
+nascence|誕生|the event of being born|other
+renascence|復活|a second or new birth|other
+debilitation|衰弱|serious weakening and loss of energy|other
+densification|高密度化|an increase in the density of something|other
+hymeneals|結婚式|the social event at which the ceremony of marriage is performed|other
+fervidness|熱情|feelings of great warmth and intensity|other
+sensualness|官能|desire for sensual pleasures|other
+pridefulness|自尊心|a feeling of self-respect and personal worth|other
+jubilancy|歓喜|a feeling of extreme joy|other
+mirthfulness|陽気さ|great merriment|other
+gleefulness|大喜び|great merriment|other
+complacence|自己満足|the feeling you have when you are satisfied with yourself|other
+forlornness|寂しさ|sadness resulting from being forsaken or abandoned|other
+contriteness|悔恨|sorrow for sin arising from fear of damnation|other
+despisal|軽蔑|a feeling of scornful hatred|other
+maliciousness|悪意|feeling a need to see others suffer|other
+fretfulness|いらだち|an irritable petulant feeling|other
+avidness|熱意|a positive feeling of wanting to push ahead with something|other
+commissariat|食糧|a stock or supply of foods|other
+viands|食糧|a stock or supply of foods|other
+borsh|ボルシチ|a Russian or Polish soup usually containing beet juice as a foundation|other
+borshch|ボルシチ|a Russian or Polish soup usually containing beet juice as a foundation|other
+bortsch|ボルシチ|a Russian or Polish soup usually containing beet juice as a foundation|other
+lobscouse|ロブスカウス|a stew of meat and vegetables and hardtack that is eaten by sailors|other
+lobscuse|船員用シチュー|a stew of meat and vegetables and hardtack that is eaten by sailors|other
+toffy|タフィー|caramelized sugar cooled in thin sheets|other
+pastil|トローチ|a medicated lozenge used to soothe the throat|other
+battercake|パンケーキ|a flat cake of thin batter fried on both sides on a griddle|other
+flapcake|パンケーキ|a flat cake of thin batter fried on both sides on a griddle|other
+volaille|鶏肉|the flesh of a chicken used for food|other
+baguet|バゲット|narrow French stick loaf|other
+shadberry|ザイフリボク|edible purple or red berries|other
+juneberry|ザイフリボク|edible purple or red berries|other
+eatage|飼料|bulky food like grass or hay for browsing or grazing horses or cattle|other
+flavorer|調味料|something added to food primarily for the savor it imparts|other
+flavourer|調味料|something added to food primarily for the savor it imparts|other
+cetchup|ケチャップ|thick spicy sauce made from tomatoes|other
+sirup|シロップ|a thick sweet sticky liquid|other
+souvlakia|スブラキ|made of lamb|other
+cumulation|積み重ね|a collection of objects laid on top of each other|other
+phratry|氏族|people descended from a common ancestor|other
+ingroup|内集団|an exclusive circle of people with a common purpose|other
+camarilla|派閥|a clique (often secret) that seeks power usually through intrigue|other
+gangdom|暴力団社会|underworld organizations|other
+sovietism|ソビエト主義|Soviet communism|other
+descendants|子孫|all of the offspring of a given progenitor|other
+miscellanea|寄せ集め|a collection containing a variety of sorts of things|other
+provenience|起源|where something originated or was nurtured in its early existence|other
+taxistand|タクシー乗り場|a place where taxis park while awaiting customers|other
+wasteyard|ごみ捨て場|a piece of land where waste materials are dumped|other
+cacoethes|病的な衝動|an irrational but irresistible motive for a belief or action|other
+formicary|蟻塚|a mound of earth made by ants as they dig their nest|other
+scissure|裂け目|a long narrow opening|other
+plowland|耕地|arable land that is worked by plowing and sowing and raising crops|other
+negatron|電子|an elementary particle with negative charge|other
+bilestone|胆石|a calculus formed in the gall bladder or its ducts|other
+lagune|潟|a body of water cut off from a larger body by a reef of sand or coral|other
+quag|沼地|a soft wet area of low-lying land that sinks underfoot|other
+versant|山腹|the side or slope of a mountain|other
+boogeyman|ブギーマン|an imaginary monster used to frighten children|other
+lycanthrope|狼男|a monster able to change appearance from human to wolf and back again|other
+meeter|参加者|a person who is present and participates in a meeting|other
+shielder|保護者|a person who cares for persons or property|other
+habitant|居住者|a person who inhabits a particular place|other
+indigen|原住民|an indigenous person who was born in a particular place|other
+indigene|原住民|an indigenous person who was born in a particular place|other
+intermediator|仲介者|a negotiator who acts as a link between parties|other
+perceiver|知覚する人|a person who becomes aware (of things or events) through the senses|other
+maltreater|虐待者|someone who abuses|other
+accompanyist|伴奏者|a person who provides musical accompaniment (usually on a piano)|other
+comptroller|会計監査役|someone who maintains and audits business accounts|other
+succeeder|成功者|a person with a record of successes|other
+histrion|俳優|a theatrical performer|other
+advocator|提唱者|a person who pleads for a cause or propounds an idea|other
+anecdotist|逸話収集家|a person skilled in telling anecdotes|other
+uranologist|天文学者|a physicist who studies astronomy|other
+assaulter|攻撃者|someone who attacks|other
+aviatress|女性飛行士|a woman aviator|other
+pediatrist|小児科医|a specialist in the care of babies|other
+paediatrician|小児科医|a specialist in the care of babies|other
+barytone|バリトン|a male singer|other
+apiculturist|養蜂家|a farmer who keeps bees for their honey|other
+phytologist|植物学者|a biologist specializing in the study of plants|other
+vaunter|自慢屋|a very boastful and talkative person|other
+figurer|計算家|an expert at calculation (or at operating calculating machines)|other
+calligraphist|書家|someone skilled in penmanship|other
+celebrater|祝う人|a person who is celebrating|other
+workfellow|同僚|an associate that one works with|other
+editorialist|論説委員|a journalist who writes editorials|other
+coconspirator|共謀者|a member of a conspiracy|other
+machinator|陰謀をめぐらす人|a member of a conspiracy|other
+maligner|中傷者|one who attacks the reputation of another by slander or libel|other
+vilifier|中傷者|one who attacks the reputation of another by slander or libel|other
+libeler|中傷者|one who attacks the reputation of another by slander or libel|other
+uprooter|破壊者|a person who destroys or ruins or lays waste to|other
+drunkard|大酒飲み|a chronic drinker|other
+dueler|決闘者|a person who fights duels|other
+dueller|決闘者|a person who fights duels|other
+nanus|小人|a person who is markedly small|other
+pedagog|教育者|someone who educates young people|other
+defalcator|横領者|someone who violates a trust by taking (money) for his own use|other
+peculator|横領者|someone who violates a trust by taking (money) for his own use|other
+emeer|アミール|an independent ruler or chieftain (especially in Africa or Arabia)|other
+bugologist|昆虫学者|a zoologist who studies insects|other
+enterpriser|起業家|someone who organizes a business venture and assumes the risk for it|other
+gospeler|福音伝道者|a preacher of the Christian gospel|other
+gospeller|福音伝道者|a preacher of the Christian gospel|other
+quizzer|試験官|someone who administers a test to determine your qualifications|other
+exorciser|悪魔払い師|someone who practices exorcism|other
+fakeer|修行僧|a Muslim or Hindu mendicant monk who is regarded as a holy man|other
+faqir|修行僧|a Muslim or Hindu mendicant monk who is regarded as a holy man|other
+faquir|修行僧|a Muslim or Hindu mendicant monk who is regarded as a holy man|other
+fieldhand|農作業員|a hired hand on a farm|other
+saphead|愚か者|a person who lacks good judgment|other
+tomfool|愚か者|a person who lacks good judgment|other
+padder|追い剥ぎ|a highwayman who robs on foot|other
+freewoman|自由民|a person who is not a serf or a slave|other
+primogenitor|先祖|an ancestor in the direct line|other
+glassworker|ガラス職人|someone who cuts flat glass to size|other
+gourmandizer|大食い|a person who is devoted to eating and drinking to excess|other
+netminder|ゴールキーパー|the soccer or hockey player assigned to protect the goal|other
+goldworker|金細工師|an artisan who makes jewelry and other objects out of gold|other
+warranter|保証人|one who provides a warrant or guarantee to another|other
+gynaecologist|婦人科医|a specialist in gynecology|other
+hatmaker|帽子屋|someone who makes and sells hats|other
+hotelkeeper|ホテル経営者|an owner or manager of hotels|other
+hotelman|ホテル経営者|an owner or manager of hotels|other
+pseud|えせ者|a person who makes deceitful pretenses|other
+footslogger|歩兵|fights on foot with small arms|other
+querier|質問者|someone who asks a question|other
+inciter|扇動者|someone who deliberately foments trouble|other
+instigant|扇動者|someone who deliberately foments trouble|other
+encroacher|侵入者|someone who enters by force in order to conquer|other
+jurywoman|女性陪審員|someone who serves (or waits to be called to serve) on a jury|other
+patrikin|父方の親族|one related on the father's side|other
+patrisib|父方の親族|one related on the father's side|other
+larcener|窃盗犯|a person who commits larceny|other
+masquer|仮面舞踏会の参加者|a participant in a masquerade|other
+matcher|仲人|someone who arranges (or tries to arrange) marriages for others|other
+merchandiser|商人|a businessperson engaged in retail trade|other
+accoucheuse|助産師|a woman skilled in aiding the delivery of babies|other
+pantomimer|パントマイム役者|an actor who communicates entirely by gesture and facial expression|other
+pantomimist|パントマイム役者|an actor who communicates entirely by gesture and facial expression|other
+mineworker|鉱夫|laborer who works in a mine|other
+accoucheur|産科医|a physician specializing in obstetrics|other
+speechmaker|演説者|a person who delivers a speech or oration|other
+speechifier|演説者|a person who delivers a speech or oration|other
+palmister|手相見|fortuneteller who predicts your future by the lines on your palms|other
+chiromancer|手相見|fortuneteller who predicts your future by the lines on your palms|other
+drumbeater|熱烈な支持者|a fervent and even militant proponent of something|other
+remunerator|支払人|a person who pays money for something|other
+pesterer|厄介者|a persistently annoying person|other
+requester|請願者|one praying humbly for something|other
+complainant|原告|a person who brings an action in a court of law|other
+deviser|考案者|a person who makes plans|other
+limner|肖像画家|a painter or drawer of portraits|other
+potholer|洞穴探検家|a person who explores caves|other
+spelaeologist|洞穴学者|a person who explores caves|other
+poultryman|養鶏業者|a dealer in poultry and poultry products|other
+sermonizer|説教者|someone whose occupation is preaching the gospel|other
+sermoniser|説教者|someone whose occupation is preaching the gospel|other
+securer|取得者|someone who obtains or acquires|other
+vaticinator|予言者|an authoritative person who divines the future|other
+publicizer|宣伝担当者|someone who publicizes|other
+publiciser|宣伝担当者|someone who publicizes|other
+meliorist|改革論者|a disputant who advocates reform|other
+answerer|応答者|someone who responds|other
+subverter|転覆分子|a radical supporter of political or social revolution|other
+bellower|大声を出す人|someone who communicates vocally in a very loud voice|other
+swayer|支配者|a person who rules or commands|other
+safebreaker|金庫破り|a thief who breaks open safes to steal valuable contents|other
+ridiculer|皮肉屋|a humorist who uses ridicule and irony and sarcasm|other
+schoolfellow|級友|an acquaintance that you go to school with|other
+sculpturer|彫刻家|an artist who creates sculptures|other
+sectarist|宗派の信者|a member of a sect|other
+thaumaturge|奇術師|one who practices magic or sorcery|other
+thaumaturgist|奇術師|one who practices magic or sorcery|other
+specializer|専門家|an expert who is devoted to one occupation or branch of learning|other
+specialiser|専門家|an expert who is devoted to one occupation or branch of learning|other
+scattergood|浪費家|someone who spends money prodigally|other
+dockhand|港湾作業員|a laborer who loads and unloads vessels in a port|other
+shareowner|株主|someone who holds shares of stock in a corporation|other
+educatee|生徒|a learner who is enrolled in an educational institution|other
+suggester|提案者|someone who advances a suggestion or proposal|other
+subsister|生き残る人|one who lives through affliction|other
+seamster|仕立屋|a person whose occupation is making and altering garments|other
+taximan|タクシー運転手|someone who drives a taxi for a living|other
+deposer|供述者|a person who testifies or gives a deposition|other
+theologizer|神学者|someone who is learned in theology or who speculates about theology|other
+theologiser|神学者|someone who is learned in theology or who speculates about theology|other
+theorizer|理論家|someone who theorizes (especially in science or art)|other
+theoriser|理論家|someone who theorizes (especially in science or art)|other
+idealogue|観念論者|someone who theorizes (especially in science or art)|other
+trudger|よたよた歩く人|someone who walks in a laborious heavy-footed manner|other
+cornetist|トランペット奏者|a musician who plays the trumpet or cornet|other
+horologer|時計職人|someone who makes or repairs watches|other
+bellyacher|不平家|a person given to excessive complaints and crying and whining|other
+squirmer|じっとしていない子|one who can't stay still (especially a child)|other
+matman|レスラー|combatant who tries to throw opponent to the ground|other
+trainmaster|操車係|a railroad employer who is in charge of a railway yard|other
+chawbacon|田舎者|a person who is not very intelligent or interested in culture|other
+cyclosis|原形質流動|the circulation of cytoplasm within a cell|other
+turbulency|乱流|unstable flow of a liquid or gas|other
+episperm|種皮|protective outer layer of seeds of flowering plants|other
+eddo|タロイモ|edible starchy tuberous root of taro plants|other
+borecole|ケール|a hardy cabbage with coarse curly leaves that do not form a head|other
+colewort|ケール|a hardy cabbage with coarse curly leaves that do not form a head|other
+cive|アサツキ|perennial having hollow cylindrical leaves used for seasoning|other
+schnittlaugh|アサツキ|perennial having hollow cylindrical leaves used for seasoning|other
+spiderwort|ツユクサ|any plant of the family Commelinaceae|other
+gean|サクランボの台木|wild or seedling sweet cherry used as stock for grafting|other
+pummelo|ブンタン|southeastern Asian tree producing large fruits resembling grapefruits|other
+nardoo|ナルドゥ|Australian clover fern|other
+spikelet|小穂|a small sharp-pointed tip resembling a spike on a stem or leaf|other
+midvein|主脈|the vein in the center of a leaf|other
+rente|年金|income from capital investment paid in a series of regular payments|other
+amercement|罰金|money extracted as a penalty|other
+conveniences|便利な設備|things that make you comfortable and at ease|other
+corrasion|摩耗|erosion by friction|other
+anthesis|開花|the time and process of budding and unfolding of blossoms|other
+epistasis|上位性|the suppression of a gene by the effect of an unrelated gene|other
+lacrimation|流涙|shedding tears|other
+lachrymation|流涙|shedding tears|other
+zymolysis|発酵分解|a process in which an agent causes an organic substance to break down into simpler substances|other
+decilitre|デシリットル|a metric unit of volume equal to one tenth of a liter|other
+dekaliter|デカリットル|a metric unit of volume or capacity equal to 10 liters|other
+dekalitre|デカリットル|a metric unit of volume or capacity equal to 10 liters|other
+fingerbreadth|指幅|the length of breadth of a finger used as a linear measure|other
+femtometer|フェムトメートル|a metric unit of length equal to one quadrillionth of a meter|other
+femtometre|フェムトメートル|a metric unit of length equal to one quadrillionth of a meter|other
+millimicron|ナノメートル|a metric unit of length equal to one billionth of a meter|other
+dekameter|デカメートル|a metric unit of length equal to ten meters|other
+dekametre|デカメートル|a metric unit of length equal to ten meters|other
+mediety|半分|one of two (approximately) equal parts|other
+duad|二つ組|two items of the same kind|other
+ternion|三つ組|the cardinal number that is the sum of one and one and one|other
+tercet|三つ組|the cardinal number that is the sum of one and one and one|other
+terzetto|三つ組|the cardinal number that is the sum of one and one and one|other
+tetrad|四つ組|the cardinal number that is the sum of three and one|other
+quatern|四つ組|the cardinal number that is the sum of three and one|other
+quaternion|四元数|the cardinal number that is the sum of three and one|other
+quaternity|四つ組|the cardinal number that is the sum of three and one|other
+pentad|五つ組|the cardinal number that is the sum of four and one|other
+sise|六つ組|the cardinal number that is the sum of five and one|other
+hexad|六つ組|the cardinal number that is the sum of five and one|other
+octad|八つ組|the cardinal number that is the sum of seven and one|other
+ogdoad|八つ組|the cardinal number that is the sum of seven and one|other
+octonary|八つ組|the cardinal number that is the sum of seven and one|other
+chiliad|千|the cardinal number that is the product of 10 and 100|other
+hairsbreadth|ごくわずかの距離|a very small distance or space|other
+kegful|樽一杯|the quantity contained in a keg|other
+diddlysquat|ほんのわずか|a small worthless amount|other
+slews|多量|a large number or amount|other
+correlativity|相互関係|a reciprocal relation between two or more things|other
+synchronicity|同時性|the relation that exists when things occur at the same time|other
+synchroneity|同時性|the relation that exists when things occur at the same time|other
+midplane|正中面|the median plane of the body (or some part of the body)|other
+furcation|分岐点|the place where something divides into branches|other
+nubble|小瘤|a small lump or protuberance|other
+acantha|とげ|any sharply pointed projection|other
+embroilment|紛糾|an intricate and confusing interpersonal or political situation|other
+immanency|内在性|the state of being within or not going beyond a given domain|other
+garboil|大騒ぎ|a state of commotion and noise and confusion|other
+imminency|切迫|the state of being imminent and liable to happen soon|other
+imminentness|切迫|the state of being imminent and liable to happen soon|other
+impendence|切迫|the state of being imminent and liable to happen soon|other
+impendency|切迫|the state of being imminent and liable to happen soon|other
+flatulency|鼓腸|a state of excessive gas in the alimentary canal|other
+ravenousness|貪欲|excessive desire to eat|other
+induration|硬結|any pathological hardening or thickening of tissue|other
+sightlessness|失明|the state of being blind or lacking sight|other
+cecity|失明|the state of being blind or lacking sight|other
+hordeolum|麦粒腫|an infection of the sebaceous gland of the eyelid|other
+naupathia|船酔い|motion sickness experienced while traveling on water|other
+siriasis|日射病|sudden prostration due to exposure to the sun or excessive heat|other
+cheiloschisis|口唇裂|a congenital cleft in the middle of the upper lip|other
+villoma|乳頭腫|a benign epithelial tumor forming a rounded mass|other
+ophthalmitis|眼炎|severe conjunctivitis|other
+purulency|化膿|symptom of being purulent (containing or forming pus)|other
+sternutation|くしゃみ|a symptom consisting of the involuntary expulsion of air from the nose|other
+roseola|発疹|any red eruption of the skin|other
+odontalgia|歯痛|an ache localized in or around a tooth|other
+haemorrhoid|痔|pain caused by venous swelling at or inside the anal sphincter|other
+gastralgia|腹痛|an ache localized in the stomach or abdominal region|other
+otalgia|耳痛|an ache localized in the middle or inner ear|other
+myodynia|筋肉痛|pain in a muscle or group of muscles|other
+neuralgy|神経痛|acute spasmodic pain along the course of one or more nerves|other
+tenonitis|腱炎|inflammation of a tendon|other
+dyspnoea|呼吸困難|difficult or labored respiration|other
+dementedness|認知症|mental deterioration of organic or functional origin|other
+saliency|顕著さ|the state of being salient|other
+namelessness|匿名|the state of being anonymous|other
+decadency|退廃|the state of being degenerate in mental or moral qualities|other
+ascendence|優位|the state that exists when one person or group has power over another|other
+eudaemonia|幸福|a contented state of being happy and healthy and prosperous|other
+eudaimonia|幸福|a contented state of being happy and healthy and prosperous|other
+primitiveness|原始性|a wild or unrefined state|other
+luxuriousness|豪華さ|wealth as evidenced by sumptuous living|other
+squalidness|むさ苦しさ|sordid dirtiness|other
+mussiness|乱雑さ|a state of confusion and disorderliness|other
+aberrance|逸脱|a state or condition markedly different from the norm|other
+aberrancy|逸脱|a state or condition markedly different from the norm|other
+nanism|小人症|a genetic abnormality resulting in short stature|other
+smogginess|スモッグ|air pollution by a mixture of smoke and fog|other
+humidness|湿気|wetness in the atmosphere|other
+frailness|虚弱|the state of being weak in health or body (especially from old age)|other
+astheny|無力症|an abnormal loss of strength|other
+gimpiness|足の不自由さ|disability of walking due to crippling of the legs or feet|other
+gameness|足の不自由さ|disability of walking due to crippling of the legs or feet|other
+claudication|跛行|disability of walking due to crippling of the legs or feet|other
+exotropia|外斜視|strabismus in which one or both eyes are directed outward|other
+putridness|腐敗|in a state of progressive putrefaction|other
+orphanhood|孤児であること|the condition of being a child without living parents|other
+ethanoate|酢酸塩|a salt or ester of acetic acid|other
+glucinium|ベリリウム|a light strong brittle grey toxic bivalent metallic element|other
+corundom|コランダム|very hard mineral used as an abrasive|other
+sepiolite|海泡石|a white clayey mineral|other
+indigotin|インディゴ|a blue dye obtained from plants or made synthetically|other
+oxidiser|酸化剤|a substance that oxidizes another substance|other
+calx|酸化カルシウム|a white crystalline oxide used in the production of calcium hydroxide|other
+calcedony|玉髄|a milky or greyish translucent to transparent quartz|other
+nitril|ニトリル|any of a class of organic compounds containing the cyano radical -CN|other
+ethanediol|エチレングリコール|a sweet but poisonous syrupy liquid used as an antifreeze and solvent|other
+ordure|大便|solid excretory product evacuated from the bowels|other
+weewee|尿|liquid excretory product|other
+levulose|果糖|a simple sugar found in honey and in many ripe fruits|other
+laevulose|果糖|a simple sugar found in honey and in many ripe fruits|other
+phenoplast|フェノール樹脂|a thermosetting resin|other
+jacinth|ジャシンス石|a red transparent variety of zircon used as a gemstone|other
+polypropene|ポリプロピレン|a polymer of propylene used as a thermoplastic molding material|other
+reddle|ベンガラ|a red iron ore used in dyeing and marking|other
+bichromate|二クロム酸塩|a salt of the hypothetical dichromic acid|other
+chalybite|菱鉄鉱|iron ore in the form of ferrous carbonate|other
+dissolvent|溶剤|a liquid substance capable of dissolving other substances|other
+resolvent|溶剤|a liquid substance capable of dissolving other substances|other
+cholesterin|コレステロール|an animal sterol that is normally synthesized by the liver|other
+digitalin|ジギタリス|a powerful cardiac stimulant obtained from foxglove|other
+aventurine|アベンチュリン|a translucent quartz spangled with bits of mica or other minerals|other
+folacin|葉酸|a B vitamin that is essential for cell growth and reproduction|other
+xylol|キシレン|a colorless flammable volatile liquid hydrocarbon used as a solvent|other
+playday|遊びの日|time for play or diversion|other
+maidhood|少女時代|the childhood of a girl|other
+geezerhood|老年|a late time of life|other
+dayspring|夜明け|the first light of day|other
+gloam|日暮れ|the time of day immediately following sunset|other
+evenfall|日暮れ|the time of day immediately following sunset|other
+crepuscle|日暮れ|the time of day immediately following sunset|other
+intercalation|閏日挿入|an insertion into a calendar|other
+mistiming|時代錯誤|something located at a time when it could not have existed or occurred|other
+misdating|時代錯誤|something located at a time when it could not have existed or occurred|other
+frequence|頻度|the number of occurrences within a given time period|other
+oftenness|頻度|the number of occurrences within a given time period|other
+gigacycle|ギガサイクル|1,000,000,000 periods per second|other
+kilocycle|キロヘルツ|one thousand periods per second|other
+unexpurgated|無削除の|not having material deleted|other
+unowned|持ち主のない|having no owner|other
+contemptible|軽蔑すべき|deserving of contempt or scorn|other
+fiendish|凶悪な|extremely evil or cruel|other
+kooky|風変わりな|informal or slang terms for mentally irregular|other
+entomb|葬る|place in a grave or tomb|action
+inter|埋葬する|place in a grave or tomb|action
+vomiting|嘔吐|the reflex act of ejecting the contents of the stomach through the mouth|other
+counterpunch|反撃のパンチ|a return punch (especially by a boxer)|other
+persecution|迫害|the act of persecuting (especially on the basis of race or religion)|other
+pachinko|パチンコ|a Japanese pinball game played on a vertical board|other
+karate|空手|a traditional Japanese system of unarmed combat|other
+brainwashing|洗脳|forcible indoctrination into a new set of attitudes and beliefs|other
+looting|略奪|plundering during riots or in wartime|other
+matchmaking|仲人役|mediation in order to bring about a marriage between others|other
+colonisation|植民地化|the act of colonizing|other
+ashtray|灰皿|a receptacle for the ash from smokers' cigars or cigarettes|other
+slingshot|スリングショット|a plaything consisting of a Y-shaped stick with elastic between the arms|other
+selfishness|わがまま|stinginess resulting from a concern for your own welfare and a disregard of others|other
+ancientness|太古|extreme oldness|other
+saccharinity|甘ったるさ|the excessive sweetness of saccharin|other
+sperm|精子|the male reproductive cell|other
+spermatozoon|精子|the male reproductive cell|other
+caecum|盲腸|the cavity in which the large intestine begins and into which the ileum opens|other
+buttocks|尻|the fleshy part of the human body that you sit on|other
+skillfulness|熟練|the state of being cognitively skillful|other
+dermatology|皮膚科学|the branch of medicine dealing with the skin and its diseases|other
+gynaecology|婦人科学|the branch of medicine that deals with the diseases and hygiene of women|other
+gerontocracy|老人政治|a political system governed by old men|other
+geisha|芸者|a Japanese woman trained to entertain men with conversation and singing and dancing|other
+liberalist|自由主義者|a person who favors a political philosophy of progress and reform and the protection of civil liberties|other
+culpability|有責性|a state of guilt|other
+pregnancy|妊娠|the state of being pregnant|other
+nudity|裸|the state of being without clothing or covering of any kind|other
+urine|尿|liquid excretory product|other
+abstentious|禁欲的な|self-restraining|other
+horrified|恐怖に襲われた|stricken with horror|other
+nonviable|生育不能な|not capable of living or developing successfully|other
+apocrine|アポクリン腺の|(of exocrine glands) producing a secretion in which part of the secreting cell is released with the secretion|other
+wrothful|激怒した|vehemently incensed and condemnatory|other
+prevenient|先回りの|in anticipation|other
+perinatal|周産期の|occurring during the period around birth (5 months before and 1 month after)|other
+prefrontal|前頭前部の|anterior to a frontal structure|other
+barbellate|とげのある|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+briary|とげだらけの|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+briery|とげだらけの|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+nonpregnant|妊娠していない|not pregnant|other
+autoloading|自動装填の|(of firearms) capable of automatic loading and firing continuously|other
+assuasive|なだめるような|freeing from fear and anxiety|other
+cattish|意地の悪い|marked by or arising from malice|other
+amelioratory|改善的な|tending to ameliorate|other
+meliorative|改善的な|tending to ameliorate|other
+bimodal|二峰性の|of a distribution|other
+unimodal|単峰性の|having a single mode|other
+binucleate|二核の|having two nuclei|other
+binuclear|二核の|having two nuclei|other
+binucleated|二核の|having two nuclei|other
+mononuclear|単核の|having only one nucleus|other
+mononucleate|単核の|having only one nucleus|other
+bronzed|日焼けした|(of skin) having a tan color from exposure to the sun|other
+suntanned|日焼けした|(of skin) having a tan color from exposure to the sun|other
+swart|浅黒い|naturally having skin of a dark color|other
+untainted|傷のない|(of reputation) free from blemishes|other
+untarnished|傷のない|(of reputation) free from blemishes|other
+temerarious|向こう見ずな|presumptuously daring|other
+emboldened|大胆になった|made bold or courageous|other
+overreaching|でしゃばった|revealing excessive self-confidence|other
+trepid|臆病な|timid by nature or revealing timidity|other
+fettered|足かせをはめられた|bound by chains fastened around the ankles|other
+shackled|足かせをはめられた|bound by chains fastened around the ankles|other
+furled|巻き上げられた|rolled up and secured|other
+looseleaf|ルーズリーフの|being or having leaves that can be easily removed or rearranged|other
+dolichocranic|長頭の|having a relatively long head with a cephalic index of under 75|other
+dyspneic|息苦しい|not breathing or able to breathe except with difficulty|other
+dyspnoeic|息苦しい|not breathing or able to breathe except with difficulty|other
+dyspneal|息苦しい|not breathing or able to breathe except with difficulty|other
+dyspnoeal|息苦しい|not breathing or able to breathe except with difficulty|other
+pursy|息切れする|breathing laboriously or convulsively|other
+winded|息切れした|breathing laboriously or convulsively|other
+catholic|普遍的な|free from provincial prejudices or attachments|other
+phytophilous|食植性の|(of animals) feeding on plants|other
+motorial|運動性の|of nerves and nerve impulses|other
+pastelike|のり状の|resembling paste in color|other
+cruddy|汚い|characterized by obscenity|other
+scatological|排泄物の|dealing pruriently with excrement and excretory functions|other
+petticoated|ペチコートを着た|wearing or furnished with a petticoat|other
+seminude|半裸の|partially clothed|other
+garbled|支離滅裂な|lacking orderly continuity|other
+promulgated|公布された|formally made public|other
+burnable|燃えやすい|capable of burning|other
+ignitable|引火性の|capable of burning|other
+ignitible|引火性の|capable of burning|other
+ignited|点火された|set afire|other
+enkindled|火がついた|set afire|other
+kindled|火がついた|set afire|other
+hydrophilic|親水性の|having a strong affinity for water|other
+oleophilic|親油性の|having a strong affinity for oils rather than water|other
+lipophilic|親油性の|having an affinity for lipids|other
+lipotropic|親油性の|having an affinity for lipids|other
+oleophobic|疎油性の|lacking affinity for oils|other
+closelipped|口の堅い|inclined to secrecy or reticence about divulging information|other
+closemouthed|口の堅い|inclined to secrecy or reticence about divulging information|other
+competitory|競争的な|involving competition or competitiveness|other
+uncompetitive|競争力のない|not inclined to compete|other
+fragmental|断片的な|consisting of small disconnected parts|other
+uncomplete|不完全な|not complete or total|other
+unelaborated|大まかな|giving only major points|other
+disconcerted|動揺した|having self-possession upset|other
+apprehensible|理解できる|capable of being apprehended or understood|other
+graspable|理解できる|capable of being apprehended or understood|other
+cupular|カップ状の|shaped like (or supporting) a cupule|other
+cupulate|カップ状の|shaped like (or supporting) a cupule|other
+lenticular|両凸の|convex on both sides|other
+lentiform|両凸の|convex on both sides|other
+distributed|分散した|spread out or scattered about or divided up|other
+dispersed|散らばった|distributed or spread over a considerable extent|other
+concurring|同意見の|being of the same opinion|other
+consentaneous|一致した|in complete agreement|other
+consentient|一致した|in complete agreement|other
+hypertrophied|肥大した|(of an organ or body part) excessively enlarged as a result of increased size in the constituent cells|other
+thronged|混雑した|filled with great numbers crowded together|other
+superposable|重ね合わせられる|coinciding exactly when superimposed|other
+inexpugnable|難攻不落の|incapable of being overcome, challenged or refuted|other
+liberalistic|自由主義的な|having or demonstrating belief in the essential goodness of man and the autonomy of the individual|other
+discernable|識別できる|perceptible by the senses or intellect|other
+annihilative|破壊的な|wreaking or capable of wreaking complete destruction|other
+polemical|論争的な|of or involving dispute or controversy|other
+disputative|論争好きな|inclined or showing an inclination to dispute or disagree, even to engage in law suits|other
+sauteed|ソテーした|fried quickly in a little fat|other
+collaborative|共同の|accomplished by collaboration|other
+bribable|買収されやすい|capable of being corrupted|other
+wraithlike|幽霊のような|lacking in substance|other
+nonmaterial|非物質的な|not consisting of matter|other
+nonphysical|非物理的な|lacking substance or reality|other
+embodied|具現化した|possessing or existing in bodily form|other
+evacuant|下剤の|strongly laxative|other
+diarrheal|下痢の|of or relating to diarrhea|other
+diarrhoeal|下痢の|of or relating to diarrhea|other
+diarrhetic|下痢の|of or relating to diarrhea|other
+diarrhoetic|下痢の|of or relating to diarrhea|other
+diarrheic|下痢の|of or relating to diarrhea|other
+diarrhoeic|下痢の|of or relating to diarrhea|other
+bratty|わがままな|(used of an ill-mannered child) impolitely unruly|other
+brattish|わがままな|(used of an ill-mannered child) impolitely unruly|other
+supercritical|超臨界の|(especially of fissionable material) able to sustain a chain reaction in such a manner that the rate of reaction increases|other
+coplanar|同一平面上の|lying in the same plane|other
+punctured|穴のあいた|having a hole cut through|other
+underway|進行中の|currently in progress|other
+damnable|忌まわしい|deserving a curse|other
+oversewn|かがり縫いの|sewn together with overhand stitches (close vertical stitches that pass over and draw the two edges together)|other
+unhesitating|迷いのない|characterized by quickness and firmness|other
+unplumbed|深淵な|situated at or extending to great depth|other
+wakeless|深い|(of sleep) deep and complete|other
+unforfeitable|没収されない|not subject to forfeiture|other
+exulting|狂喜した|joyful and proud especially because of triumph or success|other
+gladdened|喜ばされた|made joyful|other
+exhilarated|上機嫌の|made joyful|other
+supplicatory|哀願の|humbly entreating|other
+undemocratic|非民主的な|not in agreement with or according to democratic doctrine or practice or ideals|other
+tyrannic|専制的な|characteristic of an absolute ruler or absolute rule|other
+discretional|任意の|having or using the ability to act or decide according to your own discretion or judgment|other
+undisputable|疑いのない|not open to question|other
+extensional|外延的な|defining a word by listing the class of entities to which the word correctly applies|other
+nonparasitic|非寄生性の|not parasitic on another organism|other
+nonsymbiotic|非共生の|not parasitic on another organism|other
+unaffiliated|無所属の|not affiliated|other
+coveted|切望された|greatly desired|other
+extinguished|消された|of a conditioned response|other
+demeaning|屈辱的な|causing awareness of your shortcomings|other
+humbling|謙虚にさせる|causing awareness of your shortcomings|other
+statesmanlike|政治家らしい|marked by the qualities of or befitting a statesman|other
+statesmanly|政治家らしい|marked by the qualities of or befitting a statesman|other
+diplomatical|外交的な|using or marked by tact in dealing with sensitive matters or people|other
+conciliative|なだめるような|intended to placate|other
+ambagious|回りくどい|roundabout and unnecessarily wordy|other
+sagittal|矢状の|located in a plane that is parallel to the central plane of the sagittal suture|other
+nebulose|ぼんやりした|lacking definite form or limits|other
+dissociable|分離できる|capable of being divided or dissociated|other
+severable|分離できる|capable of being divided or dissociated|other
+dissociative|解離性の|tending to produce dissociation|other
+stagey|芝居がかった|having characteristics of the stage especially an artificial and mannered quality|other
+burbling|はしゃいだ|uttered with unrestrained enthusiasm|other
+burbly|はしゃいだ|uttered with unrestrained enthusiasm|other
+overeager|意欲過剰な|excessively eager|other
+proto|原型の|indicating the first or earliest or original|other
+operant|作用する|having influence or producing an effect|other
+inefficacious|効果のない|lacking the power to produce a desired effect|other
+expansile|膨張性の|(of gases) capable of expansion|other
+abstractive|抽象的な|of an abstracting nature or having the power of abstracting|other
+suppositional|推測に基づく|based primarily on surmise rather than adequate evidence|other
+suppositious|推測に基づく|based primarily on surmise rather than adequate evidence|other
+inspiriting|勇気づける|cheerfully encouraging|other
+burdenless|荷物のない|not encumbered with a physical burden or load|other
+endothermal|吸熱の|(of a chemical reaction or compound) occurring or formed with absorption of heat|other
+accrued|積み重なった|periodically accumulated over time|other
+accumulated|蓄積された|periodically accumulated over time|other
+gumptious|精力的な|working hard to promote an enterprise|other
+slowgoing|のんびりした|not inclined to be enterprising|other
+unenergetic|気力のない|not inclined to be enterprising|other
+isosmotic|等浸透圧の|(used of solutions) having the same or equal osmotic pressure|other
+obliterable|消去できる|able to be obliterated completely|other
+cabalistic|秘教的な|having a secret or hidden meaning|other
+kabbalistic|カバラの|having a secret or hidden meaning|other
+qabalistic|カバラの|having a secret or hidden meaning|other
+deprecating|軽蔑的な|tending to diminish or disparage|other
+slighting|軽蔑的な|tending to diminish or disparage|other
+sneering|あざけるような|expressive of contempt|other
+transposable|転置できる|capable of changing sequence|other
+permutable|入れ替えできる|capable of changing sequence|other
+stimulated|刺激された|emotionally aroused|other
+accusatory|非難がましい|containing or expressing accusation|other
+accusive|非難がましい|containing or expressing accusation|other
+unhoped|思いがけない|so unexpected as to have not been imagined|other
+unthought|思いもよらない|so unexpected as to have not been imagined|other
+sixpenny|安っぽい|of trifling worth|other
+tuppeny|安っぽい|of trifling worth|other
+unexpired|期限切れでない|not having come to an end or been terminated by passage of time|other
+interpretable|解釈できる|capable of being understood|other
+inexplicit|明示されていない|implied though not directly expressed|other
+outmost|最も外側の|situated at the farthest possible point from a center|other
+allegiant|忠実な|steadfast in devotion (especially to your lawful monarch or government)|other
+blubbery|脂肪の多い|swollen with fat|other
+wisplike|か細い|thin and weak|other
+approbative|称賛の|expressing or manifesting praise or approval|other
+plausive|称賛の|expressing or manifesting praise or approval|other
+admonishing|説教がましい|expressing reproof or reproach especially as a corrective|other
+featherlike|羽のような|resembling or suggesting a feather or feathers|other
+conceptive|受胎できる|capable of conceiving|other
+bounded|境界のある|having the limits or boundaries established|other
+delimited|境界を定めた|having the limits or boundaries established|other
+sempiternal|永遠の|having no known beginning and presumably no end|other
+gimpy|足の不自由な|disabled in the feet or legs|other
+bendable|曲げられる|capable of being bent or flexed or twisted without breaking|other
+autochthonal|原産の|originating where it is found|other
+autochthonic|原産の|originating where it is found|other
+semiformal|セミフォーマルな|moderately formal|other
+treed|追い詰められた|forced to turn and face attackers|other
+corned|塩漬けの|(used especially of meat) cured in brine|other
+untasted|手つかずの|still full|other
+undrained|排水されていない|not drained|other
+nonstructural|非構造的な|not structural|other
+unspecified|特定されていない|not stated explicitly or in detail|other
+bounteous|気前のよい|given or giving freely|other
+overgenerous|気前のよすぎる|very generous|other
+unstinted|惜しみない|very generous|other
+unstinting|惜しみない|very generous|other
+vitrified|ガラス化した|(of ceramics) having the surface made shiny and nonporous by fusing a vitreous solution to it|other
+ungraceful|優雅でない|lacking grace|other
+haploidic|半数体の|of a cell or organism having a single set of chromosomes|other
+monoploid|半数体の|of a cell or organism having a single set of chromosomes|other
+petrous|岩のような|(of bone especially the temporal bone) resembling stone in hardness|other
+stonelike|石のような|(of bone especially the temporal bone) resembling stone in hardness|other
+squeezable|圧縮できる|capable of being easily compressed|other
+parasiticidal|寄生虫を殺す|capable of expelling or destroying parasitic worms|other
+ulcerated|潰瘍のできた|having an ulcer or canker|other
+facilitative|促進的な|freeing from difficulty or impediment|other
+implemental|役に立つ|serving or acting as a means or aid|other
+inhomogeneous|不均質な|not homogeneous|other
+nonuniform|不均一な|not homogeneous|other
+transgender|性別を越えた|involving a partial or full reversal of gender|other
+transgendered|性別を越えた|involving a partial or full reversal of gender|other
+hierarchic|階層的な|classified according to various criteria into successive levels or layers|other
+screechy|甲高い|having or making a high-pitched sound such as that made by a mouse or a rusty hinge|other
+duplicitous|二枚舌の|marked by deliberate deceptiveness especially by pretending one set of feelings and acting under the influence of another|other
+unhopeful|絶望した|showing utter resignation or hopelessness|other
+unsloped|垂直の|in a vertical position|other
+orthostatic|起立性の|pertaining to an upright standing posture|other
+overheated|過熱した|heated beyond a safe or desirable point|other
+sweltry|蒸し暑い|excessively hot and humid or marked by sweating and faintness|other
+unhumorous|ユーモアのない|lacking humor|other
+sobersided|堅苦しい|completely lacking in humor or lightness of touch|other
+overhasty|性急な|done with very great haste and without due deliberation|other
+identifiable|識別できる|capable of being identified|other
+classifiable|分類できる|capable of being classified|other
+outbred|非近交系の|bred of parents not closely related|other
+inflowing|流入する|flowing inward|other
+influent|流入する|flowing inward|other
+deducible|推論できる|capable of being deduced|other
+puritanic|厳格な|morally rigorous and strict|other
+noninfectious|非伝染性の|not infectious|other
+agnostical|不可知論的な|uncertain of all claims to knowledge|other
+colonized|植民地化された|inhabited by colonists|other
+colonised|植民地化された|inhabited by colonists|other
+untenanted|空き家の|not leased to or occupied by a tenant|other
+transmitted|遺伝性の|occurring among members of a family usually by heredity|other
+acquitted|無罪放免の|declared not guilty of a specific offense or crime|other
+inculpable|罪のない|free of guilt|other
+blamable|責められるべき|deserving blame or censure as being wrong or evil or injurious|other
+blameable|責められるべき|deserving blame or censure as being wrong or evil or injurious|other
+blameful|責められるべき|deserving blame or censure as being wrong or evil or injurious|other
+educative|教育に役立つ|resulting in education|other
+interpretive|解釈的な|that provides interpretation|other
+unblended|混ぜていない|not blended or mixed together|other
+uncompounded|混じりけのない|not constituting a compound|other
+compositional|構成上の|arranging or grouping|other
+lowbrowed|低俗な|characteristic of a person who is not cultivated or does not have intellectual tastes|other
+alleviative|痛みを和らげる|moderating pain or sorrow by making it easier to bear|other
+alleviatory|痛みを和らげる|moderating pain or sorrow by making it easier to bear|other
+mitigative|和らげる|moderating pain or sorrow by making it easier to bear|other
+mitigatory|和らげる|moderating pain or sorrow by making it easier to bear|other
+interspecies|種間の|arising or occurring between species|other
+interspecific|種間の|arising or occurring between species|other
+intraspecies|種内の|arising or occurring within a species|other
+intraspecific|種内の|arising or occurring within a species|other
+intrinsical|本質的な|belonging to a thing by its very nature|other
+extrospective|外向的な|not introspective|other
+introversive|内向的な|directed inward|other
+introvertive|内向的な|directed inward|other
+extroversive|外向的な|directed outward|other
+extraversive|外向的な|directed outward|other
+extraverted|外向的な|being concerned with the social and physical environment|other
+extrovertive|外向的な|being concerned with the social and physical environment|other
+extravertive|外向的な|being concerned with the social and physical environment|other
+extrovertish|やや外向的な|being somewhat extroverted|other
+bellying|張り出した|curving outward|other
+draining|消耗させる|having a debilitating effect|other
+anisotropic|異方性の|not invariant with respect to direction|other
+sorrowing|悲しんでいる|sorrowful through loss or deprivation|other
+dolourous|悲しげな|showing sorrow|other
+undiagnosed|未診断の|eluding diagnosis|other
+biggish|大きめの|somewhat large|other
+largish|大きめの|somewhat large|other
+humongous|巨大な|very large|other
+overlarge|大きすぎる|excessively large|other
+elflike|妖精のような|small and delicate|other
+miniscule|ごく小さい|very small|other
+pocketable|ポケットに入る|small enough to be carried in a garment pocket|other
+waterproofed|防水加工した|not permitting the passage of water|other
+misbegot|婚外子の|born out of wedlock|other
+platyrhine|広鼻の|of or related to New World monkeys having nostrils far apart or to people with broad noses|other
+platyrhinian|広鼻の|of or related to New World monkeys having nostrils far apart or to people with broad noses|other
+platyrrhinic|広鼻の|of or related to New World monkeys having nostrils far apart or to people with broad noses|other
+broadnosed|広鼻の|of or related to New World monkeys having nostrils far apart or to people with broad noses|other
+untrammeled|束縛されない|not confined or limited|other
+untrammelled|束縛されない|not confined or limited|other
+patrilineal|父系の|based on or tracing descent through the male line|other
+patrilinear|父系の|based on or tracing descent through the male line|other
+nonliteral|比喩的な|(used of the meanings of words or text) not literal|other
+epizootic|家畜流行性の|(of animals) epidemic among animals of a single kind within a particular region|other
+dianoetic|推論的な|proceeding to a conclusion by reason or argument rather than intuition|other
+stenosed|狭窄した|abnormally constricted body canal or passage|other
+stenotic|狭窄した|abnormally constricted body canal or passage|other
+unredeemed|救われていない|in danger of the eternal punishment of Hell|other
+unsaved|救われていない|in danger of the eternal punishment of Hell|other
+murmurous|ざわめく|characterized by soft sounds|other
+soughing|ざわめく|characterized by soft sounds|other
+susurrous|ささやくような|characterized by soft sounds|other
+infatuated|夢中になった|marked by foolish or unreasoning fondness|other
+nonmagnetic|非磁性の|not capable of being magnetized|other
+unwomanly|女らしくない|not womanly|other
+prepubescent|思春期前の|(especially of human beings) at the age immediately before puberty|other
+prepubertal|思春期前の|(especially of human beings) at the age immediately before puberty|other
+ripened|熟成した|of wines, fruit, cheeses|other
+tokenish|ほんのわずかな|insignificantly small|other
+automatonlike|機械的な|resembling the unthinking functioning of a machine|other
+machinelike|機械的な|resembling the unthinking functioning of a machine|other
+robotlike|機械的な|resembling the unthinking functioning of a machine|other
+slaked|満たされた|allayed|other
+transportable|輸送できる|capable of being moved or conveyed from one place to another|other
+immoveable|動かせない|not able or intended to be moved|other
+unmovable|動かせない|not able or intended to be moved|other
+nonmotile|非運動性の|(of spores or microorganisms) not capable of movement|other
+extramarital|婚姻外の|characterized by adultery|other
+impelled|駆り立てられた|urged or forced to action through moral pressure|other
+vibratory|振動性の|moving very rapidly to and fro or up and down|other
+multinational|多国籍の|involving or operating in several nations or nationalities|other
+apparitional|幽霊のような|resembling or characteristic of a phantom|other
+ghostlike|幽霊のような|resembling or characteristic of a phantom|other
+sorcerous|魔術的な|possessing or using or characteristic of or appropriate to supernatural powers|other
+wizardly|魔術的な|possessing or using or characteristic of or appropriate to supernatural powers|other
+kinglike|王のような|having the rank of or resembling or befitting a king|other
+lowborn|卑しい生まれの|of humble birth or origins|other
+ungentle|貴族でない|not of the nobility|other
+untitled|爵位のない|not of the nobility|other
+unobstructed|妨げのない|free from impediment or obstruction or hindrance|other
+antisubmarine|対潜水艦の|defensive against enemy submarines|other
+constituted|構成された|brought about or set up or accepted|other
+implanted|植えつけられた|(used especially of ideas or principles) deeply rooted|other
+schoolgirlish|女学生らしい|befitting or characteristic of a young girl|other
+squinched|目を細めた|having eyes half closed in order to see better|other
+squinting|目を細めた|having eyes half closed in order to see better|other
+capsulated|さやに包まれた|used of seeds or spores that are enclosed in a capsule|other
+disorganized|混乱した|lacking order or methodical arrangement or function|other
+disorganised|混乱した|lacking order or methodical arrangement or function|other
+unmethodical|無秩序な|not efficient or methodical|other
+wonderworking|奇跡を起こす|performing or able to perform wonders or miracles|other
+disarrayed|乱れた|in disarray|other
+innovational|革新的な|being or producing something like nothing done or experienced or created before|other
+conforming|従順な|adhering to established customs or doctrines (especially in religion)|other
+compensated|補償を受けた|receiving or eligible for compensation|other
+remunerated|報酬を受けた|receiving or eligible for compensation|other
+antiparallel|逆平行の|(especially of vectors) parallel but oppositely directed|other
+catacorner|斜め向かいの|slanted across a polygon on a diagonal line|other
+overzealous|熱狂的な|marked by excessive enthusiasm for and intense devotion to a cause or idea|other
+platonic|プラトニックな|free from physical desire|other
+unimpassioned|冷静な|free from emotional appeal|other
+ruthful|悔いている|feeling or expressing pain or sorrow for sins or offenses|other
+unperceivable|知覚できない|impossible or difficult to perceive by the mind or senses|other
+frustrative|挫折させる|preventing realization or attainment of a desire|other
+preclusive|妨げる|made impossible|other
+obviating|未然に防ぐ|made impossible|other
+psychoactive|精神に作用する|affecting the mind or mood or other mental processes|other
+psychotropic|精神に作用する|affecting the mind or mood or other mental processes|other
+physiologic|生理的な|of or consistent with an organism's normal functioning|other
+somatogenic|身体起因の|of or arising from physiological causes rather than being psychogenic in origin|other
+somatogenetic|身体起因の|of or arising from physiological causes rather than being psychogenic in origin|other
+placable|なだめやすい|easily calmed or pacified|other
+chequered|市松模様の|patterned with alternating squares of color|other
+predetermined|あらかじめ決まった|set in advance|other
+disconcerting|当惑させる|causing an emotional disturbance|other
+nonpolitical|非政治的な|not political|other
+unpolitical|政治に関わらない|politically neutral|other
+infeasible|実行できない|not capable of being carried out or put into practice|other
+unfeasible|実行できない|not capable of being carried out or put into practice|other
+unworkable|実行できない|not capable of being carried out or put into practice|other
+multipotent|多能性の|able to many things|other
+reigning|統治している|exercising power or authority|other
+applicative|実用的な|readily applicable or practical|other
+applicatory|実用的な|readily applicable or practical|other
+plotted|計画された|planned in advance|other
+unpretending|控えめな|not ostentatious|other
+hifalutin|気取った|affectedly genteel|other
+highfaluting|気取った|affectedly genteel|other
+snobbish|お高くとまった|befitting or characteristic of those who incline to social exclusiveness and who rebuff the advances of people considered inferior|other
+snobby|お高くとまった|befitting or characteristic of those who incline to social exclusiveness and who rebuff the advances of people considered inferior|other
+cultivatable|耕作できる|(of farmland) capable of being farmed productively|other
+tillable|耕作できる|(of farmland) capable of being farmed productively|other
+trilled|ふるえ音の|uttered with a trill|other
+straightlaced|堅苦しい|exaggeratedly proper|other
+victorian|堅苦しい|exaggeratedly proper|other
+predictive|予測の|of or relating to prediction|other
+unprotected|無防備な|lacking protection or defense|other
+unshielded|遮蔽されていない|(used especially of machinery) not protected by a shield|other
+swelled|うぬぼれた|feeling self-importance|other
+humbled|打ちのめされた|subdued or brought low in condition or status|other
+evidenced|証明された|supported by evidence|other
+relatiative|報復の|of or relating to or having the nature of retribution|other
+unpolluted|汚染されていない|free from admixture with noxious elements|other
+polluted|汚染された|rendered unwholesome by contaminants and pollution|other
+muddied|濁った|(of color) discolored by impurities|other
+ergodic|エルゴード的な|positive recurrent aperiodic state of stochastic systems|other
+nonrandom|非ランダムな|not random|other
+interactional|相互作用の|capable of acting on or influencing each other|other
+nonreciprocal|非相互的な|not reciprocal|other
+gentlemanlike|紳士的な|befitting a man of good breeding|other
+overrefined|洗練されすぎた|excessively delicate or refined|other
+neanderthal|粗野な|ill-mannered and coarse and contemptible in behavior or appearance|other
+neandertal|粗野な|ill-mannered and coarse and contemptible in behavior or appearance|other
+vulcanized|加硫した|(used of rubber) treated by a chemical or physical process to improve its properties (hardness and strength and odor and elasticity)|other
+vulcanised|加硫した|(used of rubber) treated by a chemical or physical process to improve its properties (hardness and strength and odor and elasticity)|other
+midweekly|週半ばの|occurring during the middle of the week|other
+affiliated|提携している|being joined in close association|other
+correlated|相関する|mutually related|other
+unreplaceable|かけがえのない|impossible to replace|other
+figural|比喩的な|consisting of or forming human or animal figures|other
+allegoric|寓意的な|used in or characteristic of or containing allegory|other
+louche|いかがわしい|of questionable taste or morality|other
+gibelike|あざけるような|abusing vocally|other
+uncurbed|抑えられていない|not restrained or controlled|other
+circumscribed|限定された|subject to limits or subjected to limits|other
+constraining|制限する|restricting the scope or freedom of action|other
+restricting|制限する|restricting the scope or freedom of action|other
+unretentive|記憶力の弱い|(of memory) deficient in retentiveness or range|other
+crisscrossed|十字に交差した|marked with crossing lines|other
+nonreflective|反射しない|not capable of physical reflection|other
+nonreflecting|反射しない|not capable of physical reflection|other
+thudding|鈍い音の|not clear and resonant|other
+renewed|一新された|restored to a new condition|other
+unrewarding|報われない|not rewarding|other
+lilting|軽快な|characterized by a buoyant rhythm|other
+resourceless|資源のない|lacking or deficient in natural resources|other
+reactionist|反動的な|extremely conservative|other
+rightmost|最も右の|farthest to the right|other
+leftmost|最も左の|farthest to the left|other
+bicorned|双角の|having two horns or horn-shaped parts|other
+bicornate|双角の|having two horns or horn-shaped parts|other
+bicornuate|双角の|having two horns or horn-shaped parts|other
+bicornuous|双角の|having two horns or horn-shaped parts|other
+disklike|円板状の|having a flat circular shape|other
+disclike|円板状の|having a flat circular shape|other
+amygdaliform|アーモンド形の|shaped like an almond|other
+amygdaloidal|アーモンド形の|shaped like an almond|other
+aspheric|非球面の|varying slightly from a perfectly spherical shape|other
+aspherical|非球面の|varying slightly from a perfectly spherical shape|other
+disciform|円板状の|having a round or oval shape like a disc|other
+arcadian|牧歌的な|idyllically rustic|other
+urbanized|都会化した|made urban in nature|other
+urbanised|都会化した|made urban in nature|other
+unnameable|名づけられない|too sacred to be uttered|other
+laic|世俗の|characteristic of those who are not members of the clergy|other
+kookie|風変わりな|informal or slang terms for mentally irregular|other
+loco|風変わりな|informal or slang terms for mentally irregular|other
+hebephrenic|破瓜型の|suffering from a form of schizophrenia characterized by foolish mannerisms and senseless laughter along with delusions and regressive behavior|other
+satisfiable|満たせる|capable of being sated|other
+indicatory|示唆する|pointing out or revealing clearly|other
+significative|示唆する|pointing out or revealing clearly|other
+unguaranteed|保証のない|without financial security|other
+oversensitive|過敏な|unduly sensitive or thin-skinned|other
+numbing|麻痺させる|causing numbness or insensitivity|other
+hygienical|衛生的な|tending to promote or preserve health|other
+aseptic|無菌の|free of or using methods to keep free of pathological microorganisms|other
+uninfected|感染していない|free from sepsis or infection|other
+ablutionary|洗浄の|cleansing the body by washing|other
+unselected|選択されていない|not selected|other
+busty|豊満な|(of a woman's body) having a large bosom and pleasing curves|other
+sonsie|ふくよかな|(of a woman's body) having a large bosom and pleasing curves|other
+unshapely|不格好な|not well-proportioned and pleasing in shape|other
+acromegalic|先端巨大症の|marked or affected by enlargement or hypertrophy of the extremities or the face|other
+bacilliform|杆菌状の|formed like a bacillus|other
+baculiform|桿菌状の|formed like a bacillus|other
+chainlike|鎖状の|having a chainlike form|other
+scaphoid|舟形の|shaped like a boat|other
+unshaped|形の整わない|incompletely or imperfectly shaped|other
+unshapen|形の整わない|incompletely or imperfectly shaped|other
+presbyopic|老眼の|able to see distant objects clearly|other
+acerate|針状の|narrow and long and pointed|other
+acerose|針状の|narrow and long and pointed|other
+acicular|針状の|narrow and long and pointed|other
+interlacing|織り合わさった|linked or locked closely together as by dovetailing|other
+interlinking|織り合わさった|linked or locked closely together as by dovetailing|other
+interwoven|織り合わさった|linked or locked closely together as by dovetailing|other
+tertiary|第三の|coming next after the second and just before the fourth in position|other
+bigeminal|二連の|occurring in pairs|other
+bungled|失敗した|spoiled through incompetence or clumsiness|other
+botched|失敗した|spoiled through incompetence or clumsiness|other
+granulose|粒状の|composed of or covered with particles resembling meal in texture or consistency|other
+pulverized|粉末の|consisting of fine particles|other
+pulverised|粉末の|consisting of fine particles|other
+bidentate|二歯の|having toothlike projections that are themselves toothed|other
+ciliated|繊毛のある|having a margin or fringe of hairlike projections|other
+clubbish|社交的な|effusively sociable|other
+solidified|固まった|changed into a solid mass|other
+semiliquid|半液体の|somewhat liquid|other
+aerosolized|エアロゾル化した|in the form of ultramicroscopic solid or liquid particles dispersed or suspended in air or gas|other
+aerosolised|エアロゾル化した|in the form of ultramicroscopic solid or liquid particles dispersed or suspended in air or gas|other
+iatrogenic|医原性の|induced by a physician's words or therapy (used especially of a complication resulting from treatment)|other
+starchlike|でんぷん様の|resembling starch|other
+amylaceous|でんぷん様の|resembling starch|other
+amyloidal|でんぷん様の|resembling starch|other
+flickering|ちらつく|shining unsteadily|other
+aflicker|ちらつく|shining unsteadily|other
+fluctuating|変動する|having unpredictable ups and downs|other
+ataraxic|精神安定の|tending to soothe or tranquilize|other
+tranquilizing|落ち着かせる|tending to soothe or tranquilize|other
+tranquilising|落ち着かせる|tending to soothe or tranquilize|other
+somniferous|眠気を誘う|sleep inducing|other
+somnific|眠気を誘う|sleep inducing|other
+hypnogogic|入眠時の|sleep inducing|other
+hypnagogic|入眠時の|sleep inducing|other
+geniculate|膝状の|bent at a sharp angle|other
+arced|弓形の|forming or resembling an arch|other
+arching|弓形の|forming or resembling an arch|other
+arciform|弓形の|forming or resembling an arch|other
+falcate|鎌形の|curved like a sickle|other
+falciform|鎌形の|curved like a sickle|other
+snakelike|蛇のような|resembling a serpent in form|other
+coiling|渦巻く|in the shape of a coil|other
+spiraling|渦巻く|in the shape of a coil|other
+voluted|渦巻き状の|in the shape of a coil|other
+unrewarded|報われない|having acquired or gained nothing|other
+goalless|無得点の|having no points scores|other
+sweetened|甘くした|with sweetening added|other
+outclassed|大きく劣る|decisively surpassed by something else so as to appear to be of a lower class|other
+overlying|上に重なる|placed on or over something else|other
+unbacked|後ろ盾のない|unsupported by other people|other
+confirmative|裏づける|serving to support or corroborate|other
+confirmatory|裏づける|serving to support or corroborate|other
+corroboratory|裏づける|serving to support or corroborate|other
+validating|裏づける|serving to support or corroborate|other
+validatory|裏づける|serving to support or corroborate|other
+verificatory|裏づける|serving to support or corroborate|other
+verifying|裏づける|serving to support or corroborate|other
+confounding|混乱させる|that confounds or contradicts or confuses|other
+astonied|驚いた|filled with the emotional impact of overwhelming surprise or shock|other
+astonished|驚いた|filled with the emotional impact of overwhelming surprise or shock|other
+astounded|仰天した|filled with the emotional impact of overwhelming surprise or shock|other
+sensitized|感作された|having an allergy or peculiar or excessive susceptibility (especially to a specific factor)|other
+sensitised|感作された|having an allergy or peculiar or excessive susceptibility (especially to a specific factor)|other
+immunogenic|免疫原性の|possessing the ability to elicit an immune response|other
+impressible|感じやすい|easily impressed or influenced|other
+unscheduled|予定外の|not scheduled or not on a regular schedule|other
+cloying|甘ったるい|overly sweet|other
+unfermented|発酵していない|not soured or preserved|other
+stellate|星形の|arranged like rays or radii|other
+sympatric|同所性の|(of biological species or speciation) occurring in the same or overlapping geographical areas|other
+allopatric|異所性の|(of biological species or speciation) occurring in areas isolated geographically from one another|other
+coetaneous|同時代の|of the same period|other
+synchronized|同調した|operating in unison|other
+synchronised|同調した|operating in unison|other
+allochronic|異時性の|(of taxa) occurring in different geologic times|other
+anachronic|時代錯誤の|chronologically misplaced|other
+anachronous|時代錯誤の|chronologically misplaced|other
+unsynchronous|非同期の|not occurring together|other
+syndetic|接続詞で結ばれた|connected by a conjunction|other
+understated|控えめな|exhibiting restrained good taste|other
+thermoset|熱硬化性の|having the property of becoming permanently hard and rigid when heated or cured|other
+filamentous|糸状の|thin in diameter|other
+filiform|糸状の|thin in diameter|other
+filamentlike|糸状の|thin in diameter|other
+coagulable|凝固する|capable of coagulating and becoming thick|other
+cluttered|散らかった|filled or scattered with a disorderly accumulation of objects or rubbish|other
+littered|散らかった|filled or scattered with a disorderly accumulation of objects or rubbish|other
+frowzled|乱れた|in disarray|other
+rumpled|しわくちゃの|in disarray|other
+tousled|乱れた|in disarray|other
+wearied|疲れ果てた|exhausted|other
+untired|疲れていない|with unreduced energy|other
+unwearied|疲れていない|with unreduced energy|other
+unweary|疲れていない|with unreduced energy|other
+bottommost|最も下の|farthest down|other
+unchewable|噛み切れない|(of meat) full of sinews|other
+chewable|噛める|easy to cut or chew|other
+cuttable|切れる|easy to cut or chew|other
+untraceable|跡をたどれない|incapable of being traced or tracked down|other
+creditworthy|信用できる|having an acceptable credit rating|other
+overhanded|オーバーハンドの|with hand brought forward and down from above shoulder level|other
+overarm|オーバーハンドの|with hand brought forward and down from above shoulder level|other
+nonunionized|非組合の|not affiliated in a trade union|other
+nonunionised|非組合の|not affiliated in a trade union|other
+unipolar|単極の|having a single pole|other
+confederative|連合の|united in a confederacy or league|other
+unsegmented|体節のない|having a body that is not divided into segments|other
+nonsegmental|体節のない|having a body that is not divided into segments|other
+bivalved|二枚貝の|used of mollusks having two shells (as clams etc.)|other
+upfield|前方の|away from the defending teams' end of the playing field|other
+uncollectible|回収できない|not capable of being collected|other
+sophistical|こじつけの|plausible but misleading|other
+multivariate|多変量の|pertaining to any procedure involving two or more variables|other
+impeccant|罪のない|free from sin|other
+nonvolatile|不揮発性の|not volatilizing readily|other
+nonvoluntary|無意識の|not subject to the control of the will|other
+unvoluntary|無意識の|not subject to the control of the will|other
+goaded|駆り立てられた|compelled forcibly by an outside agency|other
+assailable|攻撃されやすい|not defended or capable of being defended|other
+undefendable|守れない|not defended or capable of being defended|other
+undefended|守られていない|not defended or capable of being defended|other
+casteless|カースト外の|not belonging to or having been expelled from a caste and thus having no place or status in society|other
+undesired|望まれない|not desired|other
+unsought|求められていない|not desired|other
+heterothermic|外温性の|of animals except birds and mammals|other
+ectothermic|外温性の|of animals except birds and mammals|other
+airsick|飛行機酔いの|experiencing motion sickness|other
+swooning|気を失いそうな|weak and likely to lose consciousness|other
+feverous|熱っぽい|having or affected by a fever|other
+unhealed|治っていない|not healed|other
+bedewed|露に濡れた|wet with dew|other
+waterless|水のない|lacking sufficient water or rainfall|other
+nauseating|吐き気を催す|causing or able to cause nausea|other
+sickening|むかむかさせる|causing or able to cause nausea|other
+constricting|締めつける|(of circumstances) tending to constrict freedom|other
+tapered|先細りの|becoming gradually narrower|other
+rattlepated|軽はずみな|lacking sense or discretion|other
+reentrant|内側に曲がった|(of angles) pointing inward|other
+xenogeneic|異種間の|denoting or relating to cells or tissues from individuals belonging to different species|other
+abiogenetic|自然発生の|originating by abiogenesis|other
+acanthotic|棘細胞症の|of or relating to or having acanthosis|other
+acinous|腺房の|pertaining to one of the small sacs (as in a compound gland)|other
+acinose|腺房の|pertaining to one of the small sacs (as in a compound gland)|other
+acinic|腺房の|pertaining to one of the small sacs (as in a compound gland)|other
+adnexal|付属器の|of or pertaining to adnexa|other
+annexal|付属器の|of or pertaining to adnexa|other
+adventitial|外膜の|of or pertaining to the adventitia|other
+albuminous|アルブミン性の|relating to or containing or resembling albumin|other
+allelic|対立遺伝子の|of or relating to alleles|other
+allelomorphic|対立遺伝子の|of or relating to alleles|other
+allometric|相対成長の|relating to or marked by allometry|other
+allotropic|同素体の|of or related to or exhibiting allotropism|other
+allotropical|同素体の|of or related to or exhibiting allotropism|other
+allylic|アリル基の|of or pertaining to the allyl radical|other
+ameboid|アメーバのような|like an amoeba (especially in having a variable irregular shape)|other
+amenorrheic|無月経の|related to the suppression of normal menstrual flow for any reason other than pregnancy|other
+amenorrhoeic|無月経の|related to the suppression of normal menstrual flow for any reason other than pregnancy|other
+amenorrheal|無月経の|related to the suppression of normal menstrual flow for any reason other than pregnancy|other
+amenorrhoeal|無月経の|related to the suppression of normal menstrual flow for any reason other than pregnancy|other
+aminic|アミンの|pertaining to or containing any of a group of organic compounds of nitrogen derived from ammonia|other
+ampullar|膨大部の|of or related to an ampulla|other
+ampullary|膨大部の|of or related to an ampulla|other
+anamnestic|既往歴の|of or relating to anamnesis|other
+anencephalic|無脳症の|characterized by partial or total absence of a brain|other
+anencephalous|無脳症の|characterized by partial or total absence of a brain|other
+antecubital|肘前の|of or relating to the region of the arm in front of the elbow|other
+anuretic|無尿の|of or relating to an inability to urinate|other
+anuric|無尿の|of or relating to an inability to urinate|other
+apomictical|無性生殖の|of or relating to a plant that reproduces by apomixis|other
+aponeurotic|腱膜の|of or relating to an aponeurosis|other
+archaeologic|考古学的な|related to or dealing with or devoted to archaeology|other
+archeologic|考古学的な|related to or dealing with or devoted to archaeology|other
+arteriovenous|動静脈の|connecting an artery to a vein|other
+associational|連想の|of or relating to associations or associationism|other
+astrocytic|星状膠細胞の|of or relating to or containing large star-shaped cells in the neuroglia|other
+heterotrophic|従属栄養の|requiring organic compounds of carbon and nitrogen for nourishment|other
+azido|アジド基の|relating to or containing the azido group N3|other
+diazo|ジアゾの|relating to or containing diazonium|other
+bacteroidal|細菌様の|resembling bacteria|other
+bacterioidal|細菌様の|resembling bacteria|other
+bacterioid|細菌様の|resembling bacteria|other
+balsamy|バルサムの|of or relating to or containing balsam|other
+benzenoid|ベンゼン型の|similar to benzene in structure or linkage|other
+benzylic|ベンジルの|relating to benzyl|other
+calorimetric|熱量測定の|of or relating to the measurement of heat|other
+canalicular|小管の|relating to or like or having a canaliculus|other
+capacitive|容量性の|of or relating to capacitance|other
+carbonylic|カルボニル基の|relating to or containing the carbonyl group|other
+extracellular|細胞外の|located or occurring outside a cell or cells|other
+integumentary|外皮の|of or relating to the integument|other
+integumental|外皮の|of or relating to the integument|other
+collagenous|コラーゲンの|relating to or consisting of collagen|other
+collagenic|コラーゲンの|relating to or consisting of collagen|other
+condylar|顆の|of or relating to or resembling a condyle|other
+coreferential|同一指示の|relating to coreference|other
+correlational|相関の|relating to or employing correlation|other
+cryptanalytic|暗号解読の|of or relating to cryptanalysis|other
+cryptographic|暗号の|of or relating to cryptanalysis|other
+cryptologic|暗号の|of or relating to cryptanalysis|other
+cryptological|暗号の|of or relating to cryptanalysis|other
+cytogenetic|細胞遺伝学的な|of or relating to cytogenetics|other
+cytogenetical|細胞遺伝学的な|of or relating to cytogenetics|other
+dicarboxylic|ジカルボン酸の|containing two carboxyls per molecule|other
+dimorphic|二形性の|occurring or existing in two different forms|other
+dimorphous|二形性の|occurring or existing in two different forms|other
+dysplastic|異形成の|relating to or evidencing dysplasia|other
+socioeconomic|社会経済的な|involving social as well as economic factors|other
+erythematous|紅斑性の|relating to or characterized by erythema|other
+excretory|排泄の|of or relating to the process of excretion|other
+filarial|フィラリアの|related to or infested with or transmitting parasitic worms especially filaria|other
+glycogenic|グリコーゲンの|of or relating to or involving glycogen|other
+hydrolyzable|加水分解性の|capable of undergoing hydrolysis|other
+idiopathic|特発性の|(of diseases) arising from an unknown cause|other
+immunological|免疫学的な|of or relating to immunology|other
+immunologic|免疫学的な|of or relating to immunology|other
+intracerebral|脳内の|within the brain|other
+nonpolar|非極性の|not ionic|other
+lactogenic|乳汁分泌を促す|inducing lactation|other
+medicolegal|法医学的な|pertaining to legal aspects of the practice of medicine (as malpractice or patient consent for operations or patient information)|other
+premenopausal|閉経前の|prior to menopause|other
+monotypic|単型の|consisting of only one type|other
+myalgic|筋肉痛の|of or relating to myalgia|other
+myelinated|有髄の|(of neurons) covered with a layer of myelin|other
+medullated|有髄の|(of neurons) covered with a layer of myelin|other
+unmyelinated|無髄の|(of neurons) not myelinated|other
+oropharyngeal|中咽頭の|of or relating to or located near the oropharynx|other
+paranasal|副鼻腔の|adjacent to the nasal cavities|other
+positivistic|実証主義的な|of or relating to positivism|other
+premenstrual|月経前の|of or relating to or occurring during the period just before menstruation|other
+secretory|分泌性の|of or relating to or producing a secretion|other
+seminiferous|精子を作る|bearing or producing seed or semen|other
+solanaceous|ナス科の|of or relating to plants of the family Solanaceae (the potato family)|other
+steroidal|ステロイドの|of or relating to steroid hormones or their effects|other
+subcortical|皮質下の|of or relating to or being or involving nerve centers below the cerebral cortex|other
+titulary|名目上の|of or relating to a legal title to something|other
+totipotent|分化全能性の|having the ability to give rise to unlike cells|other
+uniovular|単卵性の|having a single ovule|other
+uniovulate|単卵性の|having a single ovule|other
+urogenital|泌尿生殖器の|of or relating to the urinary and reproductive systems|other
+uveal|ぶどう膜の|of or relating to the uvea of the eye|other
+uveous|ぶどう膜の|of or relating to the uvea of the eye|other
+vibrational|振動の|of or relating to or characterized by vibration|other
+hydrostatic|静水圧の|relating to fluids at rest or to the pressures they exert or transmit|other
+lymphocytic|リンパ球の|of or relating to lymphocytes|other
+cyanophyte|藍藻の|relating to or caused by photosynthetic bacteria of the class Cyanobacteria|other
+tetragonal|正方晶の|of or relating to or shaped like a quadrilateral|other
+pneumococcal|肺炎球菌の|of or derived from or caused by bacteria of the genus pneumococcus|other
+vulvar|外陰部の|of or relating to the vulva|other
+vulval|外陰部の|of or relating to the vulva|other
+nonlinguistic|非言語的な|not consisting of or related to language|other
+ictal|発作の|of or relating to a seizure or convulsion|other
+ictic|発作の|of or relating to a seizure or convulsion|other
+algebraical|代数学的な|of or relating to algebra|other
+prokaryotic|原核の|having cells that lack membrane-bound nuclei|other
+procaryotic|原核の|having cells that lack membrane-bound nuclei|other
+nucleated|核のある|having a nucleus or occurring in the nucleus|other
+exteroceptive|外受容の|of or relating to exteroception|other
+intradermal|皮内の|relating to areas between the layers of the skin|other
+intradermic|皮内の|relating to areas between the layers of the skin|other
+maxillofacial|顎顔面の|of or relating to the upper jaw and face (particularly with reference to specialized surgery of the maxilla)|other
+catamenial|月経の|of or relating to menstruation or the menses|other
+grammatic|文法の|of or pertaining to grammar|other
+intramuscular|筋肉内の|within a muscle|other
+neuromuscular|神経筋の|affecting or characteristic of both neural and muscular tissue|other
+neurotropic|向神経性の|(of a virus, toxin, or chemical) tending to attack or affect the nervous system preferentially|other
+monatomic|単原子の|of or relating to an element consisting of a single atom|other
+monoatomic|単原子の|of or relating to an element consisting of a single atom|other
+diatomic|二原子の|of or relating to a molecule made up of two atoms|other
+polyatomic|多原子の|of or relating to a molecule made up of more than two atoms|other
+nonsurgical|非外科的な|not surgical|other
+endovenous|静脈内の|within or by means of a vein|other
+rickettsial|リケッチアの|relating to or caused by rickettsias|other
+sensorineural|感音性の|of or relating to the neural process of sensation|other
+sensorimotor|感覚運動の|of or relating to the sensory and motor coordination of an organism or to the controlling nerves|other
+mnemotechnic|記憶術の|of or relating to or involved the practice of aiding the memory|other
+architectonic|建築的な|of or pertaining to construction or architecture|other
+bimolecular|二分子の|relating to or affecting two molecules|other
+mucocutaneous|粘膜皮膚の|of or relating to the mucous membranes and skin|other
+computational|計算の|of or involving computation or computers|other
+psychometric|心理測定の|of or relating to psychometrics|other
+neuroanatomic|神経解剖学的な|of or relating to neural tissue or the nervous system|other
+virological|ウイルス学の|of or relating to the science of virology|other
+bacteriologic|細菌学の|of or relating to bacteriology|other
+dermatologic|皮膚科学の|of or relating to or practicing dermatology|other
+spectrometric|分光測定の|of or relating to or involving spectrometry|other
+monozygotic|一卵性の|derived from a single fertilized egg|other
+dizygotic|二卵性の|derived from two separately fertilized eggs|other
+dizygous|二卵性の|derived from two separately fertilized eggs|other
+indexical|指標となる|of or relating to or serving as an index|other
+ontogenetic|個体発生の|of or relating to the origin and development of individual organisms|other
+pluralistic|多元論的な|of or relating to the philosophical doctrine of pluralism|other
+intralobular|小葉内の|inside lobes or lobules|other
+arteriolar|細動脈の|of or relating to or involving arterioles|other
+bronchiolar|細気管支の|of or relating to or involving bronchioles|other
+gastronomical|美食の|of or relating to gastronomy|other
+epidemiologic|疫学的な|of or relating to epidemiology|other
+perinasal|鼻の周りの|near the nose|other
+perirhinal|鼻の周りの|near the nose|other
+rheologic|レオロジーの|of or relating to rheology|other
+rheological|レオロジーの|of or relating to rheology|other
+piezoelectric|圧電の|relating to or involving piezoelectricity|other
+antithyroid|抗甲状腺の|having the effect of counteracting excessive thyroid activity|other
+gestational|妊娠の|of or relating to gestation|other
+macrobiotic|長寿食の|of or relating to the theory or practice of macrobiotics|other
+corpuscular|微粒子の|of or relating to corpuscles|other
+prosodic|韻律の|of or relating to the rhythmic aspect of language or to the suprasegmental phonemes of pitch and stress and juncture and nasalization and voicing|other
+holographical|自筆の|written entirely in one's own hand|other
+nonenzymatic|非酵素的な|not relating to or produced by enzymes|other
+atheromatous|アテロームの|of or relating to or resembling atheroma|other
+atheromatic|アテロームの|of or relating to or resembling atheroma|other
+granulocytic|顆粒球の|of or relating to granulocytes|other
+calcific|石灰化の|involving or resulting from calcification|other
+myotonic|筋緊張性の|of or relating to or caused by myotonia|other
+lumbosacral|腰仙の|of or relating to or near the small of the back and the back part of the pelvis between the hips|other
+taxonomical|分類学の|of or relating to taxonomy|other
+dialectical|弁証法の|of or relating to or employing dialectic|other
+divalent|二価の|having a valence of two or having two valences|other
+climatical|気候の|of or relating to a climate|other
+endometrial|子宮内膜の|of or relating to the endometrium|other
+entomologic|昆虫学の|of or relating to the biological science of entomology|other
+genealogic|系譜の|of or relating to genealogy|other
+gonadotropic|性腺刺激の|of or relating to or involving gonadotropin|other
+gonadotrophic|性腺刺激の|of or relating to or involving gonadotropin|other
+homeopathic|ホメオパシーの|of or relating to the practice of homeopathy|other
+nitrogenous|窒素を含む|of or relating to or containing nitrogen|other
+paralytical|麻痺性の|relating to or of the nature of paralysis|other
+pentavalent|五価の|having a valence of five|other
+pyrogenetic|発熱性の|produced by or producing fever|other
+tetravalent|四価の|haveing a valence of four|other
+trophoblastic|栄養膜の|of or relating to the trophoblast|other
+uricosuric|尿酸排泄を促す|acting to increase the excretion of uric acid in the urine|other
+centromeric|動原体の|pertaining to the dense specialized portion of a chromosome to which the spindle attaches during mitosis|other
+acrocentric|末端動原体の|having a subterminal centromere|other
+regenerating|再生している|that are generating anew|other
+prosperously|繁栄して|in the manner of prosperous people|other
+forthrightly|率直に|directly and without evasion|other
+unacceptably|容認できないほど|to an unacceptable degree|other
+anatomically|解剖学的に|with respect to anatomy|other
+axially|軸方向に|with respect to an axis|other
+catalytically|触媒作用で|by catalytic action|other
+statistically|統計的に|with respect to statistics|other
+hebdomadally|毎週|without missing a week|other
+deceptively|人を欺いて|in a misleading way|other
+deceivingly|人を欺いて|in a misleading way|other
+misleadingly|誤解を招くように|in a misleading way|other
+depressingly|憂うつに|in a depressing manner or to a depressing degree|other
+empirically|経験的に|in an empirical manner|other
+permissively|寛容に|in a permissive manner|other
+metabolically|代謝的に|involving metabolism|other
+peripherally|末梢的に|in or at or near a periphery or according to a peripheral role or function or relationship|other
+disregardless|何があっても|in spite of everything|other
+disregarding|おかまいなく|in spite of everything|other
+genetically|遺伝的に|by genetic mechanisms|other
+reversibly|可逆的に|in a reversible manner|other
+electrically|電気で|by electricity|other
+legislatively|立法上|by legislation|other
+limitedly|限定的に|in a limited manner|other
+biologically|生物学的に|with respect to biology|other
+biochemically|生化学的に|with respect to biochemistry|other
+secondarily|二次的に|of secondary import|other
+inconceivably|想像もつかないほど|to an inconceivable degree|other
+incompletely|不完全に|not to a full degree or extent|other
+reprovingly|咎めるように|in a reproving or reproachful manner|other
+reproachfully|非難するように|in a reproving or reproachful manner|other
+cooperatively|協力して|in close cooperation|other
+doltishly|愚かにも|in a stupid manner|other
+hilariously|おかしくて|in a hilarious manner|other
+uproariously|大騒ぎで|in a hilarious manner|other
+uncritically|無批判に|in an uncritical manner|other
+agilely|素早く|in a nimble or agile manner|other
+ungraciously|不愛想に|without grace|other
+ungracefully|ぎこちなく|without grace|other
+woodenly|無表情に|without grace|other
+drunkenly|酔って|showing effects of much strong drink|other
+maliciously|悪意をもって|with malice|other
+inaccurately|不正確に|in an inaccurate manner|other
+unhurriedly|のんびりと|without haste|other
+imaginatively|想像力豊かに|with imagination|other
+unfalteringly|断固として|with determination|other
+unshakably|揺るぎなく|with determination|other
+periodically|時折|in a sporadic manner|other
+astonishingly|驚くほど|in an amazing manner|other
+fruitlessly|無駄に|in an unproductive manner|other
+unpleasantly|不快に|in an unpleasant manner|other
+ambiguously|曖昧に|in an ambiguous manner|other
+equivocally|曖昧に|in an ambiguous manner|other
+unequivocally|明白に|in an unambiguous manner|other
+unfaithfully|不誠実に|in an unfaithful undependable unreliable manner|other
+undependably|頼りなく|in an unfaithful undependable unreliable manner|other
+unreliably|当てにならず|in an unfaithful undependable unreliable manner|other
+finitely|有限に|with a finite limit|other
+plastically|塑性的に|in a plastic manner|other
+cheerlessly|暗い気持ちで|in an unhappy manner|other
+laconically|簡潔に|in a dry laconic manner|other
+inefficiently|非効率に|in an inefficient manner|other
+atonally|無調で|without tonality|other
+curvaceously|曲線美で|in a curvaceous way|other
+buxomly|豊満に|in a curvaceous way|other
+restively|落ち着かず|in a restive manner|other
+unjustifiably|理不尽に|without any excuse|other
+analytically|分析的に|by virtue of analysis|other
+competitively|競争で|in competition|other
+compulsively|強迫的に|in a compulsive manner|other
+obsessively|執拗に|in a compulsive manner|other
+obsessionally|執念深く|in a compulsive manner|other
+structurally|構造的に|with respect to structure|other
+dialectically|弁証法的に|in a dialectic manner|other
+unilaterally|一方的に|in a unilateral manner|other
+semiannually|半年ごとに|twice a year|other
+aesthetically|美的に|in a tasteful way|other
+esthetically|美的に|in a tasteful way|other
+abortively|不首尾に|in an unfruitful manner|other
+grandiosely|大げさに|in a grandiose manner|other
+turgidly|誇張して|in a turgid manner|other
+alertly|機敏に|in mentally perceptive and responsive way|other
+anomalously|異常に|in an anomalous manner|other
+ingenuously|純真に|in an ingenuous manner|other
+inexpertly|下手に|in a crude and unskilled manner|other
+astraddle|またがって|with one leg on each side|other
+barbarously|野蛮に|in a barbarous manner|other
+beneficially|有益に|in a beneficial manner|other
+circularly|円形に|in a circular manner|other
+incoherently|支離滅裂に|in an incoherent manner|other
+colloquially|口語で|with the use of colloquial expressions|other
+collectedly|落ち着いて|in a self-collected or self-possessed manner|other
+composedly|落ち着いて|in a self-collected or self-possessed manner|other
+conceitedly|うぬぼれて|with conceit|other
+conceptually|概念的に|in a conceptual manner|other
+cumulatively|累積的に|in a cumulative manner|other
+conditionally|条件的に|subject to a condition|other
+damnably|ひどく|in a damnable manner|other
+cursedly|呪われて|in a damnable manner|other
+torpidly|ぼんやりと|in a daze|other
+descriptively|記述的に|by giving a description|other
+creakingly|ぎしぎしと|in a creaky manner|other
+screakily|ぎしぎしと|in a creaky manner|other
+currishly|卑劣に|in a currish manner|other
+daftly|愚かにも|in a mildly insane manner|other
+dottily|ぼんやりと|in a mildly insane manner|other
+balmily|のんきに|in a mildly insane manner|other
+nuttily|いかれて|in a mildly insane manner|other
+wackily|風変わりに|in a mildly insane manner|other
+defenselessly|無防備に|without defense|other
+defencelessly|無防備に|without defense|other
+distractedly|気もそぞろに|in a distracted manner|other
+diffidently|内気に|in a diffident manner|other
+destructively|破壊的に|in a destructive manner|other
+dexterously|器用に|with dexterity|other
+dextrously|器用に|with dexterity|other
+disgracefully|恥ずべきことに|in a dishonorable manner or to a dishonorable degree|other
+ingloriously|不名誉に|in a dishonorable manner or to a dishonorable degree|other
+ignominiously|不名誉に|in a dishonorable manner or to a dishonorable degree|other
+discreditably|不名誉に|in a dishonorable manner or to a dishonorable degree|other
+dishonourably|不名誉に|in a dishonorable manner or to a dishonorable degree|other
+slightingly|軽蔑して|in a disparaging manner|other
+dispiritedly|意気消沈して|in a dispirited manner without hope|other
+doctrinally|教義上|as a matter of doctrine|other
+dogmatically|独断的に|in a narrow-minded dogmatic manner|other
+dolefully|悲しげに|with sadness|other
+ecologically|生態学的に|with respect to ecology|other
+educationally|教育上|in an educational manner|other
+efficaciously|効果的に|in an effective manner|other
+ineffectively|効果なく|in an ineffective manner|other
+inelegantly|無粋に|without elegance|other
+encouragingly|励ますように|in an encouraging manner|other
+eruditely|博識に|with erudition|other
+learnedly|博識に|with erudition|other
+unpardonably|許されざるほど|in an unpardonable manner or to an unpardonable degree|other
+unforgivably|許されざるほど|in an unpardonable manner or to an unpardonable degree|other
+exorbitantly|法外に|to an exorbitant degree|other
+usuriously|高利で|to an exorbitant degree|other
+expediently|便宜的に|in an expedient manner|other
+inadvisably|賢明でなく|in an expedient manner|other
+inexpediently|不都合に|in an inexpedient manner|other
+exponentially|指数関数的に|in an exponential manner|other
+flabbily|だらりと|in a flabby manner|other
+flamboyantly|派手に|in a fancy colorful manner|other
+functionally|機能的に|with respect to function|other
+jeeringly|あざ笑って|in a disrespectful jeering manner|other
+gibingly|あざ笑って|in a disrespectful jeering manner|other
+gluttonously|がつがつと|in a gluttonous manner|other
+gushingly|感情たっぷりに|in a gushing manner|other
+precipitately|まっしぐらに|at breakneck speed|other
+identically|同一に|with complete identity|other
+illogically|非論理的に|in an illogical manner|other
+impishly|いたずらっぽく|in an appealing but bold manner|other
+puckishly|いたずらっぽく|in an appealing but bold manner|other
+impracticably|実行不可能に|to an impracticable degree|other
+imprecisely|不正確に|in an imprecise manner|other
+inexactly|不正確に|in an imprecise manner|other
+indescribably|言葉にできないほど|to an inexpressible degree|other
+indolently|怠惰に|in an indolent manner|other
+industriously|勤勉に|in an industrious manner|other
+infrequently|まれに|not many times|other
+ingeniously|巧妙に|in an ingenious manner|other
+inopportunely|折悪しく|at an inconvenient time|other
+opportunely|折よく|at an opportune time|other
+insensitively|無神経に|in an insensitive manner|other
+insidiously|じわじわと|in a harmfully insidious manner|other
+impalpably|触れられないほど|not substantially|other
+illiberally|偏狭に|in a narrow-minded manner|other
+intravenously|静脈内に|in an intravenous manner|other
+intuitively|直感的に|in an intuitive manner|other
+invincibly|無敵で|in an invincible manner|other
+irrelevantly|無関係に|in an irrelevant manner|other
+lasciviously|みだらに|in a lascivious manner|other
+salaciously|みだらに|in a lascivious manner|other
+lethargically|けだるく|without energy|other
+licentiously|放縦に|in a licentious and promiscuous manner|other
+lukewarmly|生ぬるく|in an unenthusiastically lukewarm manner|other
+tepidly|生ぬるく|in an unenthusiastically lukewarm manner|other
+unmanfully|女々しく|without qualities thought to befit a man|other
+lustfully|欲情して|in a lustful manner|other
+magnanimously|寛大に|in a magnanimous manner|other
+malignantly|悪性に|in a malignant manner, as of a tumor that spreads|other
+basely|卑劣に|in a despicable, ignoble manner|other
+mendaciously|嘘をついて|in a mendacious and untruthful manner|other
+untruthfully|偽って|in a mendacious and untruthful manner|other
+monotonously|単調に|in a monotonous manner|other
+motionlessly|じっと|without moving|other
+nigher|より近く|within a shorter distance|other
+nutritionally|栄養上|with regard to nutrition|other
+numerically|数値的に|in number|other
+objectively|客観的に|with objectivity|other
+obtrusively|出しゃばって|in an obtrusive manner|other
+obstructively|妨害して|in an obstructive manner|other
+hinderingly|妨害して|in an obstructive manner|other
+opaquely|不透明に|in an opaque manner|other
+operationally|運用上|in respect to operation|other
+oppressively|圧迫的に|in a heavy and oppressive way|other
+sumptuously|豪華に|in a sumptuous and opulent manner|other
+opulently|豪華に|in a sumptuous and opulent manner|other
+parenterally|非経口的に|by parenteral means|other
+peevishly|不機嫌に|in a peevish manner|other
+querulously|不平がましく|in a peevish manner|other
+penetratingly|鋭く|with ability to see into deeply|other
+penetratively|鋭く|with ability to see into deeply|other
+perceptually|知覚的に|with regard to perception|other
+perplexedly|戸惑って|in a perplexed manner|other
+confoundedly|当惑して|in a perplexed manner|other
+pettily|些細に|in a petty way|other
+phenomenally|驚異的に|to a phenomenal degree|other
+preeminently|際立って|to a preeminent degree|other
+precariously|不安定に|in a precarious manner|other
+proficiently|熟達して|in a proficient manner|other
+promisingly|有望に|in an auspicious manner|other
+qualitatively|質的に|in a qualitative manner|other
+reticently|控えめに|with reticence|other
+reverentially|敬虔に|with reverence|other
+sedately|落ち着いて|in a sedate manner|other
+selectively|選択的に|by selection|other
+sentimentally|感傷的に|in a sentimental manner|other
+shapelessly|形をなさず|in a shapeless manner|other
+shudderingly|震えながら|with a shudder|other
+slanderously|中傷して|in a false and slanderous and defamatory manner|other
+calumniously|中傷して|in a false and slanderous and defamatory manner|other
+slopingly|傾いて|with a slant|other
+slantways|斜めに|at a slant|other
+sleeplessly|眠らずに|without sleep|other
+smuttily|下品に|in a smutty manner|other
+vulgarly|下品に|in a smutty manner|other
+sneakingly|こそこそと|in a sneaky manner|other
+standoffishly|よそよそしく|in a standoffish manner|other
+startlingly|ぎょっとさせるほど|in a startling manner|other
+viscidly|べとべとに|in a sticky viscid manner|other
+stirringly|胸を打つように|in a stirring manner|other
+surpassingly|際立って|to a surpassing degree|other
+synchronously|同期して|in synchrony|other
+tartly|辛らつに|in a tart manner|other
+tastelessly|悪趣味に|without taste or in poor taste|other
+timorously|おどおどと|in a timorous and trepid manner|other
+trepidly|おどおどと|in a timorous and trepid manner|other
+unarguably|文句なく|in an unarguable and undisputed manner|other
+undisputedly|文句なく|in an unarguable and undisputed manner|other
+unassumingly|謙虚に|in an unassuming manner|other
+unblushingly|ずうずうしく|without blushing|other
+unimaginably|想像を絶するほど|to an unimaginable extent|other
+unthinkably|考えられないほど|to an unimaginable extent|other
+valorously|勇敢に|with valor|other
+verbosely|冗長に|in a verbose manner|other
+voraciously|むさぼるように|in an eagerly voracious manner|other
+witheringly|侮蔑的に|in a withering manner|other
+constrainedly|気兼ねして|in a constrained manner|other
+discursively|散漫に|in a rambling manner|other
+ramblingly|とりとめなく|in a rambling manner|other
+shrewishly|がみがみと|in a shrewish manner|other
+haggardly|やつれて|in a haggard manner|other
+calculatingly|計算高く|in a calculating manner|other
+residentially|住宅地として|used as a residence|other
+endogenously|内生的に|in an endogenous manner|other
+recurrently|繰り返し|in a recurrent manner|other
+suggestively|ほのめかすように|in a suggestive manner|other
+estivate|夏眠する|sleep during summer|action
+epilate|脱毛する|remove body hair|action
+discase|服を脱ぐ|get undressed|action
+uncase|服を脱ぐ|get undressed|action
+pollenate|受粉させる|fertilize by transfering pollen|action
+demasculinize|去勢する|remove the testicles of a male animal|action
+demasculinise|去勢する|remove the testicles of a male animal|action
+venesect|瀉血する|practice venesection|action
+superinfect|重複感染させる|infect (an infected cell) further or infect a cell already containing similar organisms|action
+necrose|壊死する|undergo necrosis|action
+sphacelate|壊死する|undergo necrosis|action
+ptyalize|唾を吐く|expel or eject (saliva or phlegm or sputum) from the mouth|action
+ptyalise|唾する|expel or eject (saliva or phlegm or sputum) from the mouth|action
+metastasize|転移する|spread throughout the body|action
+metastasise|転移する|spread throughout the body|action
+rasterize|ラスタライズする|convert (an image) into pixels|action
+novelize|ノベライズする|convert into the form or the style of a novel|action
+novelise|ノベライズする|convert into the form or the style of a novel|action
+speciate|種分化する|evolve so as to lead to a new species or develop in a way most suited to the environment|action
+demythologize|非神話化する|remove the mythical element from (writings)|action
+demythologise|非神話化する|remove the mythical element from (writings)|action
+secularise|世俗化する|make secular and draw away from a religious orientation|action
+anodise|陽極酸化する|coat a metal with an oxide coat|action
+commutate|整流する|reverse the direction of (an alternating electric current) each half cycle so as to produce a unidirectional current|action
+resuspend|再懸濁する|put back into suspension|action
+exenterate|内容物を取り除く|remove the contents of (an organ)|action
+catheterize|カテーテル処置する|insert a catheter into (a body part)|action
+catheterise|カテーテル処置する|insert a catheter into (a body part)|action
+interlard|織り交ぜる|introduce one's writing or speech with certain expressions|action
+brisken|活気づく|become brisk|action
+bedraggle|泥だらけにする|make wet and dirty, as from rain|action
+catabolize|異化する|subject to catabolism|action
+catabolise|異化する|subject to catabolism|action
+copolymerize|共重合する|polymerize together|action
+copolymerise|共重合する|polymerize together|action
+alphabetise|アルファベット順にする|arrange in alphabetical order|action
+decolor|脱色する|remove color from|action
+decolour|脱色する|remove color from|action
+decolorize|脱色する|remove color from|action
+decolourize|脱色する|remove color from|action
+decolorise|脱色する|remove color from|action
+decolourise|脱色する|remove color from|action
+discolorize|脱色する|remove color from|action
+discolourise|脱色する|remove color from|action
+discolorise|脱色する|remove color from|action
+domesticize|飼いならす|overcome the wildness of|action
+domesticise|飼いならす|overcome the wildness of|action
+ovenbake|オーブン焼きする|bake in an oven|action
+dialyse|透析する|separate by dialysis|action
+dialyze|透析する|separate by dialysis|action
+backscatter|後方散乱する|scatter (radiation) by the atoms of the medium through which it passes|action
+disunify|分解する|break up or separate|action
+putrefy|腐敗する|become putrid|action
+depressurize|減圧する|decrease the pressure of|action
+depressurise|除圧する|decrease the pressure of|action
+deconcentrate|分散させる|make less central|action
+bolshevize|共産化する|make Communist or bring in accord with Communist principles|action
+bolshevise|共産化する|make Communist or bring in accord with Communist principles|action
+luxate|脱臼させる|move out of position|action
+lysogenize|溶原化する|become integrated into the genome of (a bacterium)|action
+renormalize|ノーマライズする|make normal or cause to conform to a norm or standard|action
+renormalise|ノーマライズする|make normal or cause to conform to a norm or standard|action
+linearize|直線化する|make linear or get into a linear form|action
+linearise|直線化する|make linear or get into a linear form|action
+denitrify|脱窒する|remove nitrogen from|action
+nitrogenize|窒素処理する|treat with nitrogen or a nitrogen compound|action
+nitrogenise|窒素処理する|treat with nitrogen or a nitrogen compound|action
+embrittle|脆化する|make brittle|action
+esterify|エステル化する|change (a compound) into an ester|action
+etherify|エーテル化する|change into an ether|action
+disenable|動作不能にする|make unable to perform a certain action|action
+iodinate|ヨウ素化する|cause to combine with iodine|action
+carboxylate|カルボキシル化する|treat (a chemical compound) with carboxyl or carboxylic acid|action
+desalinate|脱塩する|remove salt from|action
+volatilize|揮発させる|make volatile|action
+volatilise|揮発させる|make volatile|action
+digitalise|デジタル化する|put into digital form, as for use in a computer|action
+hydrolyze|加水分解する|undergo hydrolysis|action
+hydrolyse|加水分解する|undergo hydrolysis|action
+effeminize|女々しくする|to give a (more) feminine, effeminate, or womanly quality or appearance to|action
+effeminise|女性化する|to give a (more) feminine, effeminate, or womanly quality or appearance to|action
+masculinise|男性的にする|produce virilism in or cause to assume masculine characteristics, as through a hormonal imbalance or hormone therapy|action
+virilize|男性的にする|produce virilism in or cause to assume masculine characteristics, as through a hormonal imbalance or hormone therapy|action
+virilise|男性化する|produce virilism in or cause to assume masculine characteristics, as through a hormonal imbalance or hormone therapy|action
+demineralize|鉱質除去する|remove the minerals or salts from|action
+demineralise|鉱質除去する|remove the minerals or salts from|action
+opsonize|オプソニン化する|make (cells) more susceptible to the action of phagocytes|action
+diazotize|ジアゾ化する|convert (an amine) into a diazo compound|action
+attorn|新地主を認める|acknowledge a new land owner as one's landlord|action
+indoctrinate|教え込む|teach doctrines to|action
+anagrammatize|アナグラムする|read letters out of order to discover a hidden meaning|action
+anagrammatise|アナグラムする|read letters out of order to discover a hidden meaning|action
+apotheosize|神格化する|deify or glorify|action
+apotheosise|神化する|deify or glorify|action
+apotheose|神化する|deify or glorify|action
+interiorize|内面化する|incorporate within oneself|action
+interiorise|内面化する|incorporate within oneself|action
+overemphasize|偏重する|place special or excessive emphasis on|action
+overemphasise|偏重する|place special or excessive emphasis on|action
+accurse|呪う|curse or declare to be evil or anathema or threaten with divine punishment|action
+comminate|脅す|curse or declare to be evil or anathema or threaten with divine punishment|action
+affiance|婚約させる|give to in marriage|action
+reformulate|再定式化する|formulate or develop again, of an improved theory or hypothesis|action
+perseverate|繰り返す|repeat a response after the cessation of the original stimulus|action
+formularize|公式化する|express as a formula|action
+formularise|式を立てる|express as a formula|action
+shmoose|世間話をする|talk idly or casually and in a friendly way|action
+aggroup|まとめる|form a group or group together|action
+outscore|得点で上回る|score more points than one's opponents|action
+guttle|むさぼり食う|eat greedily|action
+hygienize|衛生化する|make sanitary by cleaning or sterilizing|action
+hygienise|衛生化する|make sanitary by cleaning or sterilizing|action
+percuss|打診する|strike or tap firmly|action
+bedaub|塗りたくる|spread or daub (a surface)|action
+convolve|巻き込む|curl, wind, or twist together|action
+retick|縫う|sew|action
+goldplate|金メッキする|plate with gold|action
+misdeliver|誤配する|deliver to the wrong address|action
+compart|区分けする|lay out in parts according to a plan|action
+checkrow|碁盤目に植える|plant in checkrows|action
+ingraft|接ぎ木する|cause to grow together parts from different plants|action
+intrench|固める|fix firmly or securely|action
+anatomise|解剖する|dissect in order to analyze|action
+disencumber|解放する|release from entanglement of difficulty|action
+chemisorb|化学吸着する|take up a substance by chemisorption|action
+metalize|メタライズする|coat with metal|action
+metallize|メタライズする|coat with metal|action
+anthologize|アンソロジーにまとめる|compile an anthology|action
+anthologise|アンソロジーにまとめる|compile an anthology|action
+handbuild|手びねりする|make without a potter's wheel|action
+barde|馬鎧をつける|put a caparison on|action
+begild|金箔を施す|decorate with, or as if with, gold leaf or liquid gold|action
+engild|金箔を施す|decorate with, or as if with, gold leaf or liquid gold|action
+relyric|歌詞を書き直す|write new lyrics for (a song)|action
+poetize|作詩する|compose verses or put into verse|action
+poetise|作詩する|compose verses or put into verse|action
+cinematize|映画化する|make a film of or adopt so as to make into a film|action
+cinematise|映画化する|make a film of or adopt so as to make into a film|action
+cybernate|コンピュータ化する|control a function, process, or creation by a computer|action
+microcopy|マイクロコピーする|photocopy printed or other graphic matter so that it is reduced in size|action
+demyelinate|脱髄する|destroy the myelin sheath of|action
+scend|押し上げられる|rise or heave upward under the influence of a natural force such as a wave|action
+succuss|揺さぶる|shake|action
+jactitate|激しく動かす|move or stir about violently|action
+airt|方向を変える|channel into a new direction|action
+centrifugate|遠心分離する|rotate at very high speed in order to separate the liquids from the solids|action
+supinate|回外する|turn (the hand or forearm) so that the back is downward or backward, or turn out (the leg)|action
+apperceive|統覚する|perceive in terms of a past experience|action
+bedaze|呆然とさせる|overcome as with astonishment or disbelief|action
+cense|香をたく|perfume especially with a censer|action
+thurify|香をたく|perfume especially with a censer|action
+reorientate|向きを変える|orient once again, after a disorientation|action
+bombinate|ぶんぶん鳴る|make a buzzing sound|action
+bombilate|ぶんぶん鳴る|make a buzzing sound|action
+resinate|樹脂加工する|impregnate with resin to give a special flavor to|action
+malversate|横領する|appropriate (as property entrusted to one's care) fraudulently to one's own use|action
+admeasure|割り当てる|determine the quantity of someone's share|action
+enfeoff|封じる|put in possession of land in exchange for a pledge of service, in feudal society|action
+delocalize|非局在化する|remove from the proper or usual locality|action
+destain|脱染する|remove stain from (a laboratory specimen) to enhance contrast|action
+coact|共に行動する|act together, as of organisms|action
+indue|与える|give qualities or abilities to|action
+endue|与える|give qualities or abilities to|action
+manumit|解放する|free from slavery or servitude|action
+misdemean|不行跡をする|behave badly|action
+defibrillate|除細動する|stop the fibrillation and restore normal contractions, usually by means of electric shocks|action
+interdepend|相互依存する|be connected|action
+complect|絡み合う|be interwoven or interconnected|action
+cooccur|同時に起こる|go with, fall together|action
+embank|築堤する|enclose with banks, as for support or protection|action
+contracting|感染|becoming infected|other
+elbowing|肘打ち|jostling with the elbows|other
+hyperemesis|悪阻|severe and excessive vomiting|other
+bronchospasm|気管支痙攣|a spasm of the bronchi that makes exhalation difficult and noisy|other
+extinguishing|消火|the act of extinguishing|other
+unionization|労働組合結成|act of forming labor unions|other
+unionisation|労働組合結成|act of forming labor unions|other
+animalisation|獣性化|an act that makes people cruel or lacking normal human qualities|other
+spasmolysis|鎮痙|the relaxation or relief of muscle spasms|other
+pervaporation|浸透気化法|the concentration of a colloidal solution whose colloid will not pass through a semipermeable membrane|other
+autotomy|自切|spontaneous removal or casting off of a body part (as the tail of a lizard or claw of a lobster) especially when the organism is injured or under attack|other
+biologism|生物学主義|use of biological principles in explaining human especially social behavior|other
+parimutuel|パリミュチュエル方式|betting where winners share the total amount wagered|other
+tribuneship|護民官職|the position of tribune|other
+wardenship|刑務所長職|the position of warden|other
+colonoscopy|大腸内視鏡検査|visual examination of the colon (with a colonoscope) from the cecum to the rectum|other
+gastroscopy|胃内視鏡検査|visual examination of the stomach by means of a gastroscope inserted through the esophagus|other
+urinalysis|尿検査|the chemical analysis of urine (for medical diagnosis)|other
+uranalysis|尿検査|the chemical analysis of urine (for medical diagnosis)|other
+heliotherapy|日光療法|therapeutic exposure to sunlight|other
+adenoidectomy|アデノイド切除術|surgical removal of the adenoids|other
+adrenalectomy|副腎摘出術|surgical removal of one or both adrenal glands|other
+arthroplasty|関節形成術|surgical reconstruction or replacement of a malformed or degenerated joint|other
+arthroscopy|関節鏡手術|a minimally invasive operation to repair a damaged joint|other
+psychosurgery|精神外科|brain surgery on human patients intended to relieve severe and otherwise intractable mental or behavioral problems|other
+curettement|掻爬|surgery to remove tissue or growths from a bodily cavity (as the uterus) by scraping with a curette|other
+exenteration|内臓摘出|surgical removal of the organs within a body cavity (as those of the pelvis)|other
+gastrectomy|胃切除術|surgical removal of all or part of the stomach|other
+keratotomy|角膜切開|surgical incision into the cornea|other
+vitrectomy|硝子体切除|a surgical procedure that removes the vitreous humor and replace it with saline solution|other
+keratoplasty|角膜移植|a surgical procedure in which part or all of a damaged or diseased cornea is replaced by healthy corneal tissue from a donor|other
+liposuction|脂肪吸引|lipectomy (especially for cosmetic purposes) in which excess fatty tissue is removed from under the skin by suction|other
+laminectomy|椎弓切除|surgical removal of the bony arches on one or more vertebrae|other
+laparoscopy|腹腔鏡検査|laparotomy performed with a laparoscope that makes a small incision to examine the abdominal cavity (especially the ovaries and Fallopian tubes)|other
+meniscectomy|半月板切除術|surgical removal of the meniscus of the knee|other
+splenectomy|脾臓摘出|surgical removal of the spleen|other
+sympathectomy|交感神経切除|surgical interruption of a nerve pathway in the sympathetic nervous system|other
+thyroidectomy|甲状腺摘除|surgical removal of the thyroid gland|other
+myotomy|筋切開|surgical incision or division of a muscle|other
+neurosurgery|脳神経外科|any surgery that involves the nervous system (brain or spinal cord or peripheral nerves)|other
+rhinoplasty|隆鼻術|cosmetic surgery to improve the appearance of your nose|other
+polypectomy|ポリープ切除|surgical removal of a polyp|other
+tracheostomy|気管切開|a surgical operation that creates an opening into the trachea with a tube inserted to provide a passage for air|other
+clyster|浣腸|an injection of a liquid through the anus to stimulate evacuation|other
+valvotomy|弁膜切開|incision into a stenosed cardiac valve to relieve the obstruction|other
+valvulotomy|弁膜切開|incision into a stenosed cardiac valve to relieve the obstruction|other
+physiotherapy|理学療法|therapy that uses physical agents: exercise and massage and other modalities|other
+physiatrics|理学療法|therapy that uses physical agents: exercise and massage and other modalities|other
+phytotherapy|薬草療法|the use of plants or plant extracts for medicinal purposes (especially plants that are not part of the normal diet)|other
+hypnotherapy|催眠療法|the use of hypnosis in psychotherapy|other
+phototherapy|光線療法|the use of strong light to treat acne or hyperbilirubinemia of the newborn|other
+disinfection|消毒|treatment to destroy harmful microorganisms|other
+acupressure|指圧|treatment of symptoms by applying pressure with the fingers to specific pressure points on the body|other
+autogenics|自律訓練法|training patients in self-induced relaxation|other
+scumble|薄塗り|the application of very thin coat of color over the surface of a picture|other
+reassignment|再配置|assignment to a different duty|other
+squandering|浪費|spending resources lavishly and wastefully|other
+perpetration|犯行|the act of committing a crime|other
+pyramiding|ねずみ講|a fraudulent business practice involving some form of pyramid scheme e.g., the chain of distribution is artificially expanded by an excessive number of distributors selling to other distributors at progressively higher wholesale prices until retail prices are unnecessarily inflated|other
+indexation|インデックス連動|a system of economic regulation: wages and interest are tied to the cost-of-living index in order to reduce the effects of inflation|other
+babbitting|バビット合金張り|lining a surface or bearing with Babbitt metal|other
+hyperpnea|過呼吸|energetic (deep and rapid) respiration that occurs normally after exercise or abnormally with fever or various disorders|other
+biogeny|生物発生|the production of living organisms from other living organisms|other
+neurotropism|向神経性|an affinity for neural tissues|other
+thermotropism|向熱性|an orienting response to warmth|other
+chemotaxis|走化性|movement by a cell or organism in reaction to a chemical stimulus|other
+kinesis|動性|a movement that is a response to a stimulus but is not oriented with respect to the source of stimulation|other
+mydriasis|散瞳|reflex pupillary dilation as a muscle pulls the iris outward|other
+recalculation|再計算|the act of calculating again (usually to eliminate errors or to include additional data)|other
+resurvey|再測量|a new survey or study|other
+lipreading|読唇術|perceiving what a person is saying by observing the movements of the lips|other
+symbolizing|象徴化|the act of representing something with a symbol|other
+symbolising|象徴化|the act of representing something with a symbol|other
+lymphography|リンパ管造影法|roentgenographic examination of lymph nodes and lymph vessels after injection of a radiopaque contrast medium|other
+arteriography|動脈造影法|roentgenographic examination of arteries|other
+venography|静脈造影法|roentgenographic examination of veins|other
+myelography|脊髄造影法|roentgenography of the spinal cord to detect possible lesions (usually after injection of a contrast medium into the subarachnoid space)|other
+monoculture|単作|the cultivation of a single crop (on a farm or area or country)|other
+suffixation|接尾辞付加|formation of a word by means of a suffix|other
+novelization|ノベライズ|converting something into the form of a novel|other
+novelisation|ノベライズ|converting something into the form of a novel|other
+serigraphy|シルクスクリーン印刷|the act of making a print by the silkscreen method|other
+devisal|考案|the act of devising something|other
+paracentesis|穿刺|centesis of the belly to remove fluid for diagnosis|other
+thoracentesis|胸腔穿刺|removal of fluid from the chest by centesis for diagnostic or therapeutic purposes|other
+manhunt|犯人捜し|an organized search (by police) for a person (charged with a crime)|other
+collimation|視準|the accurate adjustment of the line of sight of a telescope|other
+calorimetry|熱量測定|measurement of quantities of heat|other
+densitometry|濃度測定|measuring the optical density of a substance by shining light on it and measuring its transmission|other
+dosimetry|線量測定|measuring the dose of radiation emitted by a radioactive source|other
+hydrometry|比重測定|the measurement of specific gravity|other
+gravimetry|重量測定|the measurement of specific gravity|other
+thermography|サーモグラフィー|diagnostic technique using a thermograph to record the heat produced by different parts of the body|other
+iconolatry|聖像崇拝|the worship of sacred images|other
+astrolatry|天体崇拝|the worship of planets or stars|other
+heliolatry|太陽崇拝|the worship of the sun|other
+zoolatry|動物崇拝|the worship of animals|other
+monolatry|単一神崇拝|the worship of a single god but without claiming that it is the only god|other
+ophiolatry|蛇崇拝|the worship of snakes|other
+inhabitancy|居住|the act of dwelling in or living permanently in a place (said of both animals and men)|other
+inhabitation|居住|the act of dwelling in or living permanently in a place (said of both animals and men)|other
+gastrogavage|経管栄養|feeding a nutrient solution into the stomach through a tube through a surgically created opening|other
+obviation|防止|the act of preventing something by anticipating and disposing of it effectively|other
+forestalling|先回り|the act of preventing something by anticipating and disposing of it effectively|other
+expressage|急送|rapid transport of goods|other
+telemarketing|テレマーケティング|the use of the telephone as an interactive medium for promotion and sales|other
+teleselling|電話販売|the use of the telephone as an interactive medium for promotion and sales|other
+telecommerce|電話商取引|the use of the telephone as an interactive medium for promotion and sales|other
+nomenklatura|特権官僚層|the system of patronage in communist countries|other
+antifeminism|アンチフェミニズム|activity indicative of belief in the superiority of men over women|other
+counterblow|反撃|a return blow|other
+countersuit|反訴|a suit brought against someone who has sued you|other
+integrating|統合|the action of incorporating a racial or religious group into a community|other
+desegregation|人種差別撤廃|the action of incorporating a racial or religious group into a community|other
+bohemianism|ボヘミアン気質|conduct characteristic of a bohemian|other
+reprisal|報復行為|a retaliatory action against an enemy in wartime|other
+readmission|再入院|the act of admitting someone again|other
+hooliganism|暴力行為|willful wanton and malicious destruction of the property of others|other
+molter|脱皮する動物|an animal (especially birds and arthropods and reptiles) that periodically shed their outer layer (feathers or cuticle or skin or hair)|other
+moulter|脱皮する動物|an animal (especially birds and arthropods and reptiles) that periodically shed their outer layer (feathers or cuticle or skin or hair)|other
+arbovirus|アルボウイルス|a large heterogeneous group of RNA viruses divisible into groups on the basis of the virions|other
+arborvirus|アルボウイルス|a large heterogeneous group of RNA viruses divisible into groups on the basis of the virions|other
+virion|ビリオン|a complete viral particle|other
+arenavirus|アレナウイルス|animal viruses belonging to the family Arenaviridae|other
+bunyavirus|ブニアウイルス|an animal virus belonging to the family Bunyaviridae|other
+filovirus|フィロウイルス|animal viruses belonging to the family Filoviridae|other
+flavivirus|フラビウイルス|animal viruses belonging to the family Flaviviridae|other
+poxvirus|ポックスウイルス|any of a group of viruses that can cause pox diseases in vertebrates|other
+viroid|ウイロイド|the smallest of viruses|other
+virusoid|ウイロイド|the smallest of viruses|other
+coliphage|大腸菌ファージ|a bacteriophage that infects the bacterium Escherichia coli|other
+hepadnavirus|ヘパドナウイルス|a group of animal DNA viruses including viruses of ducks and woodchucks and squirrels and others as well as the virus causing hepatitis B in humans|other
+myxovirus|ミクソウイルス|any of a group of RNA viruses including those that cause influenza and mumps|other
+paramyxovirus|パラミクソウイルス|a group of viruses including those causing mumps and measles|other
+poliovirus|ポリオウイルス|the virus causing poliomyelitis|other
+echovirus|エコーウイルス|any of a group of viruses associated with various diseases including viral meningitis and mild respiratory disorders and diarrhea in newborn infants|other
+papovavirus|パポーバウイルス|any of a group of animal viruses associated with or causing papillomas or polyomas|other
+polyoma|ポリオーマ|a virus the can initiate various kinds of tumors in mice|other
+rhabdovirus|ラブドウイルス|any of a group of arboviruses including those causing rabies|other
+reovirus|レオウイルス|any of a group of non-arboviruses including the rotavirus causing infant enteritis|other
+spirilla|螺旋菌|any flagellated aerobic bacteria having a spirally twisted rodlike form|other
+enterics|腸内細菌|rod-shaped Gram-negative bacteria|other
+entric|腸内細菌|rod-shaped Gram-negative bacteria|other
+actinomycete|放線菌|any bacteria (some of which are pathogenic for humans and animals) belonging to the order Actinomycetales|other
+streptomyces|ストレプトマイセス属|aerobic bacteria (some of which produce the antibiotic streptomycin)|other
+mycobacteria|マイコバクテリア|rod-shaped bacteria some saprophytic or causing diseases|other
+mycobacterium|マイコバクテリア|rod-shaped bacteria some saprophytic or causing diseases|other
+diplococcus|双球菌|Gram-positive bacteria usually occurring in pairs|other
+streptococci|連鎖球菌|spherical Gram-positive bacteria occurring in pairs or chains|other
+spirochaete|スピロヘータ|parasitic or free-living bacteria|other
+ectoparasite|外部寄生虫|any external parasitic organism (as fleas)|other
+ectozoon|外部寄生虫|any external parasitic organism (as fleas)|other
+epizoon|外部寄生虫|any external parasitic organism (as fleas)|other
+euglenoid|ユーグレナ類|marine and freshwater green or colorless flagellate organism|other
+euglenophyte|ユーグレナ類|marine and freshwater green or colorless flagellate organism|other
+euglenid|ユーグレナ類|marine and freshwater green or colorless flagellate organism|other
+mastigophoran|鞭毛虫|a usually nonphotosynthetic free-living protozoan with whiplike appendages|other
+mastigophore|鞭毛虫|a usually nonphotosynthetic free-living protozoan with whiplike appendages|other
+cryptomonad|クリプト藻|common in fresh and salt water appearing along the shore as algal blooms|other
+cryptophyte|クリプト藻|common in fresh and salt water appearing along the shore as algal blooms|other
+merozoite|メロゾイト|a cell that arises from the asexual division of a parent sporozoan during its life cycle|other
+cytostome|細胞口|mouth of a protozoan|other
+blastomere|割球|any cell resulting from cleavage of a fertilized egg|other
+blastula|胞胚|early stage of an embryo produced by cleavage of an ovum|other
+blastosphere|胞胚|early stage of an embryo produced by cleavage of an ovum|other
+trophoblast|栄養膜|the membrane that forms the wall of the blastocyst in early development|other
+gastrula|原腸胚|double-walled stage of the embryo resulting from invagination of the blastula|other
+archenteron|原腸|central cavity of the gastrula|other
+blastopore|原口|the opening into the archenteron|other
+ectoderm|外胚葉|the outer germ layer that develops into skin and nervous tissue|other
+exoderm|外胚葉|the outer germ layer that develops into skin and nervous tissue|other
+ectoblast|外胚葉|the outer germ layer that develops into skin and nervous tissue|other
+vitellus|卵黄|nutritive material of an ovum stored for the nutrition of an embryo (especially the yellow mass of a bird or reptile egg)|other
+notochord|脊索|a flexible rodlike structure that forms the supporting axis of the body in the lowest chordates and lowest vertebrates and in embryos of higher vertebrates|other
+lancelet|ナメクジウオ|small translucent lancet-shaped burrowing marine animal|other
+amphioxus|ナメクジウオ|small translucent lancet-shaped burrowing marine animal|other
+salp|サルパ|minute floating marine tunicate having a transparent body with an opening at each end|other
+salpa|サルパ|minute floating marine tunicate having a transparent body with an opening at each end|other
+amniote|有羊膜類|any member of the Amniota|other
+amnion|羊膜|thin innermost membranous sac enclosing the developing embryo of higher vertebrates (reptiles, birds and mammals)|other
+chorion|絨毛膜|the outermost membranous sac enclosing the embryo in higher vertebrates (reptiles, birds and mammals)|other
+allantois|尿膜|the vascular fetal membrane that lies below the chorion and develops from the hindgut in many embryonic higher vertebrates (reptiles, birds and mammals)|other
+cyclostome|円口類|primitive aquatic vertebrate|other
+rabbitfish|ギンザメ|large European chimaera|other
+elasmobranch|板鰓類|any of numerous fishes of the class Chondrichthyes characterized by a cartilaginous skeleton and placoid scales: sharks|other
+selachian|板鰓類|any of numerous fishes of the class Chondrichthyes characterized by a cartilaginous skeleton and placoid scales: sharks|other
+crampfish|シビレエイ|any sluggish bottom-dwelling ray of the order Torpediniformes having a rounded body and electric organs on each side of the head capable of emitting strong electric discharges|other
+numbfish|シビレエイ|any sluggish bottom-dwelling ray of the order Torpediniformes having a rounded body and electric organs on each side of the head capable of emitting strong electric discharges|other
+archaeornis|始祖鳥|extinct primitive toothed bird with a long feathered tail and three free clawed digits on each wing|other
+apteryx|キーウィ|nocturnal flightless bird of New Zealand having a long neck and stout legs|other
+honeysucker|ミツスイ|Australasian bird with tongue and bill adapted for extracting nectar|other
+accentor|イワヒバリ|small sparrow-like songbird of mountainous regions of Eurasia|other
+dunnock|ヨーロッパカヤクグリ|small brownish European songbird|other
+titlark|タヒバリ|a songbird that lives mainly on the ground in open country|other
+brambling|アトリ|Eurasian finch|other
+hawfinch|シメ|a common large finch of Eurasia|other
+pyrrhuloxia|ムネアカコウカンチョウ|crested grey-and-red bird of southwest United States and Mexico|other
+weaverbird|ハタオリドリ|finch-like African and Asian colonial birds noted for their elaborately woven nests|other
+avadavat|ベニスズメ|red Asian weaverbirds often kept as cage birds|other
+amadavat|ベニスズメ|red Asian weaverbirds often kept as cage birds|other
+woodhewer|キバシリ|any of numerous South American and Central American birds with a curved bill and stiffened tail feathers that climb and feed like woodpeckers|other
+woodcreeper|キバシリ|any of numerous South American and Central American birds with a curved bill and stiffened tail feathers that climb and feed like woodpeckers|other
+goldcrest|キクイタダキ|European kinglet with a black-bordered yellow crown patch|other
+hangbird|ボルチモアムクドリモドキ|eastern subspecies of northern oriole|other
+bushtit|ヤブガラ|active grey titmice of western North America|other
+verdin|アメリカツリスガラ|very small yellow-headed titmouse of western North America|other
+cedarbird|ヒメレンジャク|widely distributed over temperate North America|other
+urodele|有尾類|amphibians that resemble lizards|other
+amphiuma|アンヒューマ|aquatic eel-shaped salamander having two pairs of very small feet|other
+ranid|アカガエル|insectivorous usually semiaquatic web-footed amphibian with smooth moist skin and long hind legs|other
+diapsid|双弓類|reptile having a pair of openings in the skull behind each eye|other
+hawkbill|タイマイ|pugnacious tropical sea turtle with a hawk-like beak|other
+chamaeleon|カメレオン|lizard of Africa and Madagascar able to change skin color and having a projectile tongue|other
+archosaur|主竜類|extinct reptiles including: dinosaurs|other
+pisanosaur|ピサノサウルス|primitive dinosaur found in Argentina|other
+pisanosaurus|ピサノサウルス|primitive dinosaur found in Argentina|other
+staurikosaur|スタウリコサウルス|primitive dinosaur found in Brazil|other
+thyreophoran|装盾亜目|armored dinosaurs: stegosaurs and ankylosaurs|other
+ankylosaurus|アンキロサウルス|having the back covered with thick bony plates|other
+protoceratops|プロトケラトプス|small horned dinosaur|other
+styracosaur|スティラコサウルス|an unusual ceratopsian dinosaur having many large spikes around the edge of its bony frill and a long nose horn|other
+styracosaurus|スティラコサウルス|an unusual ceratopsian dinosaur having many large spikes around the edge of its bony frill and a long nose horn|other
+psittacosaur|プシッタコサウルス|primitive dinosaur actually lacking horns and having only the beginning of a frill|other
+euronithopod|鳥脚類|widespread group including duck-billed dinosaurs and their early relatives (hadrosaurs, trachodon and iguanodon)|other
+edmontosaurus|エドモントサウルス|duck-billed dinosaur from Canada found as a fossilized mummy with skin|other
+trachodon|トラコドン|large duck-billed dinosaur of the Cretaceous period|other
+trachodont|トラコドン|large duck-billed dinosaur of the Cretaceous period|other
+apatosaur|雷竜|huge quadrupedal herbivorous dinosaur common in North America in the late Jurassic|other
+apatosaurus|雷竜|huge quadrupedal herbivorous dinosaur common in North America in the late Jurassic|other
+brontosaurus|雷竜|huge quadrupedal herbivorous dinosaur common in North America in the late Jurassic|other
+coelophysis|コエロフィシス|one of the oldest known dinosaurs|other
+tyrannosaurus|ティラノサウルス|large carnivorous bipedal dinosaur having enormous teeth with knifelike serrations|other
+compsognathus|コンプソグナトゥス|very small bipedal carnivorous dinosaur of the late Jurassic in Bavaria|other
+herrerasaur|ヘレラサウルス|a kind of theropod dinosaur found in Argentina|other
+herrerasaurus|ヘレラサウルス|a kind of theropod dinosaur found in Argentina|other
+eoraptor|エオラプトル|a theropod dinosaur of the genus Eoraptor|other
+megalosaur|メガロサウルス|gigantic carnivorous bipedal dinosaur of the Jurassic or early Cretaceous in Europe|other
+megalosaurus|メガロサウルス|gigantic carnivorous bipedal dinosaur of the Jurassic or early Cretaceous in Europe|other
+velociraptor|ヴェロキラプトル|small active carnivore that probably fed on protoceratops|other
+deinonychus|デイノニクス|swift agile wolf-sized bipedal dinosaur having a large curved claw on each hind foot|other
+utahraptor|ユタラプトル|large (20-ft ) and swift carnivorous dinosaur having an upright slashing claw 15 inches long on each hind foot|other
+superslasher|ユタラプトル|large (20-ft ) and swift carnivorous dinosaur having an upright slashing claw 15 inches long on each hind foot|other
+synapsid|単弓類|extinct reptile having a single pair of lateral temporal openings in the skull|other
+edaphosaurus|エダフォサウルス|heavy-bodied reptile with a dorsal sail or crest|other
+ichthyosaur|魚竜|any of several marine reptiles of the Mesozoic having a body like a porpoise with dorsal and tail fins and paddle-shaped limbs|other
+ichthyosaurus|イクチオサウルス|ichthyosaurs of the Jurassic|other
+plesiosaurus|プレシオザウルス|extinct marine reptile with a small head on a long neck a short tail and four paddle-shaped limbs|other
+colubrid|ナミヘビ|mostly harmless temperate-to-tropical terrestrial or arboreal or aquatic snakes|other
+ixodid|マダニ|ticks having a hard shield on the back and mouth parts that project from the head|other
+acarid|ダニ|very small free-living arachnid that is parasitic on animals or plants|other
+sarcoptid|ヒゼンダニ|whitish mites that attack the skin of humans and other animals|other
+tetranychid|ハダニ|web-spinning mite that attacks garden plants and fruit trees|other
+eurypterid|ウミサソリ|large extinct scorpion-like arthropod considered related to horseshoe crabs|other
+capercaillie|ヨーロッパオオライチョウ|large black Old World grouse|other
+capercailzie|ヨーロッパオオライチョウ|large black Old World grouse|other
+maleo|セレベスツカツクリ|Celebes megapode that lays eggs in holes in sandy beaches|other
+cushat|モリバト|Eurasian pigeon with white patches on wings and neck|other
+hoopoo|ヤツガシラ|any of several crested Old World birds with a slender downward-curved bill|other
+bluewing|ミカヅキシマアジ|American teal|other
+garganey|シマアジ|small Eurasian teal|other
+wigeon|ヒドリガモ|freshwater duck of Eurasia and northern Africa related to mallards and teals|other
+pintail|オナガガモ|long-necked river duck of the Old and New Worlds having elongated central tail feathers|other
+bufflehead|ヒメハジロ|small North American diving duck|other
+sawbill|アイサ|large crested fish-eating diving duck having a slender hooked bill with serrated edges|other
+greylag|ハイイロガン|common grey wild goose of Europe|other
+graylag|ハイイロガン|common grey wild goose of Europe|other
+monotreme|単孔類|the most primitive mammals comprising the only extant members of the subclass Prototheria|other
+metatherian|有袋類|primitive pouched mammals found mainly in Australia and the Americas|other
+pademelon|ヤブワラビー属|small reddish-brown wallabies of scrubby areas of Australia and New Guinea|other
+paddymelon|ヤブワラビー属|small reddish-brown wallabies of scrubby areas of Australia and New Guinea|other
+numbat|フクロアリクイ|small Australian marsupial having long snout and strong claws for feeding on termites|other
+shrewmouse|トガリネズミ|small mouselike mammal with a long snout|other
+tendrac|テンレック|small often spiny insectivorous mammal of Madagascar|other
+hypodermis|皮下組織|layer of cells that secretes the chitinous cuticle in e.g. arthropods|other
+plumule|綿羽|down feather of young birds|other
+vibrissa|ひげ|a long stiff hair growing from the snout or brow of most mammals as e.g. a cat|other
+operculum|蓋|a hard flap serving as a cover for (a) the gill slits in fishes or (b) the opening of the shell in certain gastropods when the body is retracted|other
+squama|うろこ|a protective structure resembling a scale|other
+scute|鱗板|large bony or horny plate as on an armadillo or turtle or the underside of a snake|other
+sclerite|骨片|hard plate or element of the exoskeleton of some arthropods|other
+lorica|ロリカ|a hard protective sheath (as secreted by certain protoctists, for example)|other
+coelenteron|腔腸|the saclike body cavity of a coelenterate|other
+choanocyte|襟細胞|any of the flagellated cells in sponges having a collar of cytoplasm around the flagellum|other
+metazoan|後生動物|any animal of the subkingdom Metazoa|other
+cnidarian|刺胞動物|radially symmetrical animals having saclike bodies with only one opening and tentacles with stinging structures|other
+planula|プラヌラ|the flat ciliated free-swimming larva of hydrozoan coelenterates|other
+hydrozoan|ヒドロ虫類|colonial coelenterates having the polyp phase dominant|other
+hydroid|ヒドロ虫類|colonial coelenterates having the polyp phase dominant|other
+ctenophore|有櫛動物|biradially symmetrical hermaphroditic solitary marine animals resembling jellyfishes having for locomotion eight rows of cilia arranged like teeth in a comb|other
+helminth|蠕虫|worm that is parasitic on the intestines of vertebrates especially roundworms and tapeworms and flukes|other
+arrowworm|毛顎動物|any worm of the Chaetognatha|other
+chaetognath|毛顎動物|any worm of the Chaetognatha|other
+planarian|プラナリア|free-swimming mostly freshwater flatworms|other
+echinococcus|エキノコックス|tapeworms whose larvae are parasitic in humans and domestic animals|other
+nemertean|紐形動物|soft unsegmented marine worms that have a threadlike proboscis and the ability to stretch and contract|other
+nemertine|紐形動物|soft unsegmented marine worms that have a threadlike proboscis and the ability to stretch and contract|other
+threadworm|蟯虫|small threadlike worm infesting human intestines and rectum especially in children|other
+oligochaete|貧毛類|hermaphroditic terrestrial and aquatic annelids having bristles borne singly along the length of the body|other
+lobworm|イトメ|marine worms having a row of tufted gills along each side of the back|other
+neritid|アマガイ|operculate seasnail of coastal waters with a short spiral shell|other
+nerita|アマガイ|a neritid gastropod having a short smooth or spirally ridged shell with thick usually toothed outer lip and toothed operculum|other
+capiz|カピスガイ|marine bivalve common in Philippine coastal waters characterized by a large thin flat translucent shell|other
+teredinid|フナクイムシ|wormlike marine bivalve that bores into wooden piers and ships by means of drill-like shells|other
+teredo|フナクイムシ|typical shipworm|other
+dibranchiate|二鰓類|cephalopods having two gills|other
+dibranch|二鰓類|cephalopods having two gills|other
+architeuthis|ダイオウイカ|largest mollusk known about but never seen (to 60 feet long)|other
+ventriculus|砂嚢|thick-walled muscular pouch below the crop in many birds and reptiles for grinding food|other
+sandhopper|ハマトビムシ|small amphipod crustaceans that hop like fleas|other
+daphnia|ミジンコ|minute freshwater crustacean having a round body enclosed in a transparent shell|other
+cirriped|フジツボ類|marine crustaceans with feathery food-catching appendages|other
+cirripede|フジツボ類|marine crustaceans with feathery food-catching appendages|other
+onychophoran|有爪動物|any of numerous velvety-skinned wormlike carnivorous animals common in tropical forests having characteristics of both arthropods and annelid worms|other
+peripatus|カギムシ|any of numerous velvety-skinned wormlike carnivorous animals common in tropical forests having characteristics of both arthropods and annelid worms|other
+shoebill|ハシビロコウ|large stork-like bird of the valley of the White Nile with a broad bill suggesting a wooden shoe|other
+shoebird|ハシビロコウ|large stork-like bird of the valley of the White Nile with a broad bill suggesting a wooden shoe|other
+swamphen|バン|any of various small aquatic birds of the genus Gallinula distinguished from rails by a frontal shield and a resemblance to domestic hens|other
+hemipode|ミフウズラ|small quail-like terrestrial bird of southern Eurasia and northern Africa that lacks a hind toe|other
+seafowl|海鳥|a bird that frequents coastal waters and the open ocean: gulls|other
+kildeer|フタオビチドリ|American plover of inland waters and fields having a distinctive cry|other
+turnstone|キョウジョシギ|migratory shorebirds of the plover family that turn over stones in searching for food|other
+greenshank|アオアシシギ|large European sandpiper with greenish legs|other
+sanderling|ミユビシギ|small sandpiper that breeds in the Arctic and migrates southward along sandy coasts in most of world|other
+stiltbird|セイタカシギ|long-legged three-toed black-and-white wading bird of inland ponds and marshes or brackish lagoons|other
+razorbill|オオハシウミガラス|black-and-white northern Atlantic auk having a compressed sharp-edged bill|other
+dovekie|ヒメウミスズメ|small short-billed auk abundant in Arctic regions|other
+murre|ウミガラス|black-and-white diving bird of northern seas|other
+finback|ナガスクジラ|large flat-headed whalebone whale having deep furrows along the throat|other
+cachalot|マッコウクジラ|large whale with a large cavity in the head containing spermaceti and oil|other
+vaquita|コガシラネズミイルカ|a short porpoise that lives in the Gulf of California|other
+sirenian|海牛|any of two families of large herbivorous aquatic mammals with paddle-shaped tails and flipper-like forelimbs and no hind limbs|other
+pinniped|鰭脚類|aquatic carnivorous mammal having a streamlined body specialized for swimming with limbs modified as flippers|other
+pinnatiped|鰭脚類|aquatic carnivorous mammal having a streamlined body specialized for swimming with limbs modified as flippers|other
+fissiped|裂脚類|terrestrial carnivores|other
+dachsie|ダックスフント|small long-bodied short-legged German breed of dog having a short sleek coat and long drooping ears|other
+otterhound|オッターハウンド|hardy British hound having long pendulous ears and a thick coarse shaggy coat with an oily undercoat|other
+affenpinscher|アーフェンピンシャー|European breed of small dog resembling a terrier with dark wiry hair and a tufted muzzle|other
+hyaena|ハイエナ|doglike nocturnal mammal of Africa and southern Asia that feeds chiefly on carrion|other
+catamountain|ヨーロッパヤマネコ|bushy-tailed wildcat of Europe that resembles the domestic cat and is regarded as the ancestor of the domestic cat|other
+margay|マーゲイ|small spotted wildcat found from Texas to Brazil|other
+tigon|タイゴン|offspring of a male tiger and a female lion|other
+chetah|チーター|long-legged spotted cat of Africa and southwestern Asia having nonretractile claws|other
+viverrine|ジャコウネコ類|small cat-like predatory mammals of warmer parts of the Old World|other
+binturong|ビントロング|arboreal civet of Asia having a long prehensile tail and shaggy black hair|other
+mierkat|ミーアキャット|a mongoose-like viverrine of South Africa having a face like a lemur and only four toes|other
+pipistrelle|アブラコウモリ|small European brown bat|other
+pipistrel|アブラコウモリ|small European brown bat|other
+elytron|鞘翅|either of the horny front wings in beetles and some other insects which cover and protect the functional hind wings|other
+caliculus|小杯状構造|a small cup-shaped structure (as a taste bud or optic cup or cavity of a coral containing a polyp)|other
+mecopteran|シリアゲムシ|any of various carnivorous insects of the order Mecoptera|other
+collembolan|トビムシ|any of numerous minute wingless primitive insects possessing a special abdominal appendage that allows the characteristic nearly perpetual springing pattern|other
+springtail|トビムシ|any of numerous minute wingless primitive insects possessing a special abdominal appendage that allows the characteristic nearly perpetual springing pattern|other
+proturan|カマアシムシ|any of several minute primitive wingless and eyeless insects having a cone-shaped head|other
+telsontail|カマアシムシ|any of several minute primitive wingless and eyeless insects having a cone-shaped head|other
+longicorn|カミキリムシ|long-bodied beetle having very long antennae|other
+elater|コメツキムシ|any of various widely distributed beetles|other
+elaterid|コメツキムシ|any of various widely distributed beetles|other
+meloid|ツチハンミョウ|beetle that produces a secretion that blisters the skin|other
+tenebrionid|ゴミムシダマシ|sluggish hard-bodied black terrestrial weevil whose larvae feed on e.g. decaying plant material or grain|other
+dipteran|双翅類|insects having usually a single pair of functional wings (anterior pair) with the posterior pair reduced to small knobbed structures and mouth parts adapted for sucking or lapping or piercing|other
+dipteron|双翅類|insects having usually a single pair of functional wings (anterior pair) with the posterior pair reduced to small knobbed structures and mouth parts adapted for sucking or lapping or piercing|other
+sandfly|スナバエ|any of various small dipterous flies|other
+hymenopteran|膜翅類|insects having two pairs of membranous wings and an ovipositor specialized for stinging or piercing|other
+hymenopteron|膜翅類|insects having two pairs of membranous wings and an ovipositor specialized for stinging or piercing|other
+hymenopter|膜翅類|insects having two pairs of membranous wings and an ovipositor specialized for stinging or piercing|other
+chalcidfly|コバチ|any of various tiny insects whose larvae are parasites on eggs and larvae of other insects|other
+chalcid|コバチ|any of various tiny insects whose larvae are parasites on eggs and larvae of other insects|other
+orthopteron|直翅類|any of various insects having leathery forewings and membranous hind wings and chewing mouthparts|other
+orthopteran|直翅類|any of various insects having leathery forewings and membranous hind wings and chewing mouthparts|other
+crotonbug|チャバネゴキブリ|small light-brown cockroach brought to United States from Europe|other
+psylla|キジラミ|small active cicada-like insect with hind legs adapted for leaping|other
+psyllid|キジラミ|small active cicada-like insect with hind legs adapted for leaping|other
+spittlebug|アワフキムシ|small leaping herbivorous insect that lives in a mass of protective froth which it and its larvae secrete|other
+froghopper|アワフキムシ|a variety of spittlebug|other
+planthopper|ウンカ|related to the leafhoppers and spittlebugs but rarely damages cultivated plants|other
+stonefly|カワゲラ|primitive winged insect with a flattened body|other
+plecopteran|カワゲラ類|primitive winged insect with a flattened body|other

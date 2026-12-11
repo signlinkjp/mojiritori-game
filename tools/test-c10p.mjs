@@ -4,7 +4,7 @@ const d=fs.readFileSync(new URL('../data.js',import.meta.url),'utf8');
 const e=fs.readFileSync(new URL('../engine.js',import.meta.url),'utf8');
 const E=new Function(d+'\n'+e+'\nreturn MR_ENGINE;')();
 let checks=0;function check(n,x){assert.ok(x,n);checks++;console.log('PASS '+n)}
-check('dictionary count',E.dictSize('en')===36778);
+check('dictionary count',E.dictSize('en')===40025);
 for(const [name,item,count] of [['bomb',E.BOMB,9],['vertical',E.ROCKET_V,7],['horizontal',E.ROCKET_H,7],['cross',E.ROCKET_X,13]]){
  check(name+' center',E.itemCells(item,24,7).length===count);
  check(name+' unique cells',new Set(E.itemCells(item,24,7)).size===count);
