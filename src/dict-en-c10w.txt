@@ -1,0 +1,115 @@
+edacious|大食いの|devouring or craving food in great quantities|other
+untracked|踏み跡のない|lacking pathways|other
+unreachable|到達できない|inaccessibly located or situated|other
+unreached|到達していない|inaccessibly located or situated|other
+alkalic|アルカリ性の|relating to or containing an alkali|other
+amphoteric|酸・塩基の両性を示す|having characteristics of both an acid and a base and capable of reacting as either|other
+amphiprotic|プロトンを授受できる|having characteristics of both an acid and a base and capable of reacting as either|other
+acropetal|基部から先端へ向かう|of leaves or flowers|other
+basipetal|先端から基部へ向かう|of leaves or flowers|other
+unresisting|抵抗しない|offering no resistance|other
+subacute|亜急性の|less than acute|other
+reconciling|調和させる|tending to reconcile or accommodate|other
+nonadaptive|適応に役立たない|(of a trait or condition) failing to serve an adjustive purpose|other
+complemental|補完する|acting as or providing a complement (something that completes the whole)|other
+completing|完成させる|acting as or providing a complement (something that completes the whole)|other
+mucilaginous|粘液状の|having the sticky properties of an adhesive|other
+resiny|樹脂のような|having the characteristics of pitch or tar|other
+monocled|片眼鏡を掛けた|wearing, or having the face adorned with, eyeglasses or an eyeglass|other
+embossed|浮き出し模様の|embellished with a raised pattern created by pressure or embroidery|other
+crocketed|唐草状の装飾がある|(of a gable or spire) furnished with a crocket (an ornament in the form of curved or bent foliage)|other
+studded|鋲などをちりばめた|dotted or adorned with or as with studs or nailheads|other
+unembellished|飾り気のない|lacking embellishment or ornamentation|other
+unornamented|装飾のない|lacking embellishment or ornamentation|other
+preferential|優遇する|manifesting partiality|other
+venturous|冒険心のある|disposed to venture or take risks|other
+unadventurous|冒険を好まない|lacking in boldness|other
+unadvisable|勧められない|not prudent or wise|other
+aerophilic|好気性の|depending on free oxygen or air|other
+aerophilous|好気性の|depending on free oxygen or air|other
+oxidative|酸化に関する|taking place in the presence of oxygen|other
+anaerobiotic|嫌気性の|living or active in the absence of free oxygen|other
+aesthetical|美的な|concerning or characterized by an appreciation of beauty or good taste|other
+esthetical|美的な|concerning or characterized by an appreciation of beauty or good taste|other
+unartistic|芸術性に乏しい|lacking aesthetic sensibility|other
+unimpressed|感銘を受けない|not moved to serious regard|other
+uninfluenced|影響されていない|not influenced or affected|other
+unswayed|心を動かされない|not influenced or affected|other
+unstilted|自然で堅苦しくない|flowing naturally and continuously|other
+affirmatory|肯定的な|affirming or giving assent|other
+appalled|仰天した|struck with fear, dread, or consternation|other
+dismayed|うろたえた|struck with fear, dread, or consternation|other
+panicked|パニックに陥った|thrown into a state of intense fear or desperation|other
+unstirred|かき混ぜていない|not agitated by stirring|other
+galling|いら立たせる|causing irritation or annoyance|other
+pestering|しつこく悩ませる|causing irritation or annoyance|other
+stressful|ストレスの多い|extremely irritating to the nerves|other
+recursive|再帰的な|of or relating to a recursion|other
+unalienable|譲渡できない|incapable of being repudiated or transferred to another|other
+precocial|早成性の|(of hatchlings) covered with down and having eyes open|other
+polysemous|多義的な|of words|other
+polysemantic|多義的な|of words|other
+aspiring|大志を抱く|desiring or striving for recognition or advancement|other
+hardscrabble|ぎりぎりの生活水準の|barely satisfying a lower standard|other
+polysynthetic|抱合語的な|forming derivative or compound words by putting together constituents each of which expresses a single definite meaning|other
+angered|怒った|marked by extreme anger|other
+enraged|激怒した|marked by extreme anger|other
+infuriated|激怒した|marked by extreme anger|other
+maddened|ひどく怒った|marked by extreme anger|other
+incensed|憤慨した|angered at something unjust or wrong|other
+outraged|憤慨した|angered at something unjust or wrong|other
+accompanying|付随する|following or accompanying as a consequence|other
+ensuant|結果として続く|following or accompanying as a consequence|other
+subaqueous|水中の|growing or remaining under water|other
+prefatorial|序文としての|serving as an introduction or preface|other
+preparative|準備のための|preceding and preparing for something|other
+ensuing|続いて起こる|following immediately and as a result of what went before|other
+preprandial|食前の|preceding a meal (especially dinner)|other
+unappetizing|食欲をそそらない|not appetizing in appearance, aroma, or taste|other
+unappetising|食欲をそそらない|not appetizing in appearance, aroma, or taste|other
+inapposite|場違いな|of an inappropriate or misapplied nature|other
+columniform|円柱状の|having the form of a column|other
+columnlike|柱のような|having the form of a column|other
+bristled|剛毛のある|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+burred|とげのある|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+burry|とげのある|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+setose|剛毛で覆われた|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+setaceous|剛毛状の|having or covered with protective barbs or quills or spines or thorns or setae etc.|other
+unembarrassed|恥ずかしがらない|not embarrassed|other
+unassertive|自己主張が控えめな|inclined to timidity or lack of self-confidence|other
+stalkless|柄のない|attached directly by the base|other
+enwrapped|夢中になった|giving or marked by complete attention to|other
+enthralling|心を奪う|capturing interest as if by a spell|other
+entrancing|魅了する|capturing interest as if by a spell|other
+charismatic|人を引きつける魅力のある|possessing an extraordinary ability to attract|other
+mesmerizing|魅了する|attracting and holding interest as if by a spell|other
+spellbinding|心を奪う|attracting and holding interest as if by a spell|other
+prenominal|名詞の前に置かれる|of adjectives|other
+hearable|聞こえる|heard or perceptible by the ear|other
+unhearable|聞こえない|impossible to hear|other
+infrasonic|可聴周波数より低い|having frequencies below those of audible sound|other
+licenced|認可された|given official approval to act|other
+unaccredited|公認されていない|lacking official approval|other
+unlicenced|無許可の|lacking official approval|other
+addressable|アドレス指定できる|capable of being addressed|other
+gettable|入手できる|capable of being obtained|other
+getable|入手できる|capable of being obtained|other
+unavailable|利用できない|not available or accessible or at hand|other
+unobtainable|入手できない|not capable of being obtained|other
+unprocurable|入手できない|not capable of being obtained|other
+hibernating|冬眠中の|in a condition of biological rest or suspended animation|other
+sleepyheaded|眠そうな|ready to fall asleep|other
+slumbery|眠気を誘う|inclined to or marked by drowsiness|other
+incognizant|気づいていない|not aware|other
+anemophilous|風媒性の|of flowering plants (especially grasses etc) that are pollinated by the wind|other
+entomophilous|虫媒性の|of flowering plants (especially orchids etc) that are pollinated by insects|other
+consoling|慰めとなる|affording comfort or solace|other
+unreassuring|安心できない|not reassuring|other
+frontmost|最前部の|preceding all others in spatial position|other
+layered|層状の|with one layer on top of another|other
+sightly|見た目のよい|very pleasing to the eye|other
+unlovely|魅力のない|without beauty or charm|other
+unpicturesque|絵になる美しさのない|without beauty or charm|other
+prizewinning|受賞した|holding first place in a contest|other
+ameliorating|改善する|tending to ameliorate|other
+ameliorative|改善に役立つ|tending to ameliorate|other
