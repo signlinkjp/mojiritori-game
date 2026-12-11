@@ -1,14 +1,21 @@
 # C11 gloss repairs — words that shipped before Build 121 with a broken Japanese gloss.
 #
 # The 16k-word "large" band came from ejdict and its Japanese meaning was cut at
-# 12 characters. For most rows the cut lands on a whole phrase; for these 59 it
-# splits one, so the row read as a fragment on a player's screen:
-#   モーテル[motorとh / 句と違って「主語+述語動 / ラザーニャを肉・チーズ・ / captainの地位
-# Each row here is the whole, short Japanese gloss of the same sense.
+# 12 characters. Two groups are repaired here, and only the Japanese gloss of an
+# already shipped word ever changes (never the word set, never the order):
+#
+#   1. 59 rows whose 12-character cut splits one phrase, so the row read as a
+#      fragment on a player's screen:
+#        モーテル[motorとh / 句と違って「主語+述語動 / ラザーニャを肉・チーズ・ / captainの地位
+#      Each row is the whole, short Japanese gloss of the same sense.
+#   2. The 12-character rows audit/c11/short-gloss-candidates.tsv listed plus
+#      every other row the same scan found cut mid-word or mid-phrase
+#      (するもの(こと)は何でも / アーモンドの木は食用され / 全体の一部分として欠くこ),
+#      rewritten as the whole, short Japanese gloss of the same sense.
 #
 # Format:  word|Japanese
-# The word must already be shipped, and only its glosses change (never the word
-# set, never the order).  Checked by tools/check-gloss-c11.mjs.
+# The word must already be shipped, and only its glosses change.  Checked by
+# tools/check-gloss-c11.mjs.
 position|位置・場所
 positions|位置・場所（複数形）
 motel|モーテル（車で泊まる宿）
@@ -68,3 +75,223 @@ jade|ヒスイ・やせ馬
 hulk|老朽船・がらくた
 internship|実習期間
 mosque|モスク（イスラム教寺院）
+# group 2 — the 45 short-gloss candidates (dago is dropped, not repaired) and
+# every other 12-character row the same scan found cut mid-word or mid-phrase.
+whatever|何でも・どんなものでも
+countless|数えきれないほど多くの
+rattle|ガタガタと音をたてる
+worthwhile|時間をかける価値がある
+slash|さっと切りつける
+catchy|口ずさみたくなる・覚えやすい
+chrome|クロム・クロム合金
+slacks|スラックス・ふだん着用のズボン
+skinhead|スキンヘッド（1970年代英国の若者）
+linebacker|アメリカンフットボールの守備選手
+barrio|スペイン語系住民の地区
+spoilsport|他人の楽しみを台無しにする人
+busby|バズビー帽（近衛兵の毛皮帽）
+repartee|機知に富んだ応酬
+newsworthy|報道価値のある
+pineal|松果体の・松かさ状の
+codpiece|15〜16世紀の男性用股当て
+ragweed|ブタクサ（花粉症の原因）
+dogfish|ツノザメ類の小型のサメ
+prehensile|巻きついて物をつかむのに適した
+pantywaist|意気地なしの男・弱虫
+rattles|ガタガタと音をたてる（複数形）
+sousaphone|スーザフォン（大型の金管楽器）
+skyhook|空からの吊り上げ装置
+counterman|カウンター係の店員
+purdah|女性を人目から遠ざける風習
+guillemot|ウミスズメの仲間（北の海鳥）
+groundnut|落花生（ピーナッツ）
+panelist|パネリスト（討論の出演者）
+ladyfinger|指の形をしたスポンジケーキ
+coir|ココヤシの実の外皮の繊維
+chlorella|クロレラ（食用の藻）
+ratline|帆船の縄ばしご
+broadloom|広幅織りのじゅうたん
+frostiness|霜が降りるような寒さ
+boondoggle|暇つぶしの無駄仕事
+slam|ピシャリと閉める
+porch|玄関ポーチ・車寄せ
+vanilla|バニラ（ラン科のつる植物）
+wright|〜職人・〜作り（複合語で）
+hoover|電気掃除機で吸い取る
+shush|シッ（静かにさせる声）
+needy|暮らしに困っている・貧しい
+thatcher|屋根葺き職人
+groovy|しゃれた・いかす
+almond|アーモンドの木と実
+talisman|護符・お守り
+spam|迷惑メール
+adamant|断固とした・ゆるがない
+toil|精を出して働く
+replicate|複製する・繰り返す
+puffy|ふくれた・むくんだ
+maverick|独立独歩の人
+tribune|護民官（古代ローマ）
+flashback|回想場面・フラッシュバック
+blob|かたまり・しみ
+foolproof|失敗しない・だれでも使える
+dun|ねずみ色の馬・借金の催促
+silo|サイロ（円筒形の貯蔵庫）
+beeper|ポケットベル（呼び出し機）
+blip|レーダー上の小さな光点
+prowl|こっそりうろつく
+bluebell|青い釣鐘形の花の植物
+piccolo|ピッコロ（小型の笛）
+groupie|熱烈なファンの女性
+integral|不可欠な・積分の
+repetition|繰り返し・反復
+grits|粗びきのとうもろこし粥
+bitty|ほんの小さな
+rune|ルーン文字
+slipstream|スリップストリーム（後流）
+bray|ロバの鳴き声・すりつぶす
+escrow|エスクロー（第三者の保管）
+stickler|細かいことにこだわる人
+anklet|アンクレット・足首までの靴下
+tapioca|タピオカ（でんぷん）
+fizz|シューッと泡立つ
+dabble|水をパシャパシャする・手を出す
+croquet|クローケー（芝上の球技）
+gasket|パッキン・ガスケット
+christen|洗礼を施す・命名する
+blubber|クジラの脂肪・泣きわめく
+hitchhike|ヒッチハイクをする
+upscale|高級な・上流向けの
+leeway|余裕・自由裁量
+landau|ランドー（折りたたみ屋根の馬車）
+lope|ゆったりと走る
+changeling|取り替え子（伝説）
+potluck|持ち寄り料理
+peyote|ペヨーテ（幻覚性のサボテン）
+scuff|すり減らす・こする
+muss|乱す・散らかす
+spiky|とげとげした
+bellman|ベルボーイ（ホテルの荷物係）
+tumbleweed|タンブルウィード（風転がし草）
+slicker|レインコート
+dickey|ディッキー（替え襟・補助席）
+claymore|クレイモア（両手剣）
+jabber|早口でぺちゃくちゃしゃべる
+bandwagon|楽隊車・流行に乗る
+shortcake|ショートケーキ
+torrid|焼けつくように暑い
+rewire|配線をやり直す
+unearthly|この世のものとは思えない
+campion|マンテマ（ナデシコ科の花）
+minnow|小型の淡水魚（モロコ）
+sprawl|大の字に寝そべる・広がる
+deign|見下して〜してやる
+prattle|とりとめなくしゃべる
+hamstring|膝の裏の腱・無力にする
+raglan|ラグラン袖の
+ides|3・5・7・10月の15日
+snook|鼻先で親指を立てるしぐさ
+inaction|何もしないこと・不活動
+shortbread|ショートブレッド（バター菓子）
+wigwam|ウィグワム（先住民の小屋）
+tourney|馬上試合・トーナメント
+cornucopia|豊穣の角（コルヌコピア）
+sabra|イスラエル生まれのユダヤ人
+kith|知人・友人（成句で使う）
+bobsled|ボブスレー（そり競技）
+crawlspace|床下の狭い空間
+umpteenth|何度目かわからないほど多くの
+tirade|長く激しい非難の演説
+roughshod|滑り止めの鉄を打った・横暴な
+harridan|口うるさい意地悪な老女
+retch|むりやり吐こうとする
+braise|少量の液体でじっくり煮込む
+bola|ボーラ（石付きの投げ縄）
+egotism|自己中心的な考え
+muezzin|礼拝を呼びかける人
+cablegram|海底電信の電報
+spareribs|豚のスペアリブ
+pieta|ピエタ（聖母とキリストの像）
+cabriolet|ほろ付き2人乗り馬車・カブリオレ
+orangeade|オレンジエード（オレンジ飲料）
+scrounger|他人にたかる人
+akimbo|両手を腰に当ててひじを張る
+sequin|スパンコール
+blucher|ブラッチャー（ひも靴）
+gudgeon|カマツカ（川魚）・だまされやすい人
+footer|ページの下端・フッター
+payola|放送で流してもらう賄賂
+preempt|先取りする・先買権で取得する
+cavort|浮かれて飛び跳ねる
+cadenza|カデンツァ（独奏の見せ場）
+ampersand|アンパサンド（アンドの記号）
+eatable|食べられる・食用の
+smokeless|ほとんど煙の出ない
+decoupage|切り抜き絵を貼る工芸
+palimpsest|上書きされた羊皮紙
+exultation|大きな喜び・勝ち誇った気持ち
+lodestone|天然磁石・人を引きつけるもの
+martingale|馬具のむながい
+flycatcher|昆虫を飛びながら捕る鳥
+undervalue|実際より低く評価する
+presents|現在の・贈り物（複数形）
+located|位置を突きとめた
+slams|ピシャリと閉める（複数形）
+presented|贈った・提示した
+presenting|贈っている・提示している
+superiors|上司・目上の人たち
+slammed|ピシャリと閉めた
+satellites|衛星（複数形）
+slamming|ピシャリと閉めること
+skunk|スカンク
+gape|口をぽかんとあけて見とれる
+loll|だらりとくつろぐ
+laundryman|クリーニング店の男性従業員
+prizefight|賞金付きのプロボクシング試合
+gibber|わけの分からないことをしゃべる
+flummery|オートミールの甘い菓子
+redwing|ハゴロモガラス・ツグミの一種
+simulcast|同時放送する
+muckraker|醜聞をあばく人
+epicure|食通・美食家
+nutria|ヌートリア（水棲のげっ歯類）
+unplayable|プレーできない・打ち返せない
+abutment|橋台・支え
+trillium|エンレイソウ（ユリ科の植物）
+octavo|八つ折り判（本の大きさ）
+gingersnap|しょうが入りの硬いクッキー
+buckram|製本用の硬い綿布
+sundowner|日暮れ時の一杯・放浪者
+disbar|弁護士資格をはく奪する
+carpetbag|じゅうたん地の旅行かばん
+terrycloth|パイル地のタオル生地
+shirtwaist|襟と袖口付きのブラウス
+subcompact|小型の乗用車
+paling|杭を並べた柵
+claque|雇われて拍手する一団
+dolman|ドルマン（袖の広い上着）
+comity|礼儀と和合
+benzoate|安息香酸の塩
+coracle|柳の枝と獣皮の小舟
+minstrelsy|吟遊詩人の芸・歌謡団
+slipcover|取りはずせる家具カバー
+engross|すっかり夢中にさせる
+shrive|ざんげを聞いて罪を許す
+yashmak|イスラム女性のベール
+tatting|タティングレース
+unfledged|まだ羽のそろわない
+typescript|タイプで打った原稿
+strophe|詩の節（ストロフェ）
+bedspring|ベッドのばね
+skirl|バグパイプの甲高い音
+ebullience|喜びにあふれる様子
+aversive|避けようとする
+underdress|薄着をする・地味な服を着る
+sourball|すっぱい丸いキャンディ
+guipure|グピールレース
+transporter|車を運ぶ大型トラック
+harpsichord|ハープシコード（チェンバロ）
+kitchenette|簡易台所
+expurgate|不適切な箇所を削除する
+precast|型に入れて作られた
+decaffeinate|カフェインを取り除く
+typewriting|タイプで打つこと

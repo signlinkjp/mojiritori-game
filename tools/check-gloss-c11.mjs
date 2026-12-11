@@ -112,6 +112,27 @@ for (const line of fixRows) {
 fail('C11 broken-gloss repairs not in data.js', brokeMissing.length, brokeMissing.slice(0, 8).join(','));
 report('C11 broken-gloss repairs applied', brokeOk + ' / ' + fixRows.length);
 
+/* C11 finishing pass: the ethnic slur is gone, its one replacement is in, and
+ * no row is left with a 12-character gloss cut mid-phrase.  A 12-character row
+ * that still ends on a particle is the shape the ejdict cut left behind; the
+ * only rows allowed to keep it are ones whose whole sense ends that way
+ * (…こと), listed below. */
+const enSet = new Set(words);
+fail('ethnic slur dago still shipped', enSet.has('dago') ? 1 : 0);
+fail('C11 replacement word is missing', enSet.has('bento') ? 0 : 1);
+fail('English dictionary is not 40,025 words', words.length === 40025 ? 0 : 1, String(words.length));
+const COMPLETE_SHORT = new Set(['paraphrase', 'apotheosis', 'verbiage', 'slating', 'visualization', 'omnipresence', 'intangibility', 'hairsplitting', 'candidature']);
+const candidates = read('audit/c11/short-gloss-candidates.tsv').trim().split('\n').slice(1).map((l) => l.split('\t')[0]);
+const repaired = new Set(fixRows.map((l) => l.split('|')[0]));
+const unrepaired = candidates.filter((w) => w !== 'dago' && !repaired.has(w) && !COMPLETE_SHORT.has(w));
+fail('short-gloss candidates neither repaired nor confirmed complete', unrepaired.length, unrepaired.join(','));
+const dangling = words.filter((w) => {
+  const ja = E.glossRow('en', w)[0];
+  return [...ja].length === 12 && /(の|を|が|に|で|と|へ|や|も|から|より|ため)$/.test(ja) && !COMPLETE_SHORT.has(w);
+});
+fail('12-character gloss still cut mid-phrase', dangling.length, dangling.slice(0, 8).join(','));
+report('short-gloss candidates repaired', (candidates.length - unrepaired.length - 1) + ' / ' + (candidates.length - 1), 'dago dropped instead');
+
 /* The other seven languages are untouched by C10-AA / C11. */
 const sizes = {};
 for (const l of ['ja', 'ko', 'es', 'fr', 'de', 'it', 'pt']) sizes[l] = E.dictSize(l);

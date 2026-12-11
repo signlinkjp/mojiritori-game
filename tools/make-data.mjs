@@ -55,6 +55,16 @@ function splitLines(text) {
   return text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 }
 
+/* C11: words an Age 4+ board must never show, wherever a source list carries
+ * them. `dago` (an ethnic slur for an Italian or Spanish person) came in with
+ * the ejdict wide band and is dropped here, not just neutralised in its gloss;
+ * src/dict-en-c11add.txt adds the one safe everyday word that keeps the
+ * English dictionary at exactly 40,025. */
+const BLOCKED = { en: new Set(['dago']) };
+function blocked(lang, word) {
+  return Boolean(BLOCKED[lang] && BLOCKED[lang].has(word.toLowerCase()));
+}
+
 /* ---------- collect ---------- */
 const words = {};
 const gloss = {};
@@ -67,6 +77,7 @@ function add(lang, word, row, source) {
   const n = [...word].length;
   if (n < MIN || n > max) { (dropped[lang] ||= { length: 0 }); dropped[lang].length++; return; }
   if (unsafe(lang, word)) { (dropped[lang] ||= { safety: 0 }); dropped[lang].safety++; return; }
+  if (blocked(lang, word)) { (dropped[lang] ||= { safety: 0 }); dropped[lang].safety++; return; }
   /* Object.hasOwn, not a plain lookup: `constructor` is a real English word
    * and must not be mistaken for an inherited property. */
   if (Object.hasOwn(gloss[lang], word)) { (dropped[lang] ||= { dupe: 0 }); dropped[lang].dupe++; return; }
@@ -320,6 +331,15 @@ for (const file of ['src/dict-en-c10aa.txt', 'src/dict-en-c10ab.txt']) {
     if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(ja || '') || !en || !CATS.includes(cat) || extra.length) throw new Error('Invalid C10AA/C10AB row: ' + w);
     add('en', w, [ja, en, en, cat], 'c10aa');
   }
+}
+
+/* C11: the single reviewed everyday word that replaces the dropped slur and
+ * keeps the dictionary at 40,025. Appended at the end, so the head of the
+ * dictionary (what a hint prefers) does not move. */
+for (const line of splitLines(read('src/dict-en-c11add.txt'))) {
+  const [w, ja, en, cat, ...extra] = line.split('|');
+  if (!/^[a-z]{3,13}$/.test(w) || unsafe('en', w) || blocked('en', w) || Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(ja || '') || !en || !CATS.includes(cat) || extra.length) throw new Error('Invalid C11 addition: ' + w);
+  add('en', w, [ja, en, en, cat], 'c11add');
 }
 
 /* C10-AA gloss repairs for words that shipped before Build 120: the EJDict

@@ -1,0 +1,10 @@
+# C11: the one everyday English word added after the slur `dago` was dropped.
+#
+# `dago` came in with the ejdict wide band (src/dict-en-large.txt) and is now
+# blocked by name in tools/make-data.mjs, so the dictionary would fall to 40,024
+# without this row. `bento` was checked against all 40,025 shipped headwords
+# (absent) and against the six added languages; it is a safe, natural everyday
+# word a Japanese player already knows.
+#
+# Format:  word|日本語|plain English|category   (3–13 a–z letters, Age 4+ safe)
+bento|弁当|a Japanese packed lunch in a box|food

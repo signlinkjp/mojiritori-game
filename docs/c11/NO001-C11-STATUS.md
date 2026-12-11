@@ -90,3 +90,19 @@ C11 はアイテムを**詰み防止の修復（`ensureSolvable`）の後**に�
 - `data.js`・`www/data.js`・`ios/App/App/public/data.js` は**同一バイト**（`npm run www` 後に iOS の public へも同期）
 - `www/` は配信に必要な13ファイルのみ（4.4MB）。`data.js` は 3,935,111 B
 - TestFlight（Build 121）は**ユーザーの最終承認後に手動で発火**（ワークフローは `workflow_dispatch` のみ、push では走らない）
+
+## 仕上げ（同じ Build 121 に含める）— `dago` の差し替えと45行の和訳磨き
+
+ユーザーの選択（2026-12-11 20:51「差別語 dago（1語差替）＋12文字切れ候補45行も磨いてから Build 121 を発火する」）に沿って、
+発火前にもう一段の仕上げを入れた。
+
+| 項目 | 内容 |
+|---|---|
+| 差別語の除外 | `dago`（イタリア・スペイン系への蔑称）を **辞書から完全に削除**。`tools/make-data.mjs` の `BLOCKED.en` で語名指定して落とす（どの原リストに載っていても入らない） |
+| 差し替え1語 | `bento｜弁当｜a Japanese packed lunch in a box｜food` を `src/dict-en-c11add.txt` で **末尾に1語だけ**追加（40,025語のどれとも重複しないことを実測）。**English 40,025語・合計 52,684語を維持**、既存語の順序は不動 |
+| 12文字切れ候補 | `audit/c11/short-gloss-candidates.tsv` の45行を1行ずつ確認。**35行を書き直し**、`dago` は削除、残る9行（paraphrase / apotheosis / verbiage / slating / visualization / omnipresence / intangibility / hairsplitting / candidature）は文として完結しているため据え置き |
+| 類似の途中切れ | 同じ12文字カットの全走査で見つかった **183行**（`アーモンドの木は食用され` / `全体の一部分として欠くこ` / `ガタガタ(ガラガラ)音を` など）も同じ基準で書き直し。**C11 fix は合計 277行**（既存59＋今回218） |
+| 再発防止 | `tools/check-gloss-c11.mjs` に、`dago` 不在・差し替え語の収録・40,025語・候補行の全件処理・「12文字で語尾が途中切れの行が0」の5項目を追加 |
+
+`node tools/check-gloss-c11.mjs` の実測: 12文字で語尾が途中切れの行 **0**（文として完結する9行のみ残置）、
+C11 fix の反映 **277 / 277**、C10-AA の和訳修正 **1,523 / 1,523**、他7言語・合計語数は不変。
