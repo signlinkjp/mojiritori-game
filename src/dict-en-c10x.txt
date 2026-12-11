@@ -1,0 +1,173 @@
+blinding|まぶしい|shining intensely|other
+fulgent|光り輝く|shining intensely|other
+engraved|彫り込まれた|cut or impressed into a surface|other
+inalterable|変えられない|not capable of being changed or altered|other
+nonionized|イオン化していない|not converted into ions|other
+nonionised|イオン化していない|not converted into ions|other
+permeant|浸透する|spreading or spread throughout|other
+permeating|浸透する|spreading or spread throughout|other
+permeative|浸透性の|spreading or spread throughout|other
+provisionary|暫定的な|under terms not final or fully worked out or agreed upon|other
+gonzo|型破りな|conspicuously or grossly unconventional or unusual|other
+disbelieving|疑っている|denying or questioning the tenets of especially a religion|other
+declaratory|宣言的な|relating to the use of or having the nature of a declaration|other
+extensile|伸展可能な|capable of being protruded or stretched or opened out|other
+aslope|斜めになった|having an oblique or slanted direction|other
+isotropous|等方性の|invariant with respect to direction|other
+untagged|タグのない|lacking a label or tag|other
+leadless|鉛を含まない|not treated with lead|other
+treasured|大切にされている|characterized by feeling or showing fond affection for|other
+childly|子供らしい|befitting a young child|other
+fugacious|つかの間の|lasting a very short time|other
+mottled|まだらの|having spots or patches of color|other
+marbleized|大理石模様の|patterned with veins or streaks or color resembling marble|other
+marbleised|大理石模様の|patterned with veins or streaks or color resembling marble|other
+lacelike|レース状の|made of or resembling lace|other
+mantic|予言の|resembling or characteristic of a prophet or prophecy|other
+sibyllic|予言者のような|resembling or characteristic of a prophet or prophecy|other
+vatical|予言の|resembling or characteristic of a prophet or prophecy|other
+fancied|想像上の|formed or conceived by the imagination|other
+satiric|風刺的な|exposing human folly to ridicule|other
+extrasensory|感覚外の|seemingly outside normal sensory channels|other
+unsmooth|滑らかでない|having or caused by an irregular surface|other
+prospering|繁栄している|very lively and profitable|other
+invigorated|元気を取り戻した|with restored energy|other
+reinvigorated|再び元気になった|with restored energy|other
+untrusting|人を信用しない|openly distrustful and unwilling to confide|other
+unvaried|変化のない|lacking variety|other
+benthal|水底の|of or relating to or happening on the bottom under a body of water|other
+benthonic|水底の|of or relating to or happening on the bottom under a body of water|other
+eucaryotic|真核生物の|having cells with `good' or membrane-bound nuclei|other
+auditive|聴覚の|of or relating to the process of hearing|other
+neurological|神経学的な|of or relating to or used in or practicing neurology|other
+pulmonic|肺の|relating to or affecting the lungs|other
+volumetrical|体積測定の|of or relating to measurement by volume|other
+amoeban|アメーバの|pertaining to or resembling amoebae|other
+ameban|アメーバの|pertaining to or resembling amoebae|other
+amoebous|アメーバ状の|pertaining to or resembling amoebae|other
+amebous|アメーバ状の|pertaining to or resembling amoebae|other
+fortuitously|幸運にも|by good fortune|other
+mirthfully|楽しげに|in a joyous manner|other
+progressively|次第に|advancing in amount or intensity|other
+antecedently|それ以前に|at an earlier time or formerly|other
+abstractedly|ぼんやりと|in an absentminded or preoccupied manner|other
+inattentively|不注意に|in an absentminded or preoccupied manner|other
+affectingly|感動的に|in a poignant or touching manner|other
+facetiously|冗談めかして|not seriously|other
+evenhandedly|公平に|without favoring one party, in a fair evenhanded manner|other
+unremarkably|平凡に|under normal conditions|other
+taciturnly|無口に|without speaking|other
+untypically|典型的でない形で|in a manner that is not typical|other
+befittingly|ふさわしく|in an appropriate manner|other
+toppingly|見事に|extremely well|other
+staidly|落ち着いて|in a grave and sober manner|other
+staggeringly|驚くほど|extremely|other
+justifiedly|正当な理由で|with honesty|other
+individually|個別に|apart from others|other
+spectacularly|華々しく|in a spectacular manner|other
+indistinctly|ぼんやりと|in a dim indistinct manner|other
+productively|生産的に|in a productive way|other
+affably|愛想よく|in an affable manner|other
+genially|親しみやすく|in an affable manner|other
+expeditiously|手際よく|with efficiency|other
+inadvertently|うっかり|without knowledge or intention|other
+unknowingly|知らずに|without knowledge or intention|other
+lopsidedly|不均衡に|in a crooked lopsided manner|other
+attractively|魅力的に|in a beautiful manner|other
+sagaciously|賢明に|in a shrewd manner|other
+sapiently|賢明に|in a shrewd manner|other
+unceasingly|絶え間なく|with unflagging resolve|other
+chivalrously|礼儀正しく勇敢に|in a gallant manner|other
+implausibly|信じがたいほど|not easy to believe|other
+demonstrably|明白に|in an obvious and provable manner|other
+fervidly|熱烈に|with passionate fervor|other
+resplendently|華麗に|in an impressively beautiful manner|other
+decipherably|判読できるように|in a legible manner|other
+readably|読みやすく|in a legible manner|other
+licitly|合法的に|in a manner acceptable to common custom|other
+pellucidly|明瞭に|in a clear and lucid manner|other
+limpidly|明瞭に|in a clear and lucid manner|other
+perspicuously|明瞭に|in a clear and lucid manner|other
+scrumptiously|おいしく|so as to produce a delightful taste|other
+meagrely|わずかに|to a meager degree or in a meager manner|other
+prodigally|浪費して|to a wasteful manner or to a wasteful degree|other
+seawards|海の方へ|in the direction of the sea|other
+enclothe|服を着せる|provide with clothes or put clothes on|other
+heterotroph|従属栄養生物|an organism that depends on complex organic substances for nutrition|other
+noesis|認識|the psychological result of perception and learning and reasoning|other
+effectuation|実行|the act of implementing (providing a practical means for accomplishing something)|other
+egression|退出|the act of coming (or going) out|other
+disembarkment|下船・降機|the act of passengers and crew getting off of a ship or aircraft|other
+embarkment|乗船・搭乗|the act of passengers and crew getting aboard a ship or aircraft|other
+reshipment|再発送・積み替え|the act of shipping again (especially by transferring to another ship)|other
+backsliding|逆戻り|a failure to maintain a higher state|other
+misreckoning|計算違い|a mistake in calculating|other
+misestimation|見積もり違い|a mistake in calculating|other
+parapraxis|うっかりミス|a minor inadvertent mistake usually observed in speech or writing or in small accidents or memory lapses etc.|other
+obtainment|入手|the act of obtaining|other
+obtention|入手|the act of obtaining|other
+procurance|調達|the act of getting possession of something|other
+procural|調達|the act of getting possession of something|other
+vendue|競売|the public sale of something to the highest bidder|other
+spiccato|スピッカート奏法|bowing in such a way that the bow bounces lightly off the strings|other
+knuckleball|ナックルボール|a baseball pitch thrown with little speed or spin|other
+towage|けん引|the act of hauling something (as a vehicle) by means of a hitch or rope|other
+nictitation|まばたき|a reflex that closes and opens the eyes rapidly|other
+nictation|まばたき|a reflex that closes and opens the eyes rapidly|other
+transmittal|送信|the act of sending a message|other
+transmitting|送信すること|the act of sending a message|other
+adjunction|付加・連結|an act of joining or adjoining things|other
+doweling|ダボで接合すること|fastening by dowels|other
+unfastening|留め具を外すこと|loosening the ties that fasten something|other
+rediscovery|再発見|the act of discovering again|other
+refutal|反証|the act of determining that something is false|other
+finalization|最終決定|the act of finalizing|other
+finalisation|最終決定|the act of finalizing|other
+instauration|創設|the act of starting something for the first time|other
+sanitization|衛生化|making something sanitary (free of germs) as by sterilizing|other
+sanitisation|衛生化|making something sanitary (free of germs) as by sterilizing|other
+dishwashing|皿洗い|the act of washing dishes|other
+lavation|洗浄|the work of cleansing (usually with soap and water)|other
+haircare|ヘアケア|care for the hair: the activity of washing or cutting or curling or arranging the hair|other
+remediation|改善・是正|act of correcting an error or a fault or an evil|other
+optimization|最適化|the act of rendering optimal|other
+optimisation|最適化|the act of rendering optimal|other
+humanization|人間化|the act of making more human|other
+humanisation|人間化|the act of making more human|other
+redevelopment|再開発|the act of improving by renewing and restoring|other
+refabrication|再組み立て|assembling again|other
+brachiation|腕渡り|swinging by the arms from branch to branch|other
+somniloquism|寝言|uttering speech while asleep|other
+vagabondage|放浪|travelling about without any clear destination|other
+touristry|観光業|the business of providing services to tourists|other
+sailplaning|グライダー飛行|the activity of flying a glider|other
+parasailing|パラセーリング|gliding in a parasail|other
+spacefaring|宇宙飛行|a voyage outside the Earth's atmosphere|other
+transferral|移送|the act of moving something from one location to another|other
+backpacking|バックパックで運ぶこと|carrying something in a pack on the back|other
+snowboarding|スノーボード|the act of sliding down a snow-covered slope while standing on a snowboard|other
+transplanting|移植|the act of removing something from one location and introducing it in another location|other
+adduction|内転|moving of a body part toward the central axis of the body|other
+everting|裏返すこと|the act of turning inside out|other
+minimization|最小化|the act of reducing something to the least possible amount or degree or position|other
+minimisation|最小化|the act of reducing something to the least possible amount or degree or position|other
+compressing|圧縮|applying pressure|other
+decompressing|減圧|relieving pressure (especially bringing a compressed person gradually back to atmospheric pressure)|other
+maximisation|最大化|the act of raising to the highest possible point or condition or position|other
+maximation|最大化|the act of raising to the highest possible point or condition or position|other
+recirculation|再循環|circulation again|other
+annotating|注釈を付けること|the act of adding notes|other
+subjunction|補足|the act of supplementing|other
+subjoining|補足|the act of supplementing|other
+accruement|蓄積|the act of accumulating|other
+repositing|保管|depositing in a warehouse|other
+warehousing|倉庫保管|depositing in a warehouse|other
+pryingly|詮索するように|in a curious and prying manner|other
+withholding|差し引くこと|the act of deducting from an employee's salary|other
+sullenness|不機嫌|a sullen moody resentful disposition|other
+habitus|体格|constitution of the human body|other
+somatotype|体型|a category of physique|other
+cingulum|帯状構造|an encircling structure (as the ridge around the base of a tooth)|other
+wakefulness|覚醒・不眠|a temporary state in which you are unable (or unwilling) to sleep|other
+weatherboard|下見板|a long thin board with one edge thicker than the other|other
+inhospitality|もてなしの悪さ|unkind and inconsiderate welcome|other
