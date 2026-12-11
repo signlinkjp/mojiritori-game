@@ -66,7 +66,7 @@
 ```
 index.html            画面の骨格（すべてのスクリーン）
 style.css             見た目（セーフエリア・文字サイズ・4色タイル）
-data.js               辞書と訳語（ひらがな 10,134語 / English 36,778語、全語に意味）
+data.js               辞書と訳語（ひらがな 10,134語 / English 36,811語、全語に意味）
 engine.js             ゲームエンジン（DOM なし・テストから直接使える）
 i18n.js               12言語の UI テキスト
 pro.js                PRO 購入ブリッジ（StoreKit 2 / プレビュー時はローカル解放）
@@ -233,3 +233,8 @@ GitHub の Actions →「MojiRitori iOS TestFlight」→ Run workflow。
 
 - 辞書データの一部: **JMdict** © Electronic Dictionary Research and Development Group — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。`src/dict-ja-large.txt` と、そこから生成した `data.js` の日本語語彙は同じライセンスで公開します。
 - 効果音・BGM は WebAudio で生成（音源ファイルなし）。
+
+
+### C10-S dictionary additions
+- 36,811 English headwords. Rebuild: `npm run data`; targeted checks: `node tools/test-c10s.mjs`.
+- New dictionary material: Multilingualism, from Wiktionary contributors, CC BY-SA 4.0. Modified by C10-S editorial review. Source and license: https://github.com/MethodoxTech/Multilingualism and https://creativecommons.org/licenses/by-sa/4.0/. See `audit/c10s/ATTRIBUTION.md`. The derived C10-S dictionary data is distributed under the same license; this does not relicense unrelated game code.

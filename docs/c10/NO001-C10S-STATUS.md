@@ -22,3 +22,5 @@
   "generatedBytesApprox": 3087284
 }
 Full dictionary generator executed with all actual repository source files through a connector-side JS fs adapter; not the Node CLI. Existing non-English dictionary membership and glosses unchanged. New source: Multilingualism Wiktionary-derived CC BY-SA 4.0; attribution in audit/c10s. 133 headword matches are not all semantically cleared; 63 explicitly reviewed, including 26 changes. 40k not reached. No real iPhone/browser or native build, no TestFlight, main unchanged. Historical C10-P/Q/R fixed-size tests remain snapshot checks, use test-c10s for current count. No extra CI dispatched.
+
+App-bundled rules page now includes source attribution and license URL; README notes new count and rebuild command. Browser layout remains unverified.
