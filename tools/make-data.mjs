@@ -289,6 +289,17 @@ for (const line of splitLines(read('src/gloss-en-c10x.txt'))) {
  if(!Object.hasOwn(gloss.en,w)||!/[ぁ-んァ-ヶ一-龯]/.test(ja||'')||!en||extra.length)throw new Error('Invalid C10X gloss: '+w);
  gloss.en[w]=[ja,en,en,gloss.en[w][3]];
 }
+/* C10-Y: selected model-reviewed additions and gloss corrections. */
+for (const line of splitLines(read('src/dict-en-c10y.txt'))) {
+ const [w,ja,en,cat,...extra]=line.split('|');
+ if(!/^[a-z]{3,13}$/.test(w)||unsafe('en',w)||Object.hasOwn(gloss.en,w)||!/[ぁ-んァ-ヶ一-龯]/.test(ja||'')||!en||!CATS.includes(cat)||extra.length)throw new Error('Invalid C10Y addition: '+w);
+ add('en',w,[ja,en,en,cat],'c10y');
+}
+for (const line of splitLines(read('src/gloss-en-c10y.txt'))) {
+ const [w,ja,en,...extra]=line.split('|');
+ if(!Object.hasOwn(gloss.en,w)||!/[ぁ-んァ-ヶ一-龯]/.test(ja||'')||!en||extra.length)throw new Error('Invalid C10Y gloss: '+w);
+ gloss.en[w]=[ja,en,en,gloss.en[w][3]];
+}
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {

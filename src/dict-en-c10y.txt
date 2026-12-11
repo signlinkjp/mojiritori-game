@@ -1,0 +1,203 @@
+shadowed|日陰になった|filled with shade|other
+coruscant|きらめく|having brief brilliant points or flashes of light|other
+fulgid|きらめく|having brief brilliant points or flashes of light|other
+glinting|きらりと光る|having brief brilliant points or flashes of light|other
+glistering|きらめく|having brief brilliant points or flashes of light|other
+glittery|きらきら光る|having brief brilliant points or flashes of light|other
+scintillant|きらめく|having brief brilliant points or flashes of light|other
+glistening|つややかに光る|reflecting light|other
+pearlescent|真珠光沢のある|having a play of lustrous rainbow colors|other
+silklike|絹のようにつやのある|having a smooth, gleaming surface reflecting light|other
+shimmery|ゆらめくように光る|glistening tremulously|other
+dogmatical|独断的な|characterized by assertion of unproved or unprovable principles|other
+brotherlike|兄弟のような|like or characteristic of or befitting a brother|other
+endergonic|エネルギーを吸収する|of a process accompanied by or requiring the absorption of energy|other
+biovular|二卵性の|(of twins) derived from two separate fertilized ova|other
+monovular|一卵性の|(of twins) derived from a single egg or ovum|other
+computable|計算可能な|may be computed or estimated|other
+denumerable|数え上げられる|that can be counted|other
+enumerable|数え上げられる|that can be counted|other
+innumerous|数え切れない|too numerous to be counted|other
+unnumberable|数え切れない|too numerous to be counted|other
+unnumerable|数え切れない|too numerous to be counted|other
+incomputable|計算できない|beyond calculation or measure|other
+billowing|大きく波打つ|characterized by great swelling waves or surges|other
+surging|大きくうねる|characterized by great swelling waves or surges|other
+elaborated|入念に作られた|developed or executed with care and in minute detail|other
+phytophagic|植物食性の|(of animals) feeding on plants|other
+phytophagous|植物食性の|(of animals) feeding on plants|other
+caudated|尾のある|having a tail or taillike appendage|other
+taillike|尾のような|resembling a tail|other
+contributing|寄与する|tending to bring about|other
+contributive|寄与する|tending to bring about|other
+inducive|誘導する|inducing or influencing|other
+motivative|行動を促す|impelling to action|other
+cancellous|海綿状の|having an open or latticed or porous structure|other
+multicellular|多細胞性の|consisting of many cells|other
+noncellular|細胞から成らない|not made up of or divided into cells|other
+acellular|無細胞の|not made up of or divided into cells|other
+bifocal|二重焦点の|having two foci|other
+overconfident|自信過剰の|marked by excessive confidence|other
+reassured|安心した|having confidence restored|other
+foreordained|あらかじめ定められた|established or prearranged unalterably|other
+predestined|あらかじめ運命づけられた|established or prearranged unalterably|other
+evitable|回避可能な|capable of being avoided or warded off|other
+avertible|回避可能な|capable of being avoided or warded off|other
+avertable|回避可能な|capable of being avoided or warded off|other
+transformable|変換可能な|capable of being changed in substance as if by alchemy|other
+modifiable|変更可能な|capable of being modified in form or character or strength (especially by making less extreme)|other
+transformed|一変した|given a completely different form or appearance|other
+beamish|にこやかな|smiling with happiness or optimism|other
+twinkly|にこやかな|smiling with happiness or optimism|other
+monoclinic|単斜晶系の|having three unequal crystal axes with one oblique intersection|other
+orangish|オレンジがかった|of the color between red and yellow|other
+vermillion|朱色の|of a vivid red to reddish-orange color|other
+xanthous|黄色の|of the color intermediate between green and orange in the color spectrum|other
+multicolor|多色の|having sections or patches colored differently and usually brightly|other
+multicolour|多色の|having sections or patches colored differently and usually brightly|other
+polychromic|多色の|having or exhibiting many colors|other
+etiolated|光不足で黄白化した|(especially of plants) developed without chlorophyll by being deprived of light|other
+waxlike|ろうのように青白い|having the paleness of wax|other
+nonliterate|文字を持たない|used of a society that has not developed writing|other
+nonclassical|非古典的な|not classical|other
+grouped|グループ分けされた|arranged into groups|other
+speckless|汚れのない|completely neat and clean|other
+unsoiled|汚れていない|without soil or spot or stain|other
+luculent|明快な|(of language) transparently clear|other
+perplexing|不可解な|lacking clarity of meaning|other
+unfrosted|すりガラス加工されていない|(of glass) lacking a frosted coating|other
+muddled|混乱した|confused and vague|other
+streetwise|都会生活の知恵がある|having the shrewd resourcefulness needed to survive in an urban environment|other
+dextrorotary|右旋性の|rotating to the right|other
+levorotary|左旋性の|rotating to the left|other
+levorotatory|左旋性の|rotating to the left|other
+impendent|差し迫った|close in time|other
+thermometry|温度測定|the measurement of temperature|other
+defrayal|支払い|the act of paying money|other
+defrayment|支払い|the act of paying money|other
+legislating|立法|the act of making or enacting laws|other
+enculturation|文化の習得|the adoption of the behavior patterns of the surrounding culture|other
+supervising|監督|management by overseeing the performance or operation of a person or group|other
+invigilation|試験監督|keeping watch over examination candidates to prevent cheating|other
+accreditation|認定|the act of granting credit or recognition (especially with respect to educational institution that maintains suitable standards)|other
+commissioning|委任|the act of granting authority to undertake certain functions|other
+devolvement|権限委譲|the delegation of authority (especially from a central to a regional government)|other
+makeready|最終準備|final preparation and adjustments|other
+turnround|折り返し便の準備|act or process of unloading and loading and servicing a vessel or aircraft for a return trip|other
+immobilizing|固定化|the act of limiting movement or making incapable of movement|other
+stylization|様式化|the act of stylizing|other
+stylisation|様式化|the act of stylizing|other
+officiating|審判を務めること|the act of umpiring|other
+coaction|共同作業|act of working jointly|other
+helpdesk|ヘルプデスク|a service that provides information and assistance to the users of a computer network|other
+protagonism|積極的な提唱|active support of an idea or cause etc.|other
+sustentation|生計の維持|the act of sustaining life by food or providing a means of subsistence|other
+sustainment|生計の維持|the act of sustaining life by food or providing a means of subsistence|other
+socializing|人との交流|the act of meeting for social purposes|other
+socialising|人との交流|the act of meeting for social purposes|other
+nonattendance|欠席|the failure to attend|other
+nonappearance|不出頭|failure to appear (especially as at court)|other
+unsnarling|もつれをほどくこと|the act of releasing from a snarled or tangled condition|other
+resettlement|移住|the transportation of people (as a family or colony) to a new settlement (as after an upheaval of some kind)|other
+teleportation|瞬間移動|a hypothetical mode of instantaneous transportation|other
+emphasizing|強調|the act of giving special importance or significance to something|other
+equilibration|平衡化|stabilization by bringing into equilibrium|other
+homeotherm|恒温動物|an animal that has a body temperature that is relatively constant and independent of the environmental temperature|animal
+homoiotherm|恒温動物|an animal that has a body temperature that is relatively constant and independent of the environmental temperature|animal
+homotherm|恒温動物|an animal that has a body temperature that is relatively constant and independent of the environmental temperature|animal
+poikilotherm|変温動物|an animal whose body temperature varies with the temperature of its surroundings|animal
+ectotherm|外温動物|an animal whose body temperature varies with the temperature of its surroundings|animal
+amphidiploid|複二倍体|an organism or cell having a diploid set of chromosomes from each parent|other
+heteroploid|異数体|an organism or cell having a chromosome number that is not an even multiple of the haploid chromosome number for that species|other
+monohybrid|一遺伝子雑種|a hybrid produced by crossing parents that are homozygous except for a single gene locus that has two alleles (as in Mendel's experiments with garden peas)|other
+methanogen|メタン生成古細菌|archaebacteria found in anaerobic environments such as animal intestinal tracts or sediments or sewage and capable of producing methane|other
+halophile|好塩性生物|archaebacteria requiring a salt-rich environment for growth and survival|other
+halophil|好塩性生物|archaebacteria requiring a salt-rich environment for growth and survival|other
+acidophil|好酸性生物|an organism that thrives in a relatively acid environment|other
+acidophile|好酸性生物|an organism that thrives in a relatively acid environment|other
+eubacteria|真正細菌|a large group of bacteria having rigid cell walls|other
+eubacterium|真正細菌|a large group of bacteria having rigid cell walls|other
+cyanobacteria|シアノバクテリア|predominantly photosynthetic prokaryotic organisms containing a blue pigment in addition to chlorophyll|other
+pseudomonad|シュードモナス属細菌|bacteria usually producing greenish fluorescent water-soluble pigment|other
+nitrobacteria|亜硝酸酸化細菌|soil bacteria that convert nitrites to nitrates|other
+thiobacillus|硫黄酸化細菌|small rod-shaped bacteria living in sewage or soil and oxidizing sulfur|other
+thiobacteria|硫黄細菌|any bacterium of the genus Thiobacillus|other
+cosmid|コスミド|a large vector that is made from a bacteriophage and used to clone genes or gene fragments|other
+myxobacteria|粘液細菌|bacteria that form colonies in self-produced slime|other
+myxobacterium|粘液細菌|bacteria that form colonies in self-produced slime|other
+myxobacter|粘液細菌|bacteria that form colonies in self-produced slime|other
+acidophilus|アシドフィルス菌|a bacterium that is used to make yogurt and to supplement probiotics|other
+phytoplankton|植物プランクトン|photosynthetic or plant constituent of plankton|nature
+nekton|遊泳生物|the aggregate of actively swimming animals in a body of water ranging from microscopic organisms to whales|animal
+protoctist|原生生物|any of the unicellular protists|other
+protist|原生生物|free-living or colonial organisms with diverse nutritional and reproductive modes|other
+protistan|原生生物|free-living or colonial organisms with diverse nutritional and reproductive modes|other
+protozoon|原生動物|any of diverse minute acellular or unicellular organisms usually nonphotosynthetic|other
+heliozoan|太陽虫|protozoa with spherical bodies and stiff radiating pseudopods|other
+radiolarian|放散虫|protozoa with amoeba-like bodies and radiating filamentous pseudopods|other
+foraminifer|有孔虫|marine microorganism having a calcareous shell with openings where pseudopods protrude|other
+nummulite|貨幣石|large fossil protozoan of the Tertiary period|other
+ciliophoran|繊毛虫|a protozoan with a microscopic appendage extending from the surface of the cell|other
+tetrahymena|テトラヒメナ|relative of the paramecium|other
+vorticella|ツリガネムシ|any of various protozoa having a transparent goblet-shaped body with a retractile stalk|other
+arame|アラメ（海藻）|an edible seaweed with a mild flavor|plant
+phycobilin|フィコビリン|water-soluble proteinaceous pigments found in red algae and cyanobacteria|other
+phycoerythrin|フィコエリトリン|red pigment in red algae|other
+phycocyanin|フィコシアニン|blue pigment in algae|other
+euglena|ミドリムシ|minute single-celled green freshwater organism having a single flagella|nature
+chlorophyte|緑藻|algae that are clear green in color|plant
+spirogyra|アオミドロ|freshwater algae consisting of minute filaments containing spiral chlorophyll bands|plant
+desmid|チリモ類|freshwater green algae|plant
+eukaryote|真核生物|an organism with cells characteristic of all life forms except primitive microorganisms such as bacteria|other
+eucaryote|真核生物|an organism with cells characteristic of all life forms except primitive microorganisms such as bacteria|other
+prokaryote|原核生物|a unicellular organism having cells lacking membrane-bound nuclei|other
+procaryote|原核生物|a unicellular organism having cells lacking membrane-bound nuclei|other
+pseudopodium|仮足|temporary outgrowth used by some microorganisms as an organ of feeding or locomotion|other
+mosquitofish|カダヤシ|silvery topminnow with rows of black spots of tropical North America and West Indies|animal
+refocusing|再び焦点を合わせること|focusing again|other
+compounding|組み合わせること|the act of combining things to form a new whole|other
+commixture|混合|the act of mixing together|other
+conflux|合流|a flowing together|other
+coalescency|融合|the union of diverse things into one body or form or group|other
+reunification|再統合|the act of coming together again|other
+quantization|量子化|the act of dividing into quanta or expressing in terms of quantum theory|other
+quantisation|量子化|the act of dividing into quanta or expressing in terms of quantum theory|other
+remotion|取り除くこと|the act of removing|other
+denudation|覆いを取り除くこと|the removal of covering|other
+voidance|中身を空にすること|the act of removing the contents of something|other
+expunction|消去|deletion by an act of expunging or erasing|other
+septation|隔壁形成|the division or partitioning of a cavity into parts by a septum|other
+dorsiflexion|背屈|the act of bending backward (of the body or a body part)|other
+embracement|抱擁|the act of clasping another person in the arms (as in greeting or affection)|other
+terpsichore|舞踊|taking a series of rhythmical steps (and movements) in time to music|other
+summersault|宙返り|an acrobatic feat in which the feet roll over the head (either forward or backward) and return|other
+somersaulting|宙返り|an acrobatic feat in which the feet roll over the head (either forward or backward) and return|other
+surfriding|波乗り|the sport of riding a surfboard toward the shore on the crest of a wave|skill
+skateboarding|スケートボード競技|the sport of skating on a skateboard|skill
+sportfishing|趣味としての釣り|the act of someone who fishes as a diversion|skill
+knucklebones|お手玉に似た遊び|a game in which jackstones are thrown and picked up in various groups between bounces of a small rubber ball|skill
+bopeep|いないいないばあ|a game played with young children|skill
+tiddlywinks|円盤をはじく遊び|a game in which players try to flip plastic disks into a cup by pressing them on the side sharply with a larger disk|skill
+ticktacktoe|三目並べ|a game in which two players alternately put crosses and circles in one of the compartments of a square grid of nine spaces|skill
+ticktacktoo|三目並べ|a game in which two players alternately put crosses and circles in one of the compartments of a square grid of nine spaces|skill
+japery|おどけること|acting like a clown or buffoon|other
+tarantelle|タランテラ舞踊|a lively whirling Italian dance for two persons|other
+apery|物まね|the act of mimicking|other
+roleplaying|役割演技|acting a particular role (as in psychotherapy)|other
+surprisal|驚かせること|the act of surprising someone|other
+councilorship|評議員の職|the position of council member|other
+counselorship|相談員の職|the position of counselor|other
+legateship|使節の職|the post or office of legate|other
+presidentship|会長・大統領の職|the office and function of president|other
+teachership|教員の職|the position of teacher|other
+plumbery|配管工事|the occupation of a plumber (installing and repairing pipes and fixtures for water or gas or sewage in a building)|other
+decipherment|解読|the activity of making clear or converting from code into plain text|other
+overworking|働き過ぎ|the act of working too much or too long|other
+bodybuilding|ボディービル|exercise that builds muscles through tension|skill
+investigating|調査|the work of inquiring into something thoroughly and systematically|other
+polarography|ポーラログラフィー|an electrochemical method of chemical analysis|other
+alkalimetry|アルカリ滴定|volumetric analysis using standard solutions of alkali to measure the amount of acid present|other
+titration|滴定|a measured amount of a solution of unknown concentration is added to a known volume of a second solution until the reaction between them is just complete|other
+spectroscopy|分光分析|the use of spectroscopes to analyze spectra|other
+spectrometry|分光測定|the use of spectroscopes to analyze spectra|other
+nosecount|人口調査|a periodic count of the population|other
