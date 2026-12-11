@@ -1,0 +1,34 @@
+# C10-S editorial translations and English definitions; source evidence in audit/c10s. Wiktionary-derived Multilingualism CC BY-SA 4.0; see attribution.
+anyone|誰でも・誰か|any person|person
+programming|プログラミング|writing instructions for a computer|skill
+upper|上の・上部の|located higher than another part|other
+smartphone|スマートフォン|a mobile phone with computing and internet functions|thing
+nationality|国籍|the status of belonging to a country as a national|other
+lyrics|歌詞|the words of a song|other
+manga|漫画|comics or graphic stories|thing
+integration|統合|combining parts into a whole|action
+intellectual|知的な|related to thinking and understanding|other
+cosmetics|化粧品|products used to change or care for appearance|thing
+cellular|細胞の|related to cells|other
+wiki|ウィキ|a website whose pages can be edited collaboratively|thing
+upload|アップロードする|to transfer a file to another computer or online service|action
+karaoke|カラオケ|singing along to recorded musical accompaniment|skill
+firefighter|消防士|a person trained to put out fires and help in emergencies|person
+spokesperson|代弁者・広報担当者|a person who speaks on behalf of others|person
+selfie|自撮り写真|a photo taken of oneself|thing
+sustainable|持続可能な|able to continue over time without exhausting resources|other
+innovative|革新的な|introducing new ideas or methods|other
+hairdresser|美容師|a person who cuts and styles hair|person
+affordable|手頃な価格の|priced within someone's means|other
+embarrassed|恥ずかしい|feeling self-conscious or awkward|feeling
+abbreviation|省略形・略語|a shortened form of a word or phrase|other
+midfielder|ミッドフィールダー|a player in the middle area of a sports field|person
+screenshot|スクリーンショット|an image of what is shown on a screen|thing
+continuously|連続的に|without interruption|other
+username|ユーザー名|a name used to identify an account|other
+worldview|世界観|a general way of understanding the world|other
+spacetime|時空|the combined framework of space and time|nature
+dissertation|学位論文|a long research paper submitted for a degree|thing
+methodology|方法論|a system of methods used in a field|skill
+hashtag|ハッシュタグ|a label beginning with a hash sign used to group posts|thing
+remix|リミックス|a new version of a recording made by rearranging its parts|thing

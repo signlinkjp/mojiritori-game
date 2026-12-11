@@ -1,0 +1,4 @@
+# C10-S new source
+Multilingualism, from Wiktionary contributors (via Kaikki / Wiktextract), CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/.
+https://github.com/MethodoxTech/Multilingualism
+Original downloaded blobs: data/index.json ed4282e0c33990026fda67386748979c1fc9ecab, data/langs/ja.json 670d1348e3ca229d57137c2449a87e3e784b9501. The two upstream JSON files are retained without content changes. Machine flag 1 is excluded; remaining rows are not proof of sense alignment. The audit and C10-S dictionary rows derived from the source are distributed CC BY-SA 4.0, with attribution above. Editorial glosses and new definitions are modified content. Preserve this notice in redistribution. No original Wiktionary dump fetched. No use of the ANC-derived kantan dictionary because its upstream source rights are not established here.
