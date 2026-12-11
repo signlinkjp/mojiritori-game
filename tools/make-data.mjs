@@ -55,12 +55,54 @@ function splitLines(text) {
   return text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 }
 
-/* C11: words an Age 4+ board must never show, wherever a source list carries
- * them. `dago` (an ethnic slur for an Italian or Spanish person) came in with
- * the ejdict wide band and is dropped here, not just neutralised in its gloss;
- * src/dict-en-c11add.txt adds the one safe everyday word that keeps the
- * English dictionary at exactly 40,025. */
-const BLOCKED = { en: new Set(['dago']) };
+/* C11b: every word the full 40,025-word audit removed before Build 122.
+ *
+ * The user asked for all discriminatory words to go at once, not one report at
+ * a time, so this list was built by reading every English headword with its
+ * Japanese gloss and plain-English definition, checked against the published
+ * slur lists (Wikipedia's list of ethnic slurs, religious slurs and
+ * disability-related terms) and against a scan for explicit sexual, excretory
+ * and swear-word senses.  A word is blocked when the sense the game ships is
+ * itself the slur or the explicit term; a harmless word that merely has a slur
+ * as a rare second sense (cracker, spade, chink, brownie, coon, baboon, apple)
+ * stays.  src/dict-en-c11add.txt adds the same number of safe, everyday words
+ * back, so English stays at exactly 40,025.  `dago` was the first of them
+ * (Build 121) and stays blocked.
+ *
+ * audit/c11b/removed.tsv is the same list with the reason each word went.
+ *
+ *   ethnic and national slurs: dago, blackamoor, gook, gringo, gyp, gypsies, gypsy, hillbilly, kaffir, limey, mulatto, paleface, peckerwood, polack, redneck, shylock, wetback, wog, wop
+ *   religious slurs: papist, popish
+ *   disparaging terms for country or poor people: bumpkin, hayseed, hick, rube, yokel
+ *   slurs about gender and sexual orientation: bitchy, courtesan, doxy, fag, fags, hussy, minx, sissy, slattern, sluttish, strumpet, trollop
+ *   slurs about disability: cretin, cripple, crippled, harelip, hunchback, imbecile, imbecility, midget, moron, moronic, retarded, spastic
+ *   explicit sexual words: bugger, buggery, copulate, douche, epididymis, erogenous, erotica, foreplay, foreskin, fornicator, fucker, genital, genitalia, genitals, masochism, masochist, mons, orgy, phallus, porno, prepuce, pubes, pubic, scatological, scrotum, smegma, sodomite, sodomy, striptease, testicle, testicles, testis, vulval, vulvar
+ *   crude words for the body: arse, tit, titty
+ *   words for excrement and body waste: bunghole, defecate, droppings, dung, faeces, fart, farts, fecal, feces, feculence, flatus, micturate, ordure, piddle, urinate, urine, weewee
+ *   swear words and crude insults: crappy, dumbass, goddamn, horseshit, shitty, twat
+ */
+const BLOCKED = { en: new Set([
+  'dago', 'blackamoor', 'gook', 'gringo', 'gyp', 'gypsies',
+  'gypsy', 'hillbilly', 'kaffir', 'limey', 'mulatto', 'paleface',
+  'peckerwood', 'polack', 'redneck', 'shylock', 'wetback', 'wog',
+  'wop', 'papist', 'popish', 'bumpkin', 'hayseed', 'hick',
+  'rube', 'yokel', 'bitchy', 'courtesan', 'doxy', 'fag',
+  'fags', 'hussy', 'minx', 'sissy', 'slattern', 'sluttish',
+  'strumpet', 'trollop', 'cretin', 'cripple', 'crippled', 'harelip',
+  'hunchback', 'imbecile', 'imbecility', 'midget', 'moron', 'moronic',
+  'retarded', 'spastic', 'bugger', 'buggery', 'copulate', 'douche',
+  'epididymis', 'erogenous', 'erotica', 'foreplay', 'foreskin', 'fornicator',
+  'fucker', 'genital', 'genitalia', 'genitals', 'masochism', 'masochist',
+  'mons', 'orgy', 'phallus', 'porno', 'prepuce', 'pubes',
+  'pubic', 'scatological', 'scrotum', 'smegma', 'sodomite', 'sodomy',
+  'striptease', 'testicle', 'testicles', 'testis', 'vulval', 'vulvar',
+  'arse', 'tit', 'titty', 'bunghole', 'defecate', 'droppings',
+  'dung', 'faeces', 'fart', 'farts', 'fecal', 'feces',
+  'feculence', 'flatus', 'micturate', 'ordure', 'piddle', 'urinate',
+  'urine', 'weewee', 'crappy', 'dumbass', 'goddamn', 'horseshit',
+  'shitty', 'twat',
+]) };
+
 function blocked(lang, word) {
   return Boolean(BLOCKED[lang] && BLOCKED[lang].has(word.toLowerCase()));
 }
@@ -352,7 +394,10 @@ for (const line of splitLines(read('src/gloss-en-c10aa.txt'))) {
   gloss.en[w] = [ja, en, en, gloss.en[w][3]];
 }
 
-/* C11: existing English entries only; editor-reviewed common senses. */
+/* C11: existing English entries only; editor-reviewed common senses.
+ * C11b adds the last four rows: their plain-English gloss described only an
+ * obscene or disparaging sense while the shipped Japanese gloss was the
+ * harmless one.  The word stays; only its meaning is put right. */
 const c11Gloss = {
   "point": [
     "先端・点・要点・指し示す",
@@ -489,6 +534,26 @@ const c11Gloss = {
   "empowerment": [
     "権限の付与・自立支援",
     "giving someone authority or the ability to act independently"
+  ],
+  "peter": [
+    "しだいに衰えてなくなる",
+    "to become gradually smaller or weaker and then stop"
+  ],
+  "runt": [
+    "一腹で一番小さい子",
+    "the smallest animal in a litter"
+  ],
+  "shrimp": [
+    "エビ",
+    "a small sea animal with a shell and many legs"
+  ],
+  "peewee": [
+    "小さなもの",
+    "something very small"
+  ],
+  "lame": [
+    "足の不自由な",
+    "unable to walk properly because of an injury or illness"
   ]
 };
 for (const [w,[ja,en]] of Object.entries(c11Gloss)) {

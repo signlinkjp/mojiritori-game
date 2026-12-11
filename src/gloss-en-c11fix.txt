@@ -295,3 +295,42 @@ expurgate|不適切な箇所を削除する
 precast|型に入れて作られた
 decaffeinate|カフェインを取り除く
 typewriting|タイプで打つこと
+
+# C11b gloss repairs — words that stay in the game, but whose Japanese gloss
+# carried a discriminatory or crude Japanese word (廃人, びっこ, めくら, 聾,
+# 文盲, 未開人, 野蛮人, ちび, 糞, 夷, 婢, 妾, お鍋, エロ) or was simply wrong
+# (lesbian お鍋, shrimp ちび).  Only the Japanese gloss of an already shipped
+# word changes here; the word set and its order stay exactly as they are.
+lesbian|女性同性愛者
+invalid|病人・体が不自由な人
+lame|足の不自由な
+snowblindness|雪で目が見えにくくなること
+blindness|目が見えないこと
+illiteracy|読み書きができないこと
+deafness|耳が聞こえないこと
+barbarian|乱暴者・教養のない人
+barbarians|乱暴者・教養のない人
+barbaric|乱暴な
+headhunter|首狩りをする人
+runt|一腹で一番小さい子
+shrimp|エビ
+peewee|小さなもの
+ninny|おばかさん
+nincompoop|おばかさん
+bogeyman|こわいお化け
+bugaboo|こわいお化け
+tyke|やんちゃな子
+tike|やんちゃな子
+outlander|よそ者
+maid|お手伝い
+maids|お手伝い
+concubine|側室
+amorous|恋をしている
+dementia|認知症
+beachcomber|浜辺をさまよう人
+papoose|北米先住民の赤ちゃん
+cayuse|先住民の小馬
+ghetto|少数民族が集まる地区
+hedonist|快楽主義者
+sensually|色っぽく
+sultrily|色っぽく

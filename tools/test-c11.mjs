@@ -29,10 +29,10 @@ assert.equal(new Set(positions).size,4);
 assert.deepEqual(positions.map(i=>game.board[i]),[E.BOMB,E.ROCKET_V,E.ROCKET_H,E.ROCKET_X]);
 assert.equal(E.glossRow('en','point')[0],'先端・点・要点・指し示す');
 assert.equal(E.glossRow('en','sober')[0],'しらふの・冷静な・真面目な');
-/* All 34 C11 glosses must reach the shipped data.js, word set unchanged. */
+/* All 39 C11/C11b editor glosses must reach the shipped data.js. */
 const c11Src=read('tools/make-data.mjs').match(/const c11Gloss = (\{[\s\S]*?\});\nfor \(const \[w,\[ja,en\]\]/);
 const c11Gloss=JSON.parse(c11Src[1]);
-assert.equal(Object.keys(c11Gloss).length,34);
+assert.equal(Object.keys(c11Gloss).length,39);
 for(const [w,[ja,en]] of Object.entries(c11Gloss)){
   assert.ok(words.includes(w),w+' must stay in the dictionary');
   assert.deepEqual(E.glossRow('en',w).slice(0,2),[ja,en],w);

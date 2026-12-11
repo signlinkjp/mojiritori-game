@@ -42,6 +42,11 @@ ok('every word is 3–13 letters a–z', badForm === 0, String(badForm));
 
 const shipped = new Set(words);
 const dropped = new Set(read('audit/c10aa/exclude.txt').trim().split('\n').filter(Boolean));
+/* Build 122 (C11b) took 109 slurs and explicit terms out of the whole
+ * dictionary; a candidate that is blocked there is gone on purpose, so it is
+ * not a missing candidate here. */
+const blockedMatch = read('tools/make-data.mjs').match(/const BLOCKED = \{ en: new Set\(\[([\s\S]*?)\]\) \};/);
+const blocked = new Set(blockedMatch ? [...blockedMatch[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1]) : []);
 const fixes = new Map();
 for (const f of ['fix-r.tsv', 'fix-a.tsv', 'fix-v.tsv', 'fix-n.tsv']) {
   for (const line of read('audit/c10aa/' + f).trim().split('\n').filter(Boolean)) {
@@ -53,7 +58,7 @@ const queue = read('audit/c10z/priority-review.tsv').trim().split('\n').slice(1)
 let missing = 0, wrongGloss = 0;
 for (const r of queue) {
   const w = r[0];
-  if (dropped.has(w)) { if (shipped.has(w)) missing++; continue; }
+  if (dropped.has(w) || blocked.has(w)) { if (shipped.has(w)) missing++; continue; }
   if (!shipped.has(w)) { missing++; continue; }
   const want = fixes.get(w) || r[1];
   if (E.glossRow('en', w)[0] !== want) wrongGloss++;
@@ -75,7 +80,7 @@ ok('Italiano unchanged', counts.it === 405, String(counts.it));
 ok('Português unchanged', counts.pt === 425, String(counts.pt));
 
 const SAFETY = ['gun', 'kill', 'murder', 'blood', 'sex', 'damn', 'dead', 'die', 'death', 'war', 'shoot', 'sword', 'knife', 'maim'];
-const unsafe = words.filter((w) => SAFETY.includes(w) || w.startsWith('kill') || w.startsWith('murder'));
+const unsafe = words.filter((w) => SAFETY.includes(w) || w.startsWith('kill') || w.startsWith('murder') || blocked.has(w));
 ok('no Age 4+ blocked word', unsafe.length === 0, unsafe.join(','));
 
 console.log(bad === 0 ? '\nAll checks passed.' : `\n${bad} check(s) failed.`);

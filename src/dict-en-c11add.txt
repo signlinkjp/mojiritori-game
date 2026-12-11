@@ -8,3 +8,124 @@
 #
 # Format:  word|日本語|plain English|category   (3–13 a–z letters, Age 4+ safe)
 bento|弁当|a Japanese packed lunch in a box|food
+
+# C11b: the everyday English words added back after the full 40,025-word
+# audit of Build 122 removed 109 slurs, offensive labels and explicit terms
+# (tools/make-data.mjs BLOCKED.en; audit/c11b/removed.tsv lists every one with
+# its reason).  The 109 rows below keep the English dictionary at 40,025 and the
+# eight languages at 52,684.  Every row was checked against the shipped 40,025
+# headwords and the six added languages (all absent), and every word is safe for
+# an Age 4+ board: Japanese food and everyday life words a Japanese player
+# already knows, plus plain modern English nouns and verbs (action 36,
+# feeling 3, food 32, other 9, person 3, place 2, plant 5, thing 19).
+#
+# Format:  word|日本語|plain English|category   (3–13 a–z letters, Age 4+ safe)
+onigiri|おにぎり|a rice ball wrapped in seaweed|food
+takoyaki|たこ焼き|round dumplings with octopus, cooked in a special pan|food
+yakisoba|焼きそば|fried noodles with vegetables and sauce|food
+yakitori|焼き鳥|small pieces of chicken grilled on skewers|food
+tonkatsu|豚カツ|a breaded, deep-fried pork cutlet|food
+udon|うどん|thick white wheat noodles served in hot broth|food
+umeboshi|梅干し|a pickled plum that tastes sour and salty|food
+osechi|おせち料理|New Year dishes packed in layers of boxes|food
+nimono|煮物|vegetables or fish simmered in a light broth|food
+nigirizushi|にぎり寿司|sushi of fish pressed onto vinegared rice|food
+wagashi|和菓子|small traditional Japanese sweets|food
+senbei|せんべい|a crisp rice cracker|food
+natto|納豆|fermented soybeans with a sticky texture|food
+anko|あんこ|sweet paste made from red beans|food
+manju|まんじゅう|a steamed bun filled with sweet bean paste|food
+dango|団子|small round rice dumplings on a stick|food
+taiyaki|たい焼き|a fish-shaped cake filled with bean paste|food
+kakigori|かき氷|shaved ice covered with sweet syrup|food
+okonomiyaki|お好み焼き|a savoury pancake cooked on a griddle|food
+tamagoyaki|卵焼き|a rolled Japanese omelette|food
+chawanmushi|茶碗蒸し|a savoury egg custard steamed in a cup|food
+karaage|唐揚げ|small pieces of chicken fried in oil|food
+donburi|丼|a bowl of rice with a topping on it|food
+katsudon|カツ丼|a bowl of rice topped with a pork cutlet and egg|food
+somen|そうめん|very thin white wheat noodles served cold|food
+konnyaku|こんにゃく|a firm jelly made from a potato-like plant|food
+takuan|たくあん|a crunchy yellow pickled radish|food
+mikan|みかん|a small sweet orange easy to peel|food
+yuzu|ゆず|a small citrus fruit with a fresh scent|food
+sudachi|すだち|a small green citrus fruit used on fish|food
+breadcrumbs|パン粉|tiny pieces of dried bread|food
+confections|菓子類|sweet foods such as candy and cake|food
+washi|和紙|traditional Japanese paper|thing
+furoshiki|風呂敷|a square cloth used to wrap and carry things|thing
+tenugui|手ぬぐい|a thin cotton towel|thing
+uchiwa|団扇|a round flat fan|thing
+zabuton|座布団|a flat cushion for sitting on the floor|thing
+kotatsu|炬燵|a low table with a heater under a quilt|thing
+yukata|浴衣|a light cotton robe worn in summer|thing
+daruma|達磨|a round doll that rights itself when pushed|thing
+mikoshi|神輿|a portable shrine carried at a festival|thing
+karuta|かるた|a card game of matching poems|thing
+shibori|絞り|a tie-dye method for decorating cloth|thing
+katakana|カタカナ|the angular syllabary used for foreign words|thing
+hiragana|ひらがな|the rounded basic Japanese syllabary|thing
+accessories|アクセサリー|small items worn to decorate clothes|thing
+afterword|あとがき|a short note at the end of a book|thing
+rebar|鉄筋|steel bars set inside concrete|thing
+celsius|摂氏|the temperature scale where water freezes at zero|thing
+ryokan|旅館|a traditional Japanese inn|place
+townscape|町並み|the look of a town and its streets|place
+kagura|神楽|sacred music and dance offered to the gods|action
+rakugo|落語|comic storytelling by one seated performer|action
+ikebana|生け花|the art of arranging flowers|action
+perilla|しそ|a green leaf with a strong fresh smell|plant
+enoki|えのき|a thin white mushroom sold in bunches|plant
+maitake|舞茸|a frilly brown mushroom|plant
+matsutake|松茸|a rare and fragrant wild mushroom|plant
+myoga|みょうが|a small bud with a sharp, fresh taste|plant
+achievements|実績|things done successfully|other
+circumstances|事情|the conditions around a situation|other
+futures|先物|contracts to buy goods later at a fixed price|other
+necessities|必需品|things that you must have|other
+prescription|処方箋|a doctor's written order for medicine|thing
+regulations|規則|official rules made by an authority|other
+sanctions|制裁|penalties imposed on a country|other
+transactions|取引|business deals between people|other
+refreshingly|爽やかに|in a fresh and pleasant way|other
+bottling|瓶詰め|putting a drink into bottles|action
+counterattack|反撃|an attack made in return|action
+crumbling|崩れ|breaking into small pieces|action
+disliking|嫌い|not liking something|feeling
+essays|随筆|short pieces of writing on a subject|thing
+evacuees|避難民|people who have left a dangerous place|person
+exhibiting|出品|showing something in public|action
+fumbling|手探り|handling something awkwardly|action
+fundraising|募金|collecting money for a good cause|action
+gargling|うがい|rinsing the throat with liquid|action
+glazing|ガラス張り|fitting glass into windows|action
+halving|二分|dividing something into two equal parts|action
+heartlessness|無情|lack of kindness|feeling
+hogging|独り占め|keeping something all to oneself|action
+hopping|ぴょんぴょん跳ぶこと|jumping on one foot|action
+impressions|感想|the feelings something gives you|feeling
+inhabiting|生息|living in a place|action
+inverted|逆さ|turned upside down|other
+negotiations|交渉|talks held to reach an agreement|action
+nurturing|育成|caring for something and helping it grow|action
+occupying|占領|taking control of a place|action
+overfishing|乱獲|catching too many fish|action
+overturning|転覆|turning something over completely|action
+redoing|やり直し|doing something again|action
+remodeling|改造|changing the inside of a building|action
+reopening|再開|opening again after a break|action
+scoring|得点|winning points in a game|action
+securing|確保|making something safe or certain|action
+sketching|写生|drawing something quickly by looking|action
+snatching|ひったくり|grabbing something away quickly|action
+soundproofing|防音|stopping sound from passing through|action
+sunbathing|日光浴|lying in the sun to get warm|action
+swaying|ゆらゆら揺れること|moving slowly from side to side|action
+televising|放映|showing something on television|action
+tottering|よろよろ歩くこと|walking in an unsteady way|action
+waterproofing|防水|making something keep water out|action
+whaling|捕鯨|hunting whales|action
+witnessing|目撃|seeing an event happen|action
+wobbling|ぐらぐら揺れること|moving unsteadily from side to side|action
+grandparents|祖父母|the parents of your mother or father|person
+demonstrators|デモ隊|people who march to show their opinion|person

@@ -86,13 +86,16 @@ for (const f of ['fix-r.tsv', 'fix-a.tsv', 'fix-v.tsv', 'fix-n.tsv']) {
   }
 }
 const dropped = new Set(read('audit/c10aa/exclude.txt').trim().split('\n').filter(Boolean));
-let fixOk = 0, fixMissing = [];
+let fixOk = 0, fixMissing = [], fixRemoved = 0;
 for (const [w, ja] of fixes) {
   if (dropped.has(w)) continue;
-  if (E.glossRow('en', w)[0] === ja) fixOk++; else fixMissing.push(w);
+  /* a row whose word the C11b audit removed has no gloss to check any more */
+  const row = E.glossRow('en', w);
+  if (!row) { fixRemoved++; continue; }
+  if (row[0] === ja) fixOk++; else fixMissing.push(w);
 }
 fail('C10-AA reviewed glosses not in data.js', fixMissing.length, fixMissing.slice(0, 8).join(','));
-report('C10-AA reviewed glosses applied', fixOk + ' / ' + (fixes.size - [...dropped].filter((w) => fixes.has(w)).length));
+report('C10-AA reviewed glosses applied', fixOk + ' / ' + (fixes.size - [...dropped].filter((w) => fixes.has(w)).length - fixRemoved), fixRemoved ? fixRemoved + ' rows went with the C11b removals' : '');
 
 const c11 = JSON.parse(read('tools/make-data.mjs').match(/const c11Gloss = (\{[\s\S]*?\});\nfor \(const \[w,\[ja,en\]\]/)[1]);
 let c11Ok = 0, c11Missing = [];
@@ -121,6 +124,29 @@ const enSet = new Set(words);
 fail('ethnic slur dago still shipped', enSet.has('dago') ? 1 : 0);
 fail('C11 replacement word is missing', enSet.has('bento') ? 0 : 1);
 fail('English dictionary is not 40,025 words', words.length === 40025 ? 0 : 1, String(words.length));
+
+/* C11b: the whole 40,025-word audit.  Every word it took out must really be
+ * gone, every one of them must be named in the builder's BLOCKED.en (so a
+ * later rebuild cannot quietly bring it back), and the same number of safe
+ * everyday words must be in its place.  audit/c11b/removed.tsv is the record of
+ * what went and why; src/dict-en-c11add.txt holds the additions. */
+const removedWords = read('audit/c11b/removed.tsv').trim().split('\n').filter(Boolean).map((l) => l.split('\t')[0]);
+const stillShipped = removedWords.filter((w) => enSet.has(w));
+fail('C11b removed word still shipped', stillShipped.length, stillShipped.slice(0, 12).join(','));
+const blockedMatch = read('tools/make-data.mjs').match(/const BLOCKED = \{ en: new Set\(\[([\s\S]*?)\]\) \};/);
+const blockedEn = blockedMatch ? [...blockedMatch[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1]) : [];
+fail('BLOCKED.en is not readable in tools/make-data.mjs', blockedEn.length ? 0 : 1);
+const notBlocked = removedWords.filter((w) => !blockedEn.includes(w));
+fail('removed word missing from BLOCKED.en', notBlocked.length, notBlocked.slice(0, 12).join(','));
+const blockedShipped = blockedEn.filter((w) => enSet.has(w));
+fail('word on BLOCKED.en still shipped', blockedShipped.length, blockedShipped.slice(0, 12).join(','));
+const additions = read('src/dict-en-c11add.txt').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+const addedWords = additions.map((l) => l.split('|')[0]);
+const missingAdded = addedWords.filter((w) => !enSet.has(w));
+fail('C11b replacement word missing', missingAdded.length, missingAdded.slice(0, 12).join(','));
+const c11bAdded = addedWords.filter((w) => w !== 'bento');
+fail('C11b removed and added counts differ', c11bAdded.length === removedWords.length ? 0 : 1, `${removedWords.length} removed / ${c11bAdded.length} added`);
+report('C11b audit', `${removedWords.length} removed, ${c11bAdded.length} added, ${blockedEn.length} blocked`);
 const COMPLETE_SHORT = new Set(['paraphrase', 'apotheosis', 'verbiage', 'slating', 'visualization', 'omnipresence', 'intangibility', 'hairsplitting', 'candidature']);
 const candidates = read('audit/c11/short-gloss-candidates.tsv').trim().split('\n').slice(1).map((l) => l.split('\t')[0]);
 const repaired = new Set(fixRows.map((l) => l.split('|')[0]));

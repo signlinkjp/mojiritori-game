@@ -15,7 +15,6 @@ stairway|階段|a way of access (upward and downward) consisting of a set of ste
 duff|小麦粉を使った蒸しプディング|a stiff flour pudding steamed or boiled usually and containing e.g.…
 cayman|カイマン（ワニの仲間）|a semiaquatic reptile of Central and South America that resembles an…
 speciality|専門・得意分野・名物（英式）|an asset of special worth or utility
-hunchback|背中が曲がった人・脊柱後弯|an abnormal backward curve to the vertebral column
 enquire|尋ねる・問い合わせる（英式）|inquire about
 hooligan|乱暴者・ならず者|a cruel and brutal fellow
 nappy|おむつ（英式）|garment consisting of a folded cloth drawn up between the legs and…
@@ -27,7 +26,6 @@ pram|乳母車（英式）|a small vehicle with four wheels in which a baby or c
 artiste|芸能人・舞台芸術家|a public performer (a dancer or singer)
 fresher|大学の新入生（英式）|a first-year undergraduate
 windscreen|自動車のフロントガラス（英式）|transparent screen (as of glass) to protect occupants of a vehicle
-genitalia|生殖器・外性器|external sex organ
 nightie|寝間着・ナイトガウン|lingerie consisting of a loose dress designed to be worn in bed by…
 envision|思い描く・想像する|imagine; conceive of; see in one's mind
 mantel|暖炉の上の棚・暖炉飾り|shelf that projects from wall above fireplace
