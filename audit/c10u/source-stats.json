@@ -1,0 +1,26 @@
+{
+  "baseline": 36811,
+  "pending": 6982,
+  "wordnetSource": {
+    "jaBlob": "9867949096c0b90e0820f450b749000db8872f3b",
+    "enBlob": "4ddc0bdeba3323afc6e264243a17bba7bbf0b07a",
+    "jaLines": 526006,
+    "enLines": 206979,
+    "englishHeadwords": 60461,
+    "japaneseSynsets": 57070
+  },
+  "jmdictSubset": {
+    "blob": "4e7fd4e2323c72490a8671c8d0101be8a393e9c0",
+    "entries": 23119,
+    "englishHeadwords": 13880,
+    "date": "2026-04-06"
+  },
+  "pendingWordnetCovered": 4434,
+  "pendingWordnetExactJa": 4128,
+  "pendingJMdictCovered": 1016,
+  "pendingJMdictExactJa": 242,
+  "pendingBothExactJa": 210,
+  "pendingExactJaAndDefinition": 2602,
+  "newWordnetCandidates": 10329,
+  "newDualUnique": 401
+}

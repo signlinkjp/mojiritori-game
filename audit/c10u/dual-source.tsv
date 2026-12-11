@@ -1,0 +1,489 @@
+word	ja	definition	synset	jmdict_id	wordnet_senses	pos
+dextrous	器用	skillful in physical movements	00062367-a	1218960:1	1	adj-na,n
+bungling	不器用	lacking physical movement skills, especially with the hands	00063563-a	1491790:2	2	adj-na,n
+bungling	不器用	showing lack of skill or aptitude	02229324-a	1491790:2	2	adj-na,n
+unpromising	心細い	unlikely to bring about favorable results or enjoyment	00176991-a	1360680:1	1	adj-i
+unlicensed	無資格	lacking official approval	00179815-a	1673420:1	1	adj-na,n
+optimal	最適	most desirable possible under a restriction expressed or implied	00228645-a	1294280:1	1	adj-na,adj-no,n
+unexpurgated	無修正	not having material deleted	00319389-a	2185820:1	1	adj-no,n
+unowned	無い	having no owner	00360569-a	1529520:2	1	adj-i
+virgin	バージン	a person who has never had sex	10755257-n	1097100:1	3	n
+unrestricted	無制限	free of restrictions on conduct	01064167-a	1530290:1	5	adj-no,adj-na,n
+nasty	汚らわしい	disgustingly dirty	00421590-a	1178980:1	4	adj-i
+nasty	意地悪	offensive or even (of persons) malicious	01587077-a	1156740:1	4	adj-na,n
+lewd	エッチ	suggestive of or tending to moral looseness	00425740-a	1029150:2	2	adj-na,n
+obscene	エッチ	suggestive of or tending to moral looseness	00425740-a	1029150:2	3	adj-na,n
+obscene	嫌らしい	offensive to the mind	01625063-a	1257270:2	3	adj-i
+nude	ヌード	a painting of a naked human figure	03835197-n	1092210:1	5	n
+disquieting	不穏	causing mental discomfort	00480753-a	1491330:1	1	adj-na,n
+countrywide	全国的	occurring or extending throughout a country or nation	00526984-a	1395220:1	1	adj-na
+cosmopolitan	国際的	composed of people from or at home in many parts of the world	00635955-a	1286520:1	4	adj-na
+cosmopolitan	国際的	growing or occurring in many parts of the world	01106614-a	1286520:1	4	adj-na
+cosmopolitan	コスモポリタン	a sophisticated person who has travelled in many countries	09967406-n	1050270:1	4	n
+contrastive	対照的	syntactically establishing a relation of contrast between sentences or elements of a sentence	00564858-a	1713980:1	3	adj-na
+contrastive	対照的	strikingly different	02066142-a	1713980:1	3	adj-na
+grave	危ない	causing fear or anxiety by threatening great harm	00651039-a	1218380:2	8	adj-i
+grave	重大	of great gravity or crucial import	01278423-a	1336500:1	8	adj-na,n
+grave	厳か	dignified and somber in manner or character and committed to keeping promises	02119213-a	1262520:1	8	adj-na,n
+grave	墳墓	a place for the burial of a corpse (especially beneath the ground and marked by a tombstone)	03455033-n	1504630:1	8	n
+vulgar	汚い	conspicuously and tastelessly indecent	00683531-a	1178940:3	4	adj-i
+vulgar	俗	of or associated with the great masses of people	01593079-a	1405100:4	4	adj-na,adj-no
+vulgar	下品	lacking refinement or cultivation or taste	01950198-a	1186230:1	4	adj-na,n
+unemotional	ドライ	cool and formal in manner	00721050-a	1088450:2	2	adj-na,n
+undependable	頼りない	liable to be erroneous or misleading	00964590-a	1548400:1	2	adj-i
+uncomplicated	簡単	easy and not involved or complicated	00750296-a	1214330:1	2	adj-na,n
+simplified	簡易	made easy or uncomplicated	00750843-a	1214270:1	1	adj-na,n
+diversified	多角的	having variety of character or form or components	00783129-a	1616300:1	1	adj-na
+subservient	卑屈	compliant and obedient to authority	02330064-a	1482740:1	3	adj-na,n
+facultative	任意	not compulsory	00847861-a	1467160:1	4	adj-no,adj-na,n
+stoical	ストイック	seeming unaffected by pleasure or pain	00858558-a	1070980:1	1	adj-na
+contemptible	卑劣	deserving of contempt or scorn	00904548-a	1482820:1	1	adj-na,n
+rum	ラム	a card game based on collecting sets and sequences	00495331-n	2842178:1	3	n
+rum	ラム	liquor distilled from fermented molasses	07905038-n	2842178:1	3	n
+finicky	煩い	exacting especially about details	00984624-a	1481920:3	1	adj-i
+lethal	致命的	of an instrument of certain death	00993885-a	1421950:1	1	adj-na
+inverted	逆様	being in such a position that top and bottom are reversed	02467559-a	1593650:1	2	adj-na,adj-no,n
+functioning	動作	process or manner of functioning or operating	13525549-n	1451350:3	2	n,vs,vi
+fiendish	凶悪	extremely evil or cruel	01132515-a	1591510:1	1	adj-na,n
+crabby	気難しい	annoyed and irritable	01136248-a	1577750:2	1	adj-i
+sloping	斜め	having an oblique or slanted direction	01234747-a	1322400:1	2	adj-no,adj-na,n
+sickly	病弱	somewhat ill or prone to illness	02542325-a	1490320:1	2	adj-na,adj-no,n
+slanting	斜め	having an oblique or slanted direction	01234747-a	1322400:1	1	adj-no,adj-na,n
+frigid	冷ややか	devoid of warmth and cordiality	01258264-a	1602240:2	3	adj-na
+killing	殺し	the act of terminating a life	00219012-n	1299000:1	4	n
+killing	殺し	an event that causes someone to die	07361576-n	1299000:1	4	n
+criminal	罪人	someone who has committed a crime or has been legally convicted of a crime	09977660-n	1296750:1	4	n
+unmixed	純粋	not constituting a compound	01330890-a	1341930:1	2	adj-na,adj-no,n
+unmixed	純粋	not mixed with extraneous elements	01907103-a	1341930:1	2	adj-na,adj-no,n
+narcotic	麻薬	a drug that produces numbness or stupor	03808564-n	1524440:1	4	n
+macroscopic	巨視的	large enough to be visible with the naked eye	01388809-a	1232030:1	2	adj-na
+macroscopic	巨視的	visible to the naked eye	02516316-a	1232030:1	2	adj-na
+micro	ミクロ	extremely small in scale or scope or capability	01393976-a	1130490:1	1	adj-na,n
+epidemic	流行	a widespread outbreak of an infectious disease	07435533-n	1585110:2	2	n,vs,vi
+shortish	短め	somewhat short	01436968-a	1953680:1	1	adj-no,adj-na,n
+cherished	大切	characterized by feeling or showing fond affection for	01462625-a	1414340:2	1	adj-na
+monotonic	単調	sounded or spoken in a tone unvarying in pitch	01541828-a	1417760:2	2	n,adj-na
+unmotivated	消極的	without motivation	01558912-a	1350220:1	1	adj-na
+unremarkable	平凡	found in the ordinary course of events	01674242-a	1507910:1	1	adj-na,n
+positioning	ポジショニング	the act of putting something in a certain place	01051331-n	1125050:1	2	n
+approaching	接近	the act of drawing spatially closer to something	00280853-n	1385370:1	4	n,vs,vi
+approaching	接近	the temporal property of becoming nearer in time	05046471-n	1385370:1	4	n,vs,vi
+approaching	接近	the event of one object coming closer to another	07310507-n	1385370:1	4	n,vs,vi
+penitentiary	刑務所	a correctional institution for those convicted of major crimes	03911513-n	1249820:1	3	n
+transitory	一時的	lasting a very short time	01756292-a	1162980:1	1	adj-na
+prescription	処方箋	written instructions from a physician or dentist to a druggist concerning the form and dosage of a drug to be issued to a given patient	06365808-n	1655680:1	5	n
+provocative	挑発的	serving or tending to provoke, excite, or stimulate	01896478-a	1428270:1	2	adj-na
+provocative	挑発的	exciting sexual desire	02134557-a	1428270:1	2	adj-na
+fabricated	架空	formed or conceived by the imagination	01935935-a	1193130:1	1	adj-no,n
+unjustified	不当	lacking justification or authorization	01945350-a	1494120:1	1	adj-na,n
+reflecting	反射的	causing reflection or having a device that reflects	02008245-a	1480470:1	1	adj-na
+rickety	がたがた	inclined to shake as from weakness or defect	02292797-a	1003100:4	3	adj-no,adj-na
+kooky	クーキー	informal or slang terms for mentally irregular	02074929-a	1043260:1	1	n
+unsatisfying	呆気ない	not up to expectations	02082611-a	1515600:1	1	adj-i
+sneaky	狡い	marked by deception	02319346-a	1569240:1	2	adj-i
+sexy	セクシー	marked by or tending to arouse sexual desire or interest	02131072-a	1074470:1	2	adj-na
+erotic	エロチック	giving sexual pleasure	02132080-a	1030780:1	2	adj-na
+underhanded	汚い	marked by deception	02319346-a	1178940:4	2	adj-i
+flourishing	隆盛	very lively and profitable	02331857-a	1552940:1	1	n,adj-na,adj-no
+sugared	甘い	with sweetening added	02338197-a	1213400:1	1	adj-i
+refreshed	清々しい	with restored energy	02434797-a	1595560:1	1	adj-i
+toxicant	毒	any substance that causes injury or illness or death of a living organism	15032376-n	1455500:1	2	n
+multipurpose	多目的	having multiple uses	02496323-a	1408090:1	1	adj-na
+invariant	変わらない	unvarying in nature	02506029-a	1510700:1	3	adj-i
+intracellular	細胞内	located or occurring within a cell or cells	02686159-a	2128790:1	1	n,adj-no
+mortuary	モルグ	a building (or room) where dead bodies are kept before burial or cremation	03785499-n	1135920:1	3	n
+incessantly	頻りに	without interruption	00020280-r	1005480:1	2	adv
+incessantly	絶え間なく	with unflagging resolve	00282858-r	1386730:1	2	adv
+intrinsically	本来	with respect to its inherent nature	00036762-r	1523270:2	1	adv,n,adj-no
+effectively	事実上	in actuality or reality or fact	00060032-r	1313970:1	2	n,adj-no,adv
+intentionally	態と	with intention	00062330-r	1410760:1	1	adv
+haphazardly	手当たり次第	in a random manner	00070765-r	1328220:1	2	adv,exp
+haphazardly	手当たり次第	without care	00353178-r	1328220:1	2	adv,exp
+spontaneously	自然	in a spontaneous manner	00191889-r	1318090:3	2	adv,adv-to
+provisionally	仮に	temporarily and conditionally	00088777-r	1187300:2	1	adv
+concurrently	同時に	overlapping in duration	00120223-r	1452510:1	1	exp,adv
+reciprocally	お互いに	in a mutual or shared manner	00405645-r	2231160:1	3	adv
+tentatively	一応	in a tentative manner	00179212-r	1161170:2	1	n,adv
+successively	逐次	in proper order or sequence	00180420-r	1422500:1	1	adv
+attentively	熟	with attention	00196417-r	1008110:2	1	adv,adv-to
+indistinctly	ぼうっと	in a dim indistinct manner	00211815-r	1011760:2	1	adv,vs
+efficiently	手際良く	with efficiency	00235843-r	1610470:1	1	adv
+unwittingly	知らず知らず	without knowledge or intention	00237833-r	1609970:1	1	adv
+ceaselessly	止めどなく	with unflagging resolve	00282858-r	1612460:1	1	adv
+pryingly	根掘り葉掘り	in a curious and prying manner	00434764-r	1290060:1	1	exp,adv
+torture	拷問	the deliberate, systematic, or wanton infliction of physical or mental suffering by one or more persons in an attempt to force another person to yield information or to make a confession or for any other reason	00421437-n	1285440:1	7	n,vs,vt
+torture	拷問	unbearable physical pain	14333433-n	1285440:1	7	n,vs,vt
+piss	小便	informal terms for urination	13533886-n	1580280:1	3	n,vs,vi
+piss	小便	liquid excretory product	14855724-n	1580280:1	3	n,vs,vi
+pee	小便	informal terms for urination	13533886-n	1580280:1	3	n,vs,vi
+pee	小便	liquid excretory product	14855724-n	1580280:1	3	n,vs,vi
+shit	屎	insulting terms of address for people who are stupid or irritating or ridiculous	09815188-n	1504900:1	8	int
+shit	糞	obscene terms for feces	14854581-n	1504900:1	8	int
+crap	糞	obscene terms for feces	14854581-n	1504900:1	3	int
+hemorrhage	出血	the flow of blood from a ruptured blood vessel	14288235-n	1338750:1	2	n,vs,vi
+drug	ドラッグ	a substance that is used as a medicine or narcotic	03247620-n	1088760:1	3	n
+murder	殺し	unlawful premeditated killing of a human being by a human being	00220522-n	1299000:1	3	n
+sex	セックス	activities associated with sexual intercourse	00844254-n	1074570:1	6	n,vs,vi
+sex	セックス	the properties that distinguish organisms on the basis of their reproductive roles	05006898-n	1074570:1	6	n,vs,vi
+sex	セックス	all of the feelings resulting from the urge to gratify sexual impulses	07487695-n	1074570:1	6	n,vs,vi
+sex	セックス	either of the two categories (male or female) into which most organisms are divided	07999291-n	1074570:1	6	n,vs,vi
+bet	賭け	the act of gambling	00506658-n	1590040:1	5	n
+assault	暴行	the crime of forcing a woman to submit to sexual intercourse against her will	00773402-n	1519460:1	6	n,vs,vt,vi
+combat	戦闘	an engagement fought between two military forces	00964343-n	1390420:1	3	n,vs,vi
+combat	戦闘	the act of fighting	01170962-n	1390420:1	3	n,vs,vi
+war	戦争	a concerted campaign to end something that is injurious	00801125-n	1390360:1	5	n,vs,vi
+war	交戦	the waging of armed conflict against an enemy	00973077-n	1272190:1	5	n,vs,vi
+war	戦争	an active struggle between competing entities	01236296-n	1390360:1	5	n,vs,vi
+war	戦火	a legal state created by a declaration of war and ended by official declaration during which the international rules of war apply	13981403-n	1390150:2	5	n
+counterattack	逆襲	an attack by a defending force against an attacking enemy force in order to regain lost ground or cut off enemy advance units etc.	00978173-n	1227090:1	3	n,vs,vi
+bomb	爆弾	an explosive device fused to explode under specific conditions	02866578-n	1475870:1	5	n
+cannon	大砲	lower part of the leg extending from the hock to the fetlock in hoofed mammals	02462828-n	1415030:1	8	n
+cannon	大砲	a large artillery gun that is usually on wheels	02950256-n	1415030:1	8	n
+cannon	大砲	heavy automatic gun fired from an airplane	02950482-n	1415030:1	8	n
+cannon	大砲	a cylindrical piece of armor plate to protect the arm	02950632-n	1415030:1	8	n
+gun	砲	large but transportable armament	02746365-n	1517560:1	8	n,n-suf
+gun	ガン	a weapon that discharges a missile at high velocity (especially from a metal tube or barrel)	03467984-n	1040560:1	8	n
+wine	ワイン	fermented juice (of grapes especially)	07891726-n	1148850:1	4	n
+knife	ナイフ	edge tool used as a cutting instrument	03623556-n	1089890:1	4	n
+knife	ナイフ	a weapon with a handle and blade with a sharp point	03624134-n	1089890:1	4	n
+blood	血	the fluid (red in vertebrates) that is pumped through the body by the heart and contains plasma, blood cells, and platelets	05399847-n	1255060:1	6	n
+blood	血	people viewed as members of a group	07944618-n	1255060:1	6	n
+rifle	ライフル	a shoulder firearm with a long barrel and a rifled bore	04090263-n	1138250:1	3	n
+gin	ジン	a form of rummy in which a player can go out if the cards remaining in their hand total less than 10 points	00496877-n	1066580:1	6	n
+gin	ジン	strong liquor flavored with juniper berries	07904395-n	1066580:1	6	n
+rape	レイプ	the crime of forcing a woman to submit to sexual intercourse against her will	00773402-n	1144630:1	5	n,vs,vt
+devil	悪魔	an evil supernatural being	09542339-n	1152510:1	6	n
+devil	悪魔	a cruel wicked and inhuman person	10329945-n	1152510:1	6	n
+prostitute	売春婦	a woman who engages in sexual intercourse for money	10485440-n	1582970:1	2	n
+bootlegging	密売	the act of making or transporting alcoholic liquor for sale illegally	00092663-n	1528330:1	2	n,vs,vt
+bootlegging	密売	the act of selling illegally or without permission	00092847-n	1528330:1	2	n,vs,vt
+motorization	モータリゼーション	the act of motorizing (equiping with motors or with motor vehicles)	00102927-n	1134580:1	1	n
+motorisation	モータリゼーション	the act of motorizing (equiping with motors or with motor vehicles)	00102927-n	1134580:1	1	n
+bullet	弾	a projectile that is fired from a gun	02916350-n	1240530:5	3	n
+vomiting	嘔吐	the reflex act of ejecting the contents of the stomach through the mouth	00118733-n	1565520:1	1	n,vs,vt
+shooting	射撃	the act of firing a projectile	00122661-n	1322210:1	2	n,vs,vt
+gunfire	砲火	the act of shooting a gun	00123783-n	1517580:1	1	n
+gunshot	射撃	the act of shooting a gun	00123783-n	1322210:1	1	n,vs,vt
+counterpunch	カウンター	a return punch (especially by a boxer)	00135504-n	1036930:5	1	n
+death	死去	the act of killing	00219575-n	1310800:1	7	n,vs,vi
+death	往生	the event of dying or departure from life	07355491-n	1179720:2	7	n,vs,vi
+death	往生	the permanent end of all life functions in an organism or part of an organism	11444117-n	1179720:2	7	n,vs,vi
+death	終焉	a final state	14562960-n	1333050:1	7	n,vs,vi
+death	死	the time at which life ends	15143276-n	1310720:1	7	n
+death	終焉	the time when something ends	15143477-n	1333050:1	7	n,vs,vi
+euthanasia	安楽死	the act of killing someone painlessly (especially someone suffering from an incurable illness)	00219856-n	1153770:1	1	n,vs,vi
+manslaughter	殺人	homicide without malice aforethought	00220409-n	1299100:1	1	n,vs,vt,vi
+assassination	暗殺	murder of a public figure by surprise attack	00221056-n	1154520:1	2	n,vs,vt
+bloodshed	流血	the shedding of blood resulting in murder	00221178-n	1552290:1	2	n,vs,vi
+bloodshed	流血	indiscriminate slaughter	00224260-n	1552290:1	2	n,vs,vi
+suicide	自殺	the act of killing yourself	00222485-n	1317770:1	2	n,vs,vi
+harakiri	切腹	ritual suicide by self-disembowelment on a sword	00223362-n	1385200:1	1	n,vs,vi
+seppuku	切腹	ritual suicide by self-disembowelment on a sword	00223362-n	1385200:1	1	n,vs,vi
+suffocation	窒息	killing by depriving of oxygen	00225593-n	1422540:1	2	n,vs,vi,adj-no
+strangulation	絞殺	the act of suffocating (someone) by constricting the windpipe	00225786-n	1280850:1	3	n,vs,vt
+cancellation	キャンセル	the act of cancelling	00232386-n	1042050:1	2	n,vs,vt
+cancellation	キャンセル	the speech act of revoking or annulling or making void	07207142-n	1042050:1	2	n,vs,vt
+sterilization	殺菌	the procedure of making some object free of live bacteria or other microorganisms (usually by heat or chemical means)	00253919-n	1299070:1	2	n,vs,vt
+sterilization	消毒	the act of making an organism barren or infertile (unable to reproduce)	00692130-n	1350270:1	2	n,vs,vt
+sterilisation	殺菌	the procedure of making some object free of live bacteria or other microorganisms (usually by heat or chemical means)	00253919-n	1299070:1	2	n,vs,vt
+sterilisation	消毒	the act of making an organism barren or infertile (unable to reproduce)	00692130-n	1350270:1	2	n,vs,vt
+somniloquy	寝言	uttering speech while asleep	00285387-n	1360100:1	1	n
+funambulism	綱渡り	walking on a tightrope or slack rope	00324978-n	1280920:1	1	n,vs,vi
+withholding	留保	the act of deducting from an employee's salary	00361192-n	1552830:1	3	n,vs,vt
+withholding	留保	the act of holding back or keeping within your possession or control	00810794-n	1552830:1	3	n,vs,vt
+withholding	留保	income tax withheld from employees' wages and paid directly to the government by the employer	13311368-n	1552830:1	3	n,vs,vt
+circulation	循環	free movement or passage (as of cytoplasm within a cell or sap through a plant)	07312221-n	1341340:1	6	n,vs,vi
+strengthening	強化	becoming stronger	07427224-n	1236200:1	2	n,vs,vt
+aggravation	悪化	action that makes a problem or a disease (or its symptoms) worse	00374835-n	1151470:1	3	n,vs,vi
+maltreatment	虐待	cruel or inhumane treatment	00419908-n	1226950:1	1	n,vs,vt,adj-no
+persecution	迫害	the act of persecuting (especially on the basis of race or religion)	00420477-n	1475730:1	1	n,vs,vt
+gambling	ギャンブル	the act of playing for stakes in the hope of winning (including the payment of a price for a chance to win a prize)	00430140-n	1043170:1	1	n
+surfboarding	サーフィン	the sport of riding a surfboard toward the shore on the crest of a wave	00445055-n	1055090:1	1	n
+pachinko	パチンコ	a Japanese pinball game played on a vertical board	00459465-n	1101660:1	1	n
+casino	カジノ	a public building for gambling and entertainment	02977936-n	1037190:1	2	n
+reenactment	再現	performing a role in an event that occurred at an earlier time	00551913-n	1292640:2	1	n,vs,vt,vi
+custodianship	管財	the position of custodian	00591622-n	1614230:1	1	n
+disinfection	消毒	treatment to destroy harmful microorganisms	00709521-n	1350270:1	1	n,vs,vt
+allopathy	対症療法	the usual method of treating disease with remedies that produce effects differing from those produced by the disease itself	00710692-n	1713950:1	1	n
+hell	地獄	a cause of difficulty and suffering	07305907-n	1421090:3	4	n
+hell	地獄	any place of pain and turmoil	08582837-n	1421090:3	4	n
+prostitution	売春	offering sexual intercourse for pay	00748155-n	1601240:1	1	n,vs,vi
+drunkenness	酔い	the act of drinking alcoholic beverages to excess	00748515-n	1952930:1	3	n
+drunkenness	酔い	a temporary state resulting from excessive consumption of alcohol	14018567-n	1952930:1	3	n
+equivocation	二枚舌	falsification by means of vague or ambiguous language	00751779-n	1463200:1	3	n,adj-no
+indirection	間接	indirect procedure or action	01026191-n	1215520:1	2	n,adj-no
+covetousness	欲張り	reprehensible acquisitiveness	00758525-n	1547390:1	3	n,adj-na
+covetousness	欲張り	extreme greed for material wealth	04945758-n	1547390:1	3	n,adj-na
+terrorism	テロリズム	the calculated use of violence (or the threat of violence) against civilians in order to attain goals that are political or religious or ideological in nature	00759694-n	1080900:1	1	n
+crime	罪	an act punishable by law	00766234-n	1296680:1	2	n,adj-na,adj-no
+campaigning	選挙運動	the campaign of a candidate to be elected	00799537-n	1824520:1	1	n,vs,vi
+inoculation	予防接種	taking a vaccine as a precaution against contracting a disease	00823884-n	1543690:1	1	n
+vaccination	予防接種	taking a vaccine as a precaution against contracting a disease	00823884-n	1543690:1	2	n
+karate	空手	a traditional Japanese system of unarmed combat	00826397-n	1245620:1	1	n
+coitus	性交	the act of sexual procreation between a man and a woman	00845523-n	1375330:1	1	n,vs,vi
+miscegenation	混合	reproduction by parents of different races (especially by white and non-white persons)	00849768-n	1290360:2	1	n,vs,vt,vi
+contraception	避妊	birth control by the use of devices (diaphragm or intrauterine device or condom) or drugs or surgery	00852181-n	1484690:1	1	n,vs,vi
+fellatio	フェラチオ	oral stimulation of the penis	00855169-n	1109970:1	1	n
+homosexuality	同性愛	a sexual attraction to (or sexual relations with) persons of the same sex	00856847-n	1452880:1	1	n,adj-no
+brainwashing	洗脳	forcible indoctrination into a new set of attitudes and beliefs	00888960-n	1391030:1	1	n,vs,vt
+dismantling	解体	the act of taking something apart (as a piece of machinery)	00912274-n	1199120:1	1	n,vs,vt,vi
+disassembly	解体	the act of taking something apart (as a piece of machinery)	00912274-n	1199120:1	1	n,vs,vt,vi
+manufacturing	加工	the act of making something (a product) from raw materials	00924825-n	1190120:1	1	n,vs,vt
+actualization	具体化	making real or giving the appearance of reality	00931847-n	1245030:1	1	n,vs,vt,vi
+actualisation	実現	making real or giving the appearance of reality	00931847-n	1321020:1	1	n,vs,vt,vi
+decalcomania	デカルコマニー	the art of transfering designs from specially prepared paper to a wood or glass or metal surface	00935453-n	1082640:1	2	n
+encirclement	包囲	a war measure that isolates some area of importance to the enemy	00954086-n	1515440:1	1	n,vs,vt
+looting	略奪	plundering during riots or in wartime	00966599-n	1606250:1	1	n,vs,vt
+itemization	箇条書き	the act of making a list of items	01011166-n	1590280:1	1	n
+itemisation	箇条書き	the act of making a list of items	01011166-n	1590280:1	1	n
+lengthening	延長	the act of prolonging something	01018366-n	1176510:1	1	n,vs,vt,vi
+chanoyu	茶の湯	an ancient ritual for preparing and serving and drinking tea	01027231-n	1422610:1	1	n
+cohabitation	コアビタシオン	the act of living together and having a sexual relationship (especially without being married)	01054876-n	1049820:1	1	n
+republication	覆刻	the act of publishing again	01102574-n	1500790:1	2	n,vs,vt
+amortization	償還	payment of an obligation in a series of installments or transfers	01121070-n	1346030:1	2	n,vs,vt
+amortization	償還	the reduction of the value of an asset by prorating its cost over a period of years	01122938-n	1346030:1	2	n,vs,vt
+amortisation	償還	payment of an obligation in a series of installments or transfers	01121070-n	1346030:1	2	n,vs,vt
+amortisation	償還	the reduction of the value of an asset by prorating its cost over a period of years	01122938-n	1346030:1	2	n,vs,vt
+authorisation	公認	the act of conferring legality or sanction or formal warrant	01138670-n	1274450:1	4	n,vs,vt,adj-no
+authorisation	お墨付き	official permission or approval	05176607-n	1002680:1	4	n
+authorisation	お墨付き	a document giving an official instruction or command	06556481-n	1002680:1	4	n
+imprisonment	幽閉	the act of confining someone in a prison (or as if in a prison)	01146768-n	1540540:1	3	n,vs,vt
+imprisonment	留置	putting someone in prison or in jail as lawful punishment	01162376-n	1552820:1	3	n,vs,vt
+privatization	民営化	changing something from state to private ownership or control	01152033-n	1528600:1	1	n,vs,vt
+privatisation	民営化	changing something from state to private ownership or control	01152033-n	1528600:1	1	n,vs,vt
+mobilization	動員	act of assembling and putting into readiness for war or other emergency:	01156438-n	1451260:1	2	n,vs,vt
+mobilization	動員	act of marshaling and organizing and making ready for use or action	01230283-n	1451260:1	2	n,vs,vt
+armament	武装	the act of equiping with weapons in preparation for war	01156899-n	1498740:1	2	n,vs,vi
+conscription	徴兵	compulsory military service	01157850-n	1428130:1	1	n,vs,vt,vi
+segregation	隔離	the act of segregating or sequestering	01202184-n	1206440:1	3	n,vs,vt,vi,adj-no
+matchmaking	媒酌	mediation in order to bring about a marriage between others	01240628-n	1473410:1	1	n,vs,vi
+genocide	ジェノサイド	systematic killing of a racial or cultural group	01245159-n	1064410:1	1	n
+colonisation	拓殖	the act of colonizing	01252280-n	1415830:1	1	n,vs,vi
+accenting	強調	the act of giving special importance or significance to something	01264243-n	1236470:2	1	n,vs,vt
+ameba	アメーバ	naked freshwater or marine or parasitic protozoa that form temporary pseudopods for feeding and locomotion	01392380-n	1018700:1	1	n
+amoeba	アメーバ	naked freshwater or marine or parasitic protozoa that form temporary pseudopods for feeding and locomotion	01392380-n	1018700:1	1	n
+bloodsucker	吸血鬼	carnivorous or bloodsucking aquatic or terrestrial worms typically having a sucker at each end	01937909-n	1228310:1	1	n
+killer	キラー	someone who causes the death of a person or animal	10231087-n	1042480:1	4	n
+pacesetter	ペースメーカー	a horse used to set the pace in racing	02388143-n	1120530:2	2	n
+cervid	鹿	distinguished from Bovidae by the male's having solid deciduous antlers	02430045-n	1319030:1	1	n
+ashtray	灰皿	a receptacle for the ash from smokers' cigars or cigarettes	02747802-n	1201940:1	1	n
+jockstrap	サポーター	a support for the genitals worn by men engaging in strenuous exercise	02752615-n	1057620:1	1	n
+barroom	バー	a room or establishment where alcoholic drinks are served over a counter	02796995-n	1096970:1	1	n
+stein	ジョッキ	a mug intended for serving beer	02824058-n	1066390:1	1	n
+brassie	ブラッシー	a golfing wood with a face more elevated that a driver but less than a spoon	02892626-n	1113990:1	1	n
+vitrine	ショーケース	a glass container used to store and display items in a shop or museum or home	02975212-n	1062270:1	1	n
+chronoscope	クロノスコープ	an instrument for accurate measurements of small intervals of time	03027108-n	1045910:1	1	n
+cigar	葉巻	a roll of tobacco for smoking	03030035-n	1546580:1	1	n
+cigarette	煙草	finely ground tobacco wrapped in paper	03030663-n	1597150:1	1	n
+cocaine	コカイン	a narcotic (alkaloid) extracted from coca leaves	03060294-n	1049920:1	1	n
+condom	コンドーム	contraceptive device consisting of a sheath of thin rubber or latex that is worn over the penis during intercourse	03088164-n	1052870:1	1	n
+condominium	コンドミニアム	housing consisting of a complex of dwelling units (as an apartment house) in which each unit is individually owned	03088389-n	1052880:1	2	n
+condominium	コンドミニアム	one of the dwelling units in a condominium	03088580-n	1052880:1	2	n
+deathbed	臨終	the last few hours before death	15154376-n	1555630:1	2	n
+entranceway	玄関	something that provides access (to get in or get out)	03290771-n	1263400:1	1	n
+firecracker	爆竹	firework consisting of a small explosive charge and fuse in a heavy paper casing	03345115-n	1475880:1	1	n
+footgear	靴	covering for a person's feet	03380867-n	1246700:1	1	n
+heroin	ヘロイン	a narcotic that is considered a hard drug	03516011-n	1119020:1	1	n
+hospital	病院	a health facility where patients receive treatment	03540595-n	1490220:1	2	n
+hospital	病院	a medical institution where sick or injured people are given medical or surgical care	08054417-n	1490220:1	2	n
+jinrikisha	人力車	a small two-wheeled cart for one passenger	03599486-n	1369510:1	1	n
+missile	ミサイル	a rocket carrying a warhead of conventional or nuclear explosives	03773504-n	1130570:1	2	n
+missile	ミサイル	a weapon that is forcibly thrown or projected at a targets but is not self-propelled	04008634-n	1130570:1	2	n
+morgue	モルグ	a building (or room) where dead bodies are kept before burial or cremation	03785499-n	1135920:1	1	n
+morphine	モルヒネ	an alkaloid narcotic drug extracted from opium	03786417-n	1135970:1	1	n
+pistol	ピストル	a firearm that is held and fired with one hand	03948459-n	1106660:1	1	n
+prison	監獄	a correctional institution where persons are confined while on trial or for punishment	04005630-n	1213620:1	2	n
+sickbed	病床	the bed on which a sick person lies	04213264-n	1490330:1	1	n,adj-no
+sickroom	病室	a room to which a sick person is confined	04213530-n	1490310:1	1	n
+slingshot	パチンコ	a plaything consisting of a Y-shaped stick with elastic between the arms	04240097-n	1101660:2	1	n
+smoker	スモーカー	a person who smokes tobacco	10614976-n	1073700:1	3	n
+stripper	ストリッパー	a performer who provides erotic entertainment by undressing to music	10664340-n	1071380:1	4	n
+sword	刀剣	a cutting or thrusting weapon that has a long metal blade and a hilt with a hand guard	04373894-n	1446490:1	1	n
+tobacco	煙草	leaves of the tobacco plant dried and prepared for smoking or ingestion	04442831-n	1597150:1	2	n
+tobacco	煙草	aromatic annual or perennial herbs and shrubs	12907465-n	1597150:1	2	n
+tranquilizer	トランキライザー	a drug used to reduce stress or tension without reducing mental clarity	04470232-n	1086070:1	1	n
+vaccine	ワクチン	immunogen consisting of a suspension of weakened or dead pathogenic cells injected in order to stimulate the production of antibodies	04517535-n	1148960:1	1	n
+weapon	武器	any instrument or instrumentality used in fighting or hunting	04565375-n	1498460:1	2	n
+weapon	武器	a means of persuading or arguing	07246932-n	1498460:1	2	n
+workstation	ワークステーション	a desktop digital computer that is conventionally considered to be more powerful than a microcomputer	04603399-n	1148390:1	1	n
+sullenness	不機嫌	a sullen moody resentful disposition	04642057-n	1491820:1	2	adj-na,n
+sullenness	不機嫌	a gloomy ill-tempered feeling	07552367-n	1491820:1	2	adj-na,n
+earnestness	本気	the trait of being serious	04646548-n	1522370:1	2	n,adj-no,adj-na
+earnestness	本気	an earnest and sincere feeling	07512315-n	1522370:1	2	n,adj-no,adj-na
+nakedness	裸	the state of being without clothing or covering of any kind	14456138-n	1547600:1	3	n,adj-no
+attentiveness	気配り	paying particular notice (as to children or helpless people)	05702726-n	1614540:1	3	n,vs,vi
+glamor	魅力	alluring beauty or charm (often with sex-appeal)	04685195-n	1528150:1	1	n
+bloodstain	血痕	a discoloration caused by blood	04695605-n	1255250:1	1	n
+absoluteness	絶対	the quality of being absolute	04738398-n	1386840:3	2	n
+disagreement	食い違い	a difference between conflicting facts or claims or opinions	04749709-n	1358100:1	3	n
+disagreement	不和	the speech act of disagreeing or arguing or disputing	07180787-n	1495460:1	3	n
+disagreement	食い違い	a conflict of people's opinions or actions or characters	13982357-n	1358100:1	3	n
+dubiousness	疑問	uncertainty about the truth or factuality or existence of something	04757522-n	1225630:1	2	n,adj-na
+dubiousness	疑問	the state of being unsure of something	05698247-n	1225630:1	2	n,adj-na
+genuineness	真	undisputed credibility	04783247-n	1363170:1	2	n,adj-no
+genuineness	真偽	the state of being genuine	13955341-n	1363520:1	2	n
+lawlessness	無法	a state of lawlessness and disorder (usually resulting from a failure of government)	13973059-n	1530850:1	2	n
+civilisation	文化	a particular society at a particular time and place	08287844-n	1505120:1	4	n
+sensitiveness	感性	the ability to respond to affective changes in your interpersonal environment	04842993-n	1212460:1	4	n
+sensitiveness	感性	responsiveness to external stimuli	05652926-n	1212460:1	4	n
+putrefaction	腐敗	moral perversion	04850996-n	1497870:1	3	n,vs,vi
+putrefaction	腐敗	the process of decay caused by bacterial or fungal action	13458019-n	1497870:1	3	n,vs,vi
+putrefaction	腐敗	a state of decay usually accompanied by an offensive odor	14560926-n	1497870:1	3	n,vs,vi
+faithfulness	節操	the quality of being faithful	04876985-n	1386290:1	1	n
+impoliteness	失敬	a discourteous manner that ignores accepted social usage	04914694-n	1319920:1	1	n,vs,adj-na,vt
+ancientness	時代	extreme oldness	04925756-n	1316300:3	1	n
+saccharinity	糖質	the excessive sweetness of saccharin	04994614-n	1449620:1	1	n
+somatotype	体型	a category of physique	04998966-n	1409370:2	1	n
+effectiveness	効能	capacity to produce strong physiological or chemical effects	05034225-n	1275180:1	2	n
+earliness	早さ	quality of coming early or earlier in time	05046659-n	1404990:2	1	n
+mortality	死亡	the quality or state of being mortal	05055974-n	1310950:1	2	n,vs,vi
+mortality	死亡	the ratio of deaths in an area to the population of that area	15277118-n	1310950:1	2	n,vs,vi
+immortality	不死身	the quality or state of being immortal	05056102-n	1492600:1	2	adj-na,n
+overabundance	過剰	a quantity that is more than what is appropriate	05119367-n	1196170:1	2	n,adj-na
+embarrassment	困惑	some event that causes someone to be embarrassed	07305551-n	1289630:1	4	n,vs,vi
+embarrassment	困惑	the shame you feel when your inadequacy or guilt is made public	07507098-n	1289630:1	4	n,vs,vi
+embarrassment	当惑	the state of being embarrassed (usually by some financial inadequacy)	13986189-n	1449290:1	4	n,vs,vi
+pointlessness	無駄	total lack of meaning or ideas	05174023-n	1530510:1	1	n,adj-na
+powerlessness	無力	the quality of lacking strength or power	05204637-n	1531050:1	1	n,adj-na,adj-no
+cadaver	死体	the dead body of a human being	05218119-n	1310920:1	1	n
+corpse	遺体	the dead body of a human being	05218119-n	1159430:1	1	n
+cingulum	帯	an encircling structure (as the ridge around the base of a tooth)	05228732-n	1410410:4	1	n
+whiskers	髭	the hair growing on the lower part of a man's face	05261566-n	1601810:1	1	n
+semen	種	the thick white fluid containing spermatozoa that is ejaculated by the male genital tract	05404336-n	1328820:4	1	n
+leukocyte	白血球	blood cells that engulf and digest bacteria and fungi	05449959-n	1475120:1	1	n
+leucocyte	白血球	blood cells that engulf and digest bacteria and fungi	05449959-n	1475120:1	1	n
+sperm	精液	the male reproductive cell	05457469-n	1379890:1	1	n
+spermatozoon	精子	the male reproductive cell	05457469-n	1379940:1	1	n
+fascicle	分冊	an installment of a printed work	06391902-n	1503570:1	2	n,vs,vt
+caecum	盲腸	the cavity in which the large intestine begins and into which the ileum opens	05536370-n	1534260:1	1	n
+buttocks	ヒップ	the fleshy part of the human body that you sit on	05559256-n	1103890:1	1	n
+skillfulness	八丁	the state of being cognitively skillful	05640433-n	1600820:1	1	n
+wakefulness	不眠	a temporary state in which you are unable (or unwilling) to sleep	14022959-n	1495010:1	3	n,adj-no
+anamnesis	既往症	the case history of a medical patient as recalled by the patient	06515297-n	1220340:1	2	n
+gestation	妊娠	the state of being pregnant	14046202-n	1467350:1	3	n,vs,vi
+foretelling	予言	a statement made about the future	06748969-n	1584920:1	2	n,vs,vt
+fundamentals	基本	principles from which other truths can be derived	05871362-n	1219190:1	1	n,adj-no
+counterplan	対策	a plot intended to subvert another plot	05908391-n	1410050:1	1	n
+dermatology	皮膚科	the branch of medicine dealing with the skin and its diseases	06049500-n	1483940:1	1	n
+gynaecology	婦人科	the branch of medicine that deals with the diseases and hygiene of women	06050901-n	1496680:2	1	n
+pathology	病理	the branch of medical science that studies the causes and nature and effects of diseases	06060845-n	1710910:1	2	n
+demodulation	復調	the reception of a signal by extracting it from the carrier wave	06282209-n	1500860:2	1	n,vs,vi
+toponym	地名	the name by which a geographical place is known	06343838-n	1421500:1	1	n
+fascicule	分冊	an installment of a printed work	06391902-n	1503570:1	1	n,vs,vt
+inhospitality	冷遇	unkind and inconsiderate welcome	06631661-n	1556900:1	1	n,vs,vt
+extolment	賛美	an expression of approval and commendation	06693198-n	1304240:1	1	n,vs,vt
+reaffirmation	再確認	renewed affirmation	06732581-n	1292410:1	1	n,vs,vt
+explication	解明	a detailed explanation of the meaning of something	06743362-n	1199290:1	2	n,vs,vt
+gamma	ガンマ	the 3rd letter of the Greek alphabet	06834351-n	1040640:1	2	n
+gamma	ガンマ	a unit of magnetic field strength equal to one-hundred-thousandth of an oersted	13638094-n	1040640:1	2	n
+gobbledygook	珍紛漢紛	incomprehensible or pompous jargon of specialists	07070321-n	1610360:1	1	n,adj-na
+archaism	古語	the use of an archaic expression	07073447-n	1265360:1	1	n
+vocalization	発声	the use of uttered sounds for auditory communication	07109847-n	1477650:1	2	n,vs,vi
+vocalization	発声	the sound made by the vibration of vocal folds modified by the resonance of the vocal tract	07110615-n	1477650:1	2	n,vs,vi
+vocalisation	発声	the sound made by the vibration of vocal folds modified by the resonance of the vocal tract	07110615-n	1477650:1	1	n,vs,vi
+ejaculation	射精	the discharge of semen in males	13471815-n	1322270:1	2	n,vs,vi
+renouncement	放棄	an act (spoken or written) declaring that something is surrendered or disowned	07254594-n	1516580:1	1	n,vs,vt
+impregnation	受精	creation by the physical union of male and female gametes	07436986-n	1635910:1	3	n,vs,vi
+funeral	葬儀	a ceremony at which a dead person is buried or cremated	07451463-n	1402140:1	1	n
+sadism	サド	sexual pleasure obtained by inflicting harm (physical or psychological) on others	07493830-n	1056890:2	1	n
+intoxication	陶酔	excitement and elation beyond the bounds of sobriety	07528807-n	1450680:1	3	n,vs,vi
+intoxication	酔い	a temporary state resulting from excessive consumption of alcohol	14018567-n	1952930:1	3	n
+fretfulness	焦躁	an irritable petulant feeling	07552729-n	1350800:1	1	n,vs,vi
+alcohol	アルコール	a liquor or brew containing alcohol as the active agent	07884567-n	1019280:1	2	n
+alcohol	アルコール	any of a series of volatile hydroxyl compounds that are made from hydrocarbons by distillation	14708720-n	1019280:1	2	n
+beer	ビール	a general name for alcoholic beverages made by fermenting a cereal (or mixture of cereals) flavored with hops	07886849-n	2796520:1	1	n
+champagne	三鞭酒	a white sparkling wine either produced in Champagne or resembling that produced there	07893642-n	1061910:1	1	n
+sherry	シェリー	dry to sweet amber wine from the Jerez region of southern Spain or similar wines produced elsewhere	07900958-n	1060010:1	1	n
+brandy	ブランデー	distilled from wine or fermented fruit juice	07903208-n	1114080:1	1	n
+vodka	ウォッカ	unaged colorless liquor originating in Russia	07906111-n	1026610:1	1	n
+whiskey	ウイスキー	a liquor made from fermented mash of grain	07906284-n	1025140:1	1	n
+whisky	ウイスキー	a liquor made from fermented mash of grain	07906284-n	1025140:1	1	n
+bourbon	バーボン	whiskey distilled from a mash of corn and malt and rye and aged in charred oak barrels	07906718-n	1097360:1	1	n
+liqueur	リキュール	strong highly flavored sweet liquor usually drunk after a meal	07907943-n	1141140:1	1	n
+authorities	官憲	the organization that is the governing authority of a political unit	08050678-n	1211670:1	1	n
+subfamily	亜科	a taxonomic category below a family	08108627-n	1149680:1	1	n
+gerontocracy	ジェロントクラシー	a political system governed by old men	08361720-n	1064450:1	1	n
+battlefield	戦域	a region where a battle is being (or has been) fought	08506641-n	1390140:1	1	n
+battleground	戦場	a region where a battle is being (or has been) fought	08506641-n	1390320:1	1	n
+battlefront	前線	the line along which opposing armies face each other	08573674-n	1393510:2	1	n
+tropics	熱帯	the part of the Earth's surface between the Tropic of Cancer and the Tropic of Capricorn	08665281-n	1467930:1	1	n
+demon	デーモン	an evil supernatural being	09542339-n	1081470:1	3	n
+demon	悪魔	a cruel wicked and inhuman person	10329945-n	1152510:1	3	n
+vampire	吸血鬼	a corpse that rises at night to drink the blood of the living	09544109-n	1228310:1	1	n
+intercessor	仲人	a negotiator who acts as a link between parties	09624559-n	1425960:2	1	n
+gunner	砲兵	a serviceman in the artillery	09811852-n	1517630:1	1	n
+calligrapher	書家	someone skilled in penmanship	09889170-n	1654030:1	1	n
+gangster	やくざ	a criminal who is a member of gang	10120085-n	1012760:1	1	n
+mobster	やくざ	a criminal who is a member of gang	10120085-n	1012760:1	1	n
+geisha	芸者	a Japanese woman trained to entertain men with conversation and singing and dancing	10122858-n	1253050:1	1	n
+hoodlum	不良	an aggressive and violent young criminal	10184081-n	1495290:2	1	n,adj-no,adj-na
+layman	信徒	someone who is not a clergyman or a professional person	10250527-n	1359470:1	1	n
+liberalist	リベラリスト	a person who favors a political philosophy of progress and reform and the protection of civil liberties	10256756-n	1142770:1	1	n
+molester	痴漢	someone who subjects others to unwanted or improper sexual activities	10327333-n	1421710:1	1	n
+murderer	人殺し	a criminal who commits homicide (who performs the unlawful premeditated killing of another human being)	10338707-n	1367790:1	1	n
+groundbreaker	草分け	someone who helps to open up a new line of research or technology or art	10434725-n	1640590:2	1	n
+stockholder	株主	someone who holds shares of stock in a corporation	10657969-n	1209010:1	1	n
+streaker	ストリーカー	someone who takes off all their clothes and runs naked through a public place	10662306-n	1071270:1	1	n
+terrorist	テロリスト	a radical who employs terror as a political weapon	10702781-n	1080880:1	1	n
+warder	看守	a person who works in a prison and is in charge of prisoners	10767265-n	1213950:1	1	n
+pileus	笠	a fruiting structure resembling an umbrella or a cone that forms the top of a stalked fleshy fungus such as a mushroom	11532351-n	1207670:2	1	n
+wistaria	藤	any flowering vine of the genus Wisteria	12580457-n	1449910:1	1	n
+circumstances	こと	a person's financial situation (good or bad)	13329489-n	1313580:3	2	n
+desiccation	乾燥	the process of extracting moisture	13460568-n	1209920:1	2	n,vs,vt,vi
+desiccation	乾燥	dryness resulting from the removal of water	14536831-n	1209920:1	2	n,vs,vt,vi
+menstruation	月経	the monthly discharge of blood from the uterus of nonpregnant women from puberty to menopause	13513747-n	1255600:1	1	n
+metastasis	転移	the spreading of a disease (especially cancer) to another part of the body	13515353-n	1704200:2	1	n,vs,vi
+ecdysis	脱皮	periodic shedding of the cuticle in arthropods or the outer skin in reptiles	13516842-n	1416600:1	1	n,vs,vi
+overheating	過熱	excessive heating	13530108-n	1196350:1	1	n,vs,vt,vi
+diaphoresis	発汗	the process of the sweat glands of the skin secreting a salty fluid	13535261-n	1477220:1	1	n,vs,vi
+sudation	発汗	the process of the sweat glands of the skin secreting a salty fluid	13535261-n	1477220:1	1	n,vs,vi
+hidrosis	発汗	the process of the sweat glands of the skin secreting a salty fluid	13535261-n	1477220:1	1	n,vs,vi
+zymosis	醗酵	the development and spread of an infectious disease (especially one caused by a fungus)	13575226-n	1477450:1	2	n,vs,vi
+zymosis	発酵	a process in which an agent causes an organic substance to break down into simpler substances	13575433-n	1477450:1	2	n,vs,vi
+ullage	目減り	the amount that a container (as a wine bottle or tank) lacks of being full	13764086-n	1641190:1	1	n,vs,vi
+weatherboard	下見	a long thin board with one edge thicker than the other	15103007-n	1184830:3	2	n
+synchronism	同期	the relation that exists when things occur at the same time	13845239-n	1452030:3	1	n,vs,vt,vi
+hemicycle	半周	a plane figure with the shape of half a circle	13874251-n	1479390:1	1	n
+isomerism	異性	the state of being an isomer	13939734-n	1157860:2	1	n,adj-no
+transcendency	超越	a state of being or existence above and beyond the limits of material experience	13963565-n	1429360:1	2	n,vs,vi
+blessedness	幸い	a state of supreme happiness	13987719-n	1278380:1	1	adj-na,n
+culpability	有罪	a state of guilt	13990960-n	1541350:1	1	n,adj-no
+sleeplessness	不眠	a temporary state in which you are unable (or unwilling) to sleep	14022959-n	1495010:1	1	n,adj-no
+pregnancy	妊娠	the state of being pregnant	14046202-n	1467350:1	1	n,vs,vi
+ailment	疾患	an often persistent bodily disorder or disease	14055408-n	1320580:1	1	n
+dystrophy	ジストロフィー	any of several hereditary diseases of the muscular system characterized by weakness and wasting of skeletal muscles	14160365-n	1064680:1	2	n
+disease	疾患	an impairment of health or a condition of abnormal functioning	14070360-n	1320580:1	1	n
+cardiopathy	心臓病	a disease of the heart	14103288-n	1793880:1	1	n
+hypertension	高血圧	a common disorder in which blood pressure remains abnormally high (a reading of 140/90 mm Hg or greater)	14103510-n	1283450:1	1	n
+diabetes	糖尿病	a polygenic disease characterized by abnormally high glucose levels in the blood	14117805-n	1449640:1	1	n
+variola	天然痘	a highly contagious viral disease characterized by fever and weakness and skin eruption with pustules that form scabs that slough off leaving scars	14124423-n	1439670:1	1	n
+poliomyelitis	ポリオ	an acute viral disease marked by inflammation of nerve cells of the brain stem and spinal cord	14140176-n	1125660:1	1	n
+polio	ポリオ	an acute viral disease marked by inflammation of nerve cells of the brain stem and spinal cord	14140176-n	1125660:1	1	n
+hemophilia	血友病	congenital tendency to uncontrolled bleeding	14170337-n	1255400:1	1	n
+haemophilia	血友病	congenital tendency to uncontrolled bleeding	14170337-n	1255400:1	1	n
+anemia	貧血	a deficiency of red blood cells	14195315-n	1490800:1	2	n
+anemia	貧血	a lack of vitality	14372738-n	1490800:1	2	n
+anaemia	貧血	a deficiency of red blood cells	14195315-n	1490800:1	2	n
+anaemia	貧血	a lack of vitality	14372738-n	1490800:1	2	n
+infarct	梗塞	localized necrosis resulting from obstruction of the blood supply	14207561-n	1279660:2	1	n,vs,vi
+infarction	梗塞	localized necrosis resulting from obstruction of the blood supply	14207561-n	1279660:2	1	n,vs,vi
+leukemia	白血病	malignant neoplasm of blood-forming tissues	14242922-n	1475130:1	1	n
+leukaemia	白血病	malignant neoplasm of blood-forming tissues	14242922-n	1475130:1	1	n
+haemorrhage	出血	the flow of blood from a ruptured blood vessel	14288235-n	1338750:1	1	n,vs,vi
+nosebleed	鼻血	bleeding from the nose	14370992-n	1583300:1	1	n
+oligopoly	寡占	a market in which control over the supply of a commodity is in the hands of a small number of producers and each one can influence prices and affect competitors	14444825-n	1192620:1	1	n,vs,vt
+nudity	裸	the state of being without clothing or covering of any kind	14456138-n	1547600:1	1	n,adj-no
+flawlessness	万全	the state of being without a flaw or defect	14459422-n	1584510:1	1	n,adj-no,adj-na
+depopulation	過疎	the condition of having reduced numbers of inhabitants (or no inhabitants at all)	14519208-n	1196220:1	1	n,adj-no
+tonus	緊張	the elastic tension of living muscles, arteries, etc. that facilitate response to stimuli	14544672-n	1241880:3	1	n
+sequela	後遺症	any abnormality following or resulting from a disease or injury or treatment	14550614-n	1269450:1	1	n
+steroid	ステロイド	any hormone affecting the development and growth of sex organs	14745635-n	1070730:1	2	n
+steroid	ステロイド	any of several fat-soluble organic compounds having as a basis 17 carbon atoms in four rings	15057744-n	1070730:1	2	n
+ester	エステル	formed by reaction between an acid and an alcohol with elimination of water	14850483-n	1028750:1	1	n
+urine	尿	liquid excretory product	14855724-n	1467040:1	1	n
+insecticide	殺虫剤	a chemical used to kill insects	14919948-n	1299180:1	1	n
+pesticide	殺虫剤	a chemical used to kill pests (as rodents or insects)	14980215-n	1299180:1	1	n
+polypropylene	ポリプロピレン	a polymer of propylene used as a thermoplastic molding material	14996158-n	1125870:1	1	n
+hemoglobin	ヘモグロビン	a hemoprotein composed of globin and heme that gives red blood cells their characteristic color	15024240-n	1118700:1	1	n
+haemoglobin	ヘモグロビン	a hemoprotein composed of globin and heme that gives red blood cells their characteristic color	15024240-n	1118700:1	1	n
+cholesterol	コレステロール	an animal sterol that is normally synthesized by the liver	15058544-n	1051610:1	1	n
