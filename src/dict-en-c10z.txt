@@ -1,0 +1,288 @@
+campaigning|選挙運動|the campaign of a candidate to be elected|action
+tricksy|ずる賢い|marked by skill in deception|other
+dreaded|恐れられる|causing fear or dread or terror|other
+techy|怒りっぽい|easily irritated or annoyed|other
+curmudgeonly|気難しい|brusque and surly and forbidding|other
+unanswered|報われない|not returned in kind|other
+unplayful|遊び心のない|completely lacking in playfulness|other
+brasslike|金管楽器のような音の|resembling the sound of a brass instrument|other
+isomorphous|同形の|having similar appearance but genetically different|other
+hazardously|危険なほどに|in a dangerous manner|other
+unco|著しく|to a remarkable degree or extent|other
+excellently|見事に|extremely well|other
+tantalizingly|じらすように|in a tantalizing manner|other
+rebelliously|反抗的に|in a rebellious manner|other
+contritely|悔いて|in a rueful manner|other
+remorsefully|後悔して|in a rueful manner|other
+dourly|不機嫌そうに|in a sullen manner|other
+avariciously|貪欲に|in a greedy manner|other
+bluffly|率直に|in a blunt direct manner|other
+nervily|生意気に|in a brash cheeky manner|other
+foxily|ずる賢く|in an artful manner|other
+trickily|巧妙に|in an artful manner|other
+derisorily|あざけるように|in a disrespectful and mocking manner|other
+despitefully|悪意をもって|in a maliciously spiteful manner|other
+yieldingly|従順に|in an obedient manner|other
+egotistically|自己中心的に|in an egotistical manner|other
+pallidly|生気なく|in a manner lacking interest or vitality|other
+bitingly|痛烈に|extremely and sharply|other
+questionably|疑わしい形で|in a questionable and dubious manner|other
+watchfully|注意深く|in a watchful manner|other
+reenforce|強化する|make stronger|action
+colorise|彩る|add color to|action
+colourise|彩る|add color to|action
+colourize|彩る|add color to|action
+retrovert|以前の状態に戻る|go back to a previous state|action
+secernate|区別する|mark as different|other
+hyperbolize|誇張する|to enlarge beyond bounds or the truth|action
+hyperbolise|誇張する|to enlarge beyond bounds or the truth|action
+exuberate|大いに喜ぶ|to express great joy|action
+ingeminate|繰り返す|to say, state, or perform again|action
+enounce|発音する|speak, pronounce, or utter in a certain way|action
+immingle|混ぜ合わせる|combine into one|action
+jampack|ぎゅうぎゅうに詰める|crowd or pack to capacity|action
+tabularize|表にする|arrange or enter in tabular form|action
+tabularise|表にする|arrange or enter in tabular form|action
+enamour|魅了する|attract|action
+tittup|得意げに歩く|to walk with a lofty proud gait, often in an attempt to impress others|action
+reapportion|再配分する|allocate, distribute, or apportion anew|action
+intrust|委ねる|confer a trust upon|action
+abye|償う|make amends for|action
+intromission|挿入|the act of putting one thing into another|action
+steganography|符号化|act of writing in code or cipher|action
+nisus|努力|an effortful attempt to attain a goal|action
+candidature|立候補活動|the campaign of a candidate to be elected|action
+stertor|いびき|the act of snoring or producing a snoring sound|action
+tutorship|個人指導|teaching pupils individually (usually by a tutor hired privately)|action
+dismantlement|解体|the act of taking something apart (as a piece of machinery)|other
+bivouacking|野営|the act of encamping and living in tents in a camp|action
+conferral|授与|the act of conferring an honor or presenting a gift|action
+merchandising|商品販売|the exchange of goods for an agreed sum of money|action
+vendition|販売|the act of selling goods for a living|action
+empowerment|権限の付与|the act of conferring legality or sanction or formal warrant|other
+ousel|クロウタドリ|common black European thrush|animal
+gerfalcon|シロハヤブサ|large and rare Arctic falcon having white and dark color phases|animal
+cockateel|オカメインコ|small grey Australian parrot with a yellow crested head|animal
+parrakeet|インコ|any of numerous small slender long-tailed parrots|animal
+parroket|インコ|any of numerous small slender long-tailed parrots|animal
+paraquet|インコ|any of numerous small slender long-tailed parrots|animal
+paroquet|インコ|any of numerous small slender long-tailed parrots|animal
+parroquet|インコ|any of numerous small slender long-tailed parrots|animal
+waterbird|水鳥|freshwater aquatic bird|animal
+underfur|下毛|thick soft fur lying beneath the longer and coarser guard hair|animal
+platyhelminth|扁形動物|parasitic or free-living worms having a flattened body|animal
+narwal|イッカク|small Arctic whale the male having a long spiral ivory tusk|animal
+narwhale|イッカク|small Arctic whale the male having a long spiral ivory tusk|animal
+humblebee|マルハナバチ|robust hairy social bee of temperate regions|animal
+studhorse|種馬|adult male horse kept for breeding|animal
+shote|子豚|a young pig|animal
+springbuck|スプリングボック|a South African gazelle noted for springing lightly into the air|animal
+koodoo|クーズー|either of two spiral-horned antelopes of the African bush|animal
+koudou|クーズー|either of two spiral-horned antelopes of the African bush|animal
+amberfish|カンパチ類|any of several amber to coppery fork-tailed warm-water carangid fishes|animal
+surmullet|ヒメジ類|brightly colored tropical fishes with chin barbels|animal
+bobbysock|くるぶし丈の靴下|a sock that reaches just above the ankle|other
+bobbysocks|くるぶし丈の靴下|a sock that reaches just above the ankle|other
+antechamber|控えの間|a large entrance or reception room or area|other
+golosh|防水用の靴カバー|a waterproof overshoe that protects shoes from water or snow|other
+wastebin|ごみ箱|a bin that holds rubbish until it is collected|other
+ashbin|ごみ箱|a bin that holds rubbish until it is collected|other
+atomiser|噴霧器|a dispenser that turns a liquid (such as perfume) into a fine mist|other
+volary|鳥小屋|a building where birds are kept|other
+backcloth|背景幕|scenery hung at back of stage|other
+gaud|安っぽい装飾品|cheap showy jewelry or ornament on clothing|other
+fallal|安っぽい装飾品|cheap showy jewelry or ornament on clothing|other
+bathyscaph|深海潜水艇|navigable deep diving vessel for underwater exploration|other
+bathyscape|深海潜水艇|navigable deep diving vessel for underwater exploration|other
+nicknack|小さな珍品|miscellaneous curios|other
+knickknackery|小さな珍品類|miscellaneous curios|other
+breastpin|ブローチ|a decorative pin worn by women|other
+connecter|接続器具|an instrumentality that connects|other
+cowbarn|牛小屋|a barn for cows|other
+cowhouse|牛小屋|a barn for cows|other
+kerbstone|縁石|a paving stone forming part of a curb|other
+depositary|保管所|a facility where things can be deposited for storage or safekeeping|other
+domiciliation|仮住まい|temporary living quarters|other
+doojigger|名前が分からない物|something unspecified whose name is either forgotten or not known|other
+thingamabob|名前が分からない物|something unspecified whose name is either forgotten or not known|other
+thingumabob|名前が分からない物|something unspecified whose name is either forgotten or not known|other
+thingmabob|名前が分からない物|something unspecified whose name is either forgotten or not known|other
+thingmajig|名前が分からない物|something unspecified whose name is either forgotten or not known|other
+doyly|小さな敷物|a small round piece of linen placed under a dish or bowl|other
+doorcase|ドア枠|the frame that supports a door|other
+ergometer|動力計|measuring instrument designed to measure power|other
+photoflash|撮影用閃光電球|a lamp for providing momentary light to take a photograph|other
+fluegelhorn|フリューゲルホルン|a brass instrument resembling a cornet but with a wider bore|other
+overcrossing|歩道橋|a bridge designed for pedestrians|other
+eveningwear|夜会服|attire to wear on formal occasions in the evening|other
+gorgerin|柱頭下部の装飾|the molding at the top of a column|other
+woodlet|小さな果樹園|garden consisting of a small cultivated wood without undergrowth|other
+hackamore|馬の無口|rope or canvas headgear for a horse, with a rope for leading|other
+gaussmeter|磁束密度計|a meter to compare strengths of magnetic fields|other
+mantlepiece|暖炉の飾り棚|shelf that projects from wall above fireplace|other
+chimneypiece|暖炉の飾り棚|shelf that projects from wall above fireplace|other
+hodometer|走行距離計|a meter that shows mileage traversed|other
+overclothes|上着類|clothing for use outdoors|other
+parqueterie|寄せ木細工|a patterned wood inlay used to cover a floor|other
+peruke|かつら|a wig for men that was fashionable in the 17th and 18th centuries|other
+plyboard|合板|a laminate made of thin layers of wood|other
+pomatum|ポマード|hairdressing consisting of a perfumed oil or ointment|other
+sherd|破片|a broken piece of a brittle artifact|other
+sunporch|サンルーム|a room enclosed largely with glass and affording exposure to the sun|other
+scarfpin|ネクタイピン|a pin used to hold the tie in place|other
+horologe|時計|a measuring instrument or device for keeping time|other
+toolhouse|道具小屋|a shed for storing tools|other
+monocycle|一輪車|a vehicle with a single wheel that is driven by pedals|other
+venthole|通気孔|a hole for the escape of gas or air|other
+lonesomeness|孤独を好む傾向|a disposition toward being alone|other
+stolidness|感情に動じない性質|an indifference to pleasure or pain|other
+spiritedness|活気|quality of being active or spirited or alive and vigorous|other
+briskness|活発さ|liveliness and eagerness|other
+peppiness|元気|liveliness and energy|other
+faineance|怠惰|the trait of being idle out of a reluctance to work|other
+slothfulness|怠惰|a disinclination to work or exert yourself|other
+longanimity|忍耐強さ|good-natured tolerance of delay or incompetence|other
+crotchetiness|気難しさ|a fussy and eccentric disposition|other
+pettishness|怒りっぽさ|a disposition to exhibit uncontrolled anger|other
+snappishness|怒りっぽさ|a disposition to exhibit uncontrolled anger|other
+committedness|目的への献身|the trait of sincere and steadfast fixity of purpose|other
+jocoseness|冗談好き|the trait of merry joking|other
+humorousness|冗談好き|the trait of merry joking|other
+chumminess|親しみやすさ|the quality of affording easy familiarity and sociability|other
+comradeliness|親しみやすさ|the quality of affording easy familiarity and sociability|other
+affableness|愛想の良さ|a disposition to be friendly and approachable (easy to talk to)|other
+amiableness|愛想の良さ|a disposition to be friendly and approachable (easy to talk to)|other
+unmindfulness|不注意|the trait of forgetting or ignoring your responsibilities|other
+inadvertency|不注意|the trait of forgetting or ignoring your responsibilities|other
+remissness|怠慢|the quality of being lax and neglectful|other
+comeliness|美しさ|the quality of being good looking and attractive|other
+beauteousness|美しさ|the quality of being good looking and attractive|other
+appealingness|魅力|attractiveness that interests or pleases or stimulates|other
+translucency|半透明性|the quality of allowing light to pass diffusely|other
+difficultness|難しさ|the quality of being difficult|other
+conformance|一致|correspondence in form or appearance|other
+stylemark|特徴|a distinctive characteristic or attribute|other
+diverseness|多様性|noticeable heterogeneity|other
+indefinity|不明確さ|the quality of being vague and poorly defined|other
+complexness|複雑さ|the quality of being intricate and compounded|other
+illogicality|不合理|invalid or incorrect reasoning|other
+illogicalness|不合理|invalid or incorrect reasoning|other
+exoticness|異国情緒|the quality of being exotic|other
+inexactness|不正確さ|the quality of being inaccurate and having errors|other
+egocentrism|自己中心性|concern for your own interests and welfare|other
+tactfulness|気配り|consideration in dealing with others and avoiding giving offense|other
+virtuousness|徳の高さ|the quality of doing what is right and avoiding what is wrong|other
+persistency|粘り強さ|persistent determination|other
+tenaciousness|粘り強さ|persistent determination|other
+naiveness|世間知らず|lack of sophistication or worldliness|other
+unwiseness|思慮のなさ|the trait of acting stupidly or rashly|other
+frugalness|倹約|prudence in avoiding waste|other
+mulishness|頑固さ|the trait of being difficult to handle or overcome|other
+brusqueness|ぶっきらぼうさ|an abrupt discourteous manner|other
+curtness|ぶっきらぼうさ|an abrupt discourteous manner|other
+childishness|子供らしさ|a property characteristic of a child|other
+glueyness|粘着性|the property of being cohesive and sticky|other
+gluiness|粘着性|the property of being cohesive and sticky|other
+gumminess|粘着性|the property of being cohesive and sticky|other
+ropiness|粘り気|the property of being cohesive and sticky|other
+viscidity|粘着性|the property of being cohesive and sticky|other
+viscidness|粘着性|the property of being cohesive and sticky|other
+scratchiness|ざらざらした性質|the roughness of a substance that causes abrasions|other
+radiancy|輝き|the quality of being bright and sending out rays of light|other
+refulgency|輝き|the quality of being bright and sending out rays of light|other
+fragrancy|芳香|a pleasingly sweet olfactory property|other
+succulency|みずみずしさ|a juicy appetizingness|other
+gracility|優雅さ|elegance and beauty of movement or expression|other
+lissomeness|しなやかさ|the gracefulness of a person or animal that is flexible and supple|other
+litheness|しなやかさ|the gracefulness of a person or animal that is flexible and supple|other
+gelidity|冷たさ|coldness due to a cold environment|other
+audibleness|聞こえる度合い|quality or fact or degree of being audible or perceptible by the ear|other
+stalwartness|頑健さ|the property of being strong and resolute|other
+titre|滴定で求めた濃度|the concentration of a solution as determined by titration|other
+antecedency|時間的に先であること|preceding in time|other
+modernness|現代性|the quality of being current or of the present|other
+hurriedness|せわしなさ|overly eager speed (and possible carelessness)|other
+precipitance|性急さ|the quality of happening with headlong haste or without warning|other
+precipitancy|性急さ|the quality of happening with headlong haste or without warning|other
+planeness|平面性|the property of having two dimensions|other
+sphericity|球形である性質|the roundness of a 3-dimensional object|other
+sphericalness|球形である性質|the roundness of a 3-dimensional object|other
+globosity|球形である性質|the roundness of a 3-dimensional object|other
+globularness|球形である性質|the roundness of a 3-dimensional object|other
+rotundness|丸み|the roundness of a 3-dimensional object|other
+farness|遠さ|the property of being remote|other
+farawayness|遠さ|the property of being remote|other
+profuseness|豊富さ|the property of being extremely abundant|other
+verdancy|緑の豊かさ|the lush appearance of flourishing vegetation|other
+scarceness|不足|a small and inadequate amount|other
+overmuchness|過剰|a quantity that is more than what is appropriate|other
+sumptuosity|豪華さ|the quality possessed by something that is excessively expensive|other
+usableness|使いやすさ|the quality of being able to provide good service|other
+useableness|使いやすさ|the quality of being able to provide good service|other
+senselessness|無意味さ|total lack of meaning or ideas|other
+finiteness|有限性|the quality of being finite|other
+boundedness|有限性|the quality of being finite|other
+chiasma|交差|an intersection or crossing of two tracts in the form of the letter X|body
+decussation|交差|an intersection or crossing of two tracts in the form of the letter X|body
+mandibula|下顎|the jaw in vertebrates that is hinged to open the mouth|body
+submaxilla|下顎|the jaw in vertebrates that is hinged to open the mouth|body
+palpebra|まぶた|either of two folds of skin that can be moved to cover or open the eye|body
+myringa|鼓膜|the membrane in the ear that vibrates to sound|body
+meninx|髄膜|a membrane (one of 3) that envelops the brain and spinal cord|body
+arteriola|細動脈|one of the small thin-walled arteries that end in capillaries|body
+foremilk|初乳|milky fluid secreted for the first day or two after parturition|body
+sudor|汗|salty fluid secreted by sweat glands|body
+neopallium|新皮質|the cortical part of the neencephalon|body
+mesencephalon|中脳|the middle portion of the brain|body
+vesica|液体などを含む袋状器官|a distensible membranous sac (usually containing liquid or gas)|body
+sutura|骨の縫合|an immovable joint (especially between the bones of the skull)|body
+nucha|うなじ|the back side of the neck|body
+omphalus|へそ|a scar where the umbilical cord was attached|body
+pollex|親指|the thick short innermost digit of the forelimb|body
+adventitia|外膜|an enveloping or covering membrane or layer of body tissue|body
+creativeness|創造性|the ability to create|other
+adeptness|熟練|skillful performance or ability without difficulty|other
+adroitness|器用さ|skillful performance or ability without difficulty|other
+maladroitness|不器用さ|unskillfulness resulting from a lack of training|other
+esthesia|感覚|mental responsiveness and awareness|other
+aesthesia|感覚|mental responsiveness and awareness|other
+befuddlement|困惑|confusion resulting from failure to understand|other
+esthesis|感覚|an unelaborated elementary awareness of stimulation|other
+aesthesis|感覚|an unelaborated elementary awareness of stimulation|other
+malodor|悪臭|a distinctive odor that is offensively unpleasant|other
+malodour|悪臭|a distinctive odor that is offensively unpleasant|other
+fetor|悪臭|a distinctive odor that is offensively unpleasant|other
+foetor|悪臭|a distinctive odor that is offensively unpleasant|other
+revaluation|再評価|a new appraisal or evaluation|other
+reassessment|再評価|a new appraisal or evaluation|other
+envisioning|心に思い描くこと|visual imagery|other
+daydreaming|空想|absentminded dreaming while awake|other
+oneirism|白昼夢|absentminded dreaming while awake|other
+intellection|思考|the process of using your mind to consider something carefully|other
+mentation|思考|the process of using your mind to consider something carefully|other
+overreckoning|過大評価|a calculation that results in an estimate that is too high|other
+knightliness|騎士道|the medieval principles governing knighthood and knightly conduct|other
+phytology|植物学|the branch of biology that studies plants|other
+bugology|昆虫学|the branch of zoology that studies insects|other
+palaeontology|古生物学|the earth science that studies fossil organisms and related remains|other
+fossilology|古生物学|the earth science that studies fossil organisms and related remains|other
+vulcanology|火山学|the branch of geology that studies volcanoes|other
+impartation|伝達|the transmission of information|other
+airpost|航空郵便|a system of conveying mail by aircraft|other
+tachygraphy|速記|a method of writing rapidly|other
+apologue|寓話|a short moral story (often with animal characters)|other
+excerption|抜粋|a passage selected from a larger work|other
+typewriting|タイプライターで打った文|writing done with a typewriter|other
+rewording|言い換え|changing a particular word or phrase|other
+subprogram|副プログラム|a set sequence of steps, part of larger computer program|other
+absurdness|不合理|a message whose content is at variance with reason|other
+analecta|文献の抜粋集|a collection of excerpts from a literary work|other
+admonishment|訓戒|a firm rebuke|other
+avouchment|断言|a statement asserting the existence or the truth of something|other
+reassertion|再確認|renewed affirmation|other
+forecasting|予測|a statement made about the future|other
+sidesplitter|大笑いを誘う冗談|a joke that seems extremely funny|other
+paronomasia|語呂合わせ|a humorous play on words|other
+surmisal|推測|a message expressing an opinion based on incomplete evidence|other
+ezed|アルファベットのZ|the 26th letter of the Roman alphabet|other
+notturno|夜想曲|a pensive lyrical piece of music (especially for the piano)|other
