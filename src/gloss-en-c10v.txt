@@ -1,0 +1,5 @@
+render|与える、提供する|give something useful or necessary to
+rendered|与えた、提供した|past tense or past participle of render
+are|〜である、いる；アール（面積単位）|present form of be; also a unit of area equal to 100 square meters
+denomination|名称、呼称|a name or designation
+appellation|名称、呼称|a name or title
