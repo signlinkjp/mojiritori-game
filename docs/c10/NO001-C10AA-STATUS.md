@@ -41,3 +41,13 @@ Japanese board sanity (300 clears): 2+ 39.7% / 3+ 14.7%, misses 0, fails 0 — u
 - `www/` rebuilt (13 files, 4.4 MB) and `npx cap copy ios` run; `data.js`, `www/data.js` and `ios/App/App/public/data.js` are byte-identical.
 - No workflow change: `ios-testflight.yml` with `build_number=120` and marketing version `1.0.1`.
 - App Store submission not started.
+
+## Post-build gloss polish (same day)
+
+While sampling the shipped dictionary, 101 words from the older 37,829 set still carried the
+EJDict queue's broken glosses — a granted parenthesis and a fragment (`軍曹のすぐ上の下士官)`,
+`が突撃のときに使う)やり`, `リーグ)`), or a derogatory word (`気違い`, `白痴`, `でぶ`). All 101 were
+repaired in `src/gloss-en-c10aa.txt` (gloss only; membership and order unchanged, 40,025 words).
+They are on `main` (commit `d29a081`) but **not inside the Build 120 binary**, which was uploaded
+from `04e2c4e` minutes earlier; they will ship with the next build. `npm test` 484/484 and
+`node tools/check-c10aa.mjs` stay green after the change.
