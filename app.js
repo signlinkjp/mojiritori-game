@@ -368,6 +368,11 @@
           blip(196, 0, 0.12, 0.035, 'sawtooth');
         } else if (name === 'win') {
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => blip(f, i * 0.09, 0.28, 0.05));
+        } else if (name === 'itemRewardV' || name === 'itemRewardH' || name === 'itemRewardX') {
+          playRewardSample();
+          const notes = name === 'itemRewardV' ? [392,523,784,1047] : name === 'itemRewardH' ? [1047,784,523,659] : [523,659,784,1047,1319];
+          notes.forEach((f,j)=>blip(f,j*0.085,0.26,0.035,'triangle'));
+          if(name==='itemRewardX') blip(196,0.1,0.38,0.03,'sine');
         } else if (name === 'itemReward') {
           playRewardSample();
           [523,784,1047].forEach((f,i)=>blip(f,i*0.09,0.28,0.038));
@@ -1544,7 +1549,7 @@
     renderFoundStrip();
     if (res.bombs && res.bombs.length) {
       const made=res.bombs.map(i=>finalBoard[i]).filter(MR_ENGINE.isItem);
-      if(made.some(i=>i!==MR_ENGINE.BOMB)){Audio2.play('itemReward');toast(made.map(i=>i===MR_ENGINE.BOMB?'💣':'🚀'+i).join(' '),'boom');}
+      if(made.some(i=>i!==MR_ENGINE.BOMB)){Audio2.play(made.includes(MR_ENGINE.ROCKET_X)?'itemRewardX':made.includes(MR_ENGINE.ROCKET_V)?'itemRewardV':'itemRewardH');toast(made.map(i=>i===MR_ENGINE.BOMB?'💣':'🚀'+i).join(' '),'boom');}
       else toast(t('game.bombMade'), 'boom');
     }
     if (res.noteCells && res.noteCells.length) {

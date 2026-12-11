@@ -1,0 +1,142 @@
+{
+  "seed": 20261211,
+  "comparison": [
+    {
+      "n": 300,
+      "condition": "2.5 original",
+      "clears": 300,
+      "c2": 189,
+      "c3": 113,
+      "max": 14,
+      "words": 1042,
+      "miss": 0,
+      "fail": 0,
+      "items": {
+        "bomb": 118,
+        "h": 2,
+        "cross": 3,
+        "v": 2
+      }
+    },
+    {
+      "n": 300,
+      "condition": "2.5 candidate",
+      "clears": 300,
+      "c2": 189,
+      "c3": 113,
+      "max": 14,
+      "words": 1042,
+      "miss": 0,
+      "fail": 0,
+      "items": {
+        "bomb": 111,
+        "h": 7,
+        "cross": 3,
+        "v": 4
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "reward 5/h/1",
+      "pass": true
+    },
+    {
+      "name": "reward 5/h/3",
+      "pass": true
+    },
+    {
+      "name": "reward 5/v/3",
+      "pass": true
+    },
+    {
+      "name": "reward 5/curve/3",
+      "pass": true
+    },
+    {
+      "name": "reward 6/v/1",
+      "pass": true
+    },
+    {
+      "name": "reward 6/h/1",
+      "pass": true
+    },
+    {
+      "name": "reward 6/curve/2",
+      "pass": true
+    },
+    {
+      "name": "reward 6/curve/3",
+      "pass": true
+    },
+    {
+      "name": "reward 7/curve/1",
+      "pass": true
+    },
+    {
+      "name": "non-English unaffected",
+      "pass": true
+    },
+    {
+      "name": "range 💣",
+      "pass": true
+    },
+    {
+      "name": "no swap 💣",
+      "pass": true
+    },
+    {
+      "name": "explode 💣",
+      "pass": true
+    },
+    {
+      "name": "range ↕",
+      "pass": true
+    },
+    {
+      "name": "no swap ↕",
+      "pass": true
+    },
+    {
+      "name": "explode ↕",
+      "pass": true
+    },
+    {
+      "name": "range ↔",
+      "pass": true
+    },
+    {
+      "name": "no swap ↔",
+      "pass": true
+    },
+    {
+      "name": "explode ↔",
+      "pass": true
+    },
+    {
+      "name": "range ✚",
+      "pass": true
+    },
+    {
+      "name": "no swap ✚",
+      "pass": true
+    },
+    {
+      "name": "explode ✚",
+      "pass": true
+    },
+    {
+      "name": "dict size",
+      "pass": true
+    },
+    {
+      "name": "Japanese script",
+      "pass": true
+    }
+  ],
+  "regression": {
+    "total": 265,
+    "pass": 265,
+    "fail": []
+  }
+}

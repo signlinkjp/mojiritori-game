@@ -24,12 +24,12 @@ const MR_ENGINE = (() => {
   const BOMB = '💣';
   const ROCKET_V = '↕', ROCKET_H = '↔', ROCKET_X = '✚';
   const isItem = (c) => c === BOMB || c === ROCKET_V || c === ROCKET_H || c === ROCKET_X;
-  function rewardItem(words, lang) {
+  function rewardItem(words, lang, chain = 1) {
     const rare = RARE[lang] || '';
     let reward = null;
     for (const m of words) {
-      if (lang === 'en' && m.len >= 7) return ROCKET_X;
-      if (lang === 'en' && m.len === 6 && (m.dir === 'v' || m.dir === 'h')) {
+      if (lang === 'en' && (m.len >= 7 || (chain >= 3 && m.len === 6 && m.dir === 'curve'))) return ROCKET_X;
+      if (lang === 'en' && (m.len === 6 || (chain >= 3 && m.len === 5)) && (m.dir === 'v' || m.dir === 'h')) {
         reward = m.dir === 'v' ? ROCKET_V : ROCKET_H;
       } else if (!reward && (m.len >= 5 || Array.from(m.word).some(c => rare.includes(c)))) reward = BOMB;
     }
@@ -67,7 +67,7 @@ const MR_ENGINE = (() => {
    * the clear answers back more often. `node tools/tune-vowels.mjs` sweeps
    * the value and `node tools/sim-chains.mjs` measures the result. */
   const EN_VOWELS = 'aeiou';
-  const EN_VOWEL_BOOST = 1.5;
+  const EN_VOWEL_BOOST = 2.5;
 
   const DICTS = {};
   const GLOSSES = {};
@@ -1208,7 +1208,7 @@ const MR_ENGINE = (() => {
       const pts = Math.round(base * wm * cm);
       st.score += pts;
 
-      const itemWanted = rewardItem(words, st.lang);
+      const itemWanted = rewardItem(words, st.lang, chain);
       const bombWanted = !!itemWanted;
 
       const cellSet = new Set();

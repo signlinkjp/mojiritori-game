@@ -1,0 +1,3 @@
+# C10-Q partial
+Base 154f22bbc7568ba14adcf9f0dbe25548336bc010
+English vowel boost 2.50 applied. From chain 3, straight 5-letter word earns directional rocket, bent 6-letter word earns cross; old 6-straight / 7+ rules retained. One item per step. Added distinct generated acquisition cues; previous CC0 sample retained. Japanese/English rule copy updated (other locales pending). 300 clears per variant: rocket totals 7 -> 14, 3+ chains 113/300 in both. Targeted checks 24/24. Existing pure A/B regression: {"total":265,"pass":265,"fail":[]}. Connector-side JS only; full Node/Chromium, device audio, signing, TestFlight not run. Dictionary 36,778 unchanged; 7,045 previous unresolved, further source acquisition pending. No main or signing changes.
