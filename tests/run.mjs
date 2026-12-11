@@ -302,39 +302,21 @@ group('A3. 同じ言葉（Build 108）');
   ok('盤面に「つぎの文字」の印は出ない', g.headNeeded === undefined && g.last === undefined);
 }
 
-/* 💣 bombs */
-const five = E.allWords('en').find((w) => w.length === 5);
-/* The board top-up that runs after a resolve can reshuffle the whole board
- * (about 1 time in 100), which removes the bomb it just made. That is the
- * board doing its job, not a lost bomb, so the retry starts from a fresh
- * board; the test then still asserts the real rule on a normal resolve. */
-let bombMadeRb = null;
-for (let attempt = 0; attempt < 6 && !bombMadeRb; attempt++) {
-  const gb = E.create({ lang: 'en', mode: 'endless', size: 6 });
-  gb.board = new Array(36).fill('z');
-  [...five].forEach((c, i) => { gb.board[i] = c; });
-  const rb = gb.resolve(null);
-  if (rb.bombs.length === 1 && gb.bombCells().length === 1) {
-    bombMadeRb = { rc: rb.bombs.length, made: gb.bombsMade, left: gb.bombCells().length, attempt };
+/* C11: cumulative rewards depend only on successful word-clear waves. */
+const rewardsC11 = [null,null,null,E.BOMB,E.ROCKET_V,E.ROCKET_H,E.ROCKET_X,null,null,null];
+for (const lang of ['en','ja']) {
+  for (const m of [{word:'quiz',len:4,dir:'h'},{word:'abcdefgh',len:8,dir:'curve'},{word:'cat',len:3,dir:'v'}]) {
+    ok('C11: 連鎖4/5/6/7のみ報酬 '+lang+' '+m.word, rewardsC11.every((it,i)=>E.rewardItem([m],lang,i+1)===it));
   }
 }
-ok('5文字以上の単語で💣が出る', bombMadeRb && bombMadeRb.rc === 1 && bombMadeRb.made === 1, five + ' → ' + JSON.stringify(bombMadeRb));
-ok('💣は盤面に残る', Boolean(bombMadeRb) && bombMadeRb.left === 1, JSON.stringify(bombMadeRb));
-
-const nw = E.allWords('ja').find((w) => w.endsWith('ん') && [...w].length >= 5);
-const gs = E.create({ lang: 'ja', mode: 'endless', size: 6 });
-gs.board = new Array(36).fill('あ');
-[...nw].forEach((c, i) => { gs.board[12 + i] = c; });
-const rs = gs.resolve(null);
-ok('5もじ以上なら「ん」で終わっても💣が出る（クリアボーナスは無し）',
-  gs.bombsMade >= 1 && rs.steps[0].bonus === undefined, nw + ' → bombs ' + gs.bombsMade);
-
-const gq = E.create({ lang: 'en', mode: 'endless', size: 6 });
-const qWord = E.allWords('en').find((w) => /[qxzjk]/.test(w));
-gq.board = new Array(36).fill('z');
-[...qWord].forEach((c, i) => { gq.board[i] = c; });
-gq.resolve(null);
-ok('レア文字（Q/X/Z/J/K）で💣が出る', gq.bombsMade >= 1, qWord);
+ok('C11: 空の消去に報酬なし', E.rewardItem([], 'en', 4)===null);
+const gb = E.create({lang:'en',mode:'endless',size:7});
+gb.board = new Array(49).fill('z');
+const c11Steps = rewardsC11.map((itemWanted,i)=>({chain:i+1,itemWanted}));
+const c11Cells = gb.dropChainRewards(c11Steps);
+ok('C11: 7連鎖で4種を累積獲得', JSON.stringify(c11Cells.map(i=>gb.board[i]))===JSON.stringify([E.BOMB,E.ROCKET_V,E.ROCKET_H,E.ROCKET_X]));
+ok('C11: 4個は別のマス', new Set(c11Cells).size===4);
+for (const [it,n] of [[E.BOMB,9],[E.ROCKET_V,7],[E.ROCKET_H,7],[E.ROCKET_X,13]]) ok('C11: 7×7消去範囲 '+it,E.itemCells(it,24,7).length===n);
 
 const gx = E.create({ lang: 'ja', mode: 'endless', size: 6 });
 gx.board[7] = E.BOMB;
@@ -668,19 +650,15 @@ group('A9. 💣はいつでも確実に発動する（Build 111 #2）');
     const g3 = E.create({ lang: 'ja', mode: 'endless', size: 6 });
     g3.board[0] = E.BOMB; g3.board[35] = E.BOMB;
     g3.explode(0);
-    return g3.bombCells().indexOf(0) < 0;
+    return g3.bombCells().length === 1 + g3.bombsMade;
   })());
 }
 {
-  /* 5もじ以上・レア文字・「ん」で💣が出て、その場で使える */
-  const g = E.create({ lang: 'ja', mode: 'endless', size: 6 });
-  const w = E.allWords('ja').find((x) => [...x].length >= 5 && !x.endsWith('ん'));
-  g.board = new Array(36).fill('を');
-  [...w].forEach((c, i) => { g.board[i] = c; });
-  g.resolve(null);
-  ok('5もじの語で💣が出る（日本語）', g.bombsMade >= 1, w + ' → ' + g.bombsMade);
-  const at = g.bombCells()[0];
-  ok('出た💣はすぐ使える', at != null && Boolean(g.explode(at)), String(at));
+  /* C11: a reward earned at wave 4 can be used immediately. */
+  const g = E.create({ lang: 'ja', mode: 'endless', size: 7 });
+  g.board = new Array(49).fill('を');
+  const at = g.dropChainRewards([{chain:4,itemWanted:E.rewardItem([{word:'さかな',len:3,dir:'h'}],'ja',4)}])[0];
+  ok('4連鎖報酬の💣はすぐ使える', at != null && Boolean(g.explode(at)), String(at));
 }
 
 /* ============================================================
@@ -1118,33 +1096,24 @@ if (!pw) {
     ok('UI: 同じ言葉を2回作っても得点が入る', dupState.score > dupScore1, dupScore1 + ' → ' + dupState.score);
     ok('UI: みつけた ことばに同じ語が2回並ぶ', dupState.log.filter((w) => w === 'さかな').length === 2, JSON.stringify(dupState.log));
 
-    // 💣 appears and can be tapped
-    const bombStart = await page.evaluate(() => {
+    // C11: seed an already-earned bomb to isolate the UI activation check.
+    await page.evaluate(() => {
       window.__MR__.setScreen('home');
       window.__MR__.setLang('en');
-      window.__MR__.setSize(6);
+      window.__MR__.setSize(7);
       window.__MR__.start('endless');
-      const word = 'drink';
-      window.__MR__.setBoard(new Array(49).fill('z').map((c, i) => (i < 5 ? word[i] : c)));
+      const board = new Array(49).fill('z');
+      board[24]='💣';
+      window.__MR__.setBoard(board);
       window.__MR__.cancelAuto();
-      return word;
-    });
-    ok('5文字単語を盤面に置いた', bombStart === 'drink');
-    const bombMade = await page.evaluate(() => {
-      const r = window.__MR__.resolveNow(null);
-      return { steps: r.steps, bombs: window.__MR__.bombs().length };
     });
     await page.waitForTimeout(200);
-    /* The clear can chain: the refill letters may finish a second word, and a
-     * 5-letter word or a Q/X/Z/J/K letter leaves a bomb too.  The point here is
-     * that the 5-letter clear left a bomb on the board and that it is drawn and
-     * removable, not that the board holds exactly one.  (The 17,588 dictionary
-     * already answered with two bombs in 2 of 40 seeded boards.) */
-    ok('5文字単語で💣が出る', bombMade.bombs >= 1, JSON.stringify(bombMade));
+    ok('C11: 獲得済みボムを盤面に配置', (await page.evaluate(()=>window.__MR__.bombs().length))===1);
     const bombDrawn = await page.evaluate(() => window.__MR__.bombs().length);
     ok('💣が💣として描かれる', (await page.locator('#board .tile.bomb').count()) === bombDrawn, bombDrawn);
     const bombIndex = await page.evaluate(() => window.__MR__.bombs()[0]);
     const scoreBeforeBomb = await page.evaluate(() => window.__MR__.state().score);
+    const madeBeforeBomb = await page.evaluate(() => window.__MR__.state().bombsMade);
     const bombCenter = await page.evaluate((i) => {
       const t = document.querySelectorAll('#board .tile')[i];
       const r = t.getBoundingClientRect();
@@ -1155,7 +1124,8 @@ if (!pw) {
     await page.waitForTimeout(150);
     const scoreAfterBomb = await page.evaluate(() => window.__MR__.state().score);
     ok('💣をタップすると3×3が消えて得点', scoreAfterBomb > scoreBeforeBomb, scoreBeforeBomb + ' → ' + scoreAfterBomb);
-    ok('💣は盤面から消える', (await page.evaluate(() => window.__MR__.bombs().length)) === bombDrawn - 1, bombDrawn + ' → ' + (await page.evaluate(() => window.__MR__.bombs().length)));
+    const afterBomb = await page.evaluate(()=>({count:window.__MR__.bombs().length,made:window.__MR__.state().bombsMade}));
+    ok('💣は消費され、新しい連鎖報酬のみ残る', afterBomb.count === bombDrawn - 1 + afterBomb.made - madeBeforeBomb, JSON.stringify(afterBomb));
 
     // BGM: the pop loop runs while playing and stops when switched off
     const bgmOn = await page.evaluate(() => window.__MR__.bgm());
@@ -1688,7 +1658,7 @@ if (!pw) {
     const bombRuns = [];
     for (let k = 0; k < 3; k++) {
       await page.evaluate(() => {
-        window.__MR__.setBoard(new Array(49).fill('z').map((c, i) => (i < 5 ? 'drink'[i] : c)));
+        const board = new Array(49).fill('z'); board[24]='💣'; window.__MR__.setBoard(board); window.__MR__.cancelAuto();
       });
       await page.waitForFunction(() => window.__MR__.bombs().length > 0, null, { timeout: 20000 });
       const idx = await page.evaluate(() => window.__MR__.bombs()[0]);
@@ -1702,12 +1672,7 @@ if (!pw) {
       await waitIdle();
       await page.waitForTimeout(120);
       const after = await page.evaluate(() => ({ board: window.__MR__.board().join(''), bombs: window.__MR__.bombs().length, score: window.__MR__.state().score, bombsMade: window.__MR__.state().bombsMade }));
-      /* Build 116: the board here is all z (a rare letter) and the fall can
-       * make a word that includes one, which leaves a new bomb by design. The
-       * test is that the bomb clicked was consumed, so a bomb made during this
-       * clear is allowed; one that was already there is not. A board can carry
-       * more than one bomb before the tap (a chain of rare-letter words drops
-       * one each), so the count after must be before − 1 + made. */
+      /* C11: the consumed bomb may be replaced only by new chain rewards. */
       bombRuns.push({ k, idx, changed: after.board !== before.board, bombs: after.bombs, bombsBefore: before.bombs, made: after.bombsMade - before.made, score: after.score });
       if (k === 0) await page.screenshot({ path: path.join(SHOTS, 'b111-2-bomb.png') });
     }
