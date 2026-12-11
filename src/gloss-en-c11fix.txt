@@ -1,0 +1,70 @@
+# C11 gloss repairs — words that shipped before Build 121 with a broken Japanese gloss.
+#
+# The 16k-word "large" band came from ejdict and its Japanese meaning was cut at
+# 12 characters. For most rows the cut lands on a whole phrase; for these 59 it
+# splits one, so the row read as a fragment on a player's screen:
+#   モーテル[motorとh / 句と違って「主語+述語動 / ラザーニャを肉・チーズ・ / captainの地位
+# Each row here is the whole, short Japanese gloss of the same sense.
+#
+# Format:  word|Japanese
+# The word must already be shipped, and only its glosses change (never the word
+# set, never the order).  Checked by tools/check-gloss-c11.mjs.
+position|位置・場所
+positions|位置・場所（複数形）
+motel|モーテル（車で泊まる宿）
+whale|クジラ
+phrase|句・言い回し
+trump|切り札
+newton|ニュートン（力の単位）
+positively|断固として・積極的に
+offspring|子・子孫
+sonar|ソナー（音波探知機）
+alphabet|アルファベット
+pussycat|ネコ（愛称）
+blackberry|ブラックベリー
+tiff|ちょっとした口げんか
+sacrament|聖礼典（神聖な儀式）
+pedicure|足の爪の手入れ
+lasagne|ラザーニャ（パスタ料理）
+paintbrush|絵筆・ペンキ用ブラシ
+inane|ばかげた・無意味な
+wolfsbane|トリカブト（有毒植物）
+straddle|またがる
+clambake|浜辺での貝焼き会
+houseful|家いっぱいの量
+planetoid|小惑星
+quasi|似ている・準じた
+pidgin|混成語（ピジン）
+enjoin|命じる・言いつける
+fatback|豚の背の脂身
+buds|芽・つぼみ（複数形）
+molecule|分子
+molecules|分子（複数形）
+armpit|わきの下
+sweatshirt|トレーナー
+rebus|判じ絵（絵で示すなぞ）
+genus|属（生物の分類）
+daemon|悪霊・常駐プログラム
+tilde|チルダ（〜の記号）
+alumna|女子卒業生
+bluegill|ブルーギル（淡水魚）
+meg|メグオーム（100万オーム）
+sibylline|巫女の・予言の
+chaplaincy|司祭の職
+charioteer|戦車の御者
+pickup|小型トラック・拾い上げ
+higher|より高い・上級の
+captaincy|船長（大尉）の地位
+captainship|船長（大尉）の地位
+bailiwick|役人の管轄区域
+magistracy|治安判事の職
+governorship|知事の地位
+chairmanship|議長の職
+stewardship|管理人の職
+archbishopric|大司教の管区
+patriarchate|総主教の地位
+archdeaconry|副主教の管区
+jade|ヒスイ・やせ馬
+hulk|老朽船・がらくた
+internship|実習期間
+mosque|モスク（イスラム教寺院）

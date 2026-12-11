@@ -332,6 +332,157 @@ for (const line of splitLines(read('src/gloss-en-c10aa.txt'))) {
   gloss.en[w] = [ja, en, en, gloss.en[w][3]];
 }
 
+/* C11: existing English entries only; editor-reviewed common senses. */
+const c11Gloss = {
+  "point": [
+    "先端・点・要点・指し示す",
+    "a tip, dot, main idea, unit of score, or to indicate something"
+  ],
+  "sober": [
+    "しらふの・冷静な・真面目な",
+    "not intoxicated; serious, calm or restrained"
+  ],
+  "present": [
+    "現在の・出席している・贈り物・提示する",
+    "existing now or in attendance; a gift; to show or introduce"
+  ],
+  "match": [
+    "試合・マッチ・一致する",
+    "a contest, a fire-lighting stick, or something that corresponds"
+  ],
+  "well": [
+    "よく・元気な・井戸",
+    "in a good way; healthy; a shaft from which water is drawn"
+  ],
+  "right": [
+    "右・正しい・権利",
+    "the opposite of left; correct; an entitlement"
+  ],
+  "left": [
+    "左・残された・去った",
+    "the opposite of right; remaining; past tense of leave"
+  ],
+  "current": [
+    "現在の・流れ・電流",
+    "belonging to the present; a flow of water, air or electricity"
+  ],
+  "scale": [
+    "尺度・規模・うろこ・はかり",
+    "a measurement standard, magnitude, fish scale or weighing device"
+  ],
+  "charge": [
+    "料金・請求する・充電する・突撃する",
+    "a fee; to demand payment, supply electricity, or rush forward"
+  ],
+  "record": [
+    "記録・記録する・録音する",
+    "stored information; to preserve information or sound"
+  ],
+  "content": [
+    "内容・中身・満足した",
+    "what is contained; also satisfied or pleased"
+  ],
+  "subject": [
+    "主題・科目・対象",
+    "a topic, school discipline or person or thing under consideration"
+  ],
+  "object": [
+    "物体・目的・反対する",
+    "a thing, an aim, or to express opposition"
+  ],
+  "interest": [
+    "興味・関心・利子",
+    "curiosity or attention; money paid for borrowing or saving"
+  ],
+  "mean": [
+    "意味する・平均・意地悪な",
+    "to signify; an average; unkind"
+  ],
+  "fine": [
+    "元気な・上質な・細かい・罰金",
+    "well, of high quality, very small, or a monetary penalty"
+  ],
+  "light": [
+    "光・明るい・軽い",
+    "illumination; bright; not heavy"
+  ],
+  "bank": [
+    "銀行・岸・土手",
+    "a financial institution or the side of a river"
+  ],
+  "spring": [
+    "春・ばね・泉・跳ぶ",
+    "the season after winter, a coil, a water source, or to leap"
+  ],
+  "bat": [
+    "コウモリ・バット",
+    "a flying mammal or a club used in sports"
+  ],
+  "bear": [
+    "クマ・耐える・負担する",
+    "a large mammal; to endure or carry a burden"
+  ],
+  "lie": [
+    "横になる・うそをつく・うそ",
+    "to recline; to make a false statement; a falsehood"
+  ],
+  "lead": [
+    "導く・先頭に立つ・鉛",
+    "to guide or be first; also a heavy metallic element"
+  ],
+  "wind": [
+    "風・巻く",
+    "moving air; to turn or coil something"
+  ],
+  "tear": [
+    "涙・破る",
+    "a drop of liquid from the eye; to rip apart"
+  ],
+  "close": [
+    "閉じる・近い・親しい",
+    "to shut; near in distance or relationship"
+  ],
+  "date": [
+    "日付・デート・ナツメヤシの実",
+    "a calendar day, a social appointment or the fruit of a date palm"
+  ],
+  "watch": [
+    "見る・見守る・腕時計",
+    "to observe or guard; a small timepiece"
+  ],
+  "anklets": [
+    "足首飾り・くるぶし丈の靴下",
+    "ankle ornaments or short socks reaching the ankle"
+  ],
+  "whatnot": [
+    "その他もろもろ・小物類",
+    "other unspecified things; miscellaneous objects"
+  ],
+  "steganography": [
+    "情報隠蔽技術（ステガノグラフィー）",
+    "concealing a message within another medium to hide its existence"
+  ],
+  "candidature": [
+    "立候補・候補者であること",
+    "the state or act of being a candidate"
+  ],
+  "empowerment": [
+    "権限の付与・自立支援",
+    "giving someone authority or the ability to act independently"
+  ]
+};
+for (const [w,[ja,en]] of Object.entries(c11Gloss)) {
+  if (!Object.hasOwn(gloss.en,w) || !/[ぁ-んァ-ヶ一-龯]/.test(ja) || !en) throw new Error('Invalid C11 gloss: '+w);
+  gloss.en[w] = [ja,en,en,gloss.en[w][3]];
+}
+/* C11 gloss repairs: rows whose pre-Build-121 Japanese gloss was cut in the
+ * middle of a phrase (モーテル[motorとh, ラザーニャを肉・チーズ・). Word set
+ * and order stay as they are; only the gloss of an already shipped word moves. */
+for (const line of splitLines(read('src/gloss-en-c11fix.txt'))) {
+  const [w, ja, ...extra] = line.split('|');
+  if (!Object.hasOwn(gloss.en, w) || !/[ぁ-んァ-ヶ一-龯]/.test(ja || '') || /[:=|\[\]{}]/.test(ja) || extra.length) throw new Error('Invalid C11 fix gloss: ' + w);
+  gloss.en[w] = [ja, gloss.en[w][1], gloss.en[w][2], gloss.en[w][3]];
+}
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {

@@ -8,10 +8,9 @@
  * No diagonal or reused cell. Straight vertical reads top to bottom.
  * Legacy reverse arguments are accepted for compatibility, but ignored.
  *
- * 💣 bombs: a tile that is not a letter. Making a word that is 5+ letters long,
- * or uses a rare letter (Q X Z J K W), leaves a bomb on the board. Tapping it
- * (or swapping onto it) clears the 3×3 around it, then the board falls and
- * chains as usual.
+ * Chain rewards: 4 = bomb, 5 = vertical rocket, 6 = horizontal rocket,
+ * 7 = cross rocket. One per reached threshold; no word-length or rare-letter
+ * reward. Tap an item to clear its area, then fall and chain as usual.
  *
  * This file is pure: no DOM, no sound, no timers, so the unit tests can run it
  * in a plain Node context.
@@ -25,15 +24,8 @@ const MR_ENGINE = (() => {
   const ROCKET_V = '↕', ROCKET_H = '↔', ROCKET_X = '✚';
   const isItem = (c) => c === BOMB || c === ROCKET_V || c === ROCKET_H || c === ROCKET_X;
   function rewardItem(words, lang, chain = 1) {
-    const rare = RARE[lang] || '';
-    let reward = null;
-    for (const m of words) {
-      if (lang === 'en' && (m.len >= 7 || (chain >= 3 && m.len === 6 && m.dir === 'curve'))) return ROCKET_X;
-      if (lang === 'en' && (m.len === 6 || (chain >= 3 && m.len === 5)) && (m.dir === 'v' || m.dir === 'h')) {
-        reward = m.dir === 'v' ? ROCKET_V : ROCKET_H;
-      } else if (!reward && (m.len >= 5 || Array.from(m.word).some(c => rare.includes(c)))) reward = BOMB;
-    }
-    return reward;
+    if (!words.length) return null;
+    return ({4: BOMB, 5: ROCKET_V, 6: ROCKET_H, 7: ROCKET_X})[chain] || null;
   }
   function itemCells(item,index,N) {
     if (!isItem(item) || !Number.isInteger(index) || index < 0 || index >= N*N) return [];
@@ -1406,6 +1398,8 @@ const MR_ENGINE = (() => {
        * visible answers, which a crafted board almost always does. */
       for (let t = 0; t < 4; t++) {
         const fresh = freshBoard(g.lang, g.reverse, g.size);
+        // A solvability repair must not silently discard earned items.
+        for (let i = 0; i < fresh.length; i++) if (isItem(g.board[i])) fresh[i] = g.board[i];
         const f2 = spotStats(fresh, g.lang, g.reverse, g.size);
         if (f2.nearSpots >= NEED && f2.nearWords >= NEED && !findWordsIn(fresh, g.lang, g.reverse, g.size).length) {
           g.board = fresh;
@@ -1430,7 +1424,19 @@ const MR_ENGINE = (() => {
       return at;
     };
 
-    /* Blows the 3×3 around a bomb and lets the board fall and chain. */
+    // Place earned items before the solvability repair: the repair then plants
+    // its answers around them, and an earned item is never lost to a reshuffle.
+    g.dropChainRewards = (steps) => {
+      const bombs = [];
+      for (const step of steps) {
+        if (!step.itemWanted) continue;
+        const at = g.dropBomb(step.itemWanted);
+        if (at >= 0) bombs.push(at);
+      }
+      return bombs;
+    };
+
+    /* Clears the item area and lets the board fall and chain. */
     g.explode = (index) => {
       if (!isItem(g.board[index])) return null;
       const N = g.size;
@@ -1449,7 +1455,8 @@ const MR_ENGINE = (() => {
       boostRefill(afterFall, filled, g.lang, 1, N, g.reverse, null);
       const st = { lang: g.lang, mode: g.mode, reverse: g.reverse, score: g.score };
       const res = chainCore(afterFall, g.supply, st, 20, N);
-      const steps = res.steps.map((s) => Object.assign({}, s, { chain: s.chain + 1 }));
+      // Count actual successful word-clear waves, not the item blast itself.
+      const steps = res.steps;
       for (const step of steps) {
         g.bestChain = Math.max(g.bestChain, step.chain);
         for (const m of step.words) g.noteWord(m);
@@ -1457,6 +1464,10 @@ const MR_ENGINE = (() => {
       g.score = st.score;
       g.board = res.board.slice();
       g.supply = res.supply.map((a) => a.slice());
+      /* The earned items go down first, so the solvability repair below counts
+       * them: an item blocks the words that cross it, and the three visible
+       * answers must still be there with the item on the board. */
+      const bombs = g.dropChainRewards(steps);
       const fix = g.ensureSolvable();
       /* Build 112: a bomb does not hand back a fresh のこり手 — the hand stays
        * as it was, so a bomb on a spent hand cannot skip the score reset. */
@@ -1466,7 +1477,7 @@ const MR_ENGINE = (() => {
       return {
         kind: 'bomb', item, index, cells, cleared, pts,
         fall: { afterClear, afterFall, touched },
-        steps, gained: g.score - beforeScore,
+        steps, bombs, gained: g.score - beforeScore,
         note: fix ? fix.kind : null,
         noteCells: fix && fix.cells ? fix.cells : [],
       };
@@ -1617,15 +1628,10 @@ const MR_ENGINE = (() => {
       g.board = res.board.slice();
       g.supply = res.supply.map((a) => a.slice());
 
-      const bombs = [];
-      for (const step of res.steps) {
-        if (step.bombWanted) {
-          const at = g.dropBomb(step.itemWanted || BOMB);
-          if (at >= 0) bombs.push(at);
-        }
-      }
-
       let note = null, noteCells = [];
+      /* Items first, then the repair, so the ≥3 visible answers are counted
+       * with the new items blocking their windows (C11 keeps earned items). */
+      const bombs = g.dropChainRewards(res.steps);
       const fix = g.ensureSolvable();
       if (fix) {
         if (fix.kind === 'reshuffle') note = 'reshuffle';

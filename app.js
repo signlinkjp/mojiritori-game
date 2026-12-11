@@ -1547,11 +1547,7 @@
     g.board = finalBoard;
     liveWords = [];
     renderFoundStrip();
-    if (res.bombs && res.bombs.length) {
-      const made=res.bombs.map(i=>finalBoard[i]).filter(MR_ENGINE.isItem);
-      if(made.some(i=>i!==MR_ENGINE.BOMB)){Audio2.play(made.includes(MR_ENGINE.ROCKET_X)?'itemRewardX':made.includes(MR_ENGINE.ROCKET_V)?'itemRewardV':'itemRewardH');toast(made.map(i=>i===MR_ENGINE.BOMB?'💣':'🚀'+i).join(' '),'boom');}
-      else toast(t('game.bombMade'), 'boom');
-    }
+    showChainRewards(res, finalBoard);
     if (res.noteCells && res.noteCells.length) {
       popCells = new Set(res.noteCells);
       setTimeout(() => { popCells = new Set(); paint(); }, tp.note);
@@ -1565,6 +1561,17 @@
     renderHud();
     flushBomb();
     if (S.settings.playLang === 'en') $('board').dataset.en = '1';
+  }
+
+  function showChainRewards(res, board) {
+    const made = (res.bombs || []).map(i => board[i]).filter(MR_ENGINE.isItem);
+    if (!made.length) return;
+    if (made.some(i => i !== MR_ENGINE.BOMB)) {
+      Audio2.play(made.includes(MR_ENGINE.ROCKET_X) ? 'itemRewardX' : made.includes(MR_ENGINE.ROCKET_H) ? 'itemRewardH' : 'itemRewardV');
+      toast(made.map(i => i === MR_ENGINE.BOMB ? '💣' : '🚀' + i).join(' '), 'boom');
+    } else {
+      toast(t('game.bombMade'), 'boom');
+    }
   }
 
   /* ---------- 💣 bomb ----------
@@ -1662,6 +1669,7 @@
     }
     g.board = finalBlast;
     liveWords = [];
+    showChainRewards(res, finalBlast);
     if (res.noteCells && res.noteCells.length) {
       popCells = new Set(res.noteCells);
       setTimeout(() => { popCells = new Set(); paint(); }, tp.note);

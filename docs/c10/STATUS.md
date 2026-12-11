@@ -78,3 +78,24 @@ The C10-Z priority queue (2,171 words) was reviewed word by word: 45 dropped (Ro
 | data.js | 3,688,425 B | 3,936,218 B |
 
 1,000 seeded clears per arm (en 7×7, `tools/sim-chains-seeded.mjs`): 2+ chain 58.3% → 62.4/59.2/59.9% (seeds 20261211/111/20261212), 3+ chain 35.5% → 38.5/36.3/35.9%, misses 0 / fails 0 in all runs. `npm test` 484/484 PASS. `node tools/check-c10aa.mjs` checks the queue, the drops, the replacements and the untouched languages. Details: `docs/c10/NO001-C10AA-STATUS.md`.
+
+# No.001-C11 — chain rewards at 4/5/6/7 and the 40,025-word gloss audit (Build 121)
+
+C11 (`feat/english-puzzle-no001-c11`, `e09548d`) is merged into Build 120's `main` (`c8f3962`).
+The dictionary stays at **40,025 English words + 12,659 in the other seven = 52,684**:
+C11's own 37,829-word `data.js` was regenerated from `src/` instead of taken, so C10-AA's
+1,523 reviewed glosses survive, and C11's 34 reviewed glosses are applied on top.
+
+| | Build 120 | Build 121 |
+|---|---:|---:|
+| English words | 40,025 | **40,025** |
+| items | 5+ letters / rare letter / 6-letter straight | **chain 4 = 💣, 5 = ↕, 6 = ↔, 7 = ✚**, one per threshold, cumulative |
+| broken Japanese glosses | 59 | **0** |
+
+Review caught one regression in C11: items were placed *after* the solvability repair, so a
+chain-4 clear could leave fewer than three visible answers (60 of 6,000 checks on a 6×6
+Japanese board; 0 of 6,000 on main). Items now go down first and the repair counts them —
+0 of 12,000 after the fix. `npm test` 491/491 PASS (three runs), `check-c10aa` all PASS,
+`test-c10z` / `test-c11` / `check-gloss-c11` PASS. Seeded 1,000 clears (en 7×7, seed
+20261211): 2+ chain 58.6%, 3+ chain 38.5%, 0 missing hints, 0 failed confirms.
+Details: `docs/c11/NO001-C11-STATUS.md`.
