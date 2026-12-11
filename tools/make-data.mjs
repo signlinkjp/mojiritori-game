@@ -238,6 +238,12 @@ for (const line of splitLines(read('src/gloss-en-c10p.txt'))) {
   const row = gloss.en[w];
   gloss.en[w] = [jaText, enText, enText, row[3]];
 }
+/* C10-R reviewed translations, no membership change. */
+for (const line of splitLines(read('src/gloss-en-c10r.txt'))) {
+  const [w, ja, en, ...extra] = line.split('|');
+  if (!Object.hasOwn(gloss.en,w) || !/[ぁ-んァ-ヶ一-龯]/.test(ja || '') || !en || extra.length) throw new Error('Invalid C10R gloss: '+w);
+  gloss.en[w] = [ja,en,en,gloss.en[w][3]];
+}
 /* The six added languages */
 for (const lang of ['ko', 'es', 'fr', 'de', 'it', 'pt']) {
   for (const line of splitLines(read(`src/dicts/${lang}.txt`))) {

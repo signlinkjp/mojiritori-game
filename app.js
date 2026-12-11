@@ -1615,13 +1615,18 @@
     const finalBlast = g.board.slice();
     g.board = beforeBlast;
     paint();
+    const rocket = item !== MR_ENGINE.BOMB;
+    const reduced = rocket && typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const cell of res.cells) {
       const tile=S.tiles[cell]; if(!tile)continue;
       const distance=Math.abs(cell%g.size-index%g.size)+Math.abs(Math.floor(cell/g.size)-Math.floor(index/g.size));
-      tile.style.setProperty('--rocket-delay', (distance*45)+'ms');
+      tile.style.setProperty('--rocket-delay', (rocket && !reduced ? distance*65 : 0)+'ms');
+      if (rocket && cell === index) tile.classList.add('rocket-origin');
+      if (item === MR_ENGINE.ROCKET_X) tile.classList.add(cell === index ? 'rocket-axis-both' : cell % g.size === index % g.size ? 'rocket-axis-v' : 'rocket-axis-h');
       tile.classList.add(item===MR_ENGINE.BOMB?'bomb-impact':item===MR_ENGINE.ROCKET_V?'rocket-v-impact':item===MR_ENGINE.ROCKET_H?'rocket-h-impact':'rocket-x-impact');
     }
-    await sleep(item===MR_ENGINE.BOMB?tp.blastPre:Math.max(tp.blastPre,item===MR_ENGINE.ROCKET_X?1200:1000));
+    // 6 cells × 65ms + 800ms animation = 1190ms maximum travel.
+    await sleep(!rocket ? tp.blastPre : reduced ? 350 : Math.max(tp.blastPre,item===MR_ENGINE.ROCKET_X?1450:1250));
     for(const cell of res.cells) S.tiles[cell]?.style.removeProperty('--rocket-delay');
     g.board = res.fall.afterClear.slice();
     paint();

@@ -89,6 +89,12 @@ const MR_ENGINE = (() => {
       for (const [word, ja] of Object.entries(reviewed)) {
         if (Object.hasOwn(GLOSSES[lang], word)) GLOSSES[lang][word] = [ja, ...GLOSSES[lang][word].slice(1)];
       }
+
+      // C10-R: editorial corrections with archived JMdict reverse evidence; not exact EJDict matches.
+      const reviewedR = {"looks":["見た目・顔立ち","appearance or facial features; also the -s form of look"],"shoes":["靴","plural of shoe; footwear"],"stairs":["階段","a series of steps"],"subtitles":["字幕・副題","text showing dialogue or secondary titles"],"choices":["選択肢・選択","options or acts of choosing"],"twins":["双子","two children born at the same birth"],"relatives":["親族・親戚","people related by family"],"savings":["貯蓄・節約分","money saved or kept in reserve"],"wages":["賃金","money paid for work"],"planning":["計画を立てること","the act of making plans"],"sending":["送ること・送付","the act of sending something"],"details":["詳細・細部","individual facts or small parts"],"parts":["部分・部品","pieces or components; also regions"],"manners":["礼儀・作法","ways of behaving politely"],"strongest":["最も強い・最強の","superlative of strong"],"voting":["投票","the act of casting votes"],"steering":["操縦・方向を導くこと","guiding the direction of movement"],"monitoring":["監視・観察","the act of observing or checking something over time"],"customs":["税関・関税・慣習","border customs, duties, or traditional practices"],"jeans":["ジーンズ","trousers made of denim"],"email":["電子メール","messages sent electronically"],"asking":["尋ねること・頼むこと","the act of asking or requesting"],"giving":["与えること","the act of giving"],"starting":["始めること・開始","the act of beginning"],"older":["年上の・より古い","comparative of old"],"collecting":["集めること・収集","the act of gathering things together"]};
+      for (const [word, [ja, en]] of Object.entries(reviewedR)) {
+        if (Object.hasOwn(GLOSSES[lang], word)) GLOSSES[lang][word] = [ja, en, en, GLOSSES[lang][word][3]];
+      }
     }
     const src = (typeof MR_SENSES !== 'undefined' && MR_SENSES[lang]) ? MR_SENSES[lang] : null;
     const map = {};
