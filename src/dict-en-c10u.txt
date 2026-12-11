@@ -1,0 +1,78 @@
+# Selected C10-U entries; OMW WordNet and common JMdict exact sense evidence.
+dextrous|器用|skillful in physical movements|other
+optimal|最適|most desirable possible under a restriction expressed or implied|other
+countrywide|全国的|occurring or extending throughout a country or nation|other
+simplified|簡易|made easy or uncomplicated|other
+diversified|多角的|having variety of character or form or components|other
+slanting|斜め|having an oblique or slanted direction|other
+shortish|短め|somewhat short|other
+cherished|大切|characterized by feeling or showing fond affection for|other
+unremarkable|平凡|found in the ordinary course of events|other
+transitory|一時的|lasting a very short time|other
+fabricated|架空|formed or conceived by the imagination|other
+flourishing|隆盛|very lively and profitable|other
+refreshed|清々しい|with restored energy|other
+multipurpose|多目的|having multiple uses|other
+intracellular|細胞内|located or occurring within a cell or cells|other
+intrinsically|本来|with respect to its inherent nature|other
+intentionally|態と|with intention|other
+spontaneously|自然|in a spontaneous manner|other
+provisionally|仮に|temporarily and conditionally|other
+concurrently|同時に|overlapping in duration|other
+reciprocally|お互いに|in a mutual or shared manner|other
+successively|逐次|in proper order or sequence|other
+efficiently|手際良く|with efficiency|other
+unwittingly|知らず知らず|without knowledge or intention|other
+motorization|モータリゼーション|the act of motorizing (equiping with motors or with motor vehicles)|other
+motorisation|モータリゼーション|the act of motorizing (equiping with motors or with motor vehicles)|other
+cancellation|キャンセル|the act of cancelling|other
+somniloquy|寝言|uttering speech while asleep|other
+funambulism|綱渡り|walking on a tightrope or slack rope|other
+strengthening|強化|becoming stronger|other
+surfboarding|サーフィン|the sport of riding a surfboard toward the shore on the crest of a wave|skill
+reenactment|再現|performing a role in an event that occurred at an earlier time|other
+dismantling|解体|the act of taking something apart (as a piece of machinery)|other
+disassembly|解体|the act of taking something apart (as a piece of machinery)|other
+manufacturing|加工|the act of making something (a product) from raw materials|other
+actualization|具体化|making real or giving the appearance of reality|other
+actualisation|実現|making real or giving the appearance of reality|other
+itemization|箇条書き|the act of making a list of items|other
+itemisation|箇条書き|the act of making a list of items|other
+lengthening|延長|the act of prolonging something|other
+chanoyu|茶の湯|an ancient ritual for preparing and serving and drinking tea|skill
+privatization|民営化|changing something from state to private ownership or control|other
+privatisation|民営化|changing something from state to private ownership or control|other
+accenting|強調|the act of giving special importance or significance to something|other
+vitrine|ショーケース|a glass container used to store and display items in a shop or museum or home|thing
+chronoscope|クロノスコープ|an instrument for accurate measurements of small intervals of time|thing
+entranceway|玄関|something that provides access (to get in or get out)|place
+footgear|靴|covering for a person's feet|thing
+jinrikisha|人力車|a small two-wheeled cart for one passenger|thing
+workstation|ワークステーション|a desktop digital computer that is conventionally considered to be more powerful than a microcomputer|thing
+attentiveness|気配り|paying particular notice (as to children or helpless people)|other
+absoluteness|絶対|the quality of being absolute|other
+disagreement|食い違い|a difference between conflicting facts or claims or opinions|other
+civilisation|文化|a particular society at a particular time and place|other
+earliness|早さ|quality of coming early or earlier in time|other
+overabundance|過剰|a quantity that is more than what is appropriate|other
+pointlessness|無駄|total lack of meaning or ideas|other
+powerlessness|無力|the quality of lacking strength or power|other
+whiskers|髭|the hair growing on the lower part of a man's face|body
+fundamentals|基本|principles from which other truths can be derived|other
+demodulation|復調|the reception of a signal by extracting it from the carrier wave|other
+toponym|地名|the name by which a geographical place is known|other
+reaffirmation|再確認|renewed affirmation|other
+explication|解明|a detailed explanation of the meaning of something|other
+vocalisation|発声|the sound made by the vibration of vocal folds modified by the resonance of the vocal tract|other
+subfamily|亜科|a taxonomic category below a family|other
+tropics|熱帯|the part of the Earth's surface between the Tropic of Cancer and the Tropic of Capricorn|place
+calligrapher|書家|someone skilled in penmanship|person
+groundbreaker|草分け|someone who helps to open up a new line of research or technology or art|person
+stockholder|株主|someone who holds shares of stock in a corporation|person
+wistaria|藤|any flowering vine of the genus Wisteria|plant
+desiccation|乾燥|the process of extracting moisture|other
+ecdysis|脱皮|periodic shedding of the cuticle in arthropods or the outer skin in reptiles|other
+overheating|過熱|excessive heating|other
+synchronism|同期|the relation that exists when things occur at the same time|other
+flawlessness|万全|the state of being without a flaw or defect|other
+polypropylene|ポリプロピレン|a polymer of propylene used as a thermoplastic molding material|thing
